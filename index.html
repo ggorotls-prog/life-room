@@ -453,6 +453,7 @@ if (CAMP_SITE) document.title = '💙 ' + APP_NAME;
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function hm(t) { return t ? t.slice(0, 5) : '-'; }
 /* DB의 life_today()와 같은 계산: 서울 시각 새벽 4시가 하루 경계 */
+function seoulHour() { return new Date(Date.now() + 9 * 3600000).getUTCHours(); }
 function seoulToday() { return new Date(Date.now() + 5 * 3600000).toISOString().slice(0, 10); }
 
 const READS = ['life_state', 'life_my_ex_photo', 'life_history', 'life_mine', 'life_group_manage', 'life_room_table', 'life_op_view', 'life_day', 'life_my_feedback'];
@@ -1619,7 +1620,15 @@ function renderBedYesterday() {
   $app.innerHTML = `<div class="ask"><div class="big">🌙</div>${restartNote()}<h1>어제 몇 시에 주무셨어요?</h1>
     <p class="sub">기억이 안 나면 대략 골라 주세요</p>
     <div class="card"><select id="t">${timeOptions(0, store.get('life_bed') || '23:00')}</select>
-    <div class="err" id="err"></div><button class="main" id="go">다음</button></div></div>`;
+    <div class="err" id="err"></div><button class="main" id="go">다음</button>
+    ${seoulHour() >= 4 && seoulHour() < 12 ? '<button class="switch" type="button" id="notYet">🌙 아직 안 잤어요 · 지금 잘게요</button>' : ''}</div></div>`;
+  /* 새벽 4시 넘어 자는 사람(2026-11-29 룡): 지금 시각을 어젯밤 취침으로 적고 자는 중 화면으로. 일어나면 평소처럼 「일어났어요」 */
+  if (byId('notYet')) byId('notYet').onclick = async () => {
+    if (!await ask('지금 잘게요?\n지금 시각이 어젯밤 취침으로 적혀요.', '잘게요')) return;
+    wakeForm = false; unlockAsked = false; store.del('life_awake');
+    if (!CAMP_SITE) lockPhone();
+    act('life_bed', { p_token: token, p_which: 'yesterday', p_time: nowHM() }, pick(CHEERS.bed)).then(ok => { if (!ok && !CAMP_SITE) unlockPhone(); });
+  };
   document.getElementById('go').onclick = () => {
     const v = document.getElementById('t').value;
     store.set('life_bed', v);
