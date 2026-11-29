@@ -903,7 +903,9 @@ function bindSchedule(box) {
     const shared = await shareNow(amText()); /* 미리보기가 위에 보이니 팝업 없이 바로(2026-11-28 룡) */
     if (!state.yesterday_bed && byId('amBed')) { try { state = await rpc('life_bed', { p_token: token, p_which: 'yesterday', p_time: byId('amBed').value }); } catch (x) { toast(x.message); ac.disabled = false; return; } }
     if (hm(dd.wake) !== wk || dd.condition !== cond || (dd.condition_note || '') !== (cond === 2 ? '' : why)) {
-      try { state = await rpc('life_wake', { p_token: token, p_time: wk, p_condition: cond, p_note: cond === 2 ? '' : why }); } catch (x) { toast(x.message); ac.disabled = false; return; }
+      const osl = openSleep(), bed0 = osl ? osl.bed : (state.yesterday_bed || (byId('amBed') ? byId('amBed').value + ':00' : null));
+      if (!await sleepOk(bed0, wk)) { ac.disabled = false; return; }
+      try { state = await rpc('life_wake', { p_token: token, p_time: wk, p_condition: cond, p_note: cond === 2 ? '' : why, p_after_sleep: !!osl }); } catch (x) { toast(x.message); ac.disabled = false; return; }
     }
     if (shared && !camp.declared) { try { camp = await rpc('life_declare', { p_token: token, p_on: true }); loadSocial(); } catch (x) {} } /* 선포는 아침 글에 같이 나간다(2026-11-28 룡 「하나로 합치자」) */
     if (shared) { amOpt = { wakes: null, digest: null, bowel: null, wake: null, cond: null, why: null, bed: null }; schOpen = null; }
@@ -1202,7 +1204,7 @@ function dropKeys() {
   social = null; camp = null;
   try { if (phone && phone.setToken) phone.setToken(''); } catch (e) {}
 }
-function logout() { pushLogout(); store.del('life_token_op'); ctShareOn = null; store.del('life_ct_ok'); store.del('life_ct_later'); dropKeys(); lcTok = null; token = null; store.del('life_token'); store.del('life_unlocked'); exDraft = { photo: null, thumb: null, note: '' }; exShareData = null; exPrepping = null; state = null; tab = 'today'; camp = null; campEdit = false; campDraft = null; groupsView = null; groupOpen = null; manageKey = null; social = null; historyItems = []; historyDone = false; heroInfo = null; nameKind = null; loginKind = null; screenSeq++; byId('menuBtn').hidden = true; byId('amBg').hidden = true; closeCheer(); byId('invBg').hidden = true; invCount = 0; invLastCheck = 0; invLater.clear(); unforcePw(); renderAuth('login'); }
+function logout() { pastDay = null; wakeForm = false; pushLogout(); store.del('life_token_op'); ctShareOn = null; store.del('life_ct_ok'); store.del('life_ct_later'); dropKeys(); lcTok = null; token = null; store.del('life_token'); store.del('life_unlocked'); exDraft = { photo: null, thumb: null, note: '' }; exShareData = null; exPrepping = null; state = null; tab = 'today'; camp = null; campEdit = false; campDraft = null; groupsView = null; groupOpen = null; manageKey = null; social = null; historyItems = []; historyDone = false; heroInfo = null; nameKind = null; loginKind = null; screenSeq++; byId('menuBtn').hidden = true; byId('amBg').hidden = true; closeCheer(); byId('invBg').hidden = true; invCount = 0; invLastCheck = 0; invLater.clear(); unforcePw(); renderAuth('login'); }
 
 /* 시간 고르기: 30분 단위, 00:00부터 위에서 아래로(2026-11-24 룡) */
 function timeOptions(startHour, selected) {
@@ -1235,6 +1237,19 @@ if (store.get('life_lock_on') !== '1' && store.get('life_lock') === '1') { store
 function lockPhone() { if (!lockOn()) { store.del('life_unlocked'); return; } store.set('life_lock', '1'); store.del('life_lock_fail'); store.del('life_unlocked'); if (phone) try { phone.lock(); } catch (e) {} }
 function unlockPhone() { clearInterval(lockTimer); store.del('life_lock'); store.del('life_unlocked'); if (phone) try { phone.unlock(); } catch (e) {} }
 let unlockAsked = false;
+/* 자는 중(2026-11-29 룡 「잘게요를 누르면 앱을 껐다 켜도 일어났어요를 누를 때까지 취침 화면」): 날짜가 아니라 서버의 state.sleep(마지막 취침 뒤 기상 없음)으로 정한다.
+   36시간이 넘으면 자는 중을 끝내고 「다시 시작해요」(사이 날은 빈칸). wakeForm = 자는 중 화면에서 「일어났어요」를 누른 뒤 기상 화면 */
+let wakeForm = false, pastDay = null;
+function openSleep() { const s = state && state.sleep; return s && s.hours < 36 ? s : null; }
+function restarting() { const s = state && state.sleep; return !!(s && s.hours >= 36); }
+const sleepHours = (bed, wake) => { const b = +bed.slice(0, 2) * 60 + +bed.slice(3, 5), w = +wake.slice(0, 2) * 60 + +wake.slice(3, 5); return ((w - b + 1440) % 1440) / 60; };
+/* 14시간 거름망(2026-11-29 룡): 어떤 길로 적든 수면이 14시간을 넘으면 저장 전에 한 번 묻는다 */
+async function sleepOk(bed, wake) {
+  if (!bed || !wake) return true;
+  const h = sleepHours(hm(bed), wake);
+  if (h <= 14) return true;
+  return ask(`취침 ${hm(bed)} → 기상 ${wake}\n${Math.floor(h)}시간 ${Math.round((h % 1) * 60)}분 잔 것으로 적혀요. 맞나요?`, '맞아요', '다시 고르기');
+}
 window.lifeUnpinned = () => { if (store.get('life_lock') === '1' && !unlockAsked) { unlockAsked = true; if (state) render(); } };
 window.lifeLockFailed = () => {
   if (store.get('life_lock') !== '1' || store.get('life_lock_fail') === '1') return;
@@ -1601,15 +1616,21 @@ function renderAuth(mode) {
 /* 어제 취침 → 오늘 기상 → 오늘 화면 */
 function renderBedYesterday() {
   $tabs.innerHTML = ''; byId('invBg').hidden = true;
-  $app.innerHTML = `<div class="ask"><div class="big">🌙</div><h1>어제 몇 시에 주무셨어요?</h1>
+  $app.innerHTML = `<div class="ask"><div class="big">🌙</div>${restartNote()}<h1>어제 몇 시에 주무셨어요?</h1>
     <p class="sub">기억이 안 나면 대략 골라 주세요</p>
     <div class="card"><select id="t">${timeOptions(0, store.get('life_bed') || '23:00')}</select>
     <div class="err" id="err"></div><button class="main" id="go">다음</button></div></div>`;
   document.getElementById('go').onclick = () => {
     const v = document.getElementById('t').value;
     store.set('life_bed', v);
+    wakeForm = true; /* 어제 취침을 적은 바로 뒤에는 자는 중 화면 없이 기상 화면으로 */
     act('life_bed', { p_token: token, p_which: 'yesterday', p_time: v });
   };
+}
+function restartNote() {
+  if (!restarting()) return '';
+  const s = state.sleep, d = new Date(s.at);
+  return `<p class="sub" style="margin:0 0 10px">다시 시작해요 · 마지막 「잘게요」 ${d.getMonth() + 1}/${d.getDate()} ${hm(s.bed)} 뒤로 기록이 없어요.<br>사이 날은 빈칸으로 두고 오늘부터 다시 적어요.</p>`;
 }
 function renderWake() {
   $tabs.innerHTML = ''; byId('invBg').hidden = true;
@@ -1621,41 +1642,50 @@ function renderWake() {
     bindUnlock(() => renderWake());
     return;
   }
-  const t = nowHM();
-  $app.innerHTML = `<div class="ask"><div class="big">☀️</div><h1>좋은 아침이에요!</h1>
-    <p class="sub">지금 ${t}에 일어난 걸로 적어요 · <a href="#" id="fixT">시간 고치기</a></p>${alarmLine()}${lockLine()}${pinGuide()}
-    ${state.yesterday_bed ? `<p class="sub" style="margin-top:4px">어제 취침 ${hm(state.yesterday_bed)} · <a href="#" id="ybFix">고치기</a></p>
+  const t = nowHM(), sl = openSleep(), must = !!(sl && sl.hours >= 12), tonight = !!(sl && sl.day === state.today);
+  const bedRef = sl ? sl.bed : state.yesterday_bed;
+  /* 「잘게요」에서 12시간이 넘었으면 지금 시각으로 넣지 않고 꼭 고른다(2026-11-29 룡) */
+  $app.innerHTML = `<div class="ask"><div class="big">☀️</div>${restartNote()}<h1>좋은 아침이에요!</h1>
+    <p class="sub">${must ? `「잘게요」 뒤 ${Math.floor(sl.hours)}시간이 지났어요. 일어난 시각을 골라 주세요` : `지금 ${t}에 일어난 걸로 적어요 · <a href="#" id="fixT">시간 고치기</a>`}</p>${alarmLine()}${lockLine()}${pinGuide()}
+    ${tonight ? `<p class="sub" style="margin-top:4px">취침 ${hm(sl.bed)}</p>` : ''}
+    ${state.yesterday_bed && !tonight ? `<p class="sub" style="margin-top:4px">어제 취침 ${hm(state.yesterday_bed)} · <a href="#" id="ybFix">고치기</a></p>
     <div class="card" id="ybBox" hidden><label class="f" style="margin-top:0">어제 몇 시에 주무셨어요?</label>
       <select id="ybT" style="margin-top:6px">${timeOptions(0, hm(state.yesterday_bed))}</select>
       <div class="err" id="ybErr"></div><button type="button" id="ybGo" style="width:100%;margin-top:8px">저장</button></div>` : ''}
     <div class="card">
-      <div id="tBox" hidden><label class="f" style="margin-top:0">몇 시에 일어나셨어요?</label>
-      <select id="t" style="margin-top:6px">${timeOptions(0, nowRounded())}</select></div>
+      <div id="tBox"${must ? '' : ' hidden'}><label class="f" style="margin-top:0">몇 시에 일어나셨어요?</label>
+      <select id="t" style="margin-top:6px">${must ? '<option value="">고르기</option>' + timeOptions(0, '') : timeOptions(0, nowRounded())}</select></div>
       <label class="f" style="margin-top:0">오늘 컨디션은요?</label>
       <div class="faces">${FACES.map((f, i) => `<button type="button" data-v="${i + 1}" aria-label="컨디션 ${FACE_NAMES[i]}">${f}<small>${FACE_NAMES[i]}</small></button>`).join('')}</div>
       ${whyBox('', false)}
       <div class="err" id="err"></div>
       <button class="main" id="go">일어났어요 ☀️</button>
       ${locked ? emergencyBtn() : `<button class="switch" type="button" id="reBed">🌙 다시 잘게요</button>`}
+      ${sl && wakeForm ? '<p class="sub" style="margin:8px 0 0;text-align:center"><a href="#" id="backSleep">← 아직 자는 중이에요</a></p>' : ''}
     </div></div>`;
   bindPinGuide(); keepLocked(); bindEmergency();
-  let fixed = false;
-  document.getElementById('fixT').onclick = e => { e.preventDefault(); fixed = true; document.getElementById('tBox').hidden = false; };
+  let fixed = must;
+  const ft = byId('fixT'); if (ft) ft.onclick = e => { e.preventDefault(); fixed = true; document.getElementById('tBox').hidden = false; };
   document.querySelectorAll('.faces button').forEach(b => b.onclick = () => {
     faceSel = +b.dataset.v;
     document.querySelectorAll('.faces button').forEach(x => x.classList.toggle('on', x === b));
     showWhy(document, faceSel);
   });
-  document.getElementById('go').onclick = () => {
+  document.getElementById('go').onclick = async () => {
+    const wt = fixed ? document.getElementById('t').value : t;
+    if (!wt) { document.getElementById('err').textContent = '일어난 시각을 골라 주세요.'; return; }
     if (!faceSel) { document.getElementById('err').textContent = '컨디션을 골라 주세요.'; return; }
     /* 이유는 좋음·나쁨일 때만 필수, 보통은 없이 저장(2026-11-22 룡. 이전: 셋 다 필수 11-20) */
     const why = faceSel === 2 ? '' : byId('why').value.trim();
     if (faceSel !== 2 && !why) { document.getElementById('err').textContent = `왜 ${FACE_NAMES[faceSel - 1]}인지 한 줄 적어 주세요.`; byId('why').focus(); return; }
-    unlockPhone(); wakeDone();
-    act('life_wake', { p_token: token, p_time: fixed ? document.getElementById('t').value : t, p_condition: faceSel, p_note: why });
+    if (!await sleepOk(bedRef, wt)) { fixed = true; byId('tBox').hidden = false; return; }
+    unlockPhone(); wakeDone(); wakeForm = false;
+    /* p_after_sleep: 새벽 4시 전에 일어났으면 서버가 그 밤 다음 아침의 기상으로 적는다 */
+    act('life_wake', { p_token: token, p_time: wt, p_condition: faceSel, p_note: why, p_after_sleep: !!sl });
   };
   const rb = document.getElementById('reBed');
   if (rb) rb.onclick = reLock;
+  const bs = byId('backSleep'); if (bs) bs.onclick = e => { e.preventDefault(); wakeForm = false; render(); };
   /* 어제 취침만 고치기(2026-11-27 룡: 밤에 고치는 걸 잊은 날). 서버 life_fix_bed_yesterday. 고른 컨디션은 다시 그리면 지워져 그대로 둔다 */
   const yb = byId('ybFix');
   if (yb) {
@@ -1676,7 +1706,7 @@ function renderWake() {
 /* 오늘 취침을 적은 뒤(새벽 4시 전): 「일어났어요」 하나만 보이는 화면. 앱은 여기에 고정된다 */
 function renderSleeping() {
   $tabs.innerHTML = ''; byId('invBg').hidden = true;
-  const d = state.day;
+  const sl = openSleep(), d = { bed: sl.bed }, tonight = sl.day === state.today;
   if (unlockAsked) {
     $app.innerHTML = `<div class="ask"><div class="big">🌙</div><h1>자는 중 · 취침 ${hm(d.bed)}</h1>${unlockCard()}</div>`;
     bindUnlock(() => renderSleeping());
@@ -1690,14 +1720,16 @@ function renderSleeping() {
       ? `<button class="main" type="button" id="reBed">🌙 다시 잘게요</button><button type="button" id="go" style="width:100%;margin-top:8px">일어났어요 ☀️</button>`
       : `<button class="main" id="go">일어났어요 ☀️</button>
     ${store.get('life_lock') === '1' ? emergencyBtn() : `<button class="switch" type="button" id="reBed">🌙 다시 잘게요</button>`}`}
-      <p class="sub" style="margin:8px 0 0;text-align:center"><a href="#" id="bedFixT">취침 시각 고치기</a></p>
+      ${tonight ? '<p class="sub" style="margin:8px 0 0;text-align:center"><a href="#" id="bedFixT">취침 시각 고치기</a></p>' : ''}
       <div id="bedFixBox" hidden><select id="bedT" style="margin-top:6px">${timeOptions(0, hm(d.bed))}</select>
       <button type="button" id="bedFixGo" style="width:100%;margin-top:8px">저장</button></div>
       <div class="err" id="err"></div></div></div>`; /* 「폰 다 썼어요 · 지금 잘게요」는 뺐다(2026-11-28 룡). 취침 시각 고치기만 아래에 */
   bindPinGuide(); keepLocked(); bindEmergency();
   document.getElementById('go').onclick = () => {
-    /* 새벽 4시 전에 일어나면 기상은 4시 뒤 화면에서 적힌다. 지금은 잠금만 푼다 */
-    unlockPhone(); wakeDone(); store.del('life_unlocked'); store.set('life_awake', state.today); render();
+    /* 「일어났어요」 → 기상 화면(컨디션). 잠금은 기상을 저장할 때 풀린다. 셀체인지 주소는 일정표 아침 글에서 기상을 적는다 */
+    store.del('life_unlocked'); wakeForm = true;
+    if (CAMP_SITE) { unlockPhone(); wakeDone(); store.set('life_awake', sl.at); }
+    render();
   };
   const rb = document.getElementById('reBed');
   if (rb) rb.onclick = reLock;
@@ -1708,7 +1740,7 @@ function renderSleeping() {
     try { state = await rpc('life_bed', { p_token: token, p_which: 'today', p_time: v }); toast('취침 ' + v + ro(v) + ' 고쳤어요 🌙'); render(); }
     catch (x) { byId('err').textContent = x.message; btn.disabled = false; }
   };
-  byId('bedFixT').onclick = e => { e.preventDefault(); byId('bedFixBox').hidden = !byId('bedFixBox').hidden; };
+  if (byId('bedFixT')) byId('bedFixT').onclick = e => { e.preventDefault(); byId('bedFixBox').hidden = !byId('bedFixBox').hidden; };
   byId('bedFixGo').onclick = () => fixBed(byId('bedT').value, byId('bedFixGo'));
 }
 
@@ -1733,7 +1765,7 @@ async function act(fn, args, cheer) {
 /* 「잘게요」 저장이 안 되면(인터넷 끊김 등) 먼저 건 잠금을 바로 푼다. 안 풀면 기록 없이 폰만 잠긴 채 남는다(2026-11-07 점검) */
 /* 「다시 잘게요」(2026-11-16 룡): 긴급 해제 → 용무 → 앱에 들어와 누르면 다시 잠기고 자는 중 화면이 뜬다.
    처음 취침 시각은 그대로 두고, 해제한 것은 「해제」 칸에 횟수·사유로 남는다 */
-function reLock() { unlockAsked = false; lockPhone(); toast('잘 자요 🌙'); render(); }
+function reLock() { unlockAsked = false; wakeForm = false; store.del('life_awake'); lockPhone(); toast('잘 자요 🌙'); render(); }
 function bedAndLock(args, cheer) { lockPhone(); act('life_bed', args, cheer).then(ok => { if (!ok) unlockPhone(); }); }
 
 /* 오늘 */
@@ -1972,6 +2004,7 @@ function renderToday() {
   const s = state, d = s.day;
   $app.innerHTML = `
     <h1>${esc(s.me.nickname)}님의 오늘</h1>
+    ${s.camp3 || CAMP_SITE ? '' : dayNav(s.today)}
     <p class="sub" style="margin:-4px 0 12px">${s.camp3 || CAMP_SITE ? '' : '<a href="#" id="weekGo">📊 내 한 주 보기 ›</a>'}${s.in_group === false && !CAMP_SITE ? ' · <a href="#" id="noGroupGo">조가 없어요. 조 탭에서 들어가기 ›</a>' : ''}</p>
     ${CAMP_SITE ? '' : feedbackPin(s.feedback, '이번 주 적용점 (내가 정함)')}
     ${!CAMP_SITE && state.today < '2026-12-10' && store.get('life_pv1204') !== '1' ? '<div class="got" id="pvNote">📄 개인정보처리방침이 바뀌어요.<br>12월 1일부터 <a href="privacy-2026-11-25.html#바뀐것">바뀐 곳</a><br>12월 3일부터 구글 로그인·실명 <a href="privacy-2026-12-03.html#바뀐것">바뀐 곳</a><br>12월 4일부터 사진 원본은 올린 날부터 30일, 작은 사진은 90일이 지나면 지워요. 남길 사진은 12월 3일까지 폰에 저장해 주세요.<br>12월 4일부터 안드로이드 앱에 취침 잠금(원하는 사람만)이 다시 생겨요. 방침은 이용자에게 불리하게 바뀔 때만 7일 전에 알려요. <a href="privacy-2026-12-03.html#바뀐것">바뀐 곳</a><br><a href="#" id="pvOk">닫기</a></div>' : ''}
@@ -1994,6 +2027,7 @@ function renderToday() {
     <div id="campBox">${(s.camp3 || CAMP_SITE) && !camp ? '<div class="loading">오늘 일정표 불러오는 중…</div>' : ''}</div>
     ${CAMP_SITE && !s.camp3 ? '<div id="campJoin"></div>' : ''}
     ${CAMP_SITE ? '' : momentsLine()}`;
+  bindDayNav();
   const ml = byId('moLine'); if (ml) ml.onclick = openMoments;
   const wg = byId('weekGo'); if (wg) wg.onclick = e => { e.preventDefault(); goTab('mine'); };
   const pv = byId('pvOk'); if (pv) pv.onclick = e => { e.preventDefault(); store.set('life_pv1204', '1'); byId('pvNote').remove(); };
@@ -2073,17 +2107,18 @@ function renderToday() {
       face = +b.dataset.v; box.querySelectorAll('.faces button').forEach(x => x.classList.toggle('on', x === b));
       showWhy(box, face);
     });
-    byId('go').onclick = () => {
+    byId('go').onclick = async () => {
       if (!face) { byId('err').textContent = '컨디션을 골라 주세요.'; return; }
       const why = face === 2 ? '' : byId('why').value.trim();
       if (face !== 2 && !why) { box.querySelector('.err').textContent = `왜 ${FACE_NAMES[face - 1]}인지 한 줄 적어 주세요.`; byId('why').focus(); return; }
+      if (!await sleepOk(state.yesterday_bed, byId('t').value)) return;
       act('life_wake', { p_token: token, p_time: byId('t').value, p_condition: face, p_note: why }, '고쳤어요');
     };
     box.scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
   /* 「일어났어요」를 누른 뒤에도 같은 하루(새벽 4시 전)면 다시 잠근다(2026-11-24 룡). 취침 시각은 처음 것 그대로 */
   const rs = byId('reSleep');
-  if (rs) rs.onclick = async () => { if (!await ask('다시 잘게요?\n취침 시각은 ' + hm(d.bed) + ' 그대로예요.', '다시 잘게요')) return; store.del('life_awake'); reLock(); };
+  if (rs) rs.onclick = async () => { if (!await ask('다시 잘게요?\n취침 시각은 ' + hm(d.bed) + ' 그대로예요.', '다시 잘게요')) return; unlockAsked = false; wakeForm = false; store.del('life_awake'); bedAndLock({ p_token: token, p_which: 'today', p_time: hm(d.bed), p_resleep: true }, '잘 자요 🌙'); }; /* 서버가 미리 적힌 다음 아침 기상을 지워 자는 중으로 돌아간다(2026-11-29) */
   document.getElementById('bedBtn').onclick = async () => {
     if (!d.bed && !await ask('지금 잘게요?', '잘게요')) return; /* 실수로 누르는 것 막기(2026-11-24 룡) */
     if (byId('bedBox').dataset.k === 'wake') byId('bedBox').innerHTML = '';
@@ -2146,7 +2181,7 @@ $file.onchange = async () => {
     if (day) { /* 지난 날 채우기(내 기록) */
       await rpc('life_post_day', { ...args, p_day: day, p_kind: kind });
       historyItems = []; historyDone = false;
-      toast(pick(CHEERS[kind]) + tail); renderMine(day);
+      toast(pick(CHEERS[kind]) + tail); if (pastDay === day && tab === 'today') renderPast(); else renderMine(day);
       return;
     }
     state = redo && kind === 'diet'
@@ -2371,6 +2406,25 @@ async function renderMine(openDay) {
     if (openDay) dayEditor(openDay);
   } catch (x) { if (token) $app.innerHTML = `<p class="err">${esc(x.message)}</p>`; }
 }
+/* ◀ 지난 3일(2026-11-29 룡 「기록하는 화면에서 뒤로 넘어가는 전날 기록을 그 화면 똑같이」): 「기록」 탭 맨 위 ◀ ▶로 어제·그제·그끄제를 열고 그 자리에서 적는다 */
+function dayNav(day) {
+  const t = state.today, min = dayAdd(t, -3), name = day === t ? '오늘' : day === dayAdd(t, -1) ? '어제' : day === dayAdd(t, -2) ? '그제' : '그끄제';
+  return `<div style="display:flex;align-items:center;justify-content:space-between;margin:-4px 0 10px">
+    <button type="button" id="dayPrev" aria-label="전날"${day <= min ? ' disabled' : ''} style="min-width:48px">◀</button>
+    <b>${dayName(day)} · ${name}</b>
+    <button type="button" id="dayNext" aria-label="다음 날"${day >= t ? ' disabled' : ''} style="min-width:48px">▶</button></div>`;
+}
+function bindDayNav() {
+  const cur = pastDay || state.today, go = d => { pastDay = d >= state.today ? null : d; window.scrollTo(0, 0); render(); };
+  const p = byId('dayPrev'); if (p) p.onclick = () => go(dayAdd(cur, -1));
+  const n = byId('dayNext'); if (n) n.onclick = () => go(dayAdd(cur, 1));
+}
+function renderPast() {
+  if (pastDay < dayAdd(state.today, -3) || pastDay >= state.today) { pastDay = null; return renderToday(); }
+  $app.innerHTML = `<h1>${esc(state.me.nickname)}님의 기록</h1>${dayNav(pastDay)}<div id="dayBox"></div>`;
+  bindDayNav();
+  dayEditor(pastDay);
+}
 /* 지난 날 고치기·채우기(지난 7일, 오늘 전). 서버 함수 life_day·life_fix_day·life_post_day(2026-11-17 SQL 파일) */
 function dayName(day) { const d = new Date(day + 'T00:00:00'); return `${d.getMonth() + 1}/${d.getDate()} (${'일월화수목금토'[d.getDay()]})`; }
 async function dayEditor(day) {
@@ -2380,7 +2434,9 @@ async function dayEditor(day) {
   let d;
   try { d = await rpc('life_day', { p_token: token, p_day: day }); }
   catch (x) { if (byId('dayBox')) byId('dayBox').innerHTML = `<div class="card" style="margin-bottom:12px"><p class="err">${esc(x.message)}</p><button class="switch" type="button" id="dClose">닫기</button></div>`; const c = byId('dClose'); if (c) c.onclick = () => { byId('dayBox').innerHTML = ''; }; return; }
-  if (!byId('dayBox') || tab !== 'mine') return;
+  const inPast = pastDay === day && tab === 'today';
+  if (!byId('dayBox') || (tab !== 'mine' && !inPast)) return;
+  const again = () => inPast ? renderPast() : renderMine(day);
   const posts = d.posts || [], slotName = Object.fromEntries(SLOTS);
   const ex = posts.filter(p => p.kind === 'exercise'), diet = posts.filter(p => p.kind === 'diet');
   const had = sl => diet.some(p => p.slot === sl);
@@ -2402,24 +2458,30 @@ async function dayEditor(day) {
     ${diet.length ? `<div class="list">${diet.map(p => `<div><span style="flex:1">${slotName[p.slot] || '식단'}${p.photo ? ' 📷' : ''}${p.note ? ' · ' + esc(p.note) : ''}</span>${del(p)}</div>`).join('')}</div>` : '<p class="sub">적은 끼니가 없어요.</p>'}
     <div class="slots">${SLOTS.map(([k, n]) => `<button type="button" data-dslot="${k}" ${k !== 'snack' && had(k) ? 'disabled' : ''}>${n}${k !== 'snack' && had(k) ? ' ✓' : ''}</button>`).join('')}</div>
     <div id="dSlotBox"></div>
-    <button class="switch" type="button" id="dClose">닫기</button></div>`;
+    <button class="switch" type="button" id="dClose">${inPast ? '오늘로' : '닫기'}</button></div>`;
   const err = byId('dErr');
   const busy = on => byId('dayBox').querySelectorAll('button').forEach(b => { if (on) { b.dataset.was = b.disabled ? '1' : ''; b.disabled = true; } else b.disabled = b.dataset.was === '1'; });
   const run = async (fn, args, msg) => {
     err.textContent = ''; busy(true);
-    try { await rpc(fn, args); historyItems = []; historyDone = false; toast(msg); renderMine(day); }
+    try { await rpc(fn, args); historyItems = []; historyDone = false; toast(msg); again(); }
     catch (x) { err.textContent = x.message; busy(false); }
   };
-  byId('dClose').onclick = () => { byId('dayBox').innerHTML = ''; };
+  byId('dClose').onclick = () => { if (inPast) { pastDay = null; render(); } else byId('dayBox').innerHTML = ''; };
   byId('dayBox').querySelectorAll('.faces button').forEach(b => b.onclick = () => {
     const v = +b.dataset.v; face = face === v ? null : v;
     byId('dayBox').querySelectorAll('.faces button').forEach(x => x.classList.toggle('on', +x.dataset.v === face));
     showWhy(byId('dayBox'), face === 1 || face === 3 ? face : 2);
   });
-  byId('dSave').onclick = () => {
+  byId('dSave').onclick = async () => {
     /* 좋음·나쁨은 이유 필수, 보통·빈 컨디션은 이유 없이(2026-11-22 룡) */
     const why = face === 1 || face === 3 ? byId('why').value.trim() : '';
     if ((face === 1 || face === 3) && !why) { err.textContent = `왜 ${FACE_NAMES[face - 1]}인지 한 줄 적어 주세요.`; byId('why').focus(); return; }
+    /* 14시간 거름망: 이날 기상은 전날 밤 취침과, 이날 밤 취침은 다음 날 기상과 비교한다(7일 밖은 비교하지 않음) */
+    const wv = byId('dWake').value, bv = byId('dBed').value;
+    try {
+      if (wv) { const pv = await rpc('life_day', { p_token: token, p_day: dayAdd(day, -1) }); if (pv.bed && !await sleepOk(pv.bed, wv)) return; }
+      if (bv) { const nx = dayAdd(day, 1) === state.today ? state.day : await rpc('life_day', { p_token: token, p_day: dayAdd(day, 1) }); if (nx && nx.wake && !await sleepOk(bv + ':00', hm(nx.wake))) return; }
+    } catch (x) { toast('수면 시간 확인을 못 했어요. 그대로 저장해요'); }
     run('life_fix_day', { p_token: token, p_day: day, p_wake: byId('dWake').value || null, p_bed: byId('dBed').value || null, p_condition: face, p_note: why || null }, '고쳤어요');
   };
   if (byId('dExGo')) byId('dExGo').onclick = () => {
@@ -3014,6 +3076,7 @@ function goTab(k) {
   if (k === 'lead3') return goTab('lead3');
   if (k !== tab && tab !== 'leader') tabTrail.push(tab); /* 조 화면에서 나갈 때는 뒤로 가기 기록에 넣지 않는다(다시 들어가지 않게) */
   tab = k; window.scrollTo(0, 0);
+  if (tab === 'today') pastDay = null;
   if (tab === 'today' || tab === 'group') refresh().catch(x => toast(x.message)); else render();
 }
 /* 아래 버튼 3개(2026-11-24 룡 「탭 5개는 많다」): 기록 · 히스토리 · 조. 「내 한 주」는 기록 안, 「조원 살피기」는 조 안 */
@@ -3046,10 +3109,14 @@ function render() {
   tellPhone();
   if (state.me.must_change_pw) forcePw();
   const off12 = CAMP_SITE && !state.camp3; /* 셀체인지 주소: 캠프 기간이 아닌 사람에게 1·2단계의 기상·취침 화면을 띄우지 않는다 */
+  if (!state.sleep) wakeForm = false;
+  if (restarting() && store.get('life_lock') === '1') { unlockAsked = false; unlockPhone(); }
+  const sl = openSleep(), campWoke = CAMP_SITE && sl && store.get('life_awake') === sl.at;
+  if (!off12 && sl && !wakeForm && !campWoke) return renderSleeping();
+  if (!off12 && sl && wakeForm && !CAMP_SITE) return renderWake();
   if (!off12 && state.need === 'bed_yesterday') return renderBedYesterday();
   if (!off12 && state.need === 'wake') return renderWake();
   if (!CAMP_SITE && state.only3 && !state.camp3 && state.lead3 && (tab === 'today' || tab === 'mine')) return goTab('lead3');
-  if (!off12 && state.day && state.day.bed && store.get('life_awake') !== state.today) return renderSleeping();
   /* 자는 중이 아닌데 잠금이 남아 있으면 푼다(취침 기록을 지웠거나 날이 바뀐 경우) */
   if (store.get('life_lock') === '1') { unlockAsked = false; unlockPhone(); }
   renderTabs();
@@ -3058,6 +3125,7 @@ function render() {
   if (tab === 'leader') return renderLeader();
   if (tab === 'op') return renderOp();
   if (tab === 'group') return renderGroup();
+  if (pastDay) return renderPast();
   renderToday();
 }
 /* 기존 계정 이름 적기(2026-11-26 룡 「이제 닉네임은 안 써. 이름으로 하는 거야」): 닉네임으로 가입한 사람은 구글 계정을 이은 뒤
