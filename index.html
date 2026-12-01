@@ -307,6 +307,7 @@
   .am-item.danger { color: var(--err); }
   .am-back { background: none; color: var(--sub); font-size: 14px; min-height: 32px; padding: 4px 2px; }
   .tabs { position: fixed; left: 0; right: 0; bottom: 0; background: var(--card); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+  body.kb .tabs { display: none; } /* 글자 칸을 누르면 키보드 위로 올라온 탭 줄이 칸을 덮지 않게 숨긴다(2026-12-01 룡) */
   .tabs div { max-width: 480px; margin: 0 auto; display: flex; }
   .tabs button { flex: 1; background: none; color: var(--sub); border-radius: 0; min-height: 60px; padding: 0; font-size: 13px; }
   .tabs button.on { color: var(--main); font-weight: 900; }
@@ -3974,6 +3975,20 @@ if (gCode0 && store.get('life_g_v')) googleReturn(gCode0);
 else if (token) refresh().catch(x => { if (token) $app.innerHTML = `<p class="err">${esc(x.message)}</p>`; });
 else if (gErr0 && GOOGLE_ON) renderGoogleAuth('구글 로그인이 끝나지 않았어요. 다시 눌러 주세요.');
 else renderAuth('login');
+/* 키보드가 글자 칸을 가리지 않게(2026-12-01 룡 「운동 기록 칸이 키보드에 묻혀」): 칸을 누르면 아래 탭 줄을 숨기고 칸을 화면 가운데로 */
+const KB_SKIP = /^(checkbox|radio|file|button|submit|range|color|hidden)$/;
+document.addEventListener('focusin', e => {
+  const el = e.target;
+  if (!(el.tagName === 'TEXTAREA' || (el.tagName === 'INPUT' && !KB_SKIP.test(el.type)) || el.isContentEditable)) return;
+  document.body.classList.add('kb');
+  setTimeout(() => { if (document.activeElement === el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 300);
+});
+document.addEventListener('focusout', () => setTimeout(() => {
+  const a = document.activeElement;
+  if (!a || !(a.tagName === 'TEXTAREA' || (a.tagName === 'INPUT' && !KB_SKIP.test(a.type)) || a.isContentEditable)) document.body.classList.remove('kb');
+}, 50));
+let kbMaxH = innerHeight; /* 뒤로가기로 키보드만 닫으면 focusout이 안 와서, 화면 높이가 돌아오면 탭 줄을 다시 보인다 */
+addEventListener('resize', () => { kbMaxH = Math.max(kbMaxH, innerHeight); if (innerHeight > kbMaxH - 120) document.body.classList.remove('kb'); });
 </script>
 </body>
 </html>
