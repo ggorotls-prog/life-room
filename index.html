@@ -3051,7 +3051,7 @@ function paintGroups() {
       go.disabled = true; err.textContent = '';
       try {
         await rpc('life_new_room', { p_token: token, p_stage: st, p_name: name, p_goal: sel ? +sel.value : 3 });
-        toast('「' + name + '」 방을 만들었어요'); groupsView = null; refresh().catch(x => toast(x.message));
+        toast('「' + name + '」 조를 만들었어요'); groupsView = null; refresh().catch(x => toast(x.message));
       } catch (x) { err.textContent = x.message; go.disabled = false; }
     };
   });
@@ -3621,8 +3621,8 @@ async function roomManage(rid, week, still) {
       <label class="f">끝 (토요일)<input type="date" id="mgREnd" value="${xtAdd(nextStart, 34)}"></label>
       <div class="err" id="mgRErr"></div><button type="button" id="mgRGo" style="width:100%;margin-top:8px">넣기</button>
       <p class="sub" style="margin:8px 0 0;font-size:12px">기본은 지난 기수 다음 주일부터 5주예요. 새 기수를 넣으면 참가자에게 다음 달 묻기가 멈춰요.</p></div>
-    <h2>⚙️ 방 설정</h2>
-    <div class="card"><b>방 이름</b>
+    <h2>⚙️ 조 설정</h2>
+    <div class="card"><b>조 이름</b>
       <div class="exbox"><input id="mgRnIn" maxlength="30" value="${esc(d.room.name)}" autocomplete="off"><button class="pick" id="mgRnGo" type="button">바꾸기</button></div><div class="err" id="mgRnErr"></div>
       <p style="margin:14px 0 0"><b>🙋 1단계 방에서 쓰는 내 실명</b></p>
       <div class="exbox"><input id="mgRealIn" maxlength="20" value="${esc(h.realName || '')}" placeholder="예: 홍길동" autocomplete="off"><button class="pick" id="mgRealGo" type="button">저장</button></div><div class="err" id="mgRealErr"></div>
@@ -3657,13 +3657,13 @@ async function roomManage(rid, week, still) {
   };
   byId('mgRnGo').onclick = async () => {
     const v = byId('mgRnIn').value.trim(), go = byId('mgRnGo');
-    if (!v) { byId('mgRnErr').textContent = '새 방 이름을 적어 주세요.'; return; }
+    if (!v) { byId('mgRnErr').textContent = '새 조 이름을 적어 주세요.'; return; }
     if (/[\\/:*?"<>|]/.test(v)) { byId('mgRnErr').textContent = '이름에 / \ : * ? " < > | 는 못 써요.'; return; }
     if (v === d.room.name) return;
     go.disabled = true;
     try {
       await lcCall('lc_rename_room', { p_kind: 'room', p_id: rid, p_name: v });
-      toast('방 이름을 바꿨어요'); manageKey = null; groupsView = null; goTab('group');
+      toast('조 이름을 바꿨어요'); manageKey = null; groupsView = null; goTab('group');
     } catch (x) { byId('mgRnErr').textContent = x.message; go.disabled = false; }
   };
   byId('mgRealGo').onclick = async () => {
