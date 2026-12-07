@@ -1841,7 +1841,7 @@ function exerciseCard(d) {
   return `<div class="check${d.exercise ? ' done' : ''}" style="display:block">
     <div style="display:flex;align-items:center;gap:12px">
       ${exThumb(d) ? `<img class="exthumb" src="${esc(exThumb(d))}" alt="오늘 운동 사진">` : '<div class="ico">🏃</div>'}
-      <div class="txt"><strong>운동 ${d.exercise ? '✅' : ''}</strong>${exNote(d) ? `<span class="sub exnote">${esc(exNote(d))}</span>` : ''}<span class="sub">이번 주 ${wk}/${goal}일${wk >= goal ? ' 🎉' : ''} <a href="#" id="goalBtn">수정</a>${d.exercise ? ' · <a href="#" id="exOff">취소</a>' : ''}</span></div>
+      <div class="txt"><strong>운동 ${d.exercise ? '✅' : ''}</strong>${exNote(d) ? `<span class="sub exnote">${esc(exNote(d))}</span>` : ''}<span class="sub">${state.me.off ? `이번 주 ${wk}일 · 🌴 휴무` : `이번 주 ${wk}/${goal}일${wk >= goal ? ' 🎉' : ''}`} <a href="#" id="goalBtn">수정</a>${d.exercise ? ' · <a href="#" id="exOff">취소</a>' : ''}</span></div>
       <div class="btns"><button class="${d.exercise ? '' : 'pick'}" id="exBtn"${d.exercise ? ' disabled' : ''}>${d.exercise ? '했어요' : '운동했어요'}</button></div>
     </div>
     ${d.exercise ? '<button type="button" id="exShare" style="width:100%;margin-top:10px">💬 카톡방에 올리기</button>' : ''}
@@ -2126,12 +2126,38 @@ function renderToday() {
     e.preventDefault();
     const box = document.getElementById('goalBox');
     if (box.innerHTML) { box.innerHTML = ''; return; }
+    /* 휴무(2026-12-07 룡): 이번 주만 · 사유 꼭(사역·질병·기타) · 내가 든 운동방도 같이 휴무. 휴무여도 「운동했어요」는 된다 */
+    const off = !!state.me.off;
     box.innerHTML = `<label class="f">이번 주 운동, 며칠 하기로 결단했어요? (일~토, 최소 3일)</label>
-      <div class="slots" style="grid-template-columns:repeat(5,1fr)">${[3,4,5,6,7].map(n => `<button type="button" data-goal="${n}" class="${n === state.me.goal ? 'on' : ''}">${n}</button>`).join('')}</div>`;
+      <div class="slots" style="grid-template-columns:repeat(6,1fr)"><button type="button" id="offBtn" class="${off ? 'on' : ''}">휴무</button>${[3,4,5,6,7].map(n => `<button type="button" data-goal="${n}" class="${!off && n === state.me.goal ? 'on' : ''}">${n}</button>`).join('')}</div>
+      <div id="offBox" hidden style="margin-top:8px">
+        <div class="slots" style="grid-template-columns:repeat(3,1fr)">${['사역', '질병', '기타'].map(k => `<button type="button" data-off="${k}">${k}</button>`).join('')}</div>
+        <input id="offTxt" maxlength="90" placeholder="기타 사유 (조장만 봐요)" autocomplete="off" hidden style="margin-top:8px">
+        <button type="button" class="main" id="offGo" style="margin-top:8px">휴무로 정하기</button>
+        <p class="err" id="offErr"></p>
+      </div>
+      <p class="sub" style="margin:6px 0 0;font-size:12px">${off ? `지금 이번 주 휴무예요${state.me.off_reason ? ' (' + esc(state.me.off_reason) + ')' : ''}. 숫자를 고르면 휴무가 풀려요. ` : ''}숫자는 이번 주부터 계속, 휴무는 이번 주만이에요. 휴무여도 운동 기록은 할 수 있어요. 운동방에 들어가 있으면 그 방도 같이 휴무가 되고, 사유는 조장만 봐요.</p>`;
     box.querySelectorAll('[data-goal]').forEach(b => b.onclick = () => {
       box.querySelectorAll('[data-goal]').forEach(x => x.disabled = true);
       act('life_set_goal', { p_token: token, p_goal: +b.dataset.goal }, `이번 주 ${b.dataset.goal}일! 💪`);
     });
+    let offKind = '';
+    byId('offBtn').onclick = () => { byId('offBox').hidden = !byId('offBox').hidden; };
+    box.querySelectorAll('[data-off]').forEach(b => b.onclick = () => {
+      offKind = b.dataset.off;
+      box.querySelectorAll('[data-off]').forEach(x => x.classList.toggle('on', x === b));
+      byId('offTxt').hidden = offKind !== '기타';
+      if (offKind === '기타') byId('offTxt').focus();
+      byId('offErr').textContent = '';
+    });
+    byId('offGo').onclick = () => {
+      const etc = byId('offTxt').value.trim().slice(0, 90);
+      if (!offKind) { byId('offErr').textContent = '휴무 사유를 골라 주세요. (사역 · 질병 · 기타)'; return; }
+      if (offKind === '기타' && !etc) { byId('offErr').textContent = '기타 사유를 적어 주세요.'; byId('offTxt').focus(); return; }
+      byId('offGo').disabled = true;
+      Promise.resolve(act('life_set_off', { p_token: token, p_reason: offKind === '기타' ? '기타 · ' + etc : offKind }, '이번 주는 휴무로 바꿨어요 🌴'))
+        .finally(() => { const g = byId('offGo'); if (g) g.disabled = false; });
+    };
   };
   /* 「운동했어요」 → 사진·한 줄 창(2026-11-24 룡). 창을 여는 것이 실수 막기를 겸한다 */
   document.getElementById('exBtn').onclick = openExBox;
