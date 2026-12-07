@@ -911,7 +911,7 @@ function bindSchedule(box) {
       if (!await sleepOk(bed0, wk)) { ac.disabled = false; return; }
       try { state = await rpc('life_wake', { p_token: token, p_time: wk, p_condition: cond, p_note: cond === 2 ? '' : why, p_after_sleep: !!osl }); } catch (x) { toast(x.message); ac.disabled = false; return; }
     }
-    if (shared && !camp.declared) { try { camp = await rpc('life_declare', { p_token: token, p_on: true }); loadSocial(); } catch (x) {} } /* 선포는 아침 글에 같이 나간다(2026-11-28 룡 「하나로 합치자」) */
+    if (shared && !camp.declared) { try { camp = await rpc('life_declare', { p_token: token, p_on: true }); loadSocial(); } catch (x) { toast('선포를 저장하지 못했어요. 인터넷을 확인해 주세요.'); } } /* 선포는 아침 글에 같이 나간다(2026-11-28 룡 「하나로 합치자」) */
     if (shared) { amOpt = { wakes: null, digest: null, bowel: null, wake: null, cond: null, why: null, bed: null }; schOpen = null; }
     render();
   };
