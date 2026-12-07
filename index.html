@@ -1790,7 +1790,7 @@ async function askHeroLink() {
   try { if (!heroInfo) heroInfo = await rpc('life_hero_info', { p_token: token }); } catch (e) { return; }
   if (!(heroInfo.rooms > 0) || heroInfo.link != null) return;
   const ok = await ask('내가 속한 1단계 운동방(실명 명단)에도 운동 인증을 같이 넣을까요?\n\n☰ 설정에서 언제든 바꿀 수 있어요.', '같이 넣기', '건강 기록에만');
-  try { heroInfo = await rpc('life_set_hero_link', { p_token: token, p_on: ok }); } catch (e) {}
+  try { heroInfo = await rpc('life_set_hero_link', { p_token: token, p_on: ok }); } catch (e) { setTimeout(() => toast('운동방 같이 넣기 저장 실패 · ☰ 설정에서 다시'), 2400); } /* 말없이 넘기지 않는다. 응원 알림에 덮이지 않게 뒤에 띄움(2026-12-01 점검, 12-07 룡) */
 }
 /* 운동표 공유 표시(2026-12-04 룡 「이 화면에서 운동표 공유 안 한 조 확인」, 할 일 426aae51).
    조장이 공유 창을 열면 서버에 그날을 적는다. 조 칸에 이번 주(일~토) 공유했는지 한 줄 */
