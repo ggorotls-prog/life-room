@@ -2868,7 +2868,7 @@ function memberCard(m, admin, c3, gname) {
   return `<div class="mem"><div class="mem-h"><b>${esc(m.nickname)}${m.leader ? ' ⭐' : ''}${m.me ? ' <small>(나)</small>' : ''}${m.plan ? ` <small>💊${m.plan}안</small>` : ''}</b>${canKick ? `<button type="button" class="switch" data-kick="${esc(m.nickname)}">내보내기</button>` : ''}</div>
     <div class="mem-sum">
       <div><small>평균 수면</small><b>${sl != null ? Math.floor(sl / 60) + '시간 ' + (sl % 60) + '분' : '-'}</b><small>기상 ${wake.length ? fromMin(avg(wake)) : '-'} · 취침 ${bed.length ? fromMin(avg(bed)) : '-'}</small></div>
-      <div><small>운동 (최근 7일)</small><b>${ex}/${m.goal || '-'}일</b></div>
+      <div><small>운동 (최근 7일)</small><b>${ex}/${m.goal || '-'}일</b>${m.off ? '<small>🌴 이번 주 휴무</small>' : ''}</div>
       <div><small>컨디션 · 눌러 보기</small><b class="cbtns">${condBtn(3)}${condBtn(2)}${condBtn(1)}</b></div>
     </div>
     <div class="mem-why" hidden></div>
