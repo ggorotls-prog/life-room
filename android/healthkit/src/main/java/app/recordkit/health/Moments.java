@@ -194,7 +194,7 @@ public final class Moments {
                 if (key.equals(s.getString("m_mealask", ""))) return; // 끼니마다 하루 한 번
                 s.edit().putString("m_mealask", key).apply();
                 Intent ri = new Intent(c, MomentAction.class).setAction("app.recordkit.health.meal_text")
-                        .putExtra("slot", SLOTS[i]).putExtra("nid", N_ASK);
+                        .putExtra("slot", SLOTS[i]).putExtra("day", today()).putExtra("nid", N_ASK);
                 PendingIntent rp = PendingIntent.getBroadcast(c, 7450 + i, ri, PendingIntent.FLAG_MUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
                 android.app.RemoteInput in = new android.app.RemoteInput.Builder("text").setLabel("예) 김치찌개, 밥 반 공기").build();
                 Notification.Action write = new Notification.Action.Builder(null, "✏️ 글로 적기", rp).addRemoteInput(in).build();

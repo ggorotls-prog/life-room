@@ -77,13 +77,23 @@ public abstract class HealthScreen extends Activity {
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest req) {
                 // 앱 기능(LifeRoom)을 쓸 수 있는 곳은 건강 기록과 관리자 화면(라이프 체인저)만. 같은 github.io의 다른 저장소는 폰 브라우저로 (2026-11-25 보안 점검)
                 String u = req.getUrl().toString();
-                if (u.startsWith(BASE) || u.startsWith(ADMIN_BASE)) return false;
+                if (u.startsWith(BASE) || u.startsWith(ADMIN_BASE)) { offline = false; return false; }
                 try { startActivity(new Intent(Intent.ACTION_VIEW, req.getUrl())); } catch (Exception ignored) {}
                 return true;
             }
 
             @Override
             public void onPageFinished(WebView view, String url) { pageLoaded = true; sendAuth(); onPageReady(); }
+
+            // 인터넷이 없어 화면을 못 열면 영어 오류 화면 대신 안내와 「다시 불러오기」를 보인다(2026-12-23 점검)
+            @Override
+            public void onReceivedError(WebView view, WebResourceRequest req, android.webkit.WebResourceError e) {
+                if (!req.isForMainFrame()) return;
+                offline = true;
+                view.loadDataWithBaseURL(null, "<!doctype html><meta name=viewport content='width=device-width'><body style='font-family:sans-serif;text-align:center;padding:80px 24px;background:#f6f5f1;color:#1f1f1d'>"
+                        + "<h2>인터넷 연결을 확인해 주세요</h2><p>연결되면 아래 버튼을 눌러 주세요.</p>"
+                        + "<a href='" + BASE + "' style='display:block;margin-top:24px;padding:16px;border-radius:12px;background:#2f7d4f;color:#fff;text-decoration:none;font-size:18px'>다시 불러오기</a>", "text/html", "utf-8", null);
+            }
 
             // 폰이 메모리가 모자라 화면을 끊어도 앱이 같이 꺼지지 않게 다시 연다
             @Override
@@ -509,6 +519,7 @@ public abstract class HealthScreen extends Activity {
     }
 
     private long pausedAt = 0;
+    private boolean offline = false; // 인터넷이 없어 안내 화면을 띄운 상태
 
     @Override
     protected void onPause() { super.onPause(); pausedAt = System.currentTimeMillis(); }
@@ -516,7 +527,12 @@ public abstract class HealthScreen extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
-        if (pausedAt > 0 && System.currentTimeMillis() - pausedAt > 10 * 60 * 1000 && web != null) web.reload();
+        if (pausedAt > 0 && offline && web != null) { offline = false; web.loadUrl(BASE); }
+        else if (pausedAt > 0 && System.currentTimeMillis() - pausedAt > 10 * 60 * 1000 && web != null) {
+            // 적던 글이 있으면 새로 열지 않는다(사이트의 writing()이 알려 준다)
+            final WebView w = web;
+            w.evaluateJavascript("typeof writing==='function'&&writing()", v -> { if (w == web && !"true".equals(v)) w.reload(); });
+        }
         else if (pausedAt > 0) pushMoments(); // 설정에서 켜고 돌아오면 안내 칸을 바로 고친다
         // 「알람 및 리마인더」를 켜고 돌아오면, 이미 맞춘 알람을 정확한 알람으로 다시 건다(2026-11-19)
         if (pausedAt > 0) WakeAlarm.rearm(this);

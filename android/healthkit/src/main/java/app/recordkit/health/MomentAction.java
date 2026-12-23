@@ -24,6 +24,9 @@ public class MomentAction extends BroadcastReceiver {
         if (a.endsWith(".cheer")) { cheer(c, intent, nm, nid); return; } // 한마디가 비면 알림을 남겨 다시 적게 한다
         if (nid != 0) nm.cancel(nid);
         if (a.endsWith(".meal_no") || a.endsWith(".ex_no")) return;
+        // 어제 뜬 알림을 오늘 누르면 오늘 기록이 되지 않게 한다(2026-12-23 점검). 하루 경계는 새벽 4시
+        String day = intent.getStringExtra("day");
+        if (day != null && !day.equals(Moments.today())) { Moments.info(c, "지난 날 알림이에요. 앱에서 그날 칸에 적어 주세요", false); return; }
         String data = intent.getStringExtra("data"), slot = intent.getStringExtra("slot");
         PendingResult pr = goAsync();
         new Thread(() -> {
