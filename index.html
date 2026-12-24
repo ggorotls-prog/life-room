@@ -3370,9 +3370,9 @@ async function freshCheck() {
   } catch (e) { return false; }
 }
 freshCheck();
-/* 적던 글이 있나: 있으면 화면을 다시 그리거나 새로 열지 않는다 */
+/* 적던 글이 있나: 있으면 화면을 다시 그리거나 새로 열지 않는다. ☰ 창은 열려 있을 때만 본다(2026-12-24: 비밀번호 칸에 글을 남기고 닫으면 새 소식이 멈추던 것) */
 function writing() {
-  return !!(byId('go') || byId('exGo') || byId('dSave')) || Array.from(document.querySelectorAll('#app input, #app textarea, #app select, #amBg input, #amBg textarea')).some(e =>
+  return !!(byId('go') || byId('exGo') || byId('dSave')) || Array.from(document.querySelectorAll('#app input, #app textarea, #app select, #amBg:not([hidden]) input, #amBg:not([hidden]) textarea')).some(e =>
     e.type === 'file' ? false : e.type === 'checkbox' || e.type === 'radio' ? e.checked !== e.defaultChecked
       : e.tagName === 'SELECT' ? e.selectedIndex !== Math.max(0, Array.from(e.options).findIndex(o => o.defaultSelected)) : e.value !== e.defaultValue);
 }
