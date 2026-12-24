@@ -398,7 +398,7 @@
       <div class="consent" id="pwConsent" hidden><b>시작하기 전에</b><ul>
         <li>식단과 운동은 우리 조 사람들과 함께 봅니다.</li>
         <li>수면과 컨디션은 조장과 나만 봅니다.</li>
-        <li>조장은 체크표 사진을 조 카톡방에 올려요. 체크표에는 내 닉네임과 식단을 올렸는지, 운동했는지가 나와요. 1단계 운동방에도 들어가 있으면 내 「운동했어요」가 그 운동방에도 실명으로 올라가요. 그 운동방 조장은 운동표 사진을 카톡방에 올려요.</li>
+        <li>조장은 체크표 사진을 조 카톡방에 올려요. 체크표에는 내 이름(실명)이 나와요. 식단을 올렸는지와 운동했는지도 같이 나와요. 1단계 운동방에도 들어가 있으면 내 「운동했어요」가 그 운동방에도 실명으로 올라가요. 그 운동방 조장은 운동표 사진을 카톡방에 올려요.</li>
         <li>기록은 돌봄과 건강 관리에만 씁니다. 나중에 분석을 시작할 때는 먼저 알려 드립니다.</li>
         <li>원하면 언제든 기록을 모두 지워 드립니다.</li>
       </ul></div>
@@ -522,7 +522,7 @@ function paintSocial() {
     const c = ch[b.dataset.cheer];
     b.classList.toggle('on', !!(c && c.mine));
     b.textContent = '👏 응원' + (c ? ' ' + c.n : '');
-    /* 한마디가 있으면 「닉네임: 한마디」 줄로, 한마디 없는 옛 응원은 이름만 */
+    /* 한마디가 있으면 「이름: 한마디」 줄로, 한마디 없는 옛 응원은 이름만 */
     const said = c && c.msgs ? c.msgs.filter(x => x.msg) : [];
     const who = b.parentNode.querySelector('.sub'); if (who) who.textContent = c ? c.msgs ? c.msgs.filter(x => !x.msg).map(x => x.nickname).join(', ') : c.names : '';
     const box = document.querySelector(`[data-msgs="${b.dataset.cheer}"]`);
@@ -1568,62 +1568,33 @@ function renderGoogleApply() {
 }
 
 /* 가입·로그인 */
-/* 가입 신청(코드 없이 신청 → 운영자 승인, 2026-11-24 룡)은 개인정보처리방침을 고쳐 알린 뒤에 켠다(법무사 검토).
-   켤 때: 이 값을 true로 + 서버에서 life_apply를 열고(grant) life_signup을 닫는다 */
-const APPLY_ON = false;
 function renderAuth(mode) {
-  if (GOOGLE_ON && mode !== 'old') return renderGoogleAuth(); /* 'old' = 예전 아이디·비밀번호(이미 가입한 사람이 구글 계정을 잇기 전까지만) */
+  if (mode !== 'old') return renderGoogleAuth();
+  /* 예전 아이디·비밀번호: 구글 계정을 아직 안 이은 사람이 한 번 들어와 잇는 길로만 남긴다. 닉네임 가입은 없앴다(2026-12-24 룡 「닉네임은 싹 다 빼고」) */
   $tabs.innerHTML = ''; byId('invBg').hidden = true;
-  const signup = mode === 'signup', apply = signup && APPLY_ON;
   $app.innerHTML = `
     <div class="ask"><div class="big">${CAMP_SITE ? '💙' : '🌱'}</div><h1>${APP_NAME}</h1>
     ${CAMP_SITE ? '' : '<p class="sub">기상부터 취침까지, 하루 30초</p>'}</div>
     <div class="card" style="margin-top:20px">
       <form id="f">
-        ${signup && !apply ? '<label class="f">조 코드 (조장에게 받아요)<input id="code" autocomplete="off" autocapitalize="characters" required></label>' : ''}
-        <label class="f">${signup ? '닉네임 (꼭 4자 · 꾸미는 말 2자 + 이름 2자)' : '아이디'}<input id="nick" maxlength="${signup ? 4 : 12}" ${signup ? 'placeholder="예: 튼튼하늘, 씩씩지우"' : ''} autocomplete="username" required></label>
-        ${signup ? '<p id="nickHint" style="margin:-4px 0 8px;font-size:13px;color:var(--err)" hidden></p>' : ''}
-        <label class="f">${signup ? '비밀번호 (6자 이상, 영어+숫자)' : '비밀번호'}<input id="pw" type="password" autocomplete="${signup ? 'new-password' : 'current-password'}" required></label>
-        ${apply ? '<label class="f">누구와 함께하나요? (초대한 분의 앱 닉네임)<input id="withNick" maxlength="12" autocomplete="off" required></label><p class="sub" style="margin:6px 0 0;font-size:13px">본명이나 전화번호는 적지 마세요. 가입 신청을 하면 운영자가 확인하고 승인해요. 승인 전에는 기록할 수 없어요.</p>' : ''}
-        ${signup ? `<div class="consent"><b>시작하기 전에</b>
-        <p>건강 기록(기상·취침·운동·식단)을 받아, 우리 조와 함께 보고 응원하는 데만 씁니다. 탈퇴하면 바로 지웁니다.</p>
-        <details><summary>자세히 보기</summary><ul>
-          <li><b>받는 것</b>: 아이디·비밀번호, ${apply ? '「누구와 함께하나요?」에 적은 닉네임(가입 승인에만 쓰고 승인되면 지웁니다), ' : ''}건강에 관한 기록(기상·취침 시각, 컨디션, 운동, 식단 사진·글(금식 포함), 영양제 체크, 「잘게요」를 푼 사유)</li>
-          <li><b>쓰는 곳</b>: 내 기록 보관, 우리 조와 함께 보고 응원, 조장·관리자의 돌봄, 운영자의 조 운영 살피기. 광고·판매에는 쓰지 않습니다. 다른 목적에 쓰려면 그때 다시 동의를 받습니다.</li>
-          <li><b>보는 사람</b>: 운동·식단·영양제와 「했는지」 표시는 내가 속한 모든 조의 사람이 봅니다. 금식은 2026-12-01까지는 처음에 나만 보고, 2026-12-02부터는 처음부터 조에 보입니다. 글·사진마다 「나만 보기」로 숨길 수 있습니다. 기상·취침 시각과 컨디션은 조장·관리자만 봅니다. 운영자는 조 이름·조장·조원 아이디와 기록 없는 날수를 보고, 글·사진·시각은 앱을 고칠 때만 필요한 만큼 봅니다.</li>
-          <li><b>카톡방에 올리는 표</b>: 조장은 체크표 사진을 조 카톡방에 올려요. 체크표에는 내 닉네임과 식단을 올렸는지, 운동했는지가 나와요. 1단계 운동방에도 들어가 있으면 내 「운동했어요」가 그 운동방에도 실명으로 올라가요. 그 운동방 조장은 운동표 사진을 카톡방에 올려요. 카톡에 올라간 사진은 카카오에 남고 운영자가 지울 수 없어요.</li>
-          <li><b>보관</b>: 탈퇴할 때까지 보관하고, 탈퇴하면 바로 지웁니다. 1년 동안 쓰지 않으면 지웁니다. 저장은 Supabase에 합니다(서버는 서울, 관리 중 싱가포르·미국에서 처리될 수 있음).</li>
-          <li><b>동의하지 않을 수 있습니다.</b> 다만 이 앱은 기록이 전부라 동의하지 않으면 가입할 수 없습니다.</li>
-          <li><a href="privacy.html">개인정보처리방침 전체 보기</a></li>
-        </ul></details>
-        <label class="ck"><input type="checkbox" id="cHealth"><span>[필수] 건강에 관한 기록 처리에 동의합니다</span></label>
-        <label class="ck"><input type="checkbox" id="cAge"><span>[필수] 만 14세 이상입니다</span></label></div>` : ''}
+        <label class="f">예전 아이디<input id="nick" maxlength="12" autocomplete="username" required></label>
+        <label class="f">비밀번호<input id="pw" type="password" autocomplete="current-password" required></label>
         <div class="err" id="err"></div>
-        <button class="main" id="go">${apply ? '동의하고 가입 신청' : signup ? '동의하고 시작' : '들어가기'}</button>
+        <button class="main" id="go">들어가기</button>
       </form>
-      ${signup ? '' : '<p class="sub" style="text-align:center;margin-top:12px"><a href="privacy.html">개인정보처리방침</a></p>'}
-      <button class="switch" id="sw">${GOOGLE_ON ? '‹ Google로 들어가기' : signup ? '이미 가입했어요' : APPLY_ON ? '가입 신청하기' : '조 코드로 가입하기'}</button>
-      ${signup ? '' : '<p class="sub" style="margin-top:8px;text-align:center">비밀번호를 잊었으면 초대한 사람(관리자)에게 말해 주세요. 새 비밀번호를 정해 줍니다.</p>'}
+      <p class="sub" style="text-align:center;margin-top:12px"><a href="privacy.html">개인정보처리방침</a></p>
+      <button class="switch" id="sw">‹ Google로 들어가기</button>
+      <p class="sub" style="margin-top:8px;text-align:center">비밀번호를 잊었으면 초대한 사람(관리자)에게 말해 주세요. 새 비밀번호를 정해 줍니다.</p>
     </div>
-    `; /* 「앱으로 받기」 카드는 지움(2026-11-20 룡: 「아예 없애」) */
-  document.getElementById('sw').onclick = () => renderAuth(GOOGLE_ON ? 'login' : signup ? 'login' : 'signup');
-  if (signup) nickHint(byId('nick'), byId('nickHint'));
-  if (signup) {
-    const g0 = byId('go'), sync = () => { g0.disabled = !(byId('cHealth').checked && byId('cAge').checked); };
-    byId('cHealth').onchange = sync; byId('cAge').onchange = sync; sync();
-  }
+    `;
+  document.getElementById('sw').onclick = () => renderAuth('login');
   document.getElementById('f').onsubmit = async e => {
     e.preventDefault();
     const go = document.getElementById('go'), err = document.getElementById('err');
     go.disabled = true; err.textContent = '';
     try {
-      const nick = document.getElementById('nick').value.trim(), pw = document.getElementById('pw').value;
-      if (signup && [...nick].length !== 4) { err.textContent = '닉네임은 꼭 4자로 적어 주세요. (예: 튼튼하늘, 씩씩지우)'; go.disabled = false; return; }
-      const d = signup
-        ? (apply ? await rpc('life_apply', { p_nick: nick, p_pw: pw, p_with: byId('withNick').value, p_consent: true })
-                 : await rpc('life_signup', { p_code: byId('code').value, p_nick: nick, p_pw: pw, p_consent: true }))
-        : await rpc('life_login', { p_nick: nick, p_pw: pw });
-      if (d.error) { err.textContent = /초대 코드/.test(d.error) ? '조 코드를 다시 확인해 주세요. 코드는 조장에게 받아요.' : d.error; go.disabled = false; return; }
+      const d = await rpc('life_login', { p_nick: document.getElementById('nick').value.trim(), p_pw: document.getElementById('pw').value });
+      if (d.error) { err.textContent = d.error; go.disabled = false; return; }
       token = d.token; store.set('life_token', token);
       await refresh();
     } catch (x) { err.textContent = x.message; go.disabled = false; }
@@ -2153,7 +2124,7 @@ function renderToday() {
         <button type="button" class="main" id="offGo" style="margin-top:8px">휴무로 정하기</button>
         <p class="err" id="offErr"></p>
       </div>
-      <p class="sub" style="margin:6px 0 0;font-size:12px">${off ? `지금 이번 주 휴무예요${state.me.off_reason ? ' (' + esc(state.me.off_reason) + ')' : ''}. 숫자를 고르면 휴무가 풀려요. ` : ''}숫자는 이번 주부터 계속, 휴무는 이번 주만이에요. 휴무여도 운동 기록은 할 수 있어요. 운동방에 들어가 있으면 그 방도 같이 휴무가 되고, 사유는 조장만 봐요.</p>`;
+      <p class="sub" style="margin:6px 0 0;font-size:12px">${off ? `지금 이번 주 휴무예요${state.me.off_reason ? ' (' + esc(state.me.off_reason) + ')' : ''}. 숫자를 고르면 휴무가 풀려요. ` : ''}숫자는 이번 주부터 계속, 휴무는 이번 주만이에요. 휴무여도 운동 기록은 할 수 있어요. 운동방에 들어가 있으면 그 방에도 내가 휴무로 나와요. 사유는 조장만 봐요.</p>`;
     box.querySelectorAll('[data-goal]').forEach(b => b.onclick = () => {
       box.querySelectorAll('[data-goal]').forEach(x => x.disabled = true);
       act('life_set_goal', { p_token: token, p_goal: +b.dataset.goal }, `이번 주 ${b.dataset.goal}일! 💪`)
@@ -2991,7 +2962,7 @@ async function renderLeader() {
     <div id="ctBox"><div class="loading">체크표 불러오는 중…</div></div>
     <h2>조원</h2><p class="sub" style="margin:-4px 0 8px">심방 때 참고해 주세요. 여기 내용은 다른 곳에 옮기지 않아요.</p>
     <div class="card" style="padding:4px 16px">${g.members.map(m => memberCard(m, g.admin, c3, g.name)).join('') || '<p class="sub" style="margin:12px 0">아직 조원이 없어요. 아래 조 코드를 전해 주세요.</p>'}</div>`}
-    ${c3 ? `<details class="card" style="margin-top:14px"><summary><b>⚙️ 조 관리</b> <span class="sub">조 코드 · 닉네임 초대 · 조 이름 · 조원 내보내기 · 코치 도움말</span></summary>
+    ${c3 ? `<details class="card" style="margin-top:14px"><summary><b>⚙️ 조 관리</b> <span class="sub">조 코드 · 이름으로 초대 · 조 이름 · 조원 내보내기 · 코치 도움말</span></summary>
       <h3>📖 코치 도움말</h3><details><summary>응답법 · 걸음별 말 예시 · 신호 색 · 걱정 신호 · 표시 문구 · 일곱 약속</summary><div style="font-size:14px;line-height:1.6">${COACH_HELP}</div></details>
       <h3>🙋 조원</h3>${g.members.filter(m => !m.me).map(m => `<div class="codeRow"><span>${esc(m.nickname)}${m.leader ? ' ⭐' : ''}</span>${!m.leader || g.admin ? `<button type="button" class="switch" data-kick="${esc(m.nickname)}">내보내기</button>` : ''}</div>`).join('') || '<p class="sub">아직 조원이 없어요.</p>'}` : ''}
     <h2>🔑 조 코드</h2>
@@ -3001,11 +2972,11 @@ async function renderLeader() {
       </div>
     ${g.admin ? `<h2>⚙️ 조 이름</h2>
     <div class="card"><div class="exbox" style="margin-top:0"><input id="mgGnIn" maxlength="30" value="${esc(g.name)}" autocomplete="off"><button class="pick" id="mgGnGo" type="button">바꾸기</button></div><div class="err" id="mgGnErr"></div></div>` : ''}
-    <h2>👋 닉네임으로 초대</h2>
-    <div class="card"><p class="sub" style="margin:0">이미 가입한 사람의 닉네임을 적어 주세요. 그 사람이 조 탭에서 「들어가기」를 누르면 들어와요.</p>
-      <div class="exbox"><input id="mgInvNick" maxlength="12" placeholder="닉네임" autocomplete="off"><button class="pick" id="mgInvGo" type="button">초대</button></div><div class="err" id="mgInvErr"></div>
+    <h2>👋 이름으로 초대</h2>
+    <div class="card"><p class="sub" style="margin:0">이미 가입한 사람의 이름(실명)을 적어 주세요. 그 사람이 조 탭에서 「들어가기」를 누르면 들어와요.</p>
+      <div class="exbox"><input id="mgInvNick" maxlength="12" placeholder="이름 (실명)" autocomplete="off"><button class="pick" id="mgInvGo" type="button">초대</button></div><div class="err" id="mgInvErr"></div>
       ${(g.invited || []).map(n => `<div class="codeRow"><span>${esc(n)} <span class="sub">· 답을 기다리는 중</span></span><button type="button" class="switch" data-uninv="${esc(n)}">거두기</button></div>`).join('')}
-      <p class="sub" style="margin:10px 0 0;font-size:12px">${APPLY_ON ? '아직 가입하지 않은 사람은 ' + APP_NAME + ' 첫 화면 「가입 신청하기」에서 신청해요. 「누구와 함께하나요?」에 내 닉네임을 적게 알려 주세요.' : '아직 가입하지 않은 사람은 ' + APP_NAME + ' 첫 화면 「Google로 계속하기」로 가입 신청을 해요. 운영자가 승인하면 조 탭 「조 코드 넣기」에 위 조 코드를 넣어요.'}</p></div>`;
+      <p class="sub" style="margin:10px 0 0;font-size:12px">${'아직 가입하지 않은 사람은 ' + APP_NAME + ' 첫 화면 「Google로 계속하기」로 가입 신청을 해요. 운영자가 승인하면 조 탭 「조 코드 넣기」에 위 조 코드를 넣어요.'}</p></div>`;
   if (c3) { const cardEnd = $app.querySelector('details.card'); if (cardEnd) { let n = cardEnd.nextElementSibling; while (n) { const nx = n.nextElementSibling; cardEnd.appendChild(n); n = nx; } } } /* 조 코드·이름·초대를 조 관리 안으로 */
   bindBack(); if (!(c3 && CAMP_SITE)) loadCt(gid, !c3, still); if (c3) { bindCoachTodo(); if (CAMP_SITE) { bindCoachPrep(); loadRoster(gid, still); } const hx = byId('hqXls'); if (hx) hx.onclick = hqExport; } /* 캠프 조 체크표는 조장만 보고 공유하지 않는다(2026-11-27 룡 「안전하게 빼자」) */ /* 캠프 조도 2단계와 같은 체크표를 아래에 둔다(2026-11-27 룡) */
   $app.querySelectorAll('.cbtn').forEach(b => b.onclick = () => condWhy(b));
@@ -3042,7 +3013,7 @@ async function renderLeader() {
   const ig = byId('mgInvGo');
   ig.onclick = async () => {
     const n = byId('mgInvNick').value.trim(), er = byId('mgInvErr');
-    if (!n) { er.textContent = '닉네임을 적어 주세요.'; return; }
+    if (!n) { er.textContent = '이름을 적어 주세요.'; return; }
     ig.disabled = true; er.textContent = '';
     try { const r = await rpc('life_group_invite', { p_token: token, p_group: gid, p_nick: n }); toast(r.nickname + '님을 초대했어요'); if (still()) renderLeader(); }
     catch (x) { er.textContent = x.message; ig.disabled = false; }
@@ -3259,11 +3230,29 @@ function renderNameSet(pre) {
   };
   byId('nsDel').onclick = () => { byId('amBg').hidden = false; byId('amName').textContent = state.me.nickname + '님'; byId('amDel').click(); paintLoginKind(); };
 }
+/* 구글 계정을 아직 안 이은 사람(2026-12-24 룡 「무조건 구글 로그인」): 이어야 쓸 수 있다. 기록은 그대로 남는다 */
+function renderLinkFirst() {
+  $tabs.innerHTML = ''; byId('invBg').hidden = true; byId('menuBtn').hidden = true;
+  $app.innerHTML = `
+    <div class="ask"><div class="big">🔗</div><h1>구글 계정을 연결해 주세요</h1>
+    <p class="sub">이제 구글 계정으로만 들어와요. 한 번만 연결하면 예전 기록이 그대로 이어져요.</p></div>
+    <div class="card" style="margin-top:20px">
+      <button class="main" type="button" id="lfGo">Google로 계속하기</button>
+      <div class="err" id="lfErr"></div>
+      <p class="sub" style="margin-top:10px;text-align:center">연결한 뒤 이름(실명)을 적고 동의하면 끝나요.</p>
+      <button class="switch" type="button" id="lfOut">나가기</button>
+      <button class="switch" type="button" id="lfDel" style="color:var(--sub)">연결하지 않고 탈퇴하기</button>
+    </div>`;
+  byId('lfGo').onclick = () => { byId('lfGo').disabled = true; googleStart('link').catch(x => { byId('lfErr').textContent = x.message || '다시 눌러 주세요.'; byId('lfGo').disabled = false; }); };
+  byId('lfOut').onclick = logout;
+  byId('lfDel').onclick = () => { byId('amBg').hidden = false; byId('amName').textContent = '탈퇴하기'; byId('amDel').click(); paintLoginKind(); };
+}
 async function needName() {
   if (!GOOGLE_ON || !state || state.wait) return false;
   if (!nameKind) { try { nameKind = await rpc('life_login_kind', { p_token: token }); } catch (e) { return false; } }
   loginKind = nameKind;
-  if (nameKind.name_ok || !nameKind.google) return false;
+  if (nameKind.name_ok) return false;
+  if (!nameKind.google) { renderLinkFirst(); return true; }
   renderNameSet(nameKind.name); return true;
 }
 async function refresh() {
@@ -3280,8 +3269,8 @@ async function refresh() {
 let invCount = 0, invLastCheck = 0, invSeq = 0;
 const invLater = new Set();
 function invWhat(stage) {
-  return stage === 3 ? '들어가면 이 조 사람들이 내 운동·식단·영양제 기록을 볼 수 있어요. 잠든 시각·일어난 시각과 컨디션은 조장과 나만 볼 수 있어요. 조장은 체크표 사진을 조 카톡방에 올려요. 체크표에는 내 닉네임과 식단을 올렸는지, 운동했는지가 나와요.'
-       : stage === 2 ? '들어가면 이 조 사람들이 내 운동·식단 기록을 볼 수 있어요. 잠든 시각·일어난 시각과 컨디션은 조장과 나만 볼 수 있어요. 조장은 체크표 사진을 조 카톡방에 올려요. 체크표에는 내 닉네임과 식단을 올렸는지, 운동했는지가 나와요.'
+  return stage === 3 ? '들어가면 이 조 사람들이 내 운동·식단·영양제 기록을 볼 수 있어요. 잠든 시각·일어난 시각과 컨디션은 조장과 나만 볼 수 있어요. 조장은 체크표 사진을 조 카톡방에 올려요. 체크표에는 내 이름(실명)이 나와요. 식단을 올렸는지와 운동했는지도 같이 나와요.'
+       : stage === 2 ? '들어가면 이 조 사람들이 내 운동·식단 기록을 볼 수 있어요. 잠든 시각·일어난 시각과 컨디션은 조장과 나만 볼 수 있어요. 조장은 체크표 사진을 조 카톡방에 올려요. 체크표에는 내 이름(실명)이 나와요. 식단을 올렸는지와 운동했는지도 같이 나와요.'
        : '들어가면 이 방 사람들이 내 운동 기록을 볼 수 있어요. 운동방 조장은 실명과 운동했는지가 적힌 운동표 사진을 카톡방에 올려요.';
 }
 function setInvCount(n) { if (n !== invCount) { invCount = n; if ($tabs.innerHTML) renderTabs(); } }
@@ -3311,7 +3300,7 @@ async function ctConsent() {
   if (r.on) { store.set('life_ct_ok', '1'); return; }
   if (!invCanShow()) return;
   ctAsking = true;
-  const ok = await ask('[필수] 조장이 조 카톡방에 올리는 체크표 사진에 내 줄(닉네임, 식단을 올렸는지, 운동했는지)이 들어가요.\n1단계 운동방에도 들어가 있으면, 내 「운동했어요」가 그 운동방에 실명으로 올라가요. 이 기록은 운동표 사진에 담겨 카톡방에도 올라가요.\n카톡에 올라간 사진은 운영자가 지울 수 없어요.\n동의하기 전까지는 사진과 운동방에 들어가지 않아요. 조에서는 언제든 나갈 수 있어요.', '동의', '나중에');
+  const ok = await ask('[필수] 조장이 조 카톡방에 올리는 체크표 사진에 내 줄(이름(실명), 식단을 올렸는지, 운동했는지)이 들어가요.\n1단계 운동방에도 들어가 있으면, 내 「운동했어요」가 그 운동방에 실명으로 올라가요. 이 기록은 운동표 사진에 담겨 카톡방에도 올라가요.\n카톡에 올라간 사진은 운영자가 지울 수 없어요.\n동의하기 전까지는 체크표 사진과 운동방에 내 기록을 넣지 않아요. 조에서는 언제든 나갈 수 있어요.', '동의', '나중에');
   ctAsking = false;
   if (!ok) { store.set('life_ct_later', state.today); return; }
   try { await rpc('life_ct_share', { p_token: token, p_on: true }); store.set('life_ct_ok', '1'); toast('동의했어요'); } catch (x) { toast(x.message); }
@@ -3339,15 +3328,6 @@ function showInvite(list) {
   no.onclick = () => answer(false);
   byId('invLater').onclick = () => { invLater.add(i.group); invClose(); showInvite(list); };
   byId('invBg').hidden = false;
-}
-/* 가입 닉네임 칸 바로 아래 안내(2026-11-24 룡): 적는 동안 4자가 아니면 빨간 글, 4자가 되면 사라진다 */
-function nickHint(input, hint) {
-  if (!input || !hint) return;
-  input.oninput = () => {
-    const n = [...input.value.trim()].length;
-    hint.hidden = !(n > 0 && n !== 4);
-    hint.textContent = '닉네임은 꼭 4글자로 적어 주세요. 지금은 ' + n + '글자예요.';
-  };
 }
 /* 새 버전 알아차리기(2026-11-06 룡: 앱이 옛 화면을 계속 보여 줌). 앱으로 돌아올 때마다 서버의 파일 표식을 보고 바뀌었으면 새로 연다 */
 let siteTag = null;
@@ -3608,7 +3588,7 @@ async function loadCt(gid, boss, still) {
       <div class="ct st${d.stage}">${ctHtml(d)}</div>
       <div class="ct-lg">${d.boss ? '<span><i style="background:#8e7cc3"></i>윗줄 수면</span>' : ''}<span><i style="background:#b6d7a8"></i>아·점·저 식단</span><span><i style="background:#3d6fb5"></i>금식</span><span><i style="background:#e06666"></i>아랫줄 운동</span></div>
       ${boss && pushOpen() ? `<button type="button" class="main" id="ctGo" style="margin-top:12px">📤 체크표 공유하기</button>
-      <p class="sub" style="margin:6px 0 0;font-size:12px">체크표를 사진 한 장으로 만들어 드려요. 이름 대신 닉네임이 들어가고, 잠든 시각·일어난 시각과 컨디션은 들어가지 않아요. 카톡방에 올리는 표에는 동의한 조원만 들어가요.</p>` : ''}`;
+      <p class="sub" style="margin:6px 0 0;font-size:12px">체크표를 사진 한 장으로 만들어 드려요. 이름(실명)이 들어가고, 잠든 시각·일어난 시각과 컨디션은 들어가지 않아요. 카톡방에 올리는 표에는 동의한 조원만 들어가요.</p>` : ''}`;
     /* 공유는 조장만, 처리방침 시행(12-02)부터. 사진에는 본인이 켠 사람만 · 수면 줄 없음(2026-11-25 룡·법무사) */
     byId('ctLast').onclick = () => { back = back ? 0 : 1; paint(); };
     if (byId('ctGo')) byId('ctGo').onclick = () => ctShare(d, byId('ctGo'));
@@ -3792,13 +3772,12 @@ async function roomManage(rid, week, still) {
 function renderWait() {
   $tabs.innerHTML = ''; byId('invBg').hidden = true; byId('menuBtn').hidden = true; byId('amBg').hidden = true;
   const rej = state.status === 'rejected', typed = byId('reNick') ? byId('reNick').value : ''; /* 다른 앱에 갔다 와도 적던 글이 남게 */
-  const NM = GOOGLE_ON ? '이름' : '닉네임'; /* 구글 로그인 주소는 이름(실명), 옛 주소는 닉네임(2026-11-26) */
-  $app.innerHTML = `<div class="ask"><div class="big">${rej ? '✏️' : '⏳'}</div><h1>${rej ? NM + '을 다시 ' + (GOOGLE_ON ? '적어' : '정해') + ' 주세요' : '승인을 기다리는 중'}</h1>
+  $app.innerHTML = `<div class="ask"><div class="big">${rej ? '✏️' : '⏳'}</div><h1>${rej ? '이름을 다시 적어 주세요' : '승인을 기다리는 중'}</h1>
     <p class="sub">${rej ? esc(state.note || '') : '운영자가 확인하면 바로 시작할 수 있어요.'}</p></div>
     <div class="card" style="margin-top:20px">
-      ${rej ? '' : `<p style="margin:0 0 4px"><span class="sub">신청한 ${NM}</span> <b>${esc(state.nickname || '')}</b></p>`}
-      ${state.with ? `<p class="sub" style="margin:0 0 8px">${GOOGLE_ON ? '소개: ' + esc(state.with) : esc(state.with) + '님과 함께'}</p>` : ''}
-      ${rej ? (GOOGLE_ON ? `<label class="f">이름 (실명)<input id="reNick" maxlength="12" autocomplete="name"></label>` : `<label class="f">새 닉네임 (꼭 4자 · 꾸미는 말 2자 + 이름 2자)<input id="reNick" maxlength="4" placeholder="예: 튼튼하늘" autocomplete="off"></label>`) + `
+      ${rej ? '' : `<p style="margin:0 0 4px"><span class="sub">신청한 이름</span> <b>${esc(state.nickname || '')}</b></p>`}
+      ${state.with ? `<p class="sub" style="margin:0 0 8px">소개: ${esc(state.with)}</p>` : ''}
+      ${rej ? `<label class="f">이름 (실명)<input id="reNick" maxlength="12" autocomplete="name"></label>
       <div class="err" id="reErr"></div><button class="main" id="reGo">다시 신청하기</button>`
     : '<div class="err" id="reErr"></div><button class="main" id="reChk">승인됐는지 확인하기</button>'}
       <button class="switch" id="reOut">${rej ? '나가기 (나가면 처음부터 다시 신청해야 해요)' : '나가기 (다시 들어오면 이어서 봐요)'}</button>
@@ -3815,8 +3794,7 @@ function renderWait() {
   const go = byId('reGo');
   if (go) go.onclick = async () => {
     const nick = byId('reNick').value.trim();
-    if (!GOOGLE_ON && [...nick].length !== 4) { err.textContent = '닉네임은 꼭 4자로 적어 주세요.'; return; }
-    if (GOOGLE_ON && [...nick].length < 2) { err.textContent = '이름은 2~12자로 적어 주세요.'; return; }
+    if ([...nick].length < 2) { err.textContent = '이름은 2~12자로 적어 주세요.'; return; }
     go.disabled = true; err.textContent = '';
     try { await rpc('life_reapply', { p_token: token, p_nick: nick }); await refresh(); }
     catch (x) { err.textContent = x.message; go.disabled = false; }
@@ -3830,7 +3808,7 @@ function renderWait() {
     catch (x) { err.textContent = x.message; del.disabled = false; }
   };
 }
-/* 운영자 화면(운영자에게만 ☰에 보인다): 가입 신청을 승인·반려. 닉네임과 「누구와 함께」만 본다 */
+/* 운영자 화면(운영자에게만 ☰에 보인다): 가입 신청을 승인·반려. 이름과 「누구 소개로」만 본다 */
 async function renderOp() {
   const seq = screenSeq, tk = token, still = () => tab === 'op' && seq === screenSeq && tk === token;
   const back = '<button type="button" class="backb" id="opBack">‹ 기록</button>';
@@ -3842,9 +3820,9 @@ async function renderOp() {
   catch (x) { if (still() && token) { $app.innerHTML = `${back}<p class="err">${esc(x.message)}</p>`; bindBack(); } return; }
   if (!still()) return;
   const app = a => `<div class="mem" data-app="${esc(a.id)}"><div class="mem-h"><b>${esc(a.nick)}${a.bad ? ' <small style="color:var(--warn-ink, #b3261e)">4자 아님</small>' : ''}</b>${a.google ? ' <small class="sub">구글</small>' : ''}<small class="sub">${esc(a.at || '')}</small></div>
-      <p class="sub" style="margin:2px 0 8px">${a.google ? '소개: ' + esc(a.with || '없음') : esc(a.with || '-') + '님과 함께'}</p>
+      <p class="sub" style="margin:2px 0 8px">소개: ${esc(a.with || '없음')}</p>
       <div class="exbox" style="margin-top:0"><button type="button" data-ok style="flex:1">승인</button><button type="button" data-no style="flex:1;background:var(--card);border:1.5px solid var(--line);color:var(--ink)">반려</button></div>
-      <div data-nobox hidden><label class="f" style="margin-top:8px">반려 이유 (비우면 ${a.google ? '「이름을 실명으로 다시 적어 주세요」' : '「닉네임을 형식에 맞게」'})<input maxlength="60" placeholder="${a.google ? '예: 실명(성과 이름)으로 적어 주세요' : '예: 앞 두 자를 꾸미는 말로 바꿔 주세요'}"></label>
+      <div data-nobox hidden><label class="f" style="margin-top:8px">반려 이유 (비우면 「이름을 실명으로 다시 적어 주세요」)<input maxlength="60" placeholder="예: 실명(성과 이름)으로 적어 주세요"></label>
       <button type="button" data-no2 style="width:100%">반려 보내기</button></div></div>`;
   const rej = a => `<div class="mem" data-app="${esc(a.id)}"><div class="mem-h"><b>${esc(a.nick || '')}</b><button type="button" class="switch" data-del>지우기</button></div>
       <p class="sub" style="margin:2px 0 0">${esc(a.note || '')}</p></div>`;
@@ -4057,7 +4035,7 @@ byId('amPush').onclick = async () => {
 let ctShareOn = null;
 function paintCtItem() {
   const b = byId('amCt'); if (!b) return;
-  b.hidden = true; return; /* 없앰: 체크표 사진에는 조원 모두(닉네임)가 들어간다(2026-11-25 룡) */
+  b.hidden = true; return; /* 없앰: 체크표 사진에는 조원 모두(이름)가 들어간다(2026-11-25 룡) */
   byId('amCtTxt').textContent = '📤 카톡 체크표에 내 줄 넣기: ' + (ctShareOn ? '켬' : '끔');
   if (ctShareOn === null && token) rpc('life_ct_share', { p_token: token }).then(r => { ctShareOn = !!r.on; paintCtItem(); }).catch(() => {});
 }
