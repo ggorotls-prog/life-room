@@ -2105,7 +2105,18 @@ function renderToday() {
       byId('mGo').disabled = true;
       const again = ok => { const b = byId('mGo'); if (!ok && b) b.disabled = false; };
       if (redo) act('life_meal_replace', { p_token: token, p_slot: slot, p_photo: null, p_note: v }, name + ' 식단을 바꿨어요 🥗').then(again);
-      else act('life_post', { p_token: token, p_kind: 'diet', p_photo: null, p_slot: slot, p_note: v }, pick(CHEERS.diet)).then(again);
+      else {
+        const snacks = s => ((s && s.day && s.day.meals) || []).filter(m => m === 'snack').length, had = snacks(state), day = state.today;
+        act('life_post', { p_token: token, p_kind: 'diet', p_photo: null, p_slot: slot, p_note: v }, pick(CHEERS.diet)).then(async ok => {
+          if (ok || slot !== 'snack') return again(ok);
+          /* 간식은 보낼 때마다 한 줄씩 는다. 답이 끊겨 실패로 보였으면 서버를 다시 읽어 보고, 이미 들어갔으면 또 보내지 않게 한다(두 줄 막기) */
+          try {
+            const s = await rpc('life_state', { p_token: token });
+            if (s && s.today === day && snacks(s) > had) { state = s; historyItems = []; historyDone = false; toast('간식은 저장돼 있어요'); render(); return; }
+          } catch (e) {}
+          again(false);
+        });
+      }
     };
     byId('mGo').onclick = go;
     inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); go(); } };
