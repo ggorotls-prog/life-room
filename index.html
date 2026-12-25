@@ -1540,7 +1540,7 @@ function renderGoogleApply() {
           <li><b>받는 것</b>: 구글 계정의 메일 주소·이름·프로필 사진 주소·구글 계정 번호(로그인에만 씁니다), 이름(실명), [선택] 「누구 소개로 오셨어요?」에 적은 이름 또는 아이디(가입 승인에만 쓰고 승인·반려하면 지웁니다), 건강에 관한 기록(${rec})</li>
           <li><b>쓰는 곳</b>: 내 기록 보관, 우리 조와 함께 보기, 조장의 돌봄, 운영자의 가입 승인과 조 운영 살피기. 광고·판매에는 쓰지 않습니다.</li>
           <li><b>보는 사람</b>: 내가 속한 조의 사람. 기상·취침 시각과 컨디션은 조장만 봅니다. 운영자는 조 이름·조장·조원 이름과 기록 없는 날수를 봅니다.</li>
-          <li><b>보관</b>: 탈퇴할 때까지 보관하고, 탈퇴하면 바로 지웁니다. 1년 동안 쓰지 않으면 지웁니다. 저장은 Supabase에 합니다(서버는 서울, 관리 중 싱가포르·미국에서 처리될 수 있음).</li>
+          <li><b>보관</b>: 탈퇴할 때까지 보관하고, 탈퇴하면 바로 지웁니다. 2027-01-02부터는 같은 구글 계정으로 운영자의 다른 앱도 쓰고 있으면, 구글에게서 받은 정보는 그 앱을 쓰는 동안 남습니다. 1년 동안 쓰지 않으면 지웁니다. 저장은 Supabase에 합니다(서버는 서울, 관리 중 싱가포르·미국에서 처리될 수 있음).</li>
           <li><b>동의하지 않을 수 있습니다.</b> 다만 조 사람들과 이름으로 기록을 나누는 것이 전부라, 동의하지 않으면 가입할 수 없습니다.</li>
           <li><a href="${PV}">개인정보처리방침 전체 보기</a></li>
         </ul></details>
@@ -2050,7 +2050,7 @@ function renderToday() {
     ${s.camp3 || CAMP_SITE ? '' : dayNav(s.today)}
     <p class="sub" style="margin:-4px 0 12px">${s.camp3 || CAMP_SITE ? '' : '<a href="#" id="weekGo">📊 내 한 주 보기 ›</a>'}${s.in_group === false && !CAMP_SITE ? ' · <a href="#" id="noGroupGo">조가 없어요. 조 탭에서 들어가기 ›</a>' : ''}</p>
     ${CAMP_SITE ? '' : feedbackPin(s.feedback, '이번 주 적용점 (내가 정함)')}
-    ${!CAMP_SITE && state.today < '2027-07-01' && store.get('life_pv0101') !== '1' ? '<div class="got" id="pvNote">📄 개인정보처리방침이 바뀌어요.<br>1월 1일부터는 로그아웃해도 앱이나 사이트를 마지막으로 쓴 날을 남겨요. 날짜만 남기고, 1년 동안 쓰지 않은 계정을 찾아 지우는 데에만 써요. <a href="privacy.html#바뀐것">바뀐 내용 보기</a><br><a href="#" id="pvOk">닫기</a></div>' : ''}
+    ${!CAMP_SITE && state.today < '2027-07-01' && store.get('life_pv0102') !== '1' ? '<div class="got" id="pvNote">📄 개인정보처리방침이 바뀌어요.<br>1월 1일부터는 로그아웃해도 앱이나 사이트를 마지막으로 쓴 날을 남겨요. 날짜만 남기고, 1년 동안 쓰지 않은 계정을 찾아 지우는 데에만 써요.<br>1월 2일부터는 같은 구글 계정으로 운영자의 다른 앱(업무 기록·SNS 코치 등)도 쓰는 분이 탈퇴하면 「건강 기록」과 「셀체인지 캠프」에 남긴 기록만 지워요. 다른 앱에 로그인하는 데 필요한 정보는 남겨요. <a href="privacy.html#바뀐것">바뀐 내용 보기</a><br><a href="#" id="pvOk">닫기</a></div>' : ''}
     <div id="gotBox"></div>
     ${CAMP_SITE && !s.camp3 ? '' : fixCard()}
 
@@ -2073,7 +2073,7 @@ function renderToday() {
   bindDayNav();
   const ml = byId('moLine'); if (ml) ml.onclick = openMoments;
   const wg = byId('weekGo'); if (wg) wg.onclick = e => { e.preventDefault(); goTab('mine'); };
-  const pv = byId('pvOk'); if (pv) pv.onclick = e => { e.preventDefault(); store.set('life_pv0101', '1'); byId('pvNote').remove(); };
+  const pv = byId('pvOk'); if (pv) pv.onclick = e => { e.preventDefault(); store.set('life_pv0102', '1'); byId('pvNote').remove(); };
   const ng = byId('noGroupGo'); if (ng) ng.onclick = e => { e.preventDefault(); goTab('group'); };
   if (camp) paintCamp(); /* 다시 그릴 때 캠프 칸이 비지 않게 */
   loadSocial();
@@ -3225,7 +3225,7 @@ function renderNameSet(pre) {
         <label class="f">이름 (실명)<input id="nsName" maxlength="12" autocomplete="name" required value="${esc(pre || '')}"></label>
         <div class="consent"><b>바뀌는 것</b>
         <p><b>내 이름(실명)이 조 화면·히스토리·응원${CAMP_SITE ? '' : '과, 조장이 조 카톡방에 올리는 체크표 사진'}에 나옵니다.</b> 내가 속한 조의 사람과 그 조 카톡방에 있는 사람이 봅니다. 카톡에 올라간 사진은 카카오에 남고 운영자가 지울 수 없습니다.</p>
-        <p>탈퇴하면 바로 지웁니다. 1년 동안 쓰지 않으면 지웁니다. 받는 것: 이름(실명), 구글 계정의 메일 주소·이름·프로필 사진 주소·구글 계정 번호(로그인에만 씁니다). ${CAMP_SITE ? '' : '동의하면 그날부터 새 개인정보처리방침을 따릅니다. '}동의하지 않을 수 있지만, 동의하지 않으면 계속 쓸 수 없습니다. <a href="${PV}">개인정보처리방침</a></p>
+        <p>탈퇴하면 바로 지웁니다. 2027-01-02부터는 같은 구글 계정으로 운영자의 다른 앱도 쓰고 있으면, 구글에게서 받은 정보는 그 앱을 쓰는 동안 남습니다. 1년 동안 쓰지 않으면 지웁니다. 받는 것: 이름(실명), 구글 계정의 메일 주소·이름·프로필 사진 주소·구글 계정 번호(로그인에만 씁니다). ${CAMP_SITE ? '' : '동의하면 그날부터 새 개인정보처리방침을 따릅니다. '}동의하지 않을 수 있지만, 동의하지 않으면 계속 쓸 수 없습니다. <a href="${PV}">개인정보처리방침</a></p>
         <label class="ck"><input type="checkbox" id="nsOk"><span>[필수] 이름(실명)을 적고 위 내용에 동의합니다</span></label></div>
         <div class="err" id="nsErr"></div>
         <button class="main" id="nsGo">동의하고 시작</button>
