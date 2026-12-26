@@ -3361,25 +3361,20 @@ function showInvite(list) {
 }
 /* 새 버전 알아차리기(2026-11-06 룡: 앱이 옛 화면을 계속 보여 줌). 앱으로 돌아올 때마다 서버의 파일 표식을 보고 바뀌었으면 새로 연다 */
 let siteTag = null;
-async function siteVersion() {
-  try { const r = await fetch(location.pathname, { method: 'HEAD', cache: 'no-store' }); return r.headers.get('etag') || r.headers.get('last-modified'); }
-  catch (e) { return null; }
+async function siteHead() {
+  try { const r = await fetch(location.pathname, { method: 'HEAD', cache: 'no-store' }), lm = r.headers.get('last-modified') || ''; return { tag: r.headers.get('etag') || lm || null, lm: Date.parse(lm) }; }
+  catch (e) { return { tag: null, lm: NaN }; }
 }
-siteVersion().then(t => { siteTag = t; });
 /* 폰에 저장된 옛 파일로 열렸는지 확인(2026-11-24 룡 「새 화면이 안 보이네」): 내가 받은 파일의 날짜가 서버 것과 다르면
    주소 뒤에 표식을 붙여 서버에서 새로 받는다. 같은 표식으로는 한 번만 한다(되풀이 막기) */
-async function freshCheck() {
-  try {
-    const r = await fetch(location.pathname, { method: 'HEAD', cache: 'no-store' });
-    const lm = Date.parse(r.headers.get('last-modified') || ''), mine = Date.parse(document.lastModified);
-    const tag = r.headers.get('etag') || String(lm);
-    if (!lm || !mine || Math.abs(lm - mine) < 5000 || store.get('life_fresh') === tag) return false;
-    store.set('life_fresh', tag);
-    location.replace(location.pathname + '?v=' + Date.now());
-    return true;
-  } catch (e) { return false; }
+function freshCheck({ tag, lm }) {
+  const mine = Date.parse(document.lastModified);
+  if (!lm || !mine || Math.abs(lm - mine) < 5000 || store.get('life_fresh') === tag) return false;
+  store.set('life_fresh', tag);
+  location.replace(location.pathname + '?v=' + Date.now());
+  return true;
 }
-freshCheck();
+siteHead().then(h => { siteTag = h.tag; freshCheck(h); });
 /* 적던 글이 있나: 있으면 화면을 다시 그리거나 새로 열지 않는다. ☰ 창은 열려 있을 때만 본다(2026-12-24: 비밀번호 칸에 글을 남기고 닫으면 새 소식이 멈추던 것) */
 function writing() {
   return !!(sending || byId('go') || byId('exGo') || byId('dSave')) || Array.from(document.querySelectorAll('#app input, #app textarea, #app select, #amBg:not([hidden]) input, #amBg:not([hidden]) textarea')).some(e =>
@@ -3388,9 +3383,9 @@ function writing() {
 }
 async function checkNewSite() {
   if (!byId('chBg').hidden) return false; /* 응원 한마디를 적는 중에는 다시 불러오지 않는다(적던 글이 지워진다) */
-  const t = await siteVersion();
+  const h = await siteHead(), t = h.tag;
   if (t && siteTag && t !== siteTag && !writing()) { store.set('life_fresh', t); location.replace(location.pathname + '?v=' + Date.now()); return true; }
-  if (!writing() && await freshCheck()) return true;
+  if (!writing() && freshCheck(h)) return true;
   if (t && !siteTag) siteTag = t;
   return false;
 }
