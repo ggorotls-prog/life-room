@@ -198,9 +198,24 @@ public abstract class HealthScreen extends Activity {
     /** 기상 알람이 울리며 열었으면 잠금 화면 위에 켜서 보인다 */
     private void alarmWindow(Intent i) {
         if (i == null || !i.getBooleanExtra("wake_alarm", false)) return;
+        if (!WakeAlarm.ringing(this)) return; // 화면이 다시 만들어질 때 지난 알람으로 또 올리지 않는다
+        alarmed = new java.lang.ref.WeakReference<>(this);
         setShowWhenLocked(true);
         setTurnScreenOn(true);
         js("window.lifeAlarm && lifeAlarm()");
+    }
+
+    private static java.lang.ref.WeakReference<HealthScreen> alarmed; // 알람이 잠금 위에 올려 둔 화면
+
+    /** 알람이 끝나면 잠금 뒤로 숨는다(2026-12-26 룡). 안 그러면 화면을 껐다 켰을 때 잠금을 안 풀어도 건강 기록이 보인다 */
+    static void alarmOver(long wait) {
+        HealthScreen s = alarmed == null ? null : alarmed.get();
+        if (s == null) return;
+        new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> {
+            if (WakeAlarm.ringing(s)) return; // 그새 새 알람이 울리면 그대로 둔다
+            s.setShowWhenLocked(false);
+            s.setTurnScreenOn(false);
+        }, wait);
     }
 
     /** 사이트에 지금 상태를 알린다: 사진 묻기·운동 묻기·끼니 시간·알람(Health Connect 확인이 느려서 따로 줄에서) */
@@ -409,7 +424,7 @@ public abstract class HealthScreen extends Activity {
 
         /** 「일어났어요」: 울리는 알람을 멈추고, 아직 안 울린 그날 알람도 지운다 */
         @JavascriptInterface
-        public void wakeUp() { WakeAlarm.stop(HealthScreen.this); WakeAlarm.cancel(HealthScreen.this); }
+        public void wakeUp() { WakeAlarm.stop(HealthScreen.this, 3000); WakeAlarm.cancel(HealthScreen.this); } // 저장됐는지 볼 틈을 주고 숨는다
 
         /** 알림 켜기: 처음이면 허락 창, 이미 거절했으면 이 앱의 알림 설정 */
         @JavascriptInterface

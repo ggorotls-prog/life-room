@@ -70,18 +70,24 @@ public class WakeAlarm extends BroadcastReceiver {
         if (at > System.currentTimeMillis()) arm(c, at);
     }
 
-    /** 울리는 소리 멈추기 */
-    static void stop(Context c) {
+    static final long RING_MS = 10 * 60 * 1000L; // 이만큼 울리고 저절로 멈춘다
+
+    /** 울리는 소리 멈추기. wait 뒤에 건강 기록 화면을 잠금 뒤로 숨긴다 */
+    static void stop(Context c, long wait) {
         c.getSystemService(NotificationManager.class).cancel(N_ALARM);
         p(c).edit().putBoolean("m_ringing", false).apply();
+        HealthScreen.alarmOver(wait);
     }
 
-    static boolean ringing(Context c) { return p(c).getBoolean("m_ringing", false); }
+    static boolean ringing(Context c) {
+        long ago = System.currentTimeMillis() - p(c).getLong("m_rang_at", 0);
+        return p(c).getBoolean("m_ringing", false) && ago >= 0 && ago < RING_MS;
+    }
 
     @Override
     public void onReceive(Context ctx, Intent intent) {
         Context c = ctx.getApplicationContext();
-        p(c).edit().remove("m_alarm_at").putBoolean("m_ringing", true).apply();
+        p(c).edit().remove("m_alarm_at").putBoolean("m_ringing", true).putLong("m_rang_at", System.currentTimeMillis()).apply();
         NotificationManager nm = c.getSystemService(NotificationManager.class);
         Uri sound = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM);
         if (sound == null) sound = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_RINGTONE);
@@ -104,7 +110,8 @@ public class WakeAlarm extends BroadcastReceiver {
                 .setFullScreenIntent(full, true)
                 .setContentIntent(full)
                 .setOngoing(true)
-                .setTimeoutAfter(10 * 60 * 1000L)
+                .setTimeoutAfter(RING_MS)
+                .setDeleteIntent(off) // 10분이 지나 저절로 멈추거나 알림을 밀어 치워도 「끄기」와 같게
                 .addAction(new Notification.Action.Builder(null, "끄기", off).build())
                 .build();
         n.flags |= Notification.FLAG_INSISTENT;

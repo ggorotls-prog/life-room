@@ -20,7 +20,7 @@ public class MomentAction extends BroadcastReceiver {
         }
         int nid = intent.getIntExtra("nid", 0);
         NotificationManager nm = c.getSystemService(NotificationManager.class);
-        if (a.endsWith(".alarm_off")) { WakeAlarm.stop(c); return; }
+        if (a.endsWith(".alarm_off")) { WakeAlarm.stop(c, 0); return; }
         if (a.endsWith(".cheer")) { cheer(c, intent, nm, nid); return; } // 한마디가 비면 알림을 남겨 다시 적게 한다
         if (nid != 0) nm.cancel(nid);
         if (a.endsWith(".meal_no") || a.endsWith(".ex_no")) return;
