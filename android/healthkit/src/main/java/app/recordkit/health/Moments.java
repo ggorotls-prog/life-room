@@ -531,6 +531,18 @@ public final class Moments {
         notify(c, N_INFO, b.build());
     }
 
+    /** 알림에서 적은 글이 저장되지 않았을 때: 알림은 이미 지워졌으므로 적은 글을 안내에 같이 보여 다시 옮겨 적게 한다 */
+    static void lost(Context c, String why, String typed) {
+        String t = "적은 글: " + typed;
+        notify(c, N_INFO, new Notification.Builder(c, channel(c, CH_INFO))
+                .setSmallIcon(icon(c))
+                .setContentTitle(why)
+                .setContentText(t)
+                .setStyle(new Notification.BigTextStyle().bigText(t))
+                .setContentIntent(openApp(c, 3))
+                .setAutoCancel(true).build());
+    }
+
     /** 알림 작은 아이콘: 앱 아이콘을 쓴다(앱마다 ic_notify가 있으면 그것) */
     static int icon(Context c) {
         int id = c.getResources().getIdentifier("ic_notify", "drawable", c.getPackageName());

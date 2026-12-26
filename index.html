@@ -1759,6 +1759,26 @@ async function act(fn, args, cheer) {
     return false;
   }
 }
+/* 간식은 보낼 때마다 한 줄씩 는다. 답이 끊겨 실패로 보였으면 서버를 다시 읽어 보고, 이미 들어갔으면 또 보내지 않게 한다(두 줄 막기).
+   글·사진·지난 날 저장이 모두 이것을 쓴다: 보낼 때 snackSend, 실패하면 saved(), 끝나면 end(). had = 보내기 전 간식 수, past = 지난 날이면 그 날짜.
+   간식을 둘 이상 겹쳐 보냈으면 어느 것이 들어갔는지 알 수 없다: 그때는 저장됐다고 하지 않고 오류를 그대로 보인다(2026-12-27) */
+const snacksIn = a => (a || []).filter(m => m === 'snack').length;
+let pastSnacks = 0, snackNo = 0, snackOn = 0;
+function snackSend(had, past) {
+  const today = state.today, alone = !snackOn++, no = ++snackNo;
+  let on = true;
+  const end = () => { if (on) snackOn--; on = false; };
+  return { end, async saved() {
+    try {
+      if (!alone) return false;
+      const s = await rpc(past ? 'life_day' : 'life_state', past ? { p_token: token, p_day: past } : { p_token: token });
+      if (no !== snackNo || snacksIn(past ? (s.posts || []).map(p => p.slot) : s.today === today && s.day && s.day.meals) <= had) return false;
+      if (!past) state = s;
+    } catch (e) { return false; } finally { end(); }
+    historyItems = []; historyDone = false; toast('간식은 저장돼 있어요');
+    return true;
+  } };
+}
 /* 「잘게요」 저장이 안 되면(인터넷 끊김 등) 먼저 건 잠금을 바로 푼다. 안 풀면 기록 없이 폰만 잠긴 채 남는다(2026-11-07 점검) */
 /* 「다시 잘게요」(2026-11-16 룡): 긴급 해제 → 용무 → 앱에 들어와 누르면 다시 잠기고 자는 중 화면이 뜬다.
    처음 취침 시각은 그대로 두고, 해제한 것은 「해제」 칸에 횟수·사유로 남는다 */
@@ -1840,7 +1860,7 @@ function exerciseCard(d) {
 const exToday = d => (d && d.exercises && d.exercises[0]) || null;
 const exThumb = d => { const e = exToday(d); return e && e.thumb; };
 const exNote = d => { const e = exToday(d); return e && e.note && e.note !== '운동' ? e.note : ''; };
-let exDraft = { photo: null, thumb: null, note: '' }, exShareData = null;
+let exDraft = { photo: null, thumb: null, note: '' }, exShareData = null, exFresh = null; /* exFresh = 방금 저장한 운동(사진 원본). 올릴 한 장을 서버에서 다시 받지 않고 이것으로 만든다 */
 function thumbOf(dataUrl) {
   return new Promise(res => {
     const img = new Image();
@@ -1927,10 +1947,11 @@ async function saveEx() {
   if (exDraft.photo) {
     try { up = await upPhotos([exDraft.photo]); } catch (x) { toast(x.message); const g = byId('exGo'); if (g) g.disabled = false; return; }
   }
+  exFresh = data; /* 저장이 끝나면 화면이 다시 그려지며 바로 prepShare가 돈다 */
   const ok = await act('life_post', { p_token: token, p_kind: 'exercise', p_photo: null, p_slot: null, p_note: note, p_thumb: exDraft.thumb, p_paths: up.paths, p_thumbs: up.thumbs }, pick(CHEERS.exercise));
-  if (!ok) { const g = byId('exGo'); if (g) g.disabled = false; else toast('저장이 안 됐어요. 다시 눌러 주세요.'); return; }
+  if (!ok) { exFresh = null; const g = byId('exGo'); if (g) g.disabled = false; else toast('저장이 안 됐어요. 다시 눌러 주세요.'); return; }
   exDraft = { photo: null, thumb: null, note: '' };
-  prepShare(data);
+  if (exFresh) prepShare();
   const sh = byId('exShare'); if (sh) sh.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 /* 카톡방에 올리기: 사진이 있으면 사진 아래 흰 띠(위 날짜 작게, 아래 내용 크게) 한 장. 없으면 글 두 줄(2026-11-24 룡) */
@@ -1970,8 +1991,9 @@ function exCard(photo, date, note) {
 }
 /* 올릴 한 장은 미리 만들어 둔다. 누를 때 오래 기다리면 브라우저(아이폰)가 공유 창을 막는다 */
 let exPrepping = null;
-function prepShare(data) {
-  const d = state.day, e = exToday(d);
+function prepShare() {
+  const d = state.day, e = exToday(d), data = exFresh;
+  exFresh = null;
   if (!d || !d.exercise) { exShareData = null; return; }
   if (!data && exShareData && exShareData.day === state.today && exShareData.ok) return;
   if (!data && exPrepping) return;
@@ -2106,15 +2128,11 @@ function renderToday() {
       const again = ok => { const b = byId('mGo'); if (!ok && b) b.disabled = false; };
       if (redo) act('life_meal_replace', { p_token: token, p_slot: slot, p_photo: null, p_note: v }, name + ' 식단을 바꿨어요 🥗').then(again);
       else {
-        const snacks = s => ((s && s.day && s.day.meals) || []).filter(m => m === 'snack').length, had = snacks(state), day = state.today;
+        const sn = slot === 'snack' && snackSend(snacksIn(state.day && state.day.meals));
         act('life_post', { p_token: token, p_kind: 'diet', p_photo: null, p_slot: slot, p_note: v }, pick(CHEERS.diet)).then(async ok => {
-          if (ok || slot !== 'snack') return again(ok);
-          /* 간식은 보낼 때마다 한 줄씩 는다. 답이 끊겨 실패로 보였으면 서버를 다시 읽어 보고, 이미 들어갔으면 또 보내지 않게 한다(두 줄 막기) */
-          try {
-            const s = await rpc('life_state', { p_token: token });
-            if (s && s.today === day && snacks(s) > had) { state = s; historyItems = []; historyDone = false; toast('간식은 저장돼 있어요'); render(); return; }
-          } catch (e) {}
-          again(false);
+          if (!ok && sn && await sn.saved()) return render();
+          if (sn) sn.end();
+          again(ok);
         });
       }
     };
@@ -2249,22 +2267,27 @@ function shrink(file) {
     img.src = url;
   });
 }
+let sending = 0; /* 사진 올리는 중. 새 판이 나와도 다 올릴 때까지 화면을 새로 열지 않는다(올리던 사진이 끊긴다) */
 $file.onchange = async () => {
   /* 끼니 사진은 1장(2026-11-27 룡 「끼니 한 장만 하자」) */
   const fs = Array.from($file.files || []).slice(0, 1), many = false, kind = pendingKind, slot = pendingSlot, day = pendingDay, redo = pendingRedo;
   $file.value = ''; pendingSlot = null; pendingDay = null; pendingRedo = false;
   if (!fs.length || !kind) return;
   toast('사진 올리는 중…', 70000); /* 끝나면 다른 알림이 덮는다 */
+  const sn = slot === 'snack' && snackSend(day ? pastSnacks : snacksIn(state.day && state.day.meals), day), again = () => { if (!day) render(); else if (pastDay === day && tab === 'today') renderPast(); else renderMine(day); };
+  let sent = false; /* 글(기록)까지 보냈나 */
+  sending++;
   try {
     const datas = [];
     for (const f of fs) datas.push(await shrink(f));
     const up = await upPhotos(datas);
     const args = { p_token: token, p_photo: null, p_slot: slot, p_note: null, p_paths: up.paths, p_thumbs: up.thumbs };
     const tail = '';
+    sent = true;
     if (day) { /* 지난 날 채우기(내 기록) */
       await rpc('life_post_day', { ...args, p_day: day, p_kind: kind });
       historyItems = []; historyDone = false;
-      toast(pick(CHEERS[kind]) + tail); if (pastDay === day && tab === 'today') renderPast(); else renderMine(day);
+      toast(pick(CHEERS[kind]) + tail); again();
       return;
     }
     state = redo && kind === 'diet'
@@ -2273,8 +2296,9 @@ $file.onchange = async () => {
     if (kind === 'diet' && slot) mealShot[slot] = datas[0]; /* 3단계 일정표: 방금 올린 끼니 사진을 같은 줄에서 카톡에 올리게 */
     historyItems = []; historyDone = false;
     toast((redo && kind === 'diet' ? '식단 사진을 바꿨어요 🥗' : pick(CHEERS[kind])) + tail);
-    render();
-  } catch (x) { toast(x.message); }
+    again();
+  } catch (x) { if (sent && sn && await sn.saved()) again(); else toast(x.message); }
+  finally { sending--; if (sn) sn.end(); }
 };
 
 /* 히스토리 */
@@ -2523,6 +2547,7 @@ async function dayEditor(day) {
   const posts = d.posts || [], slotName = Object.fromEntries(SLOTS);
   const ex = posts.filter(p => p.kind === 'exercise'), diet = posts.filter(p => p.kind === 'diet');
   const had = sl => diet.some(p => p.slot === sl);
+  pastSnacks = snacksIn(diet.map(p => p.slot));
   const del = p => `<button type="button" class="del" data-pdel="${p.id}" style="background:none;color:var(--sub);min-height:32px;padding:0 4px;font-size:13px">지우기</button>`;
   let face = d.condition || null, slotSel = null;
   byId('dayBox').innerHTML = `<div class="card" style="margin-bottom:12px">
@@ -2545,9 +2570,11 @@ async function dayEditor(day) {
   const err = byId('dErr');
   const busy = on => byId('dayBox').querySelectorAll('button').forEach(b => { if (on) { b.dataset.was = b.disabled ? '1' : ''; b.disabled = true; } else b.disabled = b.dataset.was === '1'; });
   const run = async (fn, args, msg) => {
+    const sn = args.p_slot === 'snack' && snackSend(pastSnacks, day);
     err.textContent = ''; busy(true);
     try { await rpc(fn, args); historyItems = []; historyDone = false; toast(msg); again(); }
-    catch (x) { err.textContent = x.message; busy(false); }
+    catch (x) { if (sn && await sn.saved()) return again(); err.textContent = x.message; busy(false); }
+    finally { if (sn) sn.end(); }
   };
   byId('dClose').onclick = () => { if (inPast) { pastDay = null; render(); } else byId('dayBox').innerHTML = ''; };
   byId('dayBox').querySelectorAll('.faces button').forEach(b => b.onclick = () => {
@@ -3258,20 +3285,23 @@ function renderLinkFirst() {
   byId('lfOut').onclick = logout;
   byId('lfDel').onclick = () => { byId('amBg').hidden = false; byId('amName').textContent = '탈퇴하기'; byId('amDel').click(); paintLoginKind(); };
 }
-async function needName() {
+async function needName(asked) {
   if (!GOOGLE_ON || !state || state.wait) return false;
-  if (!nameKind) { try { nameKind = await rpc('life_login_kind', { p_token: token }); } catch (e) { return false; } }
+  if (!nameKind) nameKind = await asked;
+  if (!nameKind) return false;
   loginKind = nameKind;
   if (nameKind.name_ok) return false;
   if (!nameKind.google) { renderLinkFirst(); return true; }
   renderNameSet(nameKind.name); return true;
 }
 async function refresh() {
+  /* 이름을 적었는지는 앱을 열고 한 번만 묻는다. 기록과 한꺼번에 물어 첫 화면이 한 차례 빨리 뜬다 */
+  const asked = GOOGLE_ON && !nameKind ? rpc('life_login_kind', { p_token: token }, true).catch(() => null) : null;
   const was = state, s = await rpc('life_state', { p_token: token });
   if (!token || (was && state !== was)) return; /* 불러오는 사이 저장했거나 나갔으면 늦게 온 옛 답은 버린다 */
   state = s;
   historyItems = []; historyDone = false;
-  if (await needName()) return;
+  if (await needName(asked)) return;
   render();
   checkInvites();
 }
@@ -3342,36 +3372,31 @@ function showInvite(list) {
 }
 /* 새 버전 알아차리기(2026-11-06 룡: 앱이 옛 화면을 계속 보여 줌). 앱으로 돌아올 때마다 서버의 파일 표식을 보고 바뀌었으면 새로 연다 */
 let siteTag = null;
-async function siteVersion() {
-  try { const r = await fetch(location.pathname, { method: 'HEAD', cache: 'no-store' }); return r.headers.get('etag') || r.headers.get('last-modified'); }
-  catch (e) { return null; }
+async function siteHead() {
+  try { const r = await fetch(location.pathname, { method: 'HEAD', cache: 'no-store' }), lm = r.headers.get('last-modified') || ''; return { tag: r.headers.get('etag') || lm || null, lm: Date.parse(lm) }; }
+  catch (e) { return { tag: null, lm: NaN }; }
 }
-siteVersion().then(t => { siteTag = t; });
 /* 폰에 저장된 옛 파일로 열렸는지 확인(2026-11-24 룡 「새 화면이 안 보이네」): 내가 받은 파일의 날짜가 서버 것과 다르면
    주소 뒤에 표식을 붙여 서버에서 새로 받는다. 같은 표식으로는 한 번만 한다(되풀이 막기) */
-async function freshCheck() {
-  try {
-    const r = await fetch(location.pathname, { method: 'HEAD', cache: 'no-store' });
-    const lm = Date.parse(r.headers.get('last-modified') || ''), mine = Date.parse(document.lastModified);
-    const tag = r.headers.get('etag') || String(lm);
-    if (!lm || !mine || Math.abs(lm - mine) < 5000 || store.get('life_fresh') === tag) return false;
-    store.set('life_fresh', tag);
-    location.replace(location.pathname + '?v=' + Date.now());
-    return true;
-  } catch (e) { return false; }
+function freshCheck({ tag, lm }) {
+  const mine = Date.parse(document.lastModified);
+  if (!lm || !mine || Math.abs(lm - mine) < 5000 || store.get('life_fresh') === tag) return false;
+  store.set('life_fresh', tag);
+  location.replace(location.pathname + '?v=' + Date.now());
+  return true;
 }
-freshCheck();
+siteHead().then(h => { siteTag = h.tag; freshCheck(h); });
 /* 적던 글이 있나: 있으면 화면을 다시 그리거나 새로 열지 않는다. ☰ 창은 열려 있을 때만 본다(2026-12-24: 비밀번호 칸에 글을 남기고 닫으면 새 소식이 멈추던 것) */
 function writing() {
-  return !!(byId('go') || byId('exGo') || byId('dSave')) || Array.from(document.querySelectorAll('#app input, #app textarea, #app select, #amBg:not([hidden]) input, #amBg:not([hidden]) textarea')).some(e =>
+  return !!(sending || byId('go') || byId('exGo') || byId('dSave')) || Array.from(document.querySelectorAll('#app input, #app textarea, #app select, #amBg:not([hidden]) input, #amBg:not([hidden]) textarea')).some(e =>
     e.type === 'file' ? false : e.type === 'checkbox' || e.type === 'radio' ? e.checked !== e.defaultChecked
       : e.tagName === 'SELECT' ? e.selectedIndex !== Math.max(0, Array.from(e.options).findIndex(o => o.defaultSelected)) : e.value !== e.defaultValue);
 }
 async function checkNewSite() {
   if (!byId('chBg').hidden) return false; /* 응원 한마디를 적는 중에는 다시 불러오지 않는다(적던 글이 지워진다) */
-  const t = await siteVersion();
+  const h = await siteHead(), t = h.tag;
   if (t && siteTag && t !== siteTag && !writing()) { store.set('life_fresh', t); location.replace(location.pathname + '?v=' + Date.now()); return true; }
-  if (!writing() && await freshCheck()) return true;
+  if (!writing() && freshCheck(h)) return true;
   if (t && !siteTag) siteTag = t;
   return false;
 }
