@@ -276,7 +276,7 @@ public final class Moments {
     /** 서버 life_feed의 camp = 지금 알릴 만한 것만 글로 온다(이미 체크한 것은 서버가 뺀다, 제품 이름 대신 줄임말).
      *  때는 내 끼니 시간(m_times)으로 정한다: 아침 시작 = 기상·식전(+조장) · 아침 끝 = 아침 식후 · 점심 끝 = 점심 식후 ·
      *  저녁 시작 = 운동·식전 · 저녁 끝 = 저녁 식후 · 22시 = 밤. 알림마다 하루 한 번 */
-    static final int N_CAMP = 7300; // 7300~7306
+    static final int N_CAMP = 21000; // 21000~21006. 7300번대는 업무 기록의 녹음(7301)·통화(7305) 알림이 쓴다. 마이 라이프에서는 한 앱이라, 겹치면 서로 덮었다(2026-12-26)
     static final String[] CAMP_KEYS = {"coach", "am_start", "am_post", "pm_post", "eve_start", "eve_post", "night"};
     static void campRemind(Context c, JSONObject camp) {
         if (camp == null || camp.length() == 0) return;
