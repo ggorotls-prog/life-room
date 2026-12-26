@@ -1852,7 +1852,7 @@ function exerciseCard(d) {
 const exToday = d => (d && d.exercises && d.exercises[0]) || null;
 const exThumb = d => { const e = exToday(d); return e && e.thumb; };
 const exNote = d => { const e = exToday(d); return e && e.note && e.note !== '운동' ? e.note : ''; };
-let exDraft = { photo: null, thumb: null, note: '' }, exShareData = null;
+let exDraft = { photo: null, thumb: null, note: '' }, exShareData = null, exFresh = null; /* exFresh = 방금 저장한 운동(사진 원본). 올릴 한 장을 서버에서 다시 받지 않고 이것으로 만든다 */
 function thumbOf(dataUrl) {
   return new Promise(res => {
     const img = new Image();
@@ -1939,10 +1939,11 @@ async function saveEx() {
   if (exDraft.photo) {
     try { up = await upPhotos([exDraft.photo]); } catch (x) { toast(x.message); const g = byId('exGo'); if (g) g.disabled = false; return; }
   }
+  exFresh = data; /* 저장이 끝나면 화면이 다시 그려지며 바로 prepShare가 돈다 */
   const ok = await act('life_post', { p_token: token, p_kind: 'exercise', p_photo: null, p_slot: null, p_note: note, p_thumb: exDraft.thumb, p_paths: up.paths, p_thumbs: up.thumbs }, pick(CHEERS.exercise));
-  if (!ok) { const g = byId('exGo'); if (g) g.disabled = false; else toast('저장이 안 됐어요. 다시 눌러 주세요.'); return; }
+  if (!ok) { exFresh = null; const g = byId('exGo'); if (g) g.disabled = false; else toast('저장이 안 됐어요. 다시 눌러 주세요.'); return; }
   exDraft = { photo: null, thumb: null, note: '' };
-  prepShare(data);
+  if (exFresh) prepShare();
   const sh = byId('exShare'); if (sh) sh.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 /* 카톡방에 올리기: 사진이 있으면 사진 아래 흰 띠(위 날짜 작게, 아래 내용 크게) 한 장. 없으면 글 두 줄(2026-11-24 룡) */
@@ -1982,8 +1983,9 @@ function exCard(photo, date, note) {
 }
 /* 올릴 한 장은 미리 만들어 둔다. 누를 때 오래 기다리면 브라우저(아이폰)가 공유 창을 막는다 */
 let exPrepping = null;
-function prepShare(data) {
-  const d = state.day, e = exToday(d);
+function prepShare() {
+  const d = state.day, e = exToday(d), data = exFresh;
+  exFresh = null;
   if (!d || !d.exercise) { exShareData = null; return; }
   if (!data && exShareData && exShareData.day === state.today && exShareData.ok) return;
   if (!data && exPrepping) return;
