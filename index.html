@@ -1760,16 +1760,24 @@ async function act(fn, args, cheer) {
   }
 }
 /* 간식은 보낼 때마다 한 줄씩 는다. 답이 끊겨 실패로 보였으면 서버를 다시 읽어 보고, 이미 들어갔으면 또 보내지 않게 한다(두 줄 막기).
-   글·사진·지난 날 저장이 모두 이것을 쓴다. had = 보내기 전 간식 수, past = 지난 날이면 그 날짜 */
+   글·사진·지난 날 저장이 모두 이것을 쓴다: 보낼 때 snackSend, 실패하면 saved(), 끝나면 end(). had = 보내기 전 간식 수, past = 지난 날이면 그 날짜.
+   간식을 둘 이상 겹쳐 보냈으면 어느 것이 들어갔는지 알 수 없다: 그때는 저장됐다고 하지 않고 오류를 그대로 보인다(2026-12-27) */
 const snacksIn = a => (a || []).filter(m => m === 'snack').length;
-let pastSnacks = 0;
-async function snackSaved(had, today, past) {
-  try {
-    if (past) { const d = await rpc('life_day', { p_token: token, p_day: past }); if (snacksIn((d.posts || []).map(p => p.slot)) <= had) return false; }
-    else { const s = await rpc('life_state', { p_token: token }); if (!s || s.today !== today || snacksIn(s.day && s.day.meals) <= had) return false; state = s; }
-  } catch (e) { return false; }
-  historyItems = []; historyDone = false; toast('간식은 저장돼 있어요');
-  return true;
+let pastSnacks = 0, snackNo = 0, snackOn = 0;
+function snackSend(had, past) {
+  const today = state.today, alone = !snackOn++, no = ++snackNo;
+  let on = true;
+  const end = () => { if (on) snackOn--; on = false; };
+  return { end, async saved() {
+    try {
+      if (!alone) return false;
+      const s = await rpc(past ? 'life_day' : 'life_state', past ? { p_token: token, p_day: past } : { p_token: token });
+      if (no !== snackNo || snacksIn(past ? (s.posts || []).map(p => p.slot) : s.today === today && s.day && s.day.meals) <= had) return false;
+      if (!past) state = s;
+    } catch (e) { return false; } finally { end(); }
+    historyItems = []; historyDone = false; toast('간식은 저장돼 있어요');
+    return true;
+  } };
 }
 /* 「잘게요」 저장이 안 되면(인터넷 끊김 등) 먼저 건 잠금을 바로 푼다. 안 풀면 기록 없이 폰만 잠긴 채 남는다(2026-11-07 점검) */
 /* 「다시 잘게요」(2026-11-16 룡): 긴급 해제 → 용무 → 앱에 들어와 누르면 다시 잠기고 자는 중 화면이 뜬다.
@@ -2120,9 +2128,10 @@ function renderToday() {
       const again = ok => { const b = byId('mGo'); if (!ok && b) b.disabled = false; };
       if (redo) act('life_meal_replace', { p_token: token, p_slot: slot, p_photo: null, p_note: v }, name + ' 식단을 바꿨어요 🥗').then(again);
       else {
-        const had = snacksIn(state.day && state.day.meals), today = state.today;
+        const sn = slot === 'snack' && snackSend(snacksIn(state.day && state.day.meals));
         act('life_post', { p_token: token, p_kind: 'diet', p_photo: null, p_slot: slot, p_note: v }, pick(CHEERS.diet)).then(async ok => {
-          if (!ok && slot === 'snack' && await snackSaved(had, today)) return render();
+          if (!ok && sn && await sn.saved()) return render();
+          if (sn) sn.end();
           again(ok);
         });
       }
@@ -2265,7 +2274,7 @@ $file.onchange = async () => {
   $file.value = ''; pendingSlot = null; pendingDay = null; pendingRedo = false;
   if (!fs.length || !kind) return;
   toast('사진 올리는 중…', 70000); /* 끝나면 다른 알림이 덮는다 */
-  const today = state.today, had = day ? pastSnacks : snacksIn(state.day && state.day.meals), again = () => { if (!day) render(); else if (pastDay === day && tab === 'today') renderPast(); else renderMine(day); };
+  const sn = slot === 'snack' && snackSend(day ? pastSnacks : snacksIn(state.day && state.day.meals), day), again = () => { if (!day) render(); else if (pastDay === day && tab === 'today') renderPast(); else renderMine(day); };
   let sent = false; /* 글(기록)까지 보냈나 */
   sending++;
   try {
@@ -2288,8 +2297,8 @@ $file.onchange = async () => {
     historyItems = []; historyDone = false;
     toast((redo && kind === 'diet' ? '식단 사진을 바꿨어요 🥗' : pick(CHEERS[kind])) + tail);
     again();
-  } catch (x) { if (sent && slot === 'snack' && await snackSaved(had, today, day)) again(); else toast(x.message); }
-  finally { sending--; }
+  } catch (x) { if (sent && sn && await sn.saved()) again(); else toast(x.message); }
+  finally { sending--; if (sn) sn.end(); }
 };
 
 /* 히스토리 */
@@ -2561,9 +2570,11 @@ async function dayEditor(day) {
   const err = byId('dErr');
   const busy = on => byId('dayBox').querySelectorAll('button').forEach(b => { if (on) { b.dataset.was = b.disabled ? '1' : ''; b.disabled = true; } else b.disabled = b.dataset.was === '1'; });
   const run = async (fn, args, msg) => {
+    const sn = args.p_slot === 'snack' && snackSend(pastSnacks, day);
     err.textContent = ''; busy(true);
     try { await rpc(fn, args); historyItems = []; historyDone = false; toast(msg); again(); }
-    catch (x) { if (args.p_slot === 'snack' && await snackSaved(pastSnacks, null, day)) return again(); err.textContent = x.message; busy(false); }
+    catch (x) { if (sn && await sn.saved()) return again(); err.textContent = x.message; busy(false); }
+    finally { if (sn) sn.end(); }
   };
   byId('dClose').onclick = () => { if (inPast) { pastDay = null; render(); } else byId('dayBox').innerHTML = ''; };
   byId('dayBox').querySelectorAll('.faces button').forEach(b => b.onclick = () => {
