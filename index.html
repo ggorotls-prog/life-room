@@ -3274,20 +3274,23 @@ function renderLinkFirst() {
   byId('lfOut').onclick = logout;
   byId('lfDel').onclick = () => { byId('amBg').hidden = false; byId('amName').textContent = '탈퇴하기'; byId('amDel').click(); paintLoginKind(); };
 }
-async function needName() {
+async function needName(asked) {
   if (!GOOGLE_ON || !state || state.wait) return false;
-  if (!nameKind) { try { nameKind = await rpc('life_login_kind', { p_token: token }); } catch (e) { return false; } }
+  if (!nameKind) nameKind = await asked;
+  if (!nameKind) return false;
   loginKind = nameKind;
   if (nameKind.name_ok) return false;
   if (!nameKind.google) { renderLinkFirst(); return true; }
   renderNameSet(nameKind.name); return true;
 }
 async function refresh() {
+  /* 이름을 적었는지는 앱을 열고 한 번만 묻는다. 기록과 한꺼번에 물어 첫 화면이 한 차례 빨리 뜬다 */
+  const asked = GOOGLE_ON && !nameKind ? rpc('life_login_kind', { p_token: token }, true).catch(() => null) : null;
   const was = state, s = await rpc('life_state', { p_token: token });
   if (!token || (was && state !== was)) return; /* 불러오는 사이 저장했거나 나갔으면 늦게 온 옛 답은 버린다 */
   state = s;
   historyItems = []; historyDone = false;
-  if (await needName()) return;
+  if (await needName(asked)) return;
   render();
   checkInvites();
 }
