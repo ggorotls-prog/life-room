@@ -2258,6 +2258,7 @@ function shrink(file) {
     img.src = url;
   });
 }
+let sending = 0; /* 사진 올리는 중. 새 판이 나와도 다 올릴 때까지 화면을 새로 열지 않는다(올리던 사진이 끊긴다) */
 $file.onchange = async () => {
   /* 끼니 사진은 1장(2026-11-27 룡 「끼니 한 장만 하자」) */
   const fs = Array.from($file.files || []).slice(0, 1), many = false, kind = pendingKind, slot = pendingSlot, day = pendingDay, redo = pendingRedo;
@@ -2266,6 +2267,7 @@ $file.onchange = async () => {
   toast('사진 올리는 중…', 70000); /* 끝나면 다른 알림이 덮는다 */
   const today = state.today, had = day ? pastSnacks : snacksIn(state.day && state.day.meals), again = () => { if (!day) render(); else if (pastDay === day && tab === 'today') renderPast(); else renderMine(day); };
   let sent = false; /* 글(기록)까지 보냈나 */
+  sending++;
   try {
     const datas = [];
     for (const f of fs) datas.push(await shrink(f));
@@ -2287,6 +2289,7 @@ $file.onchange = async () => {
     toast((redo && kind === 'diet' ? '식단 사진을 바꿨어요 🥗' : pick(CHEERS[kind])) + tail);
     again();
   } catch (x) { if (sent && slot === 'snack' && await snackSaved(had, today, day)) again(); else toast(x.message); }
+  finally { sending--; }
 };
 
 /* 히스토리 */
@@ -3376,7 +3379,7 @@ async function freshCheck() {
 freshCheck();
 /* 적던 글이 있나: 있으면 화면을 다시 그리거나 새로 열지 않는다. ☰ 창은 열려 있을 때만 본다(2026-12-24: 비밀번호 칸에 글을 남기고 닫으면 새 소식이 멈추던 것) */
 function writing() {
-  return !!(byId('go') || byId('exGo') || byId('dSave')) || Array.from(document.querySelectorAll('#app input, #app textarea, #app select, #amBg:not([hidden]) input, #amBg:not([hidden]) textarea')).some(e =>
+  return !!(sending || byId('go') || byId('exGo') || byId('dSave')) || Array.from(document.querySelectorAll('#app input, #app textarea, #app select, #amBg:not([hidden]) input, #amBg:not([hidden]) textarea')).some(e =>
     e.type === 'file' ? false : e.type === 'checkbox' || e.type === 'radio' ? e.checked !== e.defaultChecked
       : e.tagName === 'SELECT' ? e.selectedIndex !== Math.max(0, Array.from(e.options).findIndex(o => o.defaultSelected)) : e.value !== e.defaultValue);
 }
