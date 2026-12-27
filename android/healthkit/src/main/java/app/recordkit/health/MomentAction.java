@@ -6,8 +6,8 @@ import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 
-// 알림 버튼: 끼니 사진 [올리기]·[아니요], 운동 [적기]·[아니요], 기상 알람 [끄기]. 앱을 열지 않고 바로 저장한다.
-// 폰을 다시 켜거나 앱이 업데이트되면 사진 지켜보기·운동 살피기·기상 알람을 다시 건다.
+// 알림 버튼: 끼니 사진 [올리기]·[아니요], 운동 [적기]·[아니요]. 앱을 열지 않고 바로 저장한다.
+// 폰을 다시 켜거나 앱이 업데이트되면 사진 지켜보기·운동 살피기를 다시 건다.
 public class MomentAction extends BroadcastReceiver {
     @Override
     public void onReceive(Context ctx, Intent intent) {
@@ -15,12 +15,10 @@ public class MomentAction extends BroadcastReceiver {
         String a = intent.getAction() == null ? "" : intent.getAction();
         if (Intent.ACTION_BOOT_COMPLETED.equals(a) || Intent.ACTION_MY_PACKAGE_REPLACED.equals(a)) {
             Moments.schedule(c);
-            WakeAlarm.rearm(c);
             return;
         }
         int nid = intent.getIntExtra("nid", 0);
         NotificationManager nm = c.getSystemService(NotificationManager.class);
-        if (a.endsWith(".alarm_off")) { WakeAlarm.stop(c, 0); return; }
         if (a.endsWith(".cheer")) { cheer(c, intent, nm, nid); return; } // 한마디가 비면 알림을 남겨 다시 적게 한다
         if (nid != 0) nm.cancel(nid);
         if (a.endsWith(".meal_no") || a.endsWith(".ex_no")) return;

@@ -1325,17 +1325,15 @@ function keepLocked() {
   if (!on && store.get('life_lock_fail') !== '1') try { phone.lock(); } catch (e) {}
   paint(); lockTimer = setInterval(paint, 2000);
 }
-/* ===== 그 순간에 앱이 먼저 묻기 · 기상 알람 (2026-11-16 룡) =====
+/* ===== 그 순간에 앱이 먼저 묻기 (2026-11-16 룡) =====
    앱(건강 기록 / 라이프 RPG 🏠 집)에서만. 폰이 알려 주는 상태는 lifeMoments(json)으로 온다 */
 let moState = {};
 const hasMoments = () => !!(phone && phone.moments);
-const hasAlarm = () => !!(phone && phone.setAlarm);
 window.lifeMoments = j => {
   moState = j || {};
   if (['on', 'need', 'no_bg'].includes(moState.ex) && phone && phone.setEx) { try { phone.setEx(false); } catch (e) {} } /* 삼성 헬스 연동 뺌(2026-11-25): 켜 둔 폰은 끈다 */
   if (!byId('amMoView').hidden) paintMoments();
   const ml = byId('moLine'); if (ml) { ml.outerHTML = momentsLine(); const m2 = byId('moLine'); if (m2) m2.onclick = openMoments; }
-  const al = byId('alarmLine'); if (al) al.outerHTML = alarmLine();
   const fx = byId('fixCard'); if (fx) { fx.outerHTML = fixCard(); bindFix(); }
 };
 /* 꺼진 것 안내(2026-11-16 룡 「켜져야 하는 것이 꺼져 있으면 계속 켜지도록 안내, 꺼 둔 것도」): 다 켜질 때까지 오늘 화면 맨 위 */
@@ -1365,21 +1363,10 @@ function bindFix() {
   const L = fixItems();
   document.querySelectorAll('[data-fix]').forEach(b => b.onclick = () => { try { L[+b.dataset.fix][3](); } catch (e) {} });
 }
-window.lifeAlarm = () => { if (token) refresh().catch(() => {}); };
 function tellPhone() {
   if (!hasMoments() || !token || !state) return;
   try { phone.setToken(token); phone.setMeals(state.today, ((state.day && state.day.meals) || []).join(',')); phone.moments(); } catch (e) {}
 }
-function wakeDone() { if (hasAlarm()) try { phone.wakeUp(); } catch (e) {} }
-function alarmOptions(sel) {
-  let h = '';
-  for (let m = 4 * 60; m < 12 * 60; m += 10) {
-    const v = String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
-    h += `<option value="${v}"${v === sel ? ' selected' : ''}>${v}</option>`;
-  }
-  return h;
-}
-function alarmLine() { return '<span id="alarmLine"></span>'; } /* 기상 알람 뺌(2026-11-24 룡) */
 function momentsLine() {
   if (!hasMoments()) return '';
   const on = x => x === 'on' ? '켜짐' : '꺼짐';
@@ -1420,7 +1407,6 @@ function paintMoments() {
     if (v.some(([a, b]) => a >= b)) { toast('시작이 끝보다 빨라야 해요.'); return; }
     try { phone.setTimes(v.map(x => x.join('-')).join(',')); toast('끼니 시간을 저장했어요'); } catch (e) {}
   };
-  const f = byId('moFsi'); if (f) f.onclick = () => { try { phone.openAlarmSettings(); } catch (e) {} };
   const lk = byId('lkBtn');
   if (lk) lk.onclick = () => {
     if (lockOn()) { store.del('life_lock_on'); unlockPhone(); toast('취침 잠금을 껐어요. 접근성 허용도 끄려면 폰 설정 → 접근성에서 꺼 주세요'); paintMoments(); return; }
@@ -1642,7 +1628,7 @@ function renderWake() {
   const bedRef = sl ? sl.bed : state.yesterday_bed;
   /* 「잘게요」에서 12시간이 넘었으면 지금 시각으로 넣지 않고 꼭 고른다(2026-11-29 룡) */
   $app.innerHTML = `<div class="ask"><div class="big">☀️</div>${restartNote()}<h1>좋은 아침이에요!</h1>
-    <p class="sub">${must ? `「잘게요」 뒤 ${Math.floor(sl.hours)}시간이 지났어요. 일어난 시각을 골라 주세요` : `지금 <span id="nowT">${t}</span>에 일어난 걸로 적어요 · <a href="#" id="fixT">시간 고치기</a>`}</p>${alarmLine()}${lockLine()}${pinGuide()}
+    <p class="sub">${must ? `「잘게요」 뒤 ${Math.floor(sl.hours)}시간이 지났어요. 일어난 시각을 골라 주세요` : `지금 <span id="nowT">${t}</span>에 일어난 걸로 적어요 · <a href="#" id="fixT">시간 고치기</a>`}</p>${lockLine()}${pinGuide()}
     ${tonight ? `<p class="sub" style="margin-top:4px">취침 ${hm(sl.bed)}</p>` : ''}
     ${state.yesterday_bed && !tonight ? `<p class="sub" style="margin-top:4px">어제 취침 ${hm(state.yesterday_bed)} · <a href="#" id="ybFix">고치기</a></p>
     <div class="card" id="ybBox" hidden><label class="f" style="margin-top:0">어제 몇 시에 주무셨어요?</label>
@@ -1676,7 +1662,7 @@ function renderWake() {
     if (faceSel !== 2 && !why) { document.getElementById('err').textContent = `왜 ${FACE_NAMES[faceSel - 1]}인지 한 줄 적어 주세요.`; byId('why').focus(); return; }
     if (!await sleepOk(bedRef, wt)) { fixed = true; byId('tBox').hidden = false; return; }
     const wf = wakeForm;
-    unlockPhone(); wakeDone(); wakeForm = false;
+    unlockPhone(); wakeForm = false;
     /* p_after_sleep: 새벽 4시 전에 일어났으면 서버가 그 밤 다음 아침의 기상으로 적는다 */
     act('life_wake', { p_token: token, p_time: wt, p_condition: faceSel, p_note: why, p_after_sleep: !!sl }).then(ok => { if (!ok) wakeForm = wf; });
   };
@@ -1711,7 +1697,7 @@ function renderSleeping() {
   }
   /* 잘게요 뒤 폰을 쓴 날(2026-11-27 룡, 양심에 맡김): 「지금 잘게요」 한 번이면 취침이 지금 시각, 「시간 고치기」는 30분 간격으로 고른다. 자는 중 화면은 그대로 */
   $app.innerHTML = `<div class="ask"><div class="big">🌙</div><h1>자는 중 · 취침 ${hm(d.bed)}</h1>
-    <p class="sub">잘 자요. 일어나면 눌러 주세요</p>${alarmLine()}${lockLine()}${pinGuide()}
+    <p class="sub">잘 자요. 일어나면 눌러 주세요</p>${lockLine()}${pinGuide()}
     <div class="card">${store.get('life_unlocked') === '1' && store.get('life_lock') !== '1'
       /* 긴급 해제한 뒤(2026-11-24 룡: 큰 「일어났어요」를 눌러 다시 못 잠그는 일이 있었음): 다시 자는 쪽이 큰 버튼 */
       ? `<button class="main" type="button" id="reBed">🌙 다시 잘게요</button><button type="button" id="go" style="width:100%;margin-top:8px">일어났어요 ☀️</button>`
@@ -1725,7 +1711,7 @@ function renderSleeping() {
   document.getElementById('go').onclick = () => {
     /* 「일어났어요」 → 기상 화면(컨디션). 잠금은 기상을 저장할 때 풀린다. 셀체인지 주소는 일정표 아침 글에서 기상을 적는다 */
     store.del('life_unlocked'); wakeForm = true;
-    if (CAMP_SITE) { unlockPhone(); wakeDone(); store.set('life_awake', sl.at); }
+    if (CAMP_SITE) { unlockPhone(); store.set('life_awake', sl.at); }
     render();
   };
   const rb = document.getElementById('reBed');
@@ -2226,8 +2212,6 @@ function renderToday() {
     byId('bedBox').dataset.k = 'bed';
     if (!d.bed) { /* 버튼 하나: 지금 시각으로 취침, 앱이면 폰 고정 */
       const sleep = () => { store.del('life_awake'); unlockAsked = false; bedAndLock({ p_token: token, p_which: 'today', p_time: nowHM() }, pick(CHEERS.bed)); };
-      /* 기상 알람은 뺐다(2026-11-24 룡). 예전에 맞춰 둔 알람이 있으면 끈다 */
-      if (hasAlarm()) try { phone.cancelAlarm(); } catch (e) {}
       return sleep();
     }
     document.getElementById('bedBox').innerHTML = `<div class="card" style="margin-top:8px">
