@@ -136,10 +136,9 @@ public abstract class HealthScreen extends Activity {
         web.loadUrl(op != null ? BASE + op : BASE);
         // 취침 잠금(접근성)은 설정에서 켠 사람만(2026-11-27 룡). 처음 열 때 접근성을 켜 달라고 묻지 않는다(동의 화면 뒤에만 묻는다)
         // askAccessibility(false);
-        // 「그 순간에 먼저 묻기」(Moments)·기상 알람이 알림을 누르면 이 화면을 연다(건강 기록 앱 / 라이프 RPG 🏠 집)
+        // 「그 순간에 먼저 묻기」(Moments) 알림을 누르면 이 화면을 연다(건강 기록 앱 / 라이프 RPG 🏠 집)
         getSharedPreferences(SleepLock.PREFS, MODE_PRIVATE).edit().putString("m_screen", getClass().getName()).apply();
         Moments.schedule(this);
-        alarmWindow(getIntent());
         authIntent(getIntent());
     }
 
@@ -147,7 +146,6 @@ public abstract class HealthScreen extends Activity {
     protected void onNewIntent(Intent i) {
         super.onNewIntent(i);
         setIntent(i);
-        alarmWindow(i);
         authIntent(i);
         String op = openOf(i);
         if (op != null) {
@@ -195,30 +193,7 @@ public abstract class HealthScreen extends Activity {
         try { getPackageManager().getPackageInfo(pkg, 0); return true; } catch (Exception e) { return false; }
     }
 
-    /** 기상 알람이 울리며 열었으면 잠금 화면 위에 켜서 보인다 */
-    private void alarmWindow(Intent i) {
-        if (i == null || !i.getBooleanExtra("wake_alarm", false)) return;
-        if (!WakeAlarm.ringing(this)) return; // 화면이 다시 만들어질 때 지난 알람으로 또 올리지 않는다
-        alarmed = new java.lang.ref.WeakReference<>(this);
-        setShowWhenLocked(true);
-        setTurnScreenOn(true);
-        js("window.lifeAlarm && lifeAlarm()");
-    }
-
-    private static java.lang.ref.WeakReference<HealthScreen> alarmed; // 알람이 잠금 위에 올려 둔 화면
-
-    /** 알람이 끝나면 잠금 뒤로 숨는다(2026-12-26 룡). 안 그러면 화면을 껐다 켰을 때 잠금을 안 풀어도 건강 기록이 보인다 */
-    static void alarmOver(long wait) {
-        HealthScreen s = alarmed == null ? null : alarmed.get();
-        if (s == null) return;
-        new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> {
-            if (WakeAlarm.ringing(s)) return; // 그새 새 알람이 울리면 그대로 둔다
-            s.setShowWhenLocked(false);
-            s.setTurnScreenOn(false);
-        }, wait);
-    }
-
-    /** 사이트에 지금 상태를 알린다: 사진 묻기·운동 묻기·끼니 시간·알람(Health Connect 확인이 느려서 따로 줄에서) */
+    /** 사이트에 지금 상태를 알린다: 사진 묻기·운동 묻기·끼니 시간(Health Connect 확인이 느려서 따로 줄에서) */
     private void pushMoments() {
         new Thread(() -> {
             // "none" = 이 판에는 그 기능이 없다(구글 플레이용 판, 2026-11-19). 사이트가 그 줄을 숨긴다
@@ -229,8 +204,6 @@ public abstract class HealthScreen extends Activity {
             else if (!Moments.exOn(this)) ex = "off";
             else if (!HcReader.granted(this)) ex = HcReader.backgroundSupported(this) ? "need" : "no_bg";
             else ex = "on";
-            boolean exact = Build.VERSION.SDK_INT < 31 || getSystemService(android.app.AlarmManager.class).canScheduleExactAlarms();
-            boolean fsi = Build.VERSION.SDK_INT < 34 || getSystemService(android.app.NotificationManager.class).canUseFullScreenIntent();
             // 꺼진 것 안내(2026-11-16 룡 「꺼 둔 것도 안내하고 켜지도록」): 알림·배터리·취침 잠금
             boolean notif = getSystemService(android.app.NotificationManager.class).areNotificationsEnabled();
             android.os.PowerManager pm = (android.os.PowerManager) getSystemService(POWER_SERVICE);
@@ -239,9 +212,7 @@ public abstract class HealthScreen extends Activity {
             // 건강 기록 앱인데 라이프 RPG도 깔려 있으면 묻기는 라이프 RPG가 맡는다(두 번 묻지 않게)
             boolean twin = "app.liferoom".equals(getPackageName()) && installed("app.liferpg");
             String json = "{\"photo\":\"" + photo + "\",\"ex\":\"" + ex + "\",\"times\":\"" + Moments.times(this)
-                    + "\",\"alarm\":\"" + WakeAlarm.time(this) + "\",\"lastAlarm\":\"" + WakeAlarm.lastTime(this)
-                    + "\",\"fsi\":" + fsi + ",\"exact\":" + exact + ",\"ringing\":" + WakeAlarm.ringing(this)
-                    + ",\"notif\":" + notif + ",\"battery\":" + battery + ",\"acc\":" + acc + ",\"twin\":" + twin + "}";
+                    + "\",\"notif\":" + notif + ",\"battery\":" + battery + ",\"acc\":" + acc + ",\"twin\":" + twin + "}";
             js("window.lifeMoments && lifeMoments(" + json + ")");
         }).start();
     }
@@ -415,17 +386,6 @@ public abstract class HealthScreen extends Activity {
             });
         }
 
-        // ---- 기상 알람 ----
-        @JavascriptInterface
-        public void setAlarm(String hm) { WakeAlarm.set(HealthScreen.this, hm); }
-
-        @JavascriptInterface
-        public void cancelAlarm() { WakeAlarm.cancel(HealthScreen.this); }
-
-        /** 「일어났어요」: 울리는 알람을 멈추고, 아직 안 울린 그날 알람도 지운다 */
-        @JavascriptInterface
-        public void wakeUp() { WakeAlarm.stop(HealthScreen.this, 3000); WakeAlarm.cancel(HealthScreen.this); } // 저장됐는지 볼 틈을 주고 숨는다
-
         /** 알림 켜기: 처음이면 허락 창, 이미 거절했으면 이 앱의 알림 설정 */
         @JavascriptInterface
         public void askNotif() {
@@ -456,31 +416,6 @@ public abstract class HealthScreen extends Activity {
                     if (!Moments.declared(HealthScreen.this, "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS")) throw new IllegalStateException();
                     startActivity(new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:" + getPackageName())));
                 } catch (Exception e) {
-                    try { startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName()))); } catch (Exception ignored) {}
-                }
-            });
-        }
-
-        /** 안드로이드 12+: 기상 알람을 제시간에 울리는 허락(구글 플레이용 판은 사용자가 직접 켠다, 2026-11-19) */
-        @JavascriptInterface
-        public void openExactAlarm() {
-            runOnUiThread(() -> {
-                try {
-                    if (Build.VERSION.SDK_INT < 31) return;
-                    startActivity(new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:" + getPackageName())));
-                } catch (Exception e) {
-                    try { startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName()))); } catch (Exception ignored) {}
-                }
-            });
-        }
-
-        /** 안드로이드 14+: 잠금 화면 위에 알람 화면을 띄우는 허락 */
-        @JavascriptInterface
-        public void openAlarmSettings() {
-            runOnUiThread(() -> {
-                String act = Build.VERSION.SDK_INT >= 34 ? Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT : Settings.ACTION_APPLICATION_DETAILS_SETTINGS;
-                try { startActivity(new Intent(act, Uri.parse("package:" + getPackageName()))); }
-                catch (Exception e) {
                     try { startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName()))); } catch (Exception ignored) {}
                 }
             });
@@ -549,8 +484,6 @@ public abstract class HealthScreen extends Activity {
             w.evaluateJavascript("typeof writing==='function'&&writing()", v -> { if (w == web && !"true".equals(v)) w.reload(); });
         }
         else if (pausedAt > 0) pushMoments(); // 설정에서 켜고 돌아오면 안내 칸을 바로 고친다
-        // 「알람 및 리마인더」를 켜고 돌아오면, 이미 맞춘 알람을 정확한 알람으로 다시 건다(2026-11-19)
-        if (pausedAt > 0) WakeAlarm.rearm(this);
     }
 
     // 배터리 「제한 없음」(2026-11-08 룡: 늘 떠 있어야 하는 앱은 업데이트 흐름에 넣는다).
