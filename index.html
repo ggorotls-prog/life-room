@@ -3407,7 +3407,7 @@ addEventListener('online', () => { if (token && !state) retryFirst(); });
 
 /* 카드뉴스 보내기(2026-11-24 룡): 조 탭 「1단계」「2단계」 제목 옆 버튼. 내가 조장인 방이 그 단계에 있을 때만 보인다.
    누르면 오늘 카드를 팝업으로 보여 주고, 「공유하기」를 눌러야 공유 창이 열린다(관리자 사이트 「오늘 보낼 것」과 같은 흐름).
-   1단계 문구는 관리자 사이트의 cards.js(CARDS1)를 그대로 읽는다. 2단계 문구는 이 사이트의 cards2.js(원본: 드라이브 건강 기록\카드뉴스\cards2.js, 고치면 사본도 같이).
+   1단계 카드는 문구(cards.js)도 고르기·그리기(card-draw.js)도 관리자 사이트 것을 그대로 쓴다(2026-12-27 룡 「계속 예전게 나와」: 여기서 따로 그려 옛 모양이 남았다). 아래 cnHtml·cnFit은 2단계 초록 카드만 그린다. 2단계 문구는 이 사이트의 cards2.js(원본: 드라이브 건강 기록\카드뉴스\cards2.js, 고치면 사본도 같이).
    2단계 순서(룡 확정): 시작일부터 날마다 수면 → 식단 → 운동(운동 날은 CARDS1 문구를 초록 틀에) */
 const CN_LABEL = { 1: '💪 운동방 · 오늘의 한 장', 2: '🌱 생활개선방 · 오늘의 한 장' };
 const CN2_START = Date.UTC(2026, 10, 24); /* 2단계 방을 연 날 = 수면 1번 */
@@ -3431,7 +3431,7 @@ function cnLoad(st) {
     if (!cnLib2) cnLib2 = loadScript('cards2.js?d=' + day).catch(e => { cnLib2 = null; throw e; });
     return Promise.all([cnLoad(1), cnLib2]);
   }
-  if (!cnLibs) cnLibs = Promise.all([shotLib(), window.CARDS1 ? null : loadScript('../life-changer/cards.js?d=' + day)]).catch(e => { cnLibs = null; throw e; });
+  if (!cnLibs) cnLibs = Promise.all([shotLib(), window.CARDS1 ? null : loadScript('../life-changer/cards.js?t=' + Date.now()), window.CardNews ? null : loadScript('../life-changer/card-draw.js?t=' + Date.now())]).catch(e => { cnLibs = null; throw e; });
   return cnLibs;
 }
 /* 사진 뽑는 도구만(운동표는 카드 문구 파일이 없어도 되게) */
@@ -3448,10 +3448,7 @@ function cnPick(st, today) {
     const kind = mod(d, 3), turn = Math.floor(d / 3), l = kind === 0 ? window.CARDS2_SLEEP : kind === 1 ? window.CARDS2_DIET : window.CARDS1;
     return l && l.length ? l[mod(turn, l.length)] : null;
   }
-  const list = window['CARDS' + st] || [];
-  if (!list.length) return null;
-  const p = today.split('-').map(Number), n = Math.round((Date.UTC(p[0], p[1] - 1, p[2]) - Date.UTC(2026, 10, 15)) / 864e5);
-  return list[((n % list.length) + list.length) % list.length];
+  return window.CardNews ? CardNews.pick(today) : null;
 }
 function cnHtml(c, today, st) {
   const p = today.split('-'), wd = '일월화수목금토'[new Date(today + 'T00:00:00Z').getUTCDay()];
@@ -3485,11 +3482,15 @@ async function cnMake(st) {
   const today = cnToday();
   if (cnMade[st] && cnMade[st].day === today) return cnMade[st];
   await cnLoad(st);
-  const c = cnPick(st, today);
-  if (!c) return null;
-  byId('cardArea').innerHTML = cnHtml(c, today, st); cnFit();
-  await document.fonts.ready;
-  const cv = await html2canvas(byId('cardArea').firstElementChild, { scale: 2, backgroundColor: null });
+  let cv;
+  if (st === 1) { cv = await CardNews.make(byId('cardArea'), today); if (!cv) return null; }
+  else {
+    const c = cnPick(st, today);
+    if (!c) return null;
+    byId('cardArea').innerHTML = cnHtml(c, today, st); cnFit();
+    await document.fonts.ready;
+    cv = await html2canvas(byId('cardArea').firstElementChild, { scale: 2, backgroundColor: null });
+  }
   byId('cardArea').innerHTML = '';
   return cnMade[st] = await shotPack(cv, '오늘의한장_' + today.slice(5) + '.jpg', today);
 }
