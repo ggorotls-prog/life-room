@@ -388,6 +388,7 @@
       <button type="button" class="am-item" id="amMo" hidden><span>📲 앱이 먼저 묻기</span><span class="am-go">›</span></button>
       <button type="button" class="am-item" id="amCt" hidden><span id="amCtTxt">📤 카톡 체크표에 내 줄 넣기</span><span class="am-go">›</span></button>
       <button type="button" class="am-item" id="amPush" hidden><span id="amPushTxt">🔔 알림 받기</span><span class="am-go">›</span></button>
+      <button type="button" class="am-item" id="amAi" hidden><span id="amAiTxt">🤖 식단 AI 한 줄</span><span class="am-go">›</span></button>
       <button type="button" class="am-item danger" id="amDel"><span>탈퇴하고 내 기록 지우기</span><span class="am-go">›</span></button>
     </div>
     <form id="delForm" hidden>
@@ -468,7 +469,7 @@ function hm(t) { return t ? t.slice(0, 5) : '-'; }
 function seoulHour() { return new Date(Date.now() + 9 * 3600000).getUTCHours(); }
 function seoulToday() { return new Date(Date.now() + 5 * 3600000).toISOString().slice(0, 10); }
 
-const READS = ['life_state', 'life_my_ex_photo', 'life_history', 'life_mine', 'life_group_manage', 'life_room_table', 'life_op_view', 'life_day', 'life_my_feedback', 'life_mine_week', 'life_chat_info', 'life_chat_list'];
+const READS = ['life_state', 'life_my_ex_photo', 'life_history', 'life_mine', 'life_group_manage', 'life_room_table', 'life_op_view', 'life_day', 'life_my_feedback', 'life_mine_week', 'life_chat_info', 'life_chat_list', 'life_ai_get'];
 const APK_URL = 'https://ggorotls-prog.github.io/life-room/app/life-room.apk';
 /* 인터넷이 느리거나 끊겨도 끝없이 기다리지 않는다(2026-12-23 점검). 답을 끝까지 받은 뒤에 돌려준다 */
 async function netCall(url, opt, sec) {
@@ -1230,7 +1231,7 @@ function dropKeys() {
   social = null; camp = null;
   try { if (phone && phone.setToken) phone.setToken(''); } catch (e) {}
 }
-function logout() { chats = null; chatId = null; chatItems = []; chatDraft = ''; store.del('life_chats'); setTimeout(paintSetup); pastDay = null; wakeForm = false; pushLogout(); store.del('life_token_op'); ctShareOn = null; store.del('life_ct_ok'); store.del('life_ct_later'); dropKeys(); lcTok = null; token = null; store.del('life_token'); store.del('life_unlocked'); exDraft = { photo: null, thumb: null, note: '' }; exShareData = null; exPrepping = null; state = null; tab = 'today'; camp = null; campEdit = false; campDraft = null; groupsView = null; groupOpen = null; manageKey = null; social = null; historyItems = []; historyDone = false; heroInfo = null; nameKind = null; loginKind = null; screenSeq++; byId('menuBtn').hidden = true; byId('amBg').hidden = true; closeCheer(); byId('invBg').hidden = true; invCount = 0; invLastCheck = 0; invLater.clear(); unforcePw(); renderAuth('login'); }
+function logout() { aiInfo = null; aiAsk = false; store.del('life_ai_no'); chats = null; chatId = null; chatItems = []; chatDraft = ''; store.del('life_chats'); setTimeout(paintSetup); pastDay = null; wakeForm = false; pushLogout(); store.del('life_token_op'); ctShareOn = null; store.del('life_ct_ok'); store.del('life_ct_later'); dropKeys(); lcTok = null; token = null; store.del('life_token'); store.del('life_unlocked'); exDraft = { photo: null, thumb: null, note: '' }; exShareData = null; exPrepping = null; state = null; tab = 'today'; camp = null; campEdit = false; campDraft = null; groupsView = null; groupOpen = null; manageKey = null; social = null; historyItems = []; historyDone = false; heroInfo = null; nameKind = null; loginKind = null; screenSeq++; byId('menuBtn').hidden = true; byId('amBg').hidden = true; closeCheer(); byId('invBg').hidden = true; invCount = 0; invLastCheck = 0; invLater.clear(); unforcePw(); renderAuth('login'); }
 
 /* 시간 고르기: 30분 단위, 00:00부터 위에서 아래로(2026-11-24 룡) */
 function timeOptions(startHour, selected) {
@@ -2058,7 +2059,47 @@ function dietCard(d) {
       return `<button type="button" data-slot="${k}"${done ? ' data-done="1"' : ''} class="${fast ? 'on fast' : c ? 'on' : ''}"><b>${SLOT_ICON[k]}</b>${name}${k === 'snack' && c ? ' ' + c : ''}${fast ? ' 금식' : done ? ' ✓' : ''}</button>`;
     }).join('')}</div>
     <div id="mealBox"></div>
+    <div id="aiBox"></div>
   </div>`;
+}
+/* 식단 AI 한 줄(2026-12-28 룡): 어제 하루 식단을 보고 만든 한 줄. 본인만 본다. 채팅방을 켠 조에서 동의한 사람만 */
+let aiInfo = null, aiDay = '', aiAsk = false;
+async function loadAi(force) {
+  if (CAMP_SITE || !token || !state) return;
+  if (force || !aiInfo || aiDay !== state.today) {
+    const tk = token; let r; try { r = await rpc('life_ai_get', { p_token: tk }, true); } catch (e) { return; }
+    if (tk !== token) return; aiInfo = r; aiDay = state.today;
+  }
+  byId('amAi').hidden = !(aiInfo.can || aiInfo.on);
+  byId('amAiTxt').textContent = '🤖 식단 AI 한 줄: ' + (aiInfo.on ? '켬' : '끔');
+  paintAi();
+}
+function paintAi() {
+  const b = byId('aiBox'); if (!b || !aiInfo) return;
+  if (aiInfo.on) { b.innerHTML = aiInfo.line ? `<div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line)"><span class="sub">어제 식단</span><br><b>${esc(aiInfo.line)}</b><br><span class="sub" style="font-size:12px">AI가 만든 참고 글이에요. 틀릴 수 있어요. 나만 보여요.</span></div>` : ''; return; }
+  if (!aiInfo.can || (!aiAsk && store.get('life_ai_no') === '1')) { b.innerHTML = ''; return; }
+  if (!aiAsk) {
+    b.innerHTML = '<p class="sub" style="margin:12px 0 0">🤖 AI가 어제 식단을 보고 한 줄 적어 드릴까요? <a href="#" id="aiOpen">자세히</a> · <a href="#" id="aiNo">괜찮아요</a></p>';
+    byId('aiOpen').onclick = e => { e.preventDefault(); aiAsk = true; paintAi(); };
+    byId('aiNo').onclick = e => { e.preventDefault(); store.set('life_ai_no', '1'); paintAi(); };
+    return;
+  }
+  b.innerHTML = `<div class="card" style="margin-top:12px"><b>AI가 어제 식단을 보고 한 줄 적어 드릴까요?</b>
+    <p class="sub" style="margin:6px 0">「채소가 안 보여요」 같은 참고 글이에요. 나만 봐요. 틀릴 수 있고, 진단이나 치료가 아니에요.</p>
+    <ul style="padding-left:20px;margin:8px 0;line-height:1.6"><li><b>쓰는 것: 전날 식단 사진과 글(건강 정보)</b>. 「나만 보기」 식단은 빼요.</li><li><b>보관: AI가 쓴 한 줄은 30일 뒤 지워요. 끄거나 탈퇴하면 바로 지워요.</b></li><li>동의하지 않아도 앱은 그대로 쓸 수 있어요. 메뉴(☰) → 설정에서 언제든 끌 수 있어요.</li></ul>
+    <label style="display:flex;gap:8px;align-items:flex-start;margin:10px 0"><input type="checkbox" id="aiC1" style="width:20px;height:20px;flex:none"><span>[선택] AI가 내 식단 사진과 글을 보고 한 줄을 만드는 데 동의합니다</span></label>
+    <b>식단은 미국 회사로 보내요</b>
+    <ul style="padding-left:20px;margin:8px 0;line-height:1.6"><li><b>받는 곳: Anthropic, PBC (privacy@anthropic.com), 미국</b></li><li><b>보내는 것: 전날 식단 사진과 글. 이름은 보내지 않아요.</b> 사진에 얼굴·약봉지·이름이 안 나오게 찍어 주세요.</li><li>보내는 때와 방법: 하루 한 번(안 되면 몇 번 더), 인터넷으로 암호화해서</li><li><b>쓰는 곳과 보관: 한 줄을 만드는 데 쓰고 30일 안에 지워요.</b> 안전 검사에 걸린 내용은 최대 2년, 법으로 남겨야 하면 더 남을 수 있어요.</li><li>원하지 않으면 체크하지 않거나 설정에서 끄면 돼요. 그러면 AI 한 줄만 안 나와요.</li></ul>
+    <label style="display:flex;gap:8px;align-items:flex-start;margin:10px 0"><input type="checkbox" id="aiC2" style="width:20px;height:20px;flex:none"><span>[선택] 내 식단 사진과 글을 미국 Anthropic에 보내는 데 동의합니다</span></label>
+    <p class="sub"><a href="privacy.html">개인정보처리방침 보기</a></p><div class="err" id="aiErr"></div>
+    <button type="button" class="main" id="aiGo" disabled>한 줄 받기</button><p class="sub" style="text-align:center;margin:10px 0 0"><a href="#" id="aiNo">괜찮아요</a></p></div>`;
+  byId('aiC1').onchange = byId('aiC2').onchange = () => { byId('aiGo').disabled = !(byId('aiC1').checked && byId('aiC2').checked); };
+  byId('aiNo').onclick = e => { e.preventDefault(); aiAsk = false; store.set('life_ai_no', '1'); paintAi(); };
+  byId('aiGo').onclick = async () => {
+    byId('aiGo').disabled = true;
+    try { await rpc('life_ai_set', { p_token: token, p_on: true, p_ver: '2026-12-29' }); aiAsk = false; toast('켰어요. 내일부터 식단 칸 맨 아래에 나와요 🥗'); loadAi(true); }
+    catch (x) { const e = byId('aiErr'); if (e) { e.textContent = x.message; byId('aiGo').disabled = false; } }
+  };
 }
 function renderToday() {
   const s = state, d = s.day;
@@ -2067,7 +2108,7 @@ function renderToday() {
     ${s.camp3 || CAMP_SITE ? '' : dayNav(s.today)}
     <p class="sub" style="margin:-4px 0 12px">${s.camp3 || CAMP_SITE || chatOn() ? '' : '<a href="#" id="weekGo">📊 내 한 주 보기 ›</a>'}${s.in_group === false && !CAMP_SITE ? ' · <a href="#" id="noGroupGo">조가 없어요. 조 탭에서 들어가기 ›</a>' : ''}</p>
     ${CAMP_SITE ? '' : feedbackPin(s.feedback, '이번 주 적용점 (내가 정함)')}
-    ${chatOn() && state.today < '2027-07-01' && store.get('life_pv0106') !== '1' ? '<div class="got" id="pvChat">📄 1월 6일부터 개인정보처리방침에 조 채팅방이 들어가요. 채팅방은 동의한 분만 써요(동의하면 1월 1일부터). <a href="privacy.html#바뀐것">바뀐 내용 보기</a><br><a href="#" id="pvChatOk">닫기</a></div>' : ''}
+    ${chatOn() && state.today < '2027-07-01' && store.get('life_pv0106') !== '1' ? '<div class="got" id="pvChat">📄 1월 6일부터 개인정보처리방침에 조 채팅방과 식단 AI 한 줄이 들어가요. 둘 다 동의한 분만 써요(동의하면 1월 1일부터). <a href="privacy.html#바뀐것">바뀐 내용 보기</a><br><a href="#" id="pvChatOk">닫기</a></div>' : ''}
     ${!CAMP_SITE && state.today < '2027-07-01' && store.get('life_pv0102') !== '1' ? '<div class="got" id="pvNote">📄 개인정보처리방침이 바뀌어요.<br>1월 1일부터는 로그아웃해도 앱이나 사이트를 마지막으로 쓴 날을 남겨요. 날짜만 남기고, 1년 동안 쓰지 않은 계정을 찾아 지우는 데에만 써요.<br>1월 2일부터는 같은 구글 계정으로 운영자의 다른 앱(업무 기록·SNS 코치 등)도 쓰는 분이 탈퇴하면 「건강 기록」과 「셀체인지 캠프」에 남긴 기록만 지워요. 다른 앱에 로그인하는 데 필요한 정보는 남겨요. <a href="privacy.html#바뀐것">바뀐 내용 보기</a><br><a href="#" id="pvOk">닫기</a></div>' : ''}
     <div id="gotBox"></div>
     ${CAMP_SITE && !s.camp3 ? '' : fixCard()}
@@ -2096,6 +2137,7 @@ function renderToday() {
   const ng = byId('noGroupGo'); if (ng) ng.onclick = e => { e.preventDefault(); goTab('group'); };
   if (camp) paintCamp(); /* 다시 그릴 때 캠프 칸이 비지 않게 */
   loadSocial();
+  loadAi();
   bindFix();
   /* 끼니를 누르면 「사진」 또는 「글로 적기」를 고른다(2026-11-20 룡: 사진을 못 찍었어도 뭐 먹었는지는 남기게) */
   $app.querySelectorAll('[data-slot]').forEach(b => b.onclick = () => {
@@ -2239,21 +2281,21 @@ function renderToday() {
 }
 
 /* 사진: 줄이면서 위치 정보가 함께 사라진다 */
-function shrink(file) {
+function shrink(file, big) { /* big = 채팅방 켜진 조의 끼니 사진: 식단 AI가 잘 보게 긴 쪽 1280px, 약 140KB까지(2026-12-28 룡 「사진을 디테일하게」). 5명쯤이라 무료 저장 공간 안 */
   return new Promise((resolve, reject) => {
     const img = new Image(), url = URL.createObjectURL(file);
     img.onload = () => {
       URL.revokeObjectURL(url);
       /* 긴 쪽 640px, 약 40KB(2026-11-27 룡 「무료 요금제 안에서」 「100명」) */
-      let size = 640, q = .7, data = '';
-      for (let i = 0; i < 5; i++) {
+      let size = big ? 1280 : 640, q = big ? .8 : .7, data = '';
+      for (let i = 0; i < (big ? 7 : 5); i++) {
         const k = Math.min(1, size / Math.max(img.width, img.height));
         const c = document.createElement('canvas');
         c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
         c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
         data = c.toDataURL('image/jpeg', q);
-        if (data.length < 60000) return resolve(data);
-        size *= .85; q -= .08;
+        if (data.length < (big ? 185000 : 60000)) return resolve(data);
+        size *= big ? .93 : .85; q -= big ? .05 : .08;
       }
       if (data.length < 190000) return resolve(data);
       reject(new Error('사진이 너무 커요.'));
@@ -2274,7 +2316,7 @@ $file.onchange = async () => {
   sending++;
   try {
     const datas = [];
-    for (const f of fs) datas.push(await shrink(f));
+    for (const f of fs) datas.push(await shrink(f, kind === 'diet' && chatOn()));
     const up = await upPhotos(datas);
     const args = { p_token: token, p_photo: null, p_slot: slot, p_note: null, p_paths: up.paths, p_thumbs: up.thumbs };
     const tail = '';
@@ -4049,6 +4091,12 @@ if (!phone && 'serviceWorker' in navigator) {
   }).catch(() => {});
   navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.open) openFromPush(e.data.open); });
 }
+byId('amAi').onclick = async () => {
+  if (!aiInfo) return;
+  if (!aiInfo.on) { byId('amClose').click(); aiAsk = true; goTab('today'); setTimeout(() => { paintAi(); const b = byId('aiBox'); if (b) b.scrollIntoView({ block: 'center' }); }, 600); return; }
+  if (!await ask('식단 AI 한 줄을 끌까요?\n지금까지 만든 한 줄도 바로 지워요.', '끄기')) return;
+  try { await rpc('life_ai_set', { p_token: token, p_on: false }); store.set('life_ai_no', '1'); toast('껐어요'); loadAi(true); } catch (x) { toast(x.message); }
+};
 byId('amPush').onclick = async () => {
   if (!pushOk()) {
     alert(isIOS && !standalone ? '아이폰은 ' + APP_NAME + (CAMP_SITE ? '를' : '을') + ' 홈 화면에 추가해야 알림을 받을 수 있어요.\n\n1. Safari 화면 아래쪽의 공유 버튼을 누르세요.\n2. 「홈 화면에 추가」를 누르세요.\n3. 홈 화면의 ' + APP_NAME + ' 아이콘으로 열고 「알림 받기」를 다시 누르세요.\n\n예전에 추가한 아이콘이 있으면 지우고 다시 추가해 주세요.' : '이 폰에서는 알림을 받을 수 없어요. 아이폰이면 iOS를 16.4 이상으로 업데이트해 주세요.');
