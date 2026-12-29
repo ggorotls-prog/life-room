@@ -325,6 +325,8 @@
   .tabs div { max-width: 480px; margin: 0 auto; display: flex; }
   .tabs button { flex: 1; background: none; color: var(--sub); border-radius: 0; min-height: 60px; padding: 0; font-size: 13px; }
   .tabs button.on { color: var(--main); font-weight: 900; }
+  /* 채팅방 안 카드뉴스: 공유용 사진(.cn)과 같은 초록 틀을 폰에서 읽기 좋은 크기로(2026-12-29 룡) */
+  .ccard { width: 100%; max-width: 380px; } .ccard .cn { width: auto; height: auto; padding: 16px; border-radius: 14px; } .ccard .cn-top { font-size: 12px; gap: 8px; } .ccard .cn-big, .ccard .cn-big.long { font-size: 30px; line-height: 1.2; margin: 14px 0 8px; white-space: normal; word-break: keep-all; } .ccard .cn-t { font-size: 19px; } .ccard .cn-b { font-size: 15px; line-height: 1.6; margin-top: 10px; } .ccard .cn-b .ln { white-space: normal; } .ccard .cn-do { position: static; margin-top: 14px; padding: 12px 14px; border-radius: 12px; } .ccard .cn-do .cn-m { font-size: 17px; } .ccard .cn-do b, .ccard .cn-do small { font-size: 13px; } .ccard .cn-box { width: 26px; height: 26px; } .ccard .cn-s { position: static; margin-top: 10px; font-size: 12px; } .cmsg .ccard .cn-b .ln { display: block; } .cmsg .ccard .cn-do small { color: rgba(255,255,255,.88); } .cmsg.me .ccard { margin-left: auto; } .cmsg.me.cd { text-align: right; } .cmsg.cd .ccard { text-align: left; } .cmsg .cdelc { color: var(--sub); font-size: 13px; }
   #chatList { padding: 12px 0 0; } #chatFoot { padding-bottom: 90px; } .cday { text-align: center; color: var(--sub); font-size: 13px; margin: 16px 0 8px; }
   .cmsg { margin: 10px 0; } .cmsg .who { font-size: 13px; color: var(--sub); margin-bottom: 4px; } .cmsg .ln { display: flex; align-items: flex-end; gap: 6px; } .cmsg.me .ln { flex-direction: row-reverse; } .cmsg small { color: var(--sub); font-size: 12px; flex: none; }
   .cmsg .bb { max-width: 76%; padding: 10px 12px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); white-space: pre-wrap; overflow-wrap: anywhere; } .cmsg.me .bb { background: var(--main-soft); border-color: transparent; } .cmsg .bb.rec { border: 1.5px solid var(--main); white-space: normal; } .cmsg .bb .phrow { padding: 8px 0 0; margin: 0; }
@@ -377,6 +379,7 @@
 <div id="shotArea" aria-hidden="true"></div>
 <div class="am-bg" id="cnBg" role="dialog" aria-modal="true" aria-label="보낼 사진" style="z-index:25" hidden>
   <div class="am" style="max-width:420px;text-align:center;padding:14px">
+    <div id="cnCard" class="ccard" style="max-height:64vh;overflow-y:auto;margin:0 auto" hidden></div>
     <img id="cnImg" alt="보낼 사진" style="display:block;width:100%;height:auto;max-height:66vh;object-fit:contain;border-radius:12px">
     <p class="sub" id="cnWhy" style="margin:10px 0 0" hidden></p>
     <a id="cnDl" style="display:block;margin-top:8px;font-weight:700;color:var(--main)" hidden>사진 내려받기</a>
@@ -3261,7 +3264,7 @@ function paintGroups() {
   if (!social) loadSocial();
   if (byId('rmView')) loadRoomView(byId('rmView'));
   $app.querySelectorAll('[data-cn]').forEach(b => b.onclick = () => cnOpen(+b.dataset.cn, b));
-  cnWarm([...$app.querySelectorAll('[data-cn]')].map(b => +b.dataset.cn));
+  cnWarm([...$app.querySelectorAll('[data-cn]')].map(b => +b.dataset.cn).filter(st => st !== 2 || !cnRooms().length));
   $app.querySelectorAll('[data-new]').forEach(b => b.onclick = () => {
     const box = $app.querySelector('[data-newbox="' + b.dataset.new + '"]'), was = box.hidden;
     $app.querySelectorAll('[data-newbox]').forEach(x => { x.hidden = true; });
@@ -3664,8 +3667,32 @@ function cnWarm(list) {
   setTimeout(() => list.forEach(st => cnGet(st).catch(() => {})), 600);
 }
 let cnBusy = false;
+/* 2단계는 카톡방이 아니라 앱 안 채팅방(2026-12-29 룡 「카드뉴스 보내기를 하면 내가 관리중인방에 보내지도록」): 내가 조장이고 채팅방에 들어가 있는 조 모두에 한 번에 보낸다.
+   사진이 아니라 카드 글만 보내고 방에서 카드로 그린다. 켠 채팅방이 하나도 없으면 전처럼 사진 공유 */
+const cnRooms = () => fixTabs() ? (chats || []).filter(c => c.role === 'leader' && c.on && c.agreed) : [];
+async function cnChat(btn) {
+  const old = btn.textContent, today = cnToday(); let c;
+  cnBusy = true; btn.textContent = '만드는 중…'; btn.disabled = true;
+  try { await cnLoad(2); c = cnPick(2, today); } catch (e) { toast('카드를 만들지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.'); return; }
+  finally { cnBusy = false; btn.textContent = old; btn.disabled = false; }
+  if (!c) return toast('오늘 카드뉴스는 아직 만드는 중이에요.');
+  const to = cnRooms(), off = chats.filter(x => x.role === 'leader' && !to.includes(x)), go = byId('cnGo'), w = byId('cnWhy');
+  byId('cnImg').hidden = true; byId('cnDl').hidden = true; byId('cnCard').innerHTML = cnHtml(c, today, 2); byId('cnCard').hidden = false; byId('cnCard').scrollTop = 0;
+  w.textContent = '보낼 채팅방: ' + to.map(x => x.name).join(', ') + (off.length ? '\n못 보내는 조: ' + off.map(x => x.name + (x.on ? '(채팅방에 먼저 들어가 주세요)' : '(채팅방 꺼짐)')).join(', ') : ''); w.style.whiteSpace = 'pre-line'; w.hidden = false;
+  go.textContent = '채팅방에 보내기'; go.disabled = false; byId('cnBg').hidden = false;
+  go.onclick = async () => {
+    go.disabled = true;
+    try {
+      const v = await rpc('life_chat_card', { p_token: token, p_day: today, p_card: { n: c.n, t: c.t, b: c.b, w: c.w, d: c.d, s: c.s, p: c.p } });
+      store.set(cnSentKey(2), today); byId('cnBg').hidden = true;
+      toast(!v.sent.length ? '오늘 카드뉴스는 이미 보냈어요' : v.sent.length > 1 ? '채팅방 ' + v.sent.length + '곳에 보냈어요 🖼' : '「' + v.sent[0] + '」 채팅방에 보냈어요 🖼');
+      if (tab === 'group' && groupsView) { paintGroups(); chatSwitch(); } else if (tab === 'chat') chatPull(true);
+    } catch (x) { w.textContent = x.message; go.disabled = false; }
+  };
+}
 async function cnOpen(st, btn) {
   if (cnBusy) return;
+  if (st === 2 && cnRooms().length) return cnChat(btn);
   cnBusy = true; const old = btn.textContent; btn.textContent = '만드는 중…'; btn.disabled = true;
   let m = null, failed = false;
   try { m = await cnGet(st); } catch (e) { failed = true; }
@@ -3676,7 +3703,7 @@ async function cnOpen(st, btn) {
 }
 /* 보낼 사진을 팝업으로 보여 주고, 「공유하기」를 눌러야 폰 공유 창이 열린다. m = { url, b64, file } */
 function shotShow(m, onDone) {
-  byId('cnImg').src = m.url; byId('cnWhy').hidden = true; byId('cnDl').hidden = true; byId('cnBg').hidden = false;
+  byId('cnCard').hidden = true; byId('cnImg').hidden = false; byId('cnGo').textContent = '공유하기'; byId('cnGo').disabled = false; byId('cnImg').src = m.url; byId('cnWhy').hidden = true; byId('cnDl').hidden = true; byId('cnBg').hidden = false;
   byId('cnGo').onclick = async () => {
     const done = () => { byId('cnBg').hidden = true; if (onDone) onDone(); };
     try {
@@ -4305,6 +4332,7 @@ function chatRow(x) {
   const slot = Object.fromEntries(SLOTS)[x.slot];
   const what = x.k === 'm' ? esc(x.body)
     : `<b>${x.kind === 'exercise' ? '🏃 운동했어요' : '🥗 ' + (slot ? slot + ' 식단' : '식단') + '을 올렸어요'}</b>${x.day && x.day !== new Date(new Date(x.at).getTime() + 5 * 3600000).toISOString().slice(0, 10) ? `<small> · ${+x.day.slice(5, 7)}/${+x.day.slice(8, 10)} 기록</small>` : ''}${x.note ? '<div>' + esc(x.note) + '</div>' : ''}${phHtml(x, x.kind === 'exercise' ? '운동 사진' : '식단 사진')}`;
+  if (x.card) return `<div class="cmsg cd ${x.mine ? 'me' : ''}">${x.mine ? '' : `<div class="who">${esc(x.nickname)}</div>`}<div class="ccard">${cnHtml({ ...x.card, b: x.card.b || '', d: x.card.d || '' }, x.card.day, 2)}</div><small>${chatTime(x.at)}</small>${x.mine ? ` <a href="#" class="cdelc" data-cdel="${x.id}">지우기</a>` : ''}</div>`;
   return `<div class="cmsg ${x.mine ? 'me' : ''}">${x.mine ? '' : `<div class="who">${esc(x.nickname)}</div>`}<div class="ln"><div class="bb ${x.k === 'p' ? 'rec' : ''}"${x.mine ? ` data-${x.k === 'm' ? 'cdel' : 'chide'}="${x.id}" role="button" tabindex="0"` : ''}>${what}</div><small>${chatTime(x.at)}</small></div></div>`;
 }
 function paintChat(bottom) {
@@ -4314,7 +4342,8 @@ function paintChat(bottom) {
     const d = new Date(x.at), k = `${d.getMonth() + 1}월 ${d.getDate()}일 (${'일월화수목금토'[d.getDay()]})`, h = k === day ? '' : `<div class="cday">${k}</div>`; day = k; return h + chatRow(x);
   }).join('') || '<p class="sub" style="text-align:center;padding:40px 0">아직 올라온 것이 없어요.<br>운동이나 식단을 올리면 여기에 바로 떠요.</p>');
   phLoad();
-  box.querySelectorAll('[data-cdel]').forEach(b => b.onclick = async () => {
+  box.querySelectorAll('[data-cdel]').forEach(b => b.onclick = async e => {
+    e.preventDefault();
     if (!await ask('이 메시지를 지울까요?', '지우기')) return;
     try { await rpc('life_chat_del', { p_token: token, p_id: +b.dataset.cdel }); chatItems = chatItems.filter(x => chatKey(x) !== 'm' + b.dataset.cdel); paintChat(); } catch (x) { toast(x.message); }
   });
@@ -4363,6 +4392,7 @@ const chatBar = (c, bell) => `<div id="chatBar" style="position:sticky;top:0;z-i
 const bellTxt = c => c.muted ? '🔕 꺼짐' : '🔔 켜짐';
 const chatHead = c => `<h1 style="margin:0 76px 0 0;overflow-wrap:anywhere">${esc(c.name)} <small class="sub" style="font-size:13px;font-weight:700;white-space:nowrap">${c.role === 'leader' ? '관리 중' : '참가 중'}</small></h1>`;
 const chatLinks = `<a href="#" style="color:var(--sub);white-space:nowrap" data-cl="old">📖 지난 글 보기</a>`;
+const cardLink = c => c.role === 'leader' ? '<a href="#" style="color:var(--sub);white-space:nowrap" data-cl="card">🖼 카드뉴스 보내기</a> · ' : '';
 const chatInv = () => invCount ? `<button type="button" class="pick" data-cl="inv" style="width:100%;margin-top:12px">📩 조 초대 ${invCount}개 보기</button>` : '';
 /* 조장은 방 안에서 바로 그 방 설정(채팅방 켜기·초대·이름·내보내기·없애기)으로 간다(2026-12-29 룡) */
 async function openSet() {
@@ -4375,6 +4405,7 @@ function bindChatFoot() {
   $app.querySelectorAll('[data-cl]:not(#chatOut)').forEach(b => b.onclick = e => {
     e.preventDefault(); const k = b.dataset.cl;
     if (k === 'old') return goTab('history');
+    if (k === 'card') return cnOpen(2, b);
     if (k === 'inv' || k === 'list') return goTab('group');
     if (k === 'team') { const g = chatNow(); if (!g) return; (async () => { try { groupsView = await rpc('life_groups_view', { p_token: token }); } catch (x) { return toast(x.message); } if (tab !== 'chat') return; manageKey = leadKey = 'g' + g.id; leadView = 'mem'; goTab('leader'); })(); return; }
   });
@@ -4406,7 +4437,7 @@ function renderChat() {
   }
   $app.innerHTML = `${chatHead(c)}${chatBar(c, true)}
     <div id="chatList"><div class="loading">불러오는 중…</div></div>
-    <div id="chatFoot"><p class="sub" style="margin:20px 0 0;line-height:2.2;font-size:13px">${chatLinks} · <a href="#" style="color:var(--sub);white-space:nowrap" data-cl="out" id="chatOut">채팅방 나가기</a></p>${chatInv()}</div>
+    <div id="chatFoot"><p class="sub" style="margin:20px 0 0;line-height:2.2;font-size:13px">${cardLink(c)}${chatLinks} · <a href="#" style="color:var(--sub);white-space:nowrap" data-cl="out" id="chatOut">채팅방 나가기</a></p>${chatInv()}</div>
     <form id="chatF"><textarea id="chatT" rows="1" maxlength="500" placeholder="메시지 쓰기" aria-label="메시지 쓰기"></textarea><button type="submit" class="pick" id="chatGo">보내기</button></form>`;
   bindChatFoot();
   byId('chatOut').onclick = async e => {
