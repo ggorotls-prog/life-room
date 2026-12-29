@@ -274,9 +274,9 @@
   .consent p { margin: 6px 0 4px; font-size: 15px; }
   .consent details { margin: 4px 0 8px; font-size: 14px; }
   .consent summary { cursor: pointer; color: var(--main); font-weight: 700; padding: 6px 0; }
-  .consent .ck { display: flex; gap: 10px; align-items: center; margin-top: 10px; font-size: 15px; font-weight: 700; }
-  .consent .ck input { width: 24px; height: 24px; flex: none; margin: 0; }
-  .consent .ck span { flex: 1; }
+  .consent .cs-ck { display: flex; gap: 10px; align-items: center; margin-top: 10px; font-size: 15px; font-weight: 700; }
+  .consent .cs-ck input { width: 24px; height: 24px; flex: none; margin: 0; }
+  .consent .cs-ck span { flex: 1; }
   .pi { position: relative; width: 30px; height: 30px; display: inline-block; }
   .pi svg { display: block; }
   .pi i { position: absolute; left: 0; top: 0; width: 30px; height: 30px; line-height: 30px; text-align: center; font-size: 13px; font-style: normal; }
@@ -363,7 +363,8 @@
   .nu-tl .c { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--bg); color: var(--sub); flex: none; } .nu-tl .tx { min-width: 0; max-width: 100%; } .nu-tl em { display: block; font-style: normal; font-weight: 500; font-size: 13px; color: var(--sub); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .nu-tl.w { grid-column: span 3; min-height: 64px; flex-direction: row; justify-content: flex-start; gap: 12px; padding: 8px 12px; text-align: left; font-size: 17px; }
   .nu-tl.ok { background: var(--t); border-color: var(--t); color: #1f1f1d; } .nu-tl.ok .c { background: var(--c); color: #143a2c; } .nu-tl.ok em { color: #1f1f1d; }
-  .nu-tl .ck { position: absolute; top: 7px; right: 8px; display: flex; color: #143a2c; } .nu .nu-tl .ck svg.i { width: 17px; height: 17px; stroke-width: 3; } .nu-tl .ck svg + svg { margin-left: -6px; }
+  /* 이름을 .ck로 쓰지 않는다: 카드뉴스 파일(life-changer card-draw.js)의 카드가 .ck(540×675 흰 바탕)라서 체크 표시가 흰 네모로 커졌다(2026-12-29) */
+  .nu-tl .nu-ck { position: absolute; top: 7px; right: 8px; display: flex; color: #143a2c; } .nu .nu-tl .nu-ck svg.i { width: 17px; height: 17px; stroke-width: 3; } .nu-tl .nu-ck svg + svg { margin-left: -6px; }
   .nu-sub { width: 100%; margin-top: 10px; } .nu-two { display: flex; gap: 12px; align-items: center; margin: 8px 0 12px; } .nu-two img { width: 72px; height: 72px; border-radius: 14px; object-fit: cover; }
   .nu #aiBox > div:not(.card), .nu #aiBox > p { margin: 0 4px 12px !important; border: 0 !important; padding: 0 !important; }
   .nu .tabs { padding: 4px 8px calc(4px + env(safe-area-inset-bottom)); } .nu .tabs button { position: relative; min-height: 58px; padding: 0; border-radius: 14px; font-size: 14px; line-height: 1.3; border: 0; background: none; color: var(--sub); } .nu .tabs button.on { background: var(--main-soft); color: var(--main); } .nu .tabs svg.i { display: block; margin: 0 auto 2px; width: 24px; height: 24px; } .nu .tabs .num, .nu .tabs .dot { position: absolute; top: 5px; left: calc(50% + 8px); margin: 0; }
@@ -694,7 +695,7 @@ function campConsentBlock() {
     <p><b>보는 사람:</b> 그 조의 조장(캠프 코치)과 관리자는 점수·글·습관 기록·✔ 개수를 봅니다. 숨길 수 없습니다. 같은 조 사람은 했는지만 봅니다. 조장은 이 기록을 물건을 권하는 데 쓰지 않습니다.</p>
     <p><b>보관:</b> 동의를 거두면 선포·셀프 체크·습관 기록·세포 돌봄 점검을 바로 지웁니다. 탈퇴하면 모두 바로 지웁니다. 마지막으로 쓴 날부터 1년이 지나면 지웁니다.</p>
     <p>동의하지 않을 수 있습니다. 동의하지 않으면 셀체인지 캠프 사이트에 가입할 수 없습니다.</p>
-    <label class="ck"><input type="checkbox" id="cCamp"><span>[필수] 셀체인지 캠프 건강 정보 처리에 동의합니다</span></label></div>`;
+    <label class="cs-ck"><input type="checkbox" id="cCamp"><span>[필수] 셀체인지 캠프 건강 정보 처리에 동의합니다</span></label></div>`;
 }
 function consentHtml() {
   return `<div class="schbox" id="c3Box"><b>[필수] 셀체인지 캠프 건강 정보 처리 동의</b>
@@ -1621,8 +1622,8 @@ function renderGoogleApply() {
           <li><b>동의하지 않을 수 있습니다.</b> 다만 이 앱은 조 사람들과 실명으로 기록을 함께 보는 앱이라, 동의하지 않으면 가입할 수 없습니다.</li>
           <li><a href="${PV}">개인정보처리방침 전체 보기</a></li>
         </ul></details>
-        <label class="ck"><input type="checkbox" id="cHealth"><span>[필수] 이름(실명)과 건강에 관한 기록 처리에 동의합니다</span></label>
-        <label class="ck"><input type="checkbox" id="cAge"><span>[필수] 만 14세 이상입니다</span></label></div>
+        <label class="cs-ck"><input type="checkbox" id="cHealth"><span>[필수] 이름(실명)과 건강에 관한 기록 처리에 동의합니다</span></label>
+        <label class="cs-ck"><input type="checkbox" id="cAge"><span>[필수] 만 14세 이상입니다</span></label></div>
         ${CAMP_SITE ? campConsentBlock() : ''}
         <div class="err" id="gaErr"></div>
         <button class="main" id="go">동의하고 가입 신청</button>
@@ -3489,7 +3490,7 @@ function nuToday(s, d) {
   const o = nuDone(d), n = snacksIn(d.meals), k = Object.keys(o).length, old = nuPrev.day === s.today ? nuPrev.set : null;
   nuPrev = { day: s.today, set: o };
   const at = { wake: 'id="wakeFix"', bed: 'id="bedBtn"', ex: 'id="exBtn"' };
-  const tile = q => { const x = NU.find(y => y[0] === q), v = o[q]; return `<button type="button" ${at[q] || `data-slot="${q}"${v && q !== 'snack' ? ' data-done="1"' : ''}`} class="nu-tl${MEAL3.some(m => m[0] === q) ? '' : ' w'}${v ? ' ok' : ''}" style="--c:${x[3]};--t:${x[4]}"><span class="c">${nuI(x[2])}</span><span class="tx">${x[1]}<em>${v ? esc(v) : q === 'bed' ? '잘게요' : '적기'}</em></span>${v ? `<span class="ck">${nuI('ok').repeat(q === 'snack' && n ? Math.min(n, 4) : 1)}</span>` : ''}</button>`; };
+  const tile = q => { const x = NU.find(y => y[0] === q), v = o[q]; return `<button type="button" ${at[q] || `data-slot="${q}"${v && q !== 'snack' ? ' data-done="1"' : ''}`} class="nu-tl${MEAL3.some(m => m[0] === q) ? '' : ' w'}${v ? ' ok' : ''}" style="--c:${x[3]};--t:${x[4]}"><span class="c">${nuI(x[2])}</span><span class="tx">${x[1]}<em>${v ? esc(v) : q === 'bed' ? '잘게요' : '적기'}</em></span>${v ? `<span class="nu-ck">${nuI('ok').repeat(q === 'snack' && n ? Math.min(n, 4) : 1)}</span>` : ''}</button>`; };
   return `<div class="nu-head"><div class="nu-bar"><h1>오늘</h1><span>${dayName(s.today)}</span></div>
     <div class="nu-res" role="img" aria-label="일곱 가지 중 ${k}가지 적음"><svg class="o" viewBox="0 0 232 232" aria-hidden="true">${NU.map((x, i) => `<path d="${nuSeg(i).d}"/>${o[x[0]] ? `<path pathLength="1" class="${old && !old[x[0]] ? 'new' : ''}" d="${nuSeg(i).d}" style="stroke:${x[3]}"/>` : ''}`).join('')}</svg>
     ${NU.map((x, i) => `<i class="${o[x[0]] ? 'ok' : ''}" style="left:${(nuSeg(i).c[0] / 2.32).toFixed(2)}%;top:${(nuSeg(i).c[1] / 2.32).toFixed(2)}%">${nuI(x[2])}${x[0] === 'snack' && n > 1 ? `<u>${n}</u>` : ''}</i>`).join('')}
@@ -3629,7 +3630,7 @@ function renderNameSet(pre) {
         <div class="consent"><b>바뀌는 것</b>
         <p><b>내 이름(실명)이 조 화면·히스토리·응원${CAMP_SITE ? '' : '과, 조장이 조 카톡방에 올리는 체크표 사진'}에 나옵니다.</b> 내가 속한 조의 사람과 그 조 카톡방에 있는 사람이 봅니다. 카톡에 올라간 사진은 카카오에 남고 운영자가 지울 수 없습니다.</p>
         <p>탈퇴하면 바로 지웁니다. 2027-01-02부터는 같은 구글 계정으로 운영자의 다른 앱도 쓰고 있으면, 구글에게서 받은 정보는 그 앱을 쓰는 동안 남습니다. 1년 동안 쓰지 않으면 지웁니다. 받는 것: 이름(실명), 구글 계정의 메일 주소·이름·프로필 사진 주소·구글 계정 번호(로그인에만 씁니다). ${CAMP_SITE ? '' : '동의하면 그날부터 새 개인정보처리방침을 따릅니다. '}동의하지 않을 수 있지만, 동의하지 않으면 계속 쓸 수 없습니다. <a href="${PV}">개인정보처리방침</a></p>
-        <label class="ck"><input type="checkbox" id="nsOk"><span>[필수] 이름(실명)을 적고 위 내용에 동의합니다</span></label></div>
+        <label class="cs-ck"><input type="checkbox" id="nsOk"><span>[필수] 이름(실명)을 적고 위 내용에 동의합니다</span></label></div>
         <div class="err" id="nsErr"></div>
         <button class="main" id="nsGo">동의하고 시작</button>
       </form>
