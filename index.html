@@ -1819,6 +1819,11 @@ function renderSleeping() {
   byId('bedFixGo').onclick = () => fixBed(byId('bedT').value, byId('bedFixGo'));
 }
 
+/* 보낼 때마다 붙는 표: 답이 끊겨 같은 글을 다시 보내면 서버가 처음 것을 돌려준다(두 번 저장 막기, 2026-12-29) */
+const sentKey = () => [...crypto.getRandomValues(new Uint8Array(12))].map(x => x.toString(16).padStart(2, '0')).join('');
+/* 다른 기기에서 이미 적은 끼니·운동이면 서버가 새로 넣지 않고 dup을 붙여 준다 */
+const DUP_MSG = '이미 적혀 있어서 새로 넣지 않았어요. 지금 적힌 것을 확인해 주세요.';
+const isDup = r => { const d = !!(r && r.dup); if (d) delete r.dup; return d; };
 /* 저장을 시작한 탭을 떠나 다른 탭에서 글을 적고 있으면 다시 그리지 않는다(적던 글이 사라진다, 2026-12-29) */
 const typing = () => [...$app.querySelectorAll('textarea, input')].some(n => !/^(checkbox|radio|file)$/.test(n.type) && n.value.trim() && n.value !== n.defaultValue);
 const redraw = at => { if (tab === at || !typing()) render(); };
@@ -1830,8 +1835,10 @@ async function act(fn, args, cheer) {
   try {
     const had = !!(state && state.day), was = had && allDone(state); /* 로그인처럼 앞 상태가 없을 때는 축하하지 않는다 */
     state = await rpc(fn, args);
+    const dup = isDup(state); if (dup) exFresh = null;
     historyItems = []; historyDone = false;
-    if (had && !was && allDone(state)) toast(newUI() ? '🎉 오늘 일곱 칸을 다 채웠어요' : '🎉 오늘 완성! 운동·식단·수면 3개를 다 채웠어요');
+    if (dup) toast(DUP_MSG);
+    else if (had && !was && allDone(state)) toast(newUI() ? '🎉 오늘 일곱 칸을 다 채웠어요' : '🎉 오늘 완성! 운동·식단·수면 3개를 다 채웠어요');
     else if (cheer) toast(cheer);
     if (newUI() && tab === 'mine' && /^life_set_(goal|off)$/.test(fn)) nuGoalDone(); else redraw(at);
     return true;
@@ -2339,7 +2346,7 @@ function renderToday() {
     const k = b.dataset.exday;
     if (!await ask(`${+k.slice(5, 7)}월 ${+k.slice(8, 10)}일에 운동했어요?`, '했어요')) return;
     b.disabled = true;
-    try { await askHeroLink(); await rpc('life_post_day', { p_token: token, p_day: k, p_kind: 'exercise', p_photo: null, p_slot: null, p_note: null }); toast(pick(CHEERS.exercise)); await refresh(); }
+    try { await askHeroLink(); const r = await rpc('life_post_day', { p_token: token, p_day: k, p_kind: 'exercise', p_photo: null, p_slot: null, p_note: null }); toast(isDup(r) ? DUP_MSG : pick(CHEERS.exercise)); await refresh(); }
     catch (x) { toast(x.message); b.disabled = false; }
   });
   const exOff = byId('exOff');
@@ -2438,17 +2445,18 @@ $file.onchange = async () => {
     const tail = '';
     sent = true;
     if (day) { /* 지난 날 채우기(내 기록) */
-      await rpc('life_post_day', { ...args, p_day: day, p_kind: kind });
+      const r = await rpc('life_post_day', { ...args, p_day: day, p_kind: kind });
       historyItems = []; historyDone = false;
-      toast(pick(CHEERS[kind]) + tail); again();
+      toast(isDup(r) ? DUP_MSG : pick(CHEERS[kind]) + tail); again();
       return;
     }
     state = redo && kind === 'diet'
       ? await rpc('life_meal_replace', args)
       : await rpc('life_post', { ...args, p_kind: kind });
-    if (kind === 'diet' && slot) mealShot[slot] = datas[0]; /* 3단계 일정표: 방금 올린 끼니 사진을 같은 줄에서 카톡에 올리게 */
+    const dup = isDup(state);
+    if (kind === 'diet' && slot && !dup) mealShot[slot] = datas[0]; /* 3단계 일정표: 방금 올린 끼니 사진을 같은 줄에서 카톡에 올리게 */
     historyItems = []; historyDone = false;
-    toast((redo && kind === 'diet' ? '식단 사진을 바꿨어요 🥗' : pick(CHEERS[kind])) + tail);
+    toast(dup ? DUP_MSG : (redo && kind === 'diet' ? '식단 사진을 바꿨어요 🥗' : pick(CHEERS[kind])) + tail);
     again();
   } catch (x) { if (sent && sn && await sn.saved()) again(); else toast(x.message); }
   finally { sending--; if (sn) sn.end(); }
@@ -2657,6 +2665,7 @@ function paintIb(d) {
 }
 const FB_BTN = '적용점 저장 · 오늘 화면에 보여요';
 function bindFeedback(list) {
+  let sent = null; /* 답을 못 받은 글과 그 표 */
   let editId = null;
   const paint = l => {
     byId('fbList').innerHTML = l.length ? `<div class="sub" style="margin-bottom:4px">내가 쓴 적용점</div>` + l.map(f => `<div style="display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-top:1px solid var(--line)">
@@ -2674,7 +2683,8 @@ function bindFeedback(list) {
     byId('fbGo').disabled = true; byId('fbErr').textContent = '';
     const wasEdit = editId != null;
     try {
-      const l = await rpc('life_feedback_save', { p_token: token, p_note: v, p_id: editId });
+      if (!sent || sent.v !== v) sent = { v, k: sentKey() };
+      const l = await rpc('life_feedback_save', { p_token: token, p_note: v, p_id: editId, p_key: sent.k }); sent = null;
       state.feedback = l; editId = null; byId('fbNote').value = ''; byId('fbGo').textContent = FB_BTN;
       paint(l); toast(wasEdit ? '고쳤어요' : '저장했어요. 오늘 화면에 보여요 📌');
     } catch (x) { byId('fbErr').textContent = x.message; }
@@ -2794,7 +2804,7 @@ async function dayEditor(day) {
   const run = async (fn, args, msg) => {
     const sn = args.p_slot === 'snack' && snackSend(pastSnacks, day);
     err.textContent = ''; busy(true);
-    try { await rpc(fn, args); historyItems = []; historyDone = false; toast(msg); again(); }
+    try { const r = await rpc(fn, args); historyItems = []; historyDone = false; toast(isDup(r) ? DUP_MSG : msg); again(); }
     catch (x) { if (sn && await sn.saved()) return again(); err.textContent = x.message; busy(false); }
     finally { if (sn) sn.end(); }
   };
@@ -4549,7 +4559,7 @@ function pushLogout() {
 }
 /* 조 채팅방(2026-12-28 룡): 올린 운동·식단이 저절로 뜨고 말도 주고받는다. 탭은 채팅방을 안 켠 조도 같다(2026-12-29 룡)
    chats = 내 2단계 조 모두(on = 채팅방 켜짐). 탭은 모두 기록 · 내 한 주 · 조. 잠든·일어난 시각은 서버가 아예 안 보낸다 */
-let chats = null, chatId = null, chatItems = [], chatMore = false, chatDraft = '', chatBusy = false, chatSending = false, mineBack = 0, bip = null, chatWant = false;
+let chats = null, chatId = null, chatItems = [], chatMore = false, chatDraft = '', chatSent = null, chatBusy = false, chatSending = false, mineBack = 0, bip = null, chatWant = false;
 let tabInfo = { boss: false, op: false, hero: false, all: [] };
 const setTabs = v => { chats = v.groups || []; tabInfo = { boss: !!v.boss, op: !!v.op, hero: !!v.hero, all: v.all || [] }; };
 try { const v = token ? JSON.parse(store.get('life_tabs') || 'null') : null; if (v) setTabs(v); } catch (e) {}
@@ -4700,12 +4710,13 @@ function renderChat() {
     try { const r = await rpc('life_chat_mute', { p_token: token, p_group: c.id, p_on: !c.muted }); c.muted = r.muted; byId('chatMute').textContent = bellTxt(c); toast(c.muted ? '이 방 알림을 껐어요' : '이 방 알림을 켰어요'); } catch (x) { toast(x.message); }
   };
   const t = byId('chatT'), fit = () => { t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight + 2, 120) + 'px'; };
-  t.value = chatDraft; t.oninput = () => { chatDraft = t.value; fit(); }; if (chatDraft) fit();
+  t.value = chatDraft; t.oninput = () => { chatDraft = t.value; if (chatSent && t.value.trim() !== chatSent.v) chatSent = null; fit(); }; if (chatDraft) fit();
   byId('chatGo').onpointerdown = e => e.preventDefault(); /* 보내도 키보드가 안 닫히게 */
   byId('chatF').onsubmit = async e => {
     e.preventDefault(); const v = t.value.trim(); if (!v || chatSending) return;
     chatSending = true; byId('chatGo').disabled = true;
-    try { const m = await rpc('life_chat_send', { p_token: token, p_group: c.id, p_body: v }); const n = byId('chatT'), here = chatNow() && chatNow().id === c.id, w = chatDraft.trimStart(); if (here && w.startsWith(v)) { /* 보낸 말만 지우고 그 사이 쓴 말은 남긴다 */ chatDraft = w.slice(v.length).trimStart(); if (n) { n.value = chatDraft; n.style.height = 'auto'; if (chatDraft) n.style.height = Math.min(n.scrollHeight + 2, 120) + 'px'; } } if (here) { chatMerge([m]); paintChat(true); } }
+    if (!chatSent || chatSent.v !== v || chatSent.g !== c.id) chatSent = { v, g: c.id, k: sentKey() };
+    try { const m = await rpc('life_chat_send', { p_token: token, p_group: c.id, p_body: v, p_key: chatSent.k }); chatSent = null; const n = byId('chatT'), here = chatNow() && chatNow().id === c.id, w = chatDraft.trimStart(); if (here && w.startsWith(v)) { /* 보낸 말만 지우고 그 사이 쓴 말은 남긴다 */ chatDraft = w.slice(v.length).trimStart(); if (n) { n.value = chatDraft; n.style.height = 'auto'; if (chatDraft) n.style.height = Math.min(n.scrollHeight + 2, 120) + 'px'; } } if (here) { chatMerge([m]); paintChat(true); } }
     catch (x) { toast(x.message); }
     chatSending = false; const g = byId('chatGo'); if (g) g.disabled = false;
   };
