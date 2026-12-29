@@ -43,6 +43,8 @@
   select { font-size: 20px; font-weight: 700; text-align: center; }
   label.f { display: block; margin-top: 12px; font-size: 14px; font-weight: 700; }
   label.f input { margin-top: 4px; }
+  .ibf { display: grid; grid-template-columns: 1fr 120px 24px; gap: 8px; align-items: center; margin-top: 8px; } .ibf label { font-weight: 700; } .ibf input { text-align: right; font-size: 18px; }
+  .ibh { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; } .ibr { display: grid; grid-template-columns: 44px 1fr 68px; gap: 8px; align-items: center; margin-top: 6px; font-size: 14px; } .ibr span:last-child { text-align: right; } .ibr i { display: block; } .ibr u { display: block; height: 14px; border-radius: 4px; background: var(--line); } .ibr u.on { background: var(--main); }
   .err { color: var(--err); font-size: 14px; margin-top: 10px; min-height: 20px; }
   /* 오류가 없을 때는 빈 칸을 접어 버튼을 위 칸에 붙인다(2026-11-24 룡: 고치기·적용점 저장 버튼이 동떨어짐) */
   #bedBox .err:empty, #fbErr:empty, #exErr:empty { min-height: 0; margin-top: 0; }
@@ -2146,8 +2148,8 @@ function renderToday() {
     ${s.camp3 || CAMP_SITE ? '' : dayNav(s.today)}
     <p class="sub" style="margin:-4px 0 12px">${s.camp3 || CAMP_SITE || fixTabs() ? '' : '<a href="#" id="weekGo">📊 내 한 주 보기 ›</a>'}${s.in_group === false && !CAMP_SITE ? ` · <a href="#" id="noGroupGo">조가 없어요. 조 탭에서 들어가기 ›</a>` : ''}</p>
     ${CAMP_SITE ? '' : feedbackPin(s.feedback, '이번 주 적용점 (내가 정함)')}
-    ${fixTabs() && state.today < '2027-07-01' && (store.get('life_pv0106b') !== '1' || store.get('life_pv0102') !== '1') ? '<details class="got" id="pvAll"><summary>📄 1월부터 개인정보 안내가 바뀌어요 · <u>보기</u></summary>' : ''}
-    ${!CAMP_SITE && state.today < '2027-07-01' && store.get('life_pv0106b') !== '1' ? '<div class="got" id="pvChat">📄 1월 6일부터 개인정보처리방침에 조 채팅방, 식단 AI 한 줄, 마이 라이프 앱의 바로 오는 알림이 들어가요. 셋 다 동의한 분만 써요. <a href="privacy.html#바뀐것">바뀐 내용 보기</a><br><a href="#" id="pvChatOk">닫기</a></div>' : ''}
+    ${fixTabs() && state.today < '2027-07-01' && (store.get('life_pv0106c') !== '1' || store.get('life_pv0102') !== '1') ? '<details class="got" id="pvAll"><summary>📄 1월부터 개인정보 안내가 바뀌어요 · <u>보기</u></summary>' : ''}
+    ${!CAMP_SITE && state.today < '2027-07-01' && store.get('life_pv0106c') !== '1' ? '<div class="got" id="pvChat">📄 1월 6일부터 개인정보처리방침에 조 채팅방, 식단 AI 한 줄, 인바디 숫자, 마이 라이프 앱의 바로 오는 알림이 들어가요. 모두 동의한 분만 써요. <a href="privacy.html#바뀐것">바뀐 내용 보기</a><br><a href="#" id="pvChatOk">닫기</a></div>' : ''}
     ${!CAMP_SITE && state.today < '2027-07-01' && store.get('life_pv0102') !== '1' ? '<div class="got" id="pvNote">📄 개인정보처리방침이 바뀌어요.<br>1월 1일부터는 로그아웃해도 앱이나 사이트를 마지막으로 쓴 날을 남겨요. 날짜만 남기고, 1년 동안 쓰지 않은 계정을 찾아 지우는 데에만 써요.<br>1월 2일부터는 같은 구글 계정으로 운영자의 다른 앱(업무 기록·SNS 코치 등)도 쓰는 분이 탈퇴하면 「건강 기록」과 「셀체인지 캠프」에 남긴 기록만 지워요. 다른 앱에 로그인하는 데 필요한 정보는 남겨요. <a href="privacy.html#바뀐것">바뀐 내용 보기</a><br><a href="#" id="pvOk">닫기</a></div>' : ''}
     ${fixTabs() ? '</details>' : ''}
     <div id="gotBox"></div>
@@ -2172,7 +2174,7 @@ function renderToday() {
   bindDayNav();
   const ml = byId('moLine'); if (ml) ml.onclick = openMoments;
   const pvEnd = () => { const a = byId('pvAll'); if (a && !byId('pvChat') && !byId('pvNote')) a.remove(); };
-  const pc = byId('pvChatOk'); if (pc) pc.onclick = e => { e.preventDefault(); store.set('life_pv0106b', '1'); byId('pvChat').remove(); pvEnd(); };
+  const pc = byId('pvChatOk'); if (pc) pc.onclick = e => { e.preventDefault(); store.set('life_pv0106c', '1'); byId('pvChat').remove(); pvEnd(); };
   const wg = byId('weekGo'); if (wg) wg.onclick = e => { e.preventDefault(); goTab('mine'); };
   const pv = byId('pvOk'); if (pv) pv.onclick = e => { e.preventDefault(); store.set('life_pv0102', '1'); byId('pvNote').remove(); pvEnd(); };
   const ng = byId('noGroupGo'); if (ng) ng.onclick = e => { e.preventDefault(); goTab('group'); };
@@ -2531,6 +2533,54 @@ function weekReport(rows) {
     <p class="sub" style="margin:6px 0 0">적용점은 나와 조장이 봐요.</p>
     <div id="fbList" style="margin-top:12px"></div></div>`;
 }
+/* 인바디(2026-12-29 룡): 한 달에 한 번 숫자 세 개만. 본인만 본다(조장도 못 봄). 1~7일에 안 적었으면 맨 위, 적은 뒤에는 한 주 보고 아래 */
+const IB = [['weight', '체중'], ['muscle', '골격근량'], ['fat', '체지방량']];
+let ibEdit = false;
+function ibCard(d) {
+  const mon = d.today.slice(0, 7), m = k => +k.slice(5) + '월', rows = d.rows || [], cur = rows.find(r => r.month === mon), day = +d.today.slice(8), n = x => (+x).toFixed(1), last = rows.slice(-6), over = last.length && last[0].month.slice(0, 4) !== last[last.length - 1].month.slice(0, 4);
+  const form = d.can && (!cur || ibEdit), name = k => over ? k.slice(2, 4) + '.' + +k.slice(5) : m(k);
+  const chart = rows.length ? IB.map(([k, t]) => {
+    const a = last.map(r => +r[k]), mx = Math.max(...a), df = a.length > 1 ? Math.round((a[a.length - 1] - a[a.length - 2]) * 10) / 10 : null;
+    return `<div class="ibh"><b>${t}</b>${df === null ? '' : `<span>${name(last[last.length - 2].month)}보다 <b>${df > 0 ? '+' : ''}${n(df)}kg</b></span>`}</div>${last.map((r, i) => `<div class="ibr"><span>${name(r.month)}</span><i><u style="width:${(a[i] / mx * 100).toFixed(1)}%"${i === last.length - 1 ? ' class="on"' : ''}></u></i><span>${n(a[i])}kg</span></div>`).join('')}`;
+  }).join('') : '';
+  return `<div class="card" style="margin-bottom:12px"><h2 style="margin:0 0 4px">📏 ${form ? m(mon) + ' 인바디' : '내 인바디'}</h2>
+    <p class="sub" style="margin:0">🔒 숫자는 나만 봐요. 조장도 못 봐요. 운영자는 앱을 고쳐야 할 때만 봐요.</p>
+    ${form ? `${cur ? '' : `<p style="margin:8px 0 0">${day <= 7 ? m(mon) + ' 7일까지 적어요.' : m(mon) + ' 것을 아직 안 적었어요. 늦게라도 적을 수 있어요.'}</p>`}
+      <p class="sub" style="margin:4px 0 0">결과지 「골격근·지방분석」에 있는 숫자예요.</p>
+      ${IB.map(([k, t]) => `<div class="ibf"><label for="ib_${k}">${t}</label><input id="ib_${k}" type="text" inputmode="decimal" autocomplete="off" maxlength="5" value="${cur ? n(cur[k]) : ''}"><span>kg</span></div>`).join('')}
+      ${rows.length ? '' : IB_AGREE}
+      <div class="err" id="ibErr"></div><button type="button" class="main" id="ibGo">저장</button>${cur ? '<button type="button" class="switch" id="ibNo">취소</button>' : ''}` : ''}
+    ${chart && !ibEdit ? `<div style="margin-top:${form ? 20 : 4}px">${chart}</div>
+      <details style="margin-top:12px"><summary class="sub">고치기 · 지우기</summary>${last.slice().reverse().map(r => `<div class="ibh"><span>${name(r.month)}</span><span>${r.month === mon && d.can ? '<button type="button" class="pick" id="ibFix">고치기</button> ' : ''}<button type="button" class="pick" data-ibdel="${r.month}">지우기</button></span></div>`).join('')}</details>` : ''}</div>`;
+}
+const IB_AGREE = `<ul style="padding-left:20px;margin:12px 0 8px;line-height:1.6"><li><b>받는 것: 체중, 골격근량, 체지방량(건강 정보)과 적은 달, 적은 때, 동의한 때</b></li><li><b>쓰는 곳: 지난달과 비교하는 그래프를 나에게 보여 주기, 들어가 있는 조 채팅방에 적었다고 알리기</b></li><li><b>보관: 내가 지우거나 탈퇴할 때까지.</b> 1년 동안 앱을 안 쓰면 계정과 함께 지워요.</li><li>들어가 있는 조 채팅방에는 이름과 「1월 인바디를 적었어요」만 떠요. 숫자는 안 떠요. 이 글은 90일 뒤 지워지고, 내가 먼저 지울 수도 있어요.</li><li>운영자는 앱을 고쳐야 할 때만 필요한 만큼 볼 수 있어요.</li><li>동의하지 않아도 앱은 그대로 쓸 수 있어요. 적은 것을 모두 지우면 동의도 없어져요.</li></ul>
+      <label style="display:flex;gap:8px;align-items:flex-start;margin:10px 0"><input type="checkbox" id="ibC" style="width:20px;height:20px;min-height:0;flex:none"><span>[선택] 내 인바디 숫자를 저장하고 비교해 보여 주는 것과, 들어가 있는 조 채팅방에 적었다고 알리는 것에 동의합니다</span></label><p class="sub" style="margin:0"><a href="privacy.html">개인정보처리방침 보기</a></p>`;
+async function loadIb() {
+  if (!fixTabs() || !byId('ibTop')) return;
+  const tk = token; let d; try { d = await rpc('life_inbody_get', { p_token: tk }, true); } catch (e) { return; }
+  if (tk === token) { ibEdit = false; paintIb(d); }
+}
+function paintIb(d) {
+  const top = byId('ibTop'), low = byId('ibLow'); if (!top || !low) return;
+  const cur = d.rows.some(r => r.month === d.today.slice(0, 7)), up = d.can && !cur && +d.today.slice(8) <= 7;
+  top.innerHTML = low.innerHTML = '';
+  if (!d.can && !d.rows.length) return;
+  (up ? top : low).innerHTML = ibCard(d);
+  const go = byId('ibGo'), send = async (fn, args, msg) => { try { const r = await rpc(fn, { p_token: token, ...args }); ibEdit = false; paintIb(r); toast(msg); return true; } catch (x) { const e = byId('ibErr'); if (e) e.textContent = x.message; else toast(x.message); return false; } };
+  if (go) go.onclick = async () => {
+    const v = IB.map(([k]) => byId('ib_' + k).value.trim().replace(',', '.')), er = byId('ibErr'), bad = v.findIndex(x => !/^\d{1,3}(\.\d)?$/.test(x));
+    if (bad >= 0) { er.textContent = `${IB[bad][1]}을 숫자로 적어 주세요. 예) 30.2`; byId('ib_' + IB[bad][0]).focus(); return; }
+    const c = byId('ibC'); if (c && !c.checked) { er.textContent = '아래 동의에 체크해 주세요.'; return; }
+    go.disabled = true;
+    const ok = await send('life_inbody_save', { p_weight: +v[0], p_muscle: +v[1], p_fat: +v[2], p_ver: c ? '2026-12-29' : null }, '저장했어요');
+    if (!ok) { if (byId('ibGo')) byId('ibGo').disabled = false; } else if (byId('ibLow') && byId('ibLow').firstChild) byId('ibLow').scrollIntoView({ block: 'start' });
+  };
+  if (byId('ibNo')) byId('ibNo').onclick = () => { ibEdit = false; paintIb(d); };
+  if (byId('ibFix')) byId('ibFix').onclick = () => { ibEdit = true; paintIb(d); };
+  low.querySelectorAll('[data-ibdel]').forEach(b => b.onclick = async () => {
+    if (await ask(+b.dataset.ibdel.slice(5) + '월 인바디를 지울까요?\n지우면 되돌릴 수 없어요.', '지우기')) send('life_inbody_del', { p_month: b.dataset.ibdel }, '지웠어요');
+  });
+}
 const FB_BTN = '적용점 저장 · 오늘 탭 맨 위에 보여요';
 function bindFeedback(list) {
   let editId = null;
@@ -2590,12 +2640,13 @@ async function renderMine(openDay) {
     const editFrom = t.toISOString().slice(0, 10);
     const wkNav = fixTabs(), md = d => +d.slice(5, 7) + '/' + +d.slice(8, 10);
     $app.innerHTML = `${wkNav ? `<h1>내 한 주</h1><div style="display:flex;align-items:center;justify-content:space-between;margin:4px 0 10px"><button type="button" id="wkPrev" aria-label="지난 주" style="min-width:48px"${mineBack >= 52 ? ' disabled' : ''}>◀</button><b>${md(rows[6].day)} ~ ${md(rows[0].day)}${mineBack ? '' : ' · 최근 7일'}</b><button type="button" id="wkNext" aria-label="다음 주" style="min-width:48px"${mineBack ? '' : ' disabled'}>▶</button></div>${seg('mine', [['sum', '요약'], ['day', '날짜별']], openDay ? mineView = 'day' : mineView)}` : '<h1>내 기록</h1><p class="sub" style="margin-bottom:12px">최근 2주예요. 수면과 컨디션은 조장과 나만 봐요.<br>지난 7일은 날짜를 눌러 고칠 수 있어요.</p>'}
-      ${wkNav ? `<div data-view="sum"${mineView === 'sum' ? '' : ' hidden'}>` : ''}${wkNav && mineBack ? weekReport(rows).replace('이번 한 주 보고 <span class="sub" style="font-weight:400">최근 7일</span>', '이 주 보고') : weekReport(rows)}${wkNav ? `</div><div data-view="day"${mineView === 'day' ? '' : ' hidden'}>` : ''}
+      ${wkNav ? `<div data-view="sum"${mineView === 'sum' ? '' : ' hidden'}><div id="ibTop"></div>` : ''}${wkNav && mineBack ? weekReport(rows).replace('이번 한 주 보고 <span class="sub" style="font-weight:400">최근 7일</span>', '이 주 보고') : weekReport(rows)}${wkNav ? `<div id="ibLow"></div></div><div data-view="day"${mineView === 'day' ? '' : ' hidden'}>` : ''}
       <div id="dayBox"></div>
       <div class="card"${wkNav ? ' id="recCard"' : ''}>${wkNav ? '<p class="sub" style="margin:0 0 8px">날짜를 누르면 고칠 수 있어요(지난 7일). 수면과 컨디션은 조장과 나만 봐요.</p>' : ''}${recordTable(wkNav ? rows.slice(0, 7) : rows, editFrom)}</div>${wkNav ? '</div>' : ''}`;
     bindSeg('mine', v => { mineView = v; });
     if (wkNav) { byId('wkPrev').onclick = () => { mineBack++; renderMine(); }; byId('wkNext').onclick = () => { mineBack--; renderMine(); }; }
     bindFeedback(fb || []);
+    if (wkNav && !mineBack) loadIb();
     $app.querySelectorAll('tr[data-day]').forEach(tr => tr.onclick = e => {
       if (e.target.closest('details')) return;
       const day = tr.dataset.day;
