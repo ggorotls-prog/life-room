@@ -197,29 +197,22 @@
   .offwhy { margin-top: 8px; font-size: 13px; color: var(--sub); } .offwhy b { color: var(--ink); }
   /* 오늘의 카드뉴스(540×675 → 사진 1080×1350). 관리자 사이트와 같은 모양 */
   #cardArea { position: fixed; left: -10000px; top: 0; }
-  .cn { width: 540px; height: 675px; box-sizing: border-box; padding: 40px 40px 30px; position: relative; overflow: hidden;
-        background: linear-gradient(160deg, #fff6ee 0%, #fde3d3 55%, #f6c7b4 100%); color: #2a1a14; font-family: 'Noto Sans KR', sans-serif; text-align: left; }
-  .cn::after { content: ''; position: absolute; right: -90px; top: -90px; width: 260px; height: 260px; border-radius: 50%; background: rgba(224,102,102,.13); }
-  .cn-top { display: flex; justify-content: space-between; font-size: 15px; font-weight: 700; color: #b5523f; position: relative; z-index: 1; }
-  .cn-big { font-size: 96px; font-weight: 800; color: #e06666; letter-spacing: -0.04em; line-height: 1; margin: 48px 0 14px; white-space: nowrap; }
-  .cn-big.long { font-size: 68px; margin-top: 60px; }
-  .cn-t { font-size: 33px; font-weight: 800; line-height: 1.32; letter-spacing: -0.03em; word-break: keep-all; }
-  .cn-b { white-space: pre-line; font-size: 19px; font-weight: 500; line-height: 1.65; color: #4a352d; margin-top: 18px; word-break: keep-all; }
-  .cn-b .ln { display: block; white-space: nowrap; } .cn-b.wrap .ln { white-space: normal; } /* 한 문장 = 한 줄(2026-11-27 룡) */
-  .cn-do { position: absolute; left: 40px; right: 40px; bottom: 74px; background: #e06666; color: #fff; border-radius: 18px; padding: 18px 20px;
-           display: flex; gap: 16px; align-items: center; box-shadow: 0 8px 20px rgba(224,102,102,.35); word-break: keep-all; }
-  .cn-box { flex: none; width: 34px; height: 34px; border: 3px solid #fff; border-radius: 9px; }
-  .cn-do b { display: block; font-size: 15px; font-weight: 800; color: #ffe4dc; letter-spacing: .04em; }
-  .cn-do .cn-m { display: block; font-size: 22px; font-weight: 800; line-height: 1.35; margin: 2px 0 4px; }
-  .cn-do small { display: block; font-size: 14px; font-weight: 700; color: rgba(255,255,255,.88); }
-  .cn-s { position: absolute; left: 40px; right: 40px; bottom: 22px; font-size: 12.5px; line-height: 1.45; color: #7a5a4e; word-break: keep-all; }
-  .cn-s b { color: #b5523f; font-weight: 800; margin-right: 4px; }
-  /* 2단계 카드 = 초록(색 = 방의 단계, 2026-11-24 룡). 값은 카드뉴스\card.html과 같다 */
-  .cn.s2 { background: linear-gradient(160deg, #f6fbf7 0%, #dff0e5 55%, #bfdfcc 100%); color: #16261d; }
-  .cn.s2::after { background: rgba(47,125,91,.12); }
-  .cn.s2 .cn-top { color: #256348; } .cn.s2 .cn-big { color: #2f7d5b; } .cn.s2 .cn-b { color: #2f4438; }
-  .cn.s2 .cn-do { background: #2f7d5b; box-shadow: 0 8px 20px rgba(47,125,91,.32); } .cn.s2 .cn-do b { color: #d6eede; }
-  .cn.s2 .cn-s { color: #4f6b5b; } .cn.s2 .cn-s b { color: #256348; }
+  /* 2단계 카드 새 모양(2026-12-29 룡 확정): 1단계 운동방 카드(card-draw.js)와 같은 자리·같은 맞춤, 색만 초록(색 = 방의 단계). html2canvas가 못 그리는 mask·blend는 쓰지 않는다(그림 둘레는 파일에서 흐려 둠) */
+  @font-face { font-family: 'Noto KR Card'; src: url(../life-changer/card/noto-kr.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+  .cn { width: 540px; height: 675px; box-sizing: border-box; position: relative; overflow: hidden; background: linear-gradient(180deg, #e6f4ea 0px, #e6f4ea 272px, #ffffff 317px, #ffffff 675px); color: #16261d;
+        font-family: 'Noto KR Card', 'Noto Sans KR', sans-serif; letter-spacing: -.03em; line-height: 1.5; word-break: keep-all; text-align: left; }
+  .cn-dot { display: inline-block; font-style: normal; }
+  .cn-im { position: absolute; right: 10px; top: 24px; width: 265px; height: 265px; }
+  .cn-top { position: absolute; left: 36px; top: 30px; font-size: 14px; font-weight: 700; color: #2f7d5b; }
+  .cn-big { position: absolute; left: 34px; top: 35px; height: 275px; display: flex; align-items: center; font-size: 59px; font-weight: 900; line-height: 1.16; color: #2f7d5b; letter-spacing: -.05em; white-space: nowrap; }
+  .cn-t { position: absolute; left: 36px; right: 36px; top: 326px; font-size: 27px; font-weight: 900; line-height: 1.32; text-wrap: balance; }
+  .cn-b { position: absolute; left: 36px; font-size: 17px; font-weight: 500; line-height: 1.78; color: #2f4438; }
+  .cn-b .ln { display: block; white-space: nowrap; } /* 한 문장 = 한 줄(2026-11-27 룡) */
+  .cn-do { position: absolute; left: 36px; right: 36px; top: 548px; height: 68px; box-sizing: border-box; background: #2f7d5b; color: #fff; border-radius: 17px; padding: 0 18px; display: flex; gap: 14px; align-items: center; }
+  .cn-box { flex: none; width: 29px; height: 29px; box-sizing: border-box; border: 2.5px solid #fff; border-radius: 7.5px; }
+  .cn-do b { display: block; font-size: 12.5px; font-weight: 700; color: #d6eede; }
+  .cn-do .cn-m { display: inline-block; font-size: 20px; font-weight: 900; line-height: 1.3; white-space: nowrap; }
+  .cn-s { position: absolute; left: 36px; right: 36px; top: 628px; font-size: 10.5px; font-weight: 500; line-height: 1.45; color: #5f7a6a; }
   /* 단계 줄(2026-11-24 룡 「관리자 페이지처럼 예쁘게」): 단계 색 제목 + 밑줄, 방 칸 왼쪽에 색 띠. 1 빨강 · 2 초록 · 3 파랑 */
   .sect-h { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 40px; padding-bottom: 6px; border-bottom: 2px solid var(--sc); color: var(--sc); }
   .sect-h small { font-size: 12px; font-weight: 400; color: var(--sub); margin-left: 4px; }
@@ -327,8 +320,14 @@
   .tabs div { max-width: 480px; margin: 0 auto; display: flex; }
   .tabs button { flex: 1; background: none; color: var(--sub); border-radius: 0; min-height: 60px; padding: 0; font-size: 13px; }
   .tabs button.on { color: var(--main); font-weight: 900; }
-  /* 채팅방 안 카드뉴스: 공유용 사진(.cn)과 같은 초록 틀을 폰에서 읽기 좋은 크기로(2026-12-29 룡) */
-  .ccard { width: 100%; max-width: 380px; } .ccard .cn { width: auto; height: auto; padding: 16px; border-radius: 14px; } .ccard .cn-top { font-size: 12px; gap: 8px; } .ccard .cn-big, .ccard .cn-big.long { font-size: 30px; line-height: 1.2; margin: 14px 0 8px; white-space: normal; word-break: keep-all; } .ccard .cn-t { font-size: 19px; } .ccard .cn-b { font-size: 15px; line-height: 1.6; margin-top: 10px; } .ccard .cn-b .ln { white-space: normal; } .ccard .cn-do { position: static; margin-top: 14px; padding: 12px 14px; border-radius: 12px; } .ccard .cn-do .cn-m { font-size: 17px; } .ccard .cn-do b, .ccard .cn-do small { font-size: 13px; } .ccard .cn-box { width: 26px; height: 26px; } .ccard .cn-s { position: static; margin-top: 10px; font-size: 12px; } .cmsg .ccard .cn-b .ln { display: block; } .cmsg .ccard .cn-do small { color: rgba(255,255,255,.88); } .cmsg.me .ccard { margin-left: auto; } .cmsg.me.cd { text-align: right; } .cmsg.cd .ccard { text-align: left; } .cmsg .cdelc { color: var(--sub); font-size: 13px; }
+  /* 채팅방 안 카드뉴스: 공유용 사진(.cn)과 같은 모양을 폰에서 읽기 좋은 글자 크기로(2026-12-29 룡). --im = 그림 한 변 */
+  .ccard { width: 100%; max-width: 380px; --im: min(150px, 40vw); }
+  .ccard .cn { width: auto; height: auto; display: grid; grid-template-columns: minmax(0, 1fr) var(--im); column-gap: 6px; padding: 14px 16px 16px; border-radius: 14px; background: linear-gradient(180deg, #e6f4ea calc(26px + var(--im)), #ffffff calc(50px + var(--im))); }
+  .ccard .cn > * { position: static; grid-column: 1 / -1; }
+  .ccard .cn-top { grid-row: 1; font-size: 12px; } .ccard .cn .cn-im { grid-column: 2; grid-row: 2; width: var(--im); height: var(--im); margin-right: -8px; } .ccard .cn .cn-big { grid-column: 1; grid-row: 2; height: var(--im); font-size: min(27px, 7.4vw); white-space: normal; text-wrap: balance; }
+  .ccard .cn-t { margin-top: 18px; font-size: 19px; } .ccard .cn-b { margin-top: 8px; font-size: 15px; line-height: 1.6; } .ccard .cn-b .ln, .cmsg .ccard .cn-b .ln { display: block; white-space: normal; }
+  .ccard .cn-do { height: auto; margin-top: 14px; padding: 11px 14px; border-radius: 13px; gap: 12px; } .ccard .cn-box { width: 26px; height: 26px; } .ccard .cn-do .cn-m { font-size: 17px; white-space: normal; text-wrap: balance; } .ccard .cn-s { margin-top: 10px; font-size: 12px; overflow-wrap: anywhere; }
+  .cmsg.me .ccard { margin-left: auto; } .cmsg.me.cd { text-align: right; } .cmsg.cd .ccard { text-align: left; } .cmsg .cdelc { color: var(--sub); font-size: 13px; }
   #chatList { padding: 12px 0 0; } #chatFoot { padding-bottom: 90px; } .cday { text-align: center; color: var(--sub); font-size: 13px; margin: 16px 0 8px; }
   .cmsg { margin: 10px 0; } .cmsg .who { font-size: 13px; color: var(--sub); margin-bottom: 4px; } .cmsg .ln { display: flex; align-items: flex-end; gap: 6px; } .cmsg.me .ln { flex-direction: row-reverse; } .cmsg small { color: var(--sub); font-size: 12px; flex: none; }
   .cmsg .bb { max-width: 76%; padding: 10px 12px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); white-space: pre-wrap; overflow-wrap: anywhere; } .cmsg.me .bb { background: var(--main-soft); border-color: transparent; } .cmsg .bb.rec { border: 1.5px solid var(--main); white-space: normal; } .cmsg .bb .phrow { padding: 8px 0 0; margin: 0; }
@@ -3810,7 +3809,7 @@ addEventListener('online', () => { if (token && !state) retryFirst(); });
 
 /* 카드뉴스 보내기(2026-11-24 룡): 조 탭 「1단계」「2단계」 제목 옆 버튼. 내가 조장인 방이 그 단계에 있을 때만 보인다.
    누르면 오늘 카드를 팝업으로 보여 주고, 「공유하기」를 눌러야 공유 창이 열린다(관리자 사이트 「오늘 보낼 것」과 같은 흐름).
-   1단계 카드는 문구(cards.js)도 고르기·그리기(card-draw.js)도 관리자 사이트 것을 그대로 쓴다(2026-12-27 룡 「계속 예전게 나와」: 여기서 따로 그려 옛 모양이 남았다). 아래 cnHtml·cnFit은 2단계 초록 카드만 그린다. 2단계 문구는 이 사이트의 cards2.js(원본: 드라이브 건강 기록\카드뉴스\cards2.js, 고치면 사본도 같이).
+   1단계 카드는 문구(cards.js)도 고르기·그리기(card-draw.js)도 관리자 사이트 것을 그대로 쓴다(2026-12-27 룡 「계속 예전게 나와」: 여기서 따로 그려 옛 모양이 남았다). 아래 cnHtml·cnFit은 2단계 초록 카드만 그린다(모양은 1단계와 같음, 그림은 card2/<큰 글자>.webp). 2단계 문구는 이 사이트의 cards2.js(원본: 드라이브 건강 기록\카드뉴스\cards2.js, 고치면 사본도 같이).
    2단계 순서(룡 확정): 시작일부터 날마다 수면 → 식단 → 운동(운동 날은 CARDS1 문구를 초록 틀에) */
 const CN_LABEL = { 1: '💪 운동방 · 오늘의 한 장', 2: '🌱 생활개선방 · 오늘의 한 장' };
 const CN2_START = Date.UTC(2026, 10, 24); /* 2단계 방을 연 날 = 수면 1번 */
@@ -3831,7 +3830,7 @@ function cnLoad(st) {
   const day = cnToday();
   if (cnDay !== day) { cnDay = day; cnLibs = null; cnLib2 = null; window.CARDS1 = undefined; window.CARDS2_SLEEP = undefined; window.CARDS2_DIET = undefined; }
   if (st === 2 && !window.CARDS2_SLEEP) {
-    if (!cnLib2) cnLib2 = loadScript('cards2.js?d=' + day).catch(e => { cnLib2 = null; throw e; });
+    if (!cnLib2) cnLib2 = loadScript('cards2.js?v=2&d=' + day).catch(e => { cnLib2 = null; throw e; });
     return Promise.all([cnLoad(1), cnLib2]);
   }
   if (!cnLibs) cnLibs = Promise.all([shotLib(), window.CARDS1 ? null : loadScript('../life-changer/cards.js?t=' + Date.now()), window.CardNews ? null : loadScript('../life-changer/card-draw.js?t=' + Date.now())]).catch(e => { cnLibs = null; throw e; });
@@ -3853,32 +3852,35 @@ function cnPick(st, today) {
   }
   return window.CardNews ? CardNews.pick(today) : null;
 }
-function cnHtml(c, today, st) {
-  const p = today.split('-'), wd = '일월화수목금토'[new Date(today + 'T00:00:00Z').getUTCDay()];
+/* 그림은 큰 글자(n)로 찾는다: 채팅방에는 글만 가므로 여기서 붙인다. 큰 글자를 바꾸면 그림도 새로 그려 card2에 넣는다. 그림이 없으면 글만 보인다 */
+const cnPic = n => 'card2/' + encodeURIComponent(String(n || '').replace(/[^가-힣0-9a-zA-Z]/g, '')) + '.webp';
+function cnHtml(c) {
   const parts = (c.s || '').split(' · '), cite = parts.pop();
   const src = cite + (parts.length ? ' · ' + parts.join(' · ') : '') + (c.p ? ' · PubMed ' + c.p : '');
-  return `<div class="cn${st === 2 ? ' s2' : ''}">
-    <div class="cn-top"><span>${CN_LABEL[st] || ''}</span><span>${+p[1]}월 ${+p[2]}일 ${wd}요일</span></div>
-    <div class="cn-big${c.n.length > 7 ? ' long' : ''}">${esc(c.n)}</div>
+  /* 가운뎃점을 따로 감싸지 않으면 사진으로 만들 때 점 뒤가 벌어진다 */
+  return `<div class="cn"><img class="cn-im" src="${cnPic(c.n)}" alt="" onerror="this.remove()">
+    <div class="cn-top">${CN_LABEL[2]}</div>
+    <div class="cn-big"><div>${esc(c.h || c.n).split('\n').join('<br>')}</div></div>
     <div class="cn-t">${esc(c.t)}</div>
     <div class="cn-b">${esc(c.b).split('\n').map(x => '<span class="ln">' + x + '</span>').join('')}</div>
-    <div class="cn-do"><i class="cn-box"></i><div><b>${esc(c.w || '오늘 오후 미션')}</b><span class="cn-m">${esc(c.d)}</span><small>${st === 2 ? '끝내면 건강 기록에 체크 ✅' : '끝내면 오운완 인증 ✅'}</small></div></div>
-    <div class="cn-s"><b>📚 근거 연구</b> ${esc(src)}</div>
-    </div>`;
+    <div class="cn-do"><i class="cn-box"></i><div><b>${esc(c.w || '오늘 오후 미션')} · 끝내면 건강 기록에 체크 ✅</b><span class="cn-m">${esc(c.d)}</span></div></div>
+    <div class="cn-s">📚 ${esc(src)}</div>
+    </div>`.replace(/·/g, '<i class="cn-dot">·</i>');
 }
-function cnFit() {
-  const el = byId('cardArea').firstElementChild;
-  if (!el) return;
-  const b = el.querySelector('.cn-b'), t = el.querySelector('.cn-t'), d = el.querySelector('.cn-do'), g = el.querySelector('.cn-big');
-  for (let f = parseFloat(getComputedStyle(g).fontSize); f > 40 && g.scrollWidth > g.clientWidth; f -= 4) g.style.fontSize = f - 4 + 'px';
-  // 한 문장 = 한 줄(2026-11-27 룡): 가장 긴 줄이 카드 폭에 들어갈 때까지 설명 글자를 줄인다. 14px에서도 넘치면 그때만 줄을 바꾼다.
-  let s0 = 19;
-  const wide = () => [...b.children].some(x => x.scrollWidth > b.clientWidth + 0.5);
-  while (s0 > 14 && wide()) { s0 -= 0.5; b.style.fontSize = s0 + 'px'; }
-  if (wide()) { b.classList.add('wrap'); s0 = 19; b.style.fontSize = ''; }
-  for (let s = s0, ts = 33; s >= Math.min(15, s0) && b.getBoundingClientRect().bottom > d.getBoundingClientRect().top - 12; s--, ts--) {
-    b.style.fontSize = s + 'px'; t.style.fontSize = ts + 'px';
-  }
+/* 그림과 글꼴을 다 받은 뒤에 폭을 잰다(card-draw.js의 cardReady·fitCard와 같다) */
+function cnReady(el) {
+  const im = el.querySelector('.cn-im');
+  return Promise.all([im ? im.decode().catch(() => im.remove()) : 0, ...['500 17px', '700 14px', '900 59px'].map(f => document.fonts.load(f + ' "Noto KR Card"', el.textContent).catch(() => {}))]).then(() => document.fonts.ready);
+}
+/* 넘치는 글자만 조금씩 줄인다: 큰 글자는 그림에 안 닿게, 제목은 두 줄까지, 설명은 한 문장 = 한 줄, 미션은 한 줄 */
+function cnFit(el) {
+  const q = s => el.querySelector(s), b = q('.cn-b'), t = q('.cn-t'), g = q('.cn-big'), m = q('.cn-m');
+  const shrink = (x, from, to, over) => { for (let f = from; f > to && over();) x.style.fontSize = (f -= .5) + 'px'; };
+  shrink(g, 59, 35, () => g.offsetWidth > 216);
+  shrink(t, 27, 20, () => t.offsetHeight > 75);
+  b.style.top = t.offsetTop + t.offsetHeight + 12 + 'px';
+  shrink(b, 17, 12, () => b.offsetWidth > 468 || b.offsetTop + b.offsetHeight > 542);
+  shrink(m, 20, 14, () => m.offsetWidth > 385);
 }
 const cnMade = {}; /* 단계 → { day, url, b64, file } */
 async function cnMake(st) {
@@ -3890,9 +3892,10 @@ async function cnMake(st) {
   else {
     const c = cnPick(st, today);
     if (!c) return null;
-    byId('cardArea').innerHTML = cnHtml(c, today, st); cnFit();
-    await document.fonts.ready;
-    cv = await html2canvas(byId('cardArea').firstElementChild, { scale: 2, backgroundColor: null });
+    byId('cardArea').innerHTML = cnHtml(c);
+    const el = byId('cardArea').firstElementChild;
+    await cnReady(el); cnFit(el);
+    cv = await html2canvas(el, { scale: 2, backgroundColor: null });
   }
   byId('cardArea').innerHTML = '';
   return cnMade[st] = await shotPack(cv, '오늘의한장_' + today.slice(5) + '.jpg', today);
@@ -3922,7 +3925,7 @@ async function cnChat(btn) {
   finally { cnBusy = false; btn.textContent = old; btn.disabled = false; }
   if (!c) return toast('오늘 카드뉴스는 아직 만드는 중이에요.');
   const to = cnRooms(), off = chats.filter(x => x.role === 'leader' && !to.includes(x)), go = byId('cnGo'), w = byId('cnWhy');
-  byId('cnImg').hidden = true; byId('cnDl').hidden = true; byId('cnCard').innerHTML = cnHtml(c, today, 2); byId('cnCard').hidden = false; byId('cnCard').scrollTop = 0;
+  byId('cnImg').hidden = true; byId('cnDl').hidden = true; byId('cnCard').innerHTML = cnHtml(c); byId('cnCard').hidden = false; byId('cnCard').scrollTop = 0;
   w.textContent = '보낼 채팅방: ' + to.map(x => x.name).join(', ') + (off.length ? '\n못 보내는 조: ' + off.map(x => x.name + (x.on ? '(채팅방에 먼저 들어가 주세요)' : '(채팅방 꺼짐)')).join(', ') : ''); w.style.whiteSpace = 'pre-line'; w.hidden = false;
   go.textContent = '채팅방에 보내기'; go.disabled = false; byId('cnBg').hidden = false;
   go.onclick = async () => {
@@ -4579,7 +4582,7 @@ function chatRow(x) {
   const slot = Object.fromEntries(SLOTS)[x.slot];
   const what = x.k === 'm' ? esc(x.body)
     : `<b>${x.kind === 'exercise' ? '🏃 운동했어요' : '🥗 ' + (slot ? slot + ' 식단' : '식단') + '을 올렸어요'}</b>${x.day && x.day !== new Date(new Date(x.at).getTime() + 5 * 3600000).toISOString().slice(0, 10) ? `<small> · ${+x.day.slice(5, 7)}/${+x.day.slice(8, 10)} 기록</small>` : ''}${x.note ? '<div>' + esc(x.note) + '</div>' : ''}${phHtml(x, x.kind === 'exercise' ? '운동 사진' : '식단 사진')}`;
-  if (x.card) return `<div class="cmsg cd ${x.mine ? 'me' : ''}">${x.mine ? '' : `<div class="who">${esc(x.nickname)}</div>`}<div class="ccard">${cnHtml({ ...x.card, b: x.card.b || '', d: x.card.d || '' }, x.card.day, 2)}</div><small>${chatTime(x.at)}</small>${x.mine ? ` <a href="#" class="cdelc" data-cdel="${x.id}">지우기</a>` : ''}</div>`;
+  if (x.card) return `<div class="cmsg cd ${x.mine ? 'me' : ''}">${x.mine ? '' : `<div class="who">${esc(x.nickname)}</div>`}<div class="ccard">${cnHtml({ ...x.card, b: x.card.b || '', d: x.card.d || '' })}</div><small>${chatTime(x.at)}</small>${x.mine ? ` <a href="#" class="cdelc" data-cdel="${x.id}">지우기</a>` : ''}</div>`;
   return `<div class="cmsg ${x.mine ? 'me' : ''}">${x.mine ? '' : `<div class="who">${esc(x.nickname)}</div>`}<div class="ln"><div class="bb ${x.k === 'p' ? 'rec' : ''}"${x.mine ? ` data-${x.k === 'm' ? 'cdel' : 'chide'}="${x.id}" role="button" tabindex="0"` : ''}>${what}</div><small>${chatTime(x.at)}</small></div></div>`;
 }
 function paintChat(bottom) {
@@ -4605,7 +4608,7 @@ function paintChat(bottom) {
     try { const l = await rpc('life_chat_list', { p_token: token, p_group: c.id, p_before: chatItems[0].at }); chatMore = l.length >= 40; chatMerge(l); paintChat(); scrollTo(0, scrollY + document.documentElement.scrollHeight - h); }
     catch (x) { toast(x.message); old.disabled = false; }
   };
-  if (bottom || near) { const end = () => scrollTo(0, document.documentElement.scrollHeight); end(); box.querySelectorAll('img').forEach(i => { if (!i.complete) i.onload = end; }); }
+  if (bottom || near) { const end = () => scrollTo(0, document.documentElement.scrollHeight); end(); box.querySelectorAll('img:not(.cn-im)').forEach(i => { if (!i.complete) i.onload = end; }); }
 }
 /* first = 방을 열 때. full = 최근 40개를 통째로 다시(지운 것·숨긴 것·고친 것까지 맞춘다). 그 밖에는 새 것만 */
 let chatFullAt = 0;
