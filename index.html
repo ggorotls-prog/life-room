@@ -343,7 +343,7 @@
   a.btn { display: flex; align-items: center; justify-content: center; text-decoration: none; font-weight: 700; border-radius: 12px; min-height: 48px; margin-top: 10px; background: var(--main-soft); color: var(--main); }
   .tbl tr[data-day] { cursor: pointer; }
   .tbl tr[data-day] td:first-child { color: var(--main); text-decoration: underline; }
-  /* 새 화면(2026-12-29 룡 확정 시안 「조원 화면 · 조장 화면」). body.nu일 때만. 지금은 총관리자에게만 */
+  /* 새 화면(2026-12-29 룡 확정 시안 「조원 화면 · 조장 화면」). body.nu일 때만. 언제 열리는지는 아래 NU_DAY */
   .nu { --deep: #143a2c; --deep2: #215441; --mist: #b9d3c6; word-break: keep-all; }
   .nu svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
   .nu #app { padding-top: 0; } .nu #app > :first-child:not(.nu-head):not(.nu-top) { margin-top: 16px; } .nu #menuBtn { border: 0; background: #215441; color: #fff; min-height: 40px; padding: 0 10px; max-width: 98px; } .nu #menuBtn:not([hidden]) { display: flex; align-items: center; gap: 4px; } .nu #myName { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
@@ -3489,8 +3489,10 @@ function renderTabs() {
   $tabs.innerHTML = `<div class="tabs"><div>${items.map(([k, n]) => `<button data-tab="${k}" class="${on === k ? 'on' : ''}">${newUI() ? nuI({ today: 'wake', mine: 'chart' }[k] || 'ppl') : ''}${n}</button>`).join('')}</div></div>`;
   $tabs.querySelectorAll('button').forEach(b => b.onclick = () => b.dataset.tab === 'group' && fixTabs() ? openTeam() : goTab(b.dataset.tab));
 }
-/* 새 화면(2026-12-29 룡 확정 시안). 지금은 총관리자에게만 보인다. 모두에게 열 때는 newUI의 「!!state.op &&」만 뺀다(룡 OK 뒤) */
-const newUI = () => fixTabs() && !!state.op && !state.camp3 && !state.only3;
+/* 새 화면(2026-12-29 룡 확정 시안). 12월 31일 새벽 4시부터 모두에게 저절로 열린다(2026-12-29 룡 「이대로 12-31에 조원에게 열어줘」). 그 전에는 총관리자에게만.
+   날짜는 폰 시계가 아니라 서버가 준 오늘(새벽 4시에 바뀜). 미루려면 NU_DAY만 뒤로 바꾼다. 셀체인지는 사이트와 코드가 따로라 안 바뀐다 */
+const NU_DAY = '2026-12-31';
+const newUI = () => fixTabs() && (!!state.op || (state.today || '') >= NU_DAY) && !state.camp3 && !state.only3;
 const nuI = n => `<svg class="i" aria-hidden="true"><use href="#nu-${n}"/></svg>`;
 /* [열쇠, 이름, 그림, 원 색, 칸 색] 원과 표가 같은 차례·같은 색 */
 const NU = [['wake', '기상', 'wake', '#f6bd4a', '#fdf0d2'], ['breakfast', '아침', 'bread', '#f79f72', '#fde7dc'], ['lunch', '점심', 'bowl', '#83d3a4', '#dff3e7'], ['dinner', '저녁', 'fork', '#86b4f5', '#e1edfd'], ['snack', '간식', 'cookie', '#f3a3b8', '#fce6ec'], ['ex', '운동', 'run', '#5ccaca', '#d9f2f2'], ['bed', '취침', 'moon', '#b9a0f2', '#ede6fc']];
