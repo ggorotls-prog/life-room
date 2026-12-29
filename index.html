@@ -347,7 +347,7 @@
   /* 새 화면(2026-12-29 룡 확정 시안 「조원 화면 · 조장 화면」). body.nu일 때만. 지금은 총관리자에게만 */
   .nu { --deep: #143a2c; --deep2: #215441; --mist: #b9d3c6; word-break: keep-all; }
   .nu svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
-  .nu #app { padding-top: 0; } .nu #menuBtn { border: 0; background: #215441; color: #fff; min-height: 40px; }
+  .nu #app { padding-top: 0; } .nu #app > :first-child:not(.nu-head):not(.nu-top) { margin-top: 16px; } .nu #menuBtn { border: 0; background: #215441; color: #fff; min-height: 40px; padding: 0 10px; max-width: 98px; } .nu #menuBtn:not([hidden]) { display: flex; align-items: center; gap: 4px; } .nu #myName { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   .nu .nu-head { background: var(--deep); color: #fff; margin: 0 -16px 12px; padding: 6px 16px 14px; border-radius: 0 0 26px 26px; }
   .nu .nu-bar { display: flex; align-items: center; gap: 10px; min-height: 44px; padding-right: 96px; color: var(--mist); font-size: 15px; white-space: nowrap; } .nu .nu-bar h1 { font-size: 21px; margin: 0; color: #fff; }
   .nu .nu-res { --z: clamp(168px, calc(100vh - 424px - env(safe-area-inset-bottom)), 264px); position: relative; width: var(--z); height: var(--z); margin: 0 auto; }
@@ -377,7 +377,7 @@
   .nu-three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; color: var(--mist); font-size: 14px; } .nu-three b { display: block; color: #fff; font-size: 19px; }
   .nu-wk { display: flex; align-items: center; justify-content: space-between; } .nu .nu-wk button { background: var(--deep2); color: #fff; min-width: 48px; min-height: 44px; } .nu .nu-wk button:disabled { opacity: .35; }
   .nu-sh { display: flex; align-items: center; justify-content: space-between; min-height: 44px; margin: 4px 4px 2px; } .nu .nu-sh h2 { margin: 0; font-size: 18px; } .nu .nu-sh button { background: none; padding: 0; min-height: 44px; }
-  .nu-rl { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 8px; } .nu .nu-rc { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; min-height: 118px; padding: 12px; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 18px; text-align: left; } .nu-rc .rt { display: flex; align-items: center; justify-content: space-between; width: 100%; } .nu-rc .pc { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 14px; background: var(--main-soft); color: var(--main); } .nu-rc.ex .pc { background: #d9f2f2; color: #14696a; } .nu-rc b { display: block; line-height: 1.3; overflow-wrap: anywhere; } .nu-rc small { font-size: 14px; font-weight: 500; color: var(--sub); } .nu-rc small.gsh { display: block; font-size: 13px; } .nu-rc .nu-tg { background: var(--bg); color: var(--sub); font-size: 13px; padding: 4px 8px; } .nu-rc .nu-tg.b { background: #fdf0d2; color: #6b4a00; }
+  .nu-rl { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 8px; } .nu .nu-rc { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; min-height: 118px; padding: 12px; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 18px; text-align: left; } .nu-rc .rt { display: flex; align-items: center; justify-content: space-between; width: 100%; } .nu-rc .pc { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 14px; background: var(--main-soft); color: var(--main); } .nu-rc.ex .pc { background: #d9f2f2; color: #14696a; } .nu-rc b { display: block; line-height: 1.3; overflow-wrap: anywhere; } .nu-rc small { font-size: 14px; font-weight: 500; color: var(--sub); } .nu-rc small.gsh { display: block; font-size: 13px; font-weight: 700; color: var(--main); } .nu-rc small.gsh.no { color: var(--err); } .nu-rc .nu-tg { background: var(--bg); color: var(--sub); font-size: 13px; padding: 4px 8px; } .nu-rc .nu-tg.b { background: #fdf0d2; color: #6b4a00; }
   .nu .nu-add { position: absolute; right: 16px; top: 56px; width: 48px; padding: 0; border-radius: 14px; background: var(--deep2); color: #fff; font-size: 26px; line-height: 1; } .nu-rel { position: relative; }
   .nu .gwarn { border-radius: 16px; font-size: 15px; } .nu .card { border-radius: 18px; } .nu .row .icons { margin-left: auto; }
   .nu-mk { display: flex; gap: 4px; } .nu-mk i { display: grid; place-items: center; width: 27px; height: 27px; border-radius: 50%; background: var(--bg); color: #a5a39b; } .nu .nu-mk svg.i { width: 15px; height: 15px; } .nu-mk i.on { background: var(--c); color: #143a2c; }
@@ -385,7 +385,8 @@
   .nu-d { display: grid; grid-template-columns: 24px 1fr 42px 22px; gap: 10px; align-items: center; min-height: 34px; font-size: 14px; } .nu-d.h { color: var(--sub); font-size: 13px; min-height: 26px; } .nu-d.h span { display: flex; justify-content: space-between; white-space: nowrap; } .nu-sl { position: relative; height: 20px; border-radius: 7px; background: var(--bg); overflow: hidden; } .nu-sl i { position: absolute; top: 0; bottom: 0; border-radius: 7px; background: #2f7d5b; color: #fff; font-size: 12px; font-style: normal; text-align: center; line-height: 20px; white-space: nowrap; overflow: hidden; } .nu-do { display: flex; gap: 4px; } .nu-do i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); } .nu-do i.on { background: var(--main); } .nu .nu-d svg.i { width: 18px; height: 18px; color: var(--main); }
   .nu-more > summary { min-height: 44px; line-height: 44px; font-weight: 700; } .nu-more .card { border: 0; padding: 0; margin: 0 !important; }
   .nu .nu-cn { width: 100%; background: #fff8e6; color: #1f1f1d; border: 1px solid #f0dca8; border-radius: 16px; min-height: 52px; text-align: left; } .nu .nu-ln { background: none; color: var(--sub); padding: 0; min-height: 44px; font-size: 13px; font-weight: 500; text-decoration: underline; }
-  @media (max-width: 355px) { .nu-tl { font-size: 17px; } .nu-xg { grid-template-columns: minmax(42px, 1fr) repeat(7, 21px) 30px; gap: 3px; } .nu-xg i { height: 24px; } .nu-mk { gap: 2px; } .nu-mk i { width: 23px; height: 23px; } .nu-st button { font-size: 15px; } }
+  @media (max-width: 375px) { .nu-xg { grid-template-columns: minmax(42px, 1fr) repeat(7, 24px) 32px; gap: 3px; } .nu-xg i { height: 26px; } }
+  @media (max-width: 355px) { .nu-tl { font-size: 17px; } .nu-tl .nu-ck svg + svg { margin-left: -11px; } .nu-xg { grid-template-columns: minmax(42px, 1fr) repeat(7, 21px) 30px; gap: 3px; } .nu-xg i { height: 24px; } .nu-mk { gap: 2px; } .nu-mk i { width: 23px; height: 23px; } .nu-st button { font-size: 15px; } }
   /* 설치·알림 안내는 새 화면에서 맨 아래로(첫 화면이 넘치지 않게) */
   body.nu { display: flex; flex-direction: column; } .nu #app { width: 100%; box-sizing: border-box; } .nu #setupBar { order: 1; width: 100%; box-sizing: border-box; padding: 0 16px 96px; } .nu:has(#setupBar:not([hidden])) #app { padding-bottom: 0; } .nu:has(#chatF) #setupBar { display: none; } .nu:has(#chatF) #app { padding-bottom: 96px; }
   .nu h2.sect-h { color: var(--ink); border: 0; margin: 0 4px 6px; padding: 0; font-size: 18px; } .nu h2.sect-h .backb { border: 0; background: none; color: var(--main); min-height: 44px; margin: 0; }
@@ -1819,16 +1820,21 @@ function renderSleeping() {
   byId('bedFixGo').onclick = () => fixBed(byId('bedT').value, byId('bedFixGo'));
 }
 
+/* 저장을 시작한 탭을 떠나 다른 탭에서 글을 적고 있으면 다시 그리지 않는다(적던 글이 사라진다, 2026-12-29) */
+const typing = () => [...$app.querySelectorAll('textarea, input')].some(n => !/^(checkbox|radio|file)$/.test(n.type) && n.value.trim() && n.value !== n.defaultValue);
+const redraw = at => { if (tab === at || !typing()) render(); };
+const allDone = st => newUI() ? !!(st && st.day) && Object.keys(nuDone(st.day)).length === 7 : doneCount(st) === 3;
 async function act(fn, args, cheer) {
+  const at = tab;
   const go = document.getElementById('go');
   if (go) go.disabled = true;
   try {
-    const had = !!(state && state.day), before = doneCount(state); /* 로그인처럼 앞 상태가 없을 때는 축하하지 않는다 */
+    const had = !!(state && state.day), was = had && allDone(state); /* 로그인처럼 앞 상태가 없을 때는 축하하지 않는다 */
     state = await rpc(fn, args);
     historyItems = []; historyDone = false;
-    if (had && before < 3 && doneCount(state) === 3) toast('🎉 오늘 완성! 운동·식단·수면 3개를 다 채웠어요');
+    if (had && !was && allDone(state)) toast(newUI() ? '🎉 오늘 일곱 칸을 다 채웠어요' : '🎉 오늘 완성! 운동·식단·수면 3개를 다 채웠어요');
     else if (cheer) toast(cheer);
-    if (newUI() && tab === 'mine' && /^life_set_(goal|off)$/.test(fn)) nuGoalDone(); else render();
+    if (newUI() && tab === 'mine' && /^life_set_(goal|off)$/.test(fn)) nuGoalDone(); else redraw(at);
     return true;
   } catch (x) {
     const err = document.getElementById('err');
@@ -2418,11 +2424,11 @@ function shrink(file, big) { /* big = 채팅방 켜진 조의 끼니 사진: 식
 let sending = 0; /* 사진 올리는 중. 새 판이 나와도 다 올릴 때까지 화면을 새로 열지 않는다(올리던 사진이 끊긴다) */
 $file.onchange = async () => {
   /* 끼니 사진은 1장(2026-11-27 룡 「끼니 한 장만 하자」) */
-  const fs = Array.from($file.files || []).slice(0, 1), many = false, kind = pendingKind, slot = pendingSlot, day = pendingDay, redo = pendingRedo;
+  const fs = Array.from($file.files || []).slice(0, 1), many = false, kind = pendingKind, slot = pendingSlot, day = pendingDay, redo = pendingRedo, at = tab;
   $file.value = ''; pendingSlot = null; pendingDay = null; pendingRedo = false;
   if (!fs.length || !kind) return;
   toast('사진 올리는 중…', 70000); /* 끝나면 다른 알림이 덮는다 */
-  const sn = slot === 'snack' && snackSend(day ? pastSnacks : snacksIn(state.day && state.day.meals), day), again = () => { if (!day) render(); else if (pastDay === day && tab === 'today') renderPast(); else renderMine(day); };
+  const sn = slot === 'snack' && snackSend(day ? pastSnacks : snacksIn(state.day && state.day.meals), day), again = () => { if (!day) redraw(at); else if (pastDay === day && tab === 'today') renderPast(); else renderMine(day); };
   let sent = false; /* 글(기록)까지 보냈나 */
   sending++;
   try {
@@ -2501,6 +2507,7 @@ function historyHtml() {
     ${historyDone ? '' : '<button id="more" style="width:100%">더 보기</button>'}`;
 }
 async function renderHistory() {
+  if (tab !== 'history') return;
   $app.innerHTML = '<div class="loading">불러오는 중…</div>';
   try {
     if (!historyItems.length) await loadHistory();
@@ -2523,7 +2530,7 @@ async function renderHistory() {
       historyItems = []; historyDone = false;
       renderHistory();
     });
-  } catch (x) { if (token) $app.innerHTML = `<p class="err">${esc(x.message)}</p>`; }
+  } catch (x) { if (token && tab === 'history') $app.innerHTML = `<p class="err">${esc(x.message)}</p>`; }
 }
 
 /* 내 기록·리더 */
@@ -2597,7 +2604,7 @@ function weekReport(rows) {
     ${why ? `<details style="margin-top:8px"><summary class="sub">컨디션 이유 보기</summary><ul class="wk-why">${why}</ul></details>` : ''}
     ${fixTabs() ? '<details style="margin-top:8px"><summary style="min-height:44px;line-height:44px;font-weight:700">✍️ 다음 주 적용점 적기</summary>' : ''}<label class="f" for="fbNote">다음 주 적용점 한 줄 <span class="sub" style="font-weight:400">(내가 써요)</span></label>
     <textarea class="fb" id="fbNote" maxlength="200" placeholder="예) 취침이 늦어 아침 컨디션이 나빴다 → 이번 주는 11시 전에 눕기"></textarea>
-    <div class="err" id="fbErr"></div><button class="main" id="fbGo" type="button">적용점 저장 · 오늘 탭 맨 위에 보여요</button>${fixTabs() ? '</details>' : ''}
+    <div class="err" id="fbErr"></div><button class="main" id="fbGo" type="button">적용점 저장 · 오늘 화면에 보여요</button>${fixTabs() ? '</details>' : ''}
     <p class="sub" style="margin:6px 0 0">적용점은 나와 조장이 봐요.</p>
     <div id="fbList" style="margin-top:12px"></div></div>`;
 }
@@ -2626,7 +2633,7 @@ const IB_AGREE = `<ul style="padding-left:20px;margin:12px 0 8px;line-height:1.6
 async function loadIb() {
   if (!fixTabs() || !byId('ibTop')) return;
   const tk = token; let d; try { d = await rpc('life_inbody_get', { p_token: tk }, true); } catch (e) { return; }
-  if (tk === token) { ibEdit = false; paintIb(d); }
+  if (tk === token && tab === 'mine' && !mineBack) { ibEdit = false; paintIb(d); }
 }
 function paintIb(d) {
   const top = byId('ibTop'), low = byId('ibLow'); if (!top || !low) return;
@@ -2645,11 +2652,11 @@ function paintIb(d) {
   };
   if (byId('ibNo')) byId('ibNo').onclick = () => { ibEdit = false; paintIb(d); };
   if (byId('ibFix')) byId('ibFix').onclick = () => { ibEdit = true; paintIb(d); };
-  low.querySelectorAll('[data-ibdel]').forEach(b => b.onclick = async () => {
+  [...top.querySelectorAll('[data-ibdel]'), ...low.querySelectorAll('[data-ibdel]')].forEach(b => b.onclick = async () => {
     if (await ask(+b.dataset.ibdel.slice(5) + '월 인바디를 지울까요?\n지우면 되돌릴 수 없어요.', '지우기')) send('life_inbody_del', { p_month: b.dataset.ibdel }, '지웠어요');
   });
 }
-const FB_BTN = '적용점 저장 · 오늘 탭 맨 위에 보여요';
+const FB_BTN = '적용점 저장 · 오늘 화면에 보여요';
 function bindFeedback(list) {
   let editId = null;
   const paint = l => {
@@ -2670,7 +2677,7 @@ function bindFeedback(list) {
     try {
       const l = await rpc('life_feedback_save', { p_token: token, p_note: v, p_id: editId });
       state.feedback = l; editId = null; byId('fbNote').value = ''; byId('fbGo').textContent = FB_BTN;
-      paint(l); toast(wasEdit ? '고쳤어요' : '저장했어요. 오늘 탭 맨 위에 보여요 📌');
+      paint(l); toast(wasEdit ? '고쳤어요' : '저장했어요. 오늘 화면에 보여요 📌');
     } catch (x) { byId('fbErr').textContent = x.message; }
     byId('fbGo').disabled = false;
   };
@@ -2698,11 +2705,14 @@ function bindSeg(k, set) {
   });
 }
 let mineView = 'sum';
+let mineSeq = 0;
 async function renderMine(openDay) {
+  if (tab !== 'mine') return; /* 저장이 끝나기 전에 다른 탭으로 갔으면 그 화면을 지우지 않는다(2026-12-29) */
+  const seq = ++mineSeq, stale = () => tab !== 'mine' || seq !== mineSeq;
   $app.innerHTML = '<div class="loading">불러오는 중…</div>';
   try {
     const [rows, fb] = await Promise.all([fixTabs() ? rpc('life_mine_week', { p_token: token, p_back: mineBack }) : rpc('life_mine', { p_token: token }), rpc('life_my_feedback', { p_token: token })]);
-    if (tab !== 'mine') return;
+    if (stale()) return;
     /* 지난 기록 고치기는 지난 7일(오늘 빼고). 서버도 같은 범위만 받는다 */
     const t = new Date((state.today || seoulToday()) + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() - 7);
     const editFrom = t.toISOString().slice(0, 10);
@@ -2710,7 +2720,7 @@ async function renderMine(openDay) {
     $app.innerHTML = `${newUI() ? nuWeekHead(rows) + seg('mine', [['sum', '요약'], ['day', '날짜별']], openDay ? mineView = 'day' : mineView) : wkNav ? `<h1>내 한 주</h1><div style="display:flex;align-items:center;justify-content:space-between;margin:4px 0 10px"><button type="button" id="wkPrev" aria-label="지난 주" style="min-width:48px"${mineBack >= 52 ? ' disabled' : ''}>◀</button><b>${md(rows[6].day)} ~ ${md(rows[0].day)}${mineBack ? '' : ' · 최근 7일'}</b><button type="button" id="wkNext" aria-label="다음 주" style="min-width:48px"${mineBack ? '' : ' disabled'}>▶</button></div>${seg('mine', [['sum', '요약'], ['day', '날짜별']], openDay ? mineView = 'day' : mineView)}` : '<h1>내 기록</h1><p class="sub" style="margin-bottom:12px">최근 2주예요. 수면과 컨디션은 조장과 나만 봐요.<br>지난 7일은 날짜를 눌러 고칠 수 있어요.</p>'}
       ${wkNav ? `<div data-view="sum"${mineView === 'sum' ? '' : ' hidden'}><div id="ibTop"></div>${nuDays(rows)}` : ''}${nuRep(wkNav && mineBack ? weekReport(rows).replace('이번 한 주 보고 <span class="sub" style="font-weight:400">최근 7일</span>', '이 주 보고') : weekReport(rows))}${wkNav ? `<div id="ibLow"></div></div><div data-view="day"${mineView === 'day' ? '' : ' hidden'}>` : ''}
       <div id="dayBox"></div>
-      <div class="card"${wkNav ? ' id="recCard"' : ''}>${wkNav ? '<p class="sub" style="margin:0 0 8px">날짜를 누르면 고칠 수 있어요(지난 7일). 수면과 컨디션은 조장과 나만 봐요.</p>' : ''}${recordTable(wkNav ? rows.slice(0, 7) : rows, editFrom)}</div>${wkNav ? '</div>' : ''}`;
+      <div class="card"${wkNav ? ' id="recCard"' : ''}>${wkNav ? '<p class="sub" style="margin:0 0 8px">날짜를 누르면 고칠 수 있어요(지난 7일). 수면과 컨디션은 조장과 나만 봐요.</p>' : ''}<div style="overflow-x:auto">${recordTable(wkNav ? rows.slice(0, 7) : rows, editFrom)}</div></div>${wkNav ? '</div>' : ''}`;
     bindSeg('mine', v => { mineView = v; });
     if (byId('goalBtn')) byId('goalBtn').onclick = openGoal;
     if (wkNav) { byId('wkPrev').onclick = () => { mineBack++; renderMine(); }; byId('wkNext').onclick = () => { mineBack--; renderMine(); }; }
@@ -2724,7 +2734,7 @@ async function renderMine(openDay) {
       dayEditor(day);
     });
     if (openDay) dayEditor(openDay);
-  } catch (x) { if (token) $app.innerHTML = `<p class="err">${esc(x.message)}</p>`; }
+  } catch (x) { if (token && !stale()) $app.innerHTML = `<p class="err">${esc(x.message)}</p>`; }
 }
 /* ◀ 지난 3일(2026-11-29 룡 「기록하는 화면에서 뒤로 넘어가는 전날 기록을 그 화면 똑같이」): 「기록」 탭 맨 위 ◀ ▶로 어제·그제·그끄제를 열고 그 자리에서 적는다 */
 function dayNav(day) {
@@ -2756,7 +2766,7 @@ async function dayEditor(day) {
   catch (x) { if (byId('dayBox')) byId('dayBox').innerHTML = `<div class="card" style="margin-bottom:12px"><p class="err">${esc(x.message)}</p><button class="switch" type="button" id="dClose">닫기</button></div>`; const c = byId('dClose'); if (c) c.onclick = () => { byId('dayBox').innerHTML = ''; }; return; }
   const inPast = pastDay === day && tab === 'today';
   if (!byId('dayBox') || (tab !== 'mine' && !inPast)) return;
-  const again = () => inPast ? renderPast() : renderMine(day);
+  const again = () => { if (!inPast) renderMine(day); else if (tab === 'today' && pastDay === day) renderPast(); };
   const posts = d.posts || [], slotName = Object.fromEntries(SLOTS);
   const ex = posts.filter(p => p.kind === 'exercise'), diet = posts.filter(p => p.kind === 'diet');
   const had = sl => diet.some(p => p.slot === sl);
@@ -3224,7 +3234,7 @@ async function renderLeader() {
       <h3>📖 조장 도움말</h3><details><summary>응답법 · 걸음별 말 예시 · 신호 색 · 걱정 신호 · 표시 문구 · 일곱 약속</summary><div style="font-size:14px;line-height:1.6">${COACH_HELP}</div></details>
       <h3>🙋 조원</h3>${g.members.filter(m => !m.me).map(m => `<div class="codeRow"><span>${esc(m.nickname)}${m.leader ? ' ⭐' : ''}</span>${!m.leader || g.admin ? `<button type="button" class="switch" data-kick="${esc(m.nickname)}">내보내기</button>` : ''}</div>`).join('') || '<p class="sub">아직 조원이 없어요.</p>'}` : ''}
     <h2>🔑 조 코드</h2>
-    <div class="card"><p class="sub" style="margin:0">조원이 될 사람에게만 전해 주세요. 조 탭 「조 코드 넣기」에 넣으면 바로 들어와요. 조원 화면에는 이 코드가 안 보여요.</p>
+    <div class="card"><p class="sub" style="margin:0">조원이 될 사람에게만 전해 주세요. 조 탭에서 이 코드를 넣으면 바로 들어와요. 조원 화면에는 이 코드가 안 보여요.</p>
       <div class="codeRow"><span class="code">${esc(g.code || '-')}</span><span>${g.code ? `<button type="button" data-copy="${esc(g.code)}">복사</button>` : ''} <button type="button" class="switch" id="mgNewCode">새 코드 만들기</button></span></div>
       <p class="sub" style="margin:6px 0 0;font-size:12px">코드가 다른 사람에게 새면 새 코드를 만들어 주세요. 옛 코드로는 더 못 들어와요. 이미 들어온 사람은 그대로예요.</p>
       </div>
@@ -3234,7 +3244,7 @@ async function renderLeader() {
     <div class="card"><p class="sub" style="margin:0">이미 가입한 사람의 이름(실명)을 적어 주세요. 그 사람이 ${CAMP_SITE ? '조 탭에서' : '앱을 열면 뜨는 초대에서'} 「들어가기」를 누르면 들어와요.</p>
       <div class="exbox"><input id="mgInvNick" maxlength="12" placeholder="이름 (실명)" autocomplete="off"><button class="pick" id="mgInvGo" type="button">초대</button></div><div class="err" id="mgInvErr"></div>
       ${(g.invited || []).map(n => `<div class="codeRow"><span>${esc(n)} <span class="sub">· 답을 기다리는 중</span></span><button type="button" class="switch" data-uninv="${esc(n)}">초대 취소</button></div>`).join('')}
-      <p class="sub" style="margin:10px 0 0;font-size:12px">${'아직 가입하지 않은 사람은 ' + APP_NAME + ' 첫 화면 「Google로 계속하기」로 가입 신청을 해요. 운영자가 승인하면 ' + '조 탭' + ' 「조 코드 넣기」에 위 조 코드를 넣어요.'}</p></div>`;
+      <p class="sub" style="margin:10px 0 0;font-size:12px">${'아직 가입하지 않은 사람은 ' + APP_NAME + ' 첫 화면 「Google로 계속하기」로 가입 신청을 해요. 운영자가 승인하면 ' + '조 탭' + '에서 위 조 코드를 넣어요.'}</p></div>`;
   if (c3) { const cardEnd = $app.querySelector('details.card'); if (cardEnd) { let n = cardEnd.nextElementSibling; while (n) { const nx = n.nextElementSibling; cardEnd.appendChild(n); n = nx; } } } /* 조 코드·이름·초대를 조 관리 안으로 */
   if (fixTabs() && !c3) {
     if (!(chats || []).some(x => 'g' + x.id === key)) { $app.innerHTML = '<div class="loading">불러오는 중…</div>'; await loadChats(); if (!still()) return; }
@@ -3383,7 +3393,7 @@ function paintGroups() {
     const c = cards.find(x => x.key === b.dataset.g);
     if (c && newUI()) { manageKey = leadKey = c.key; leadView = 'today'; goTab('leader'); return; }
     if (c && fixTabs() && !c.room && (chats || []).some(x => 'g' + x.id === c.key)) { const id = +c.key.slice(1); if (id !== chatId) { chatId = id; chatItems = []; chatDraft = ''; } goTab('chat'); return; } /* 조를 누르면 그 조 채팅방. 조장은 거기서 조원·방 설정으로 */
-    if (c) { manageKey = c.key; goTab('leader'); return; } /* 조원도 새 화면으로(2026-11-25 룡 「박인정셀 방식」). 관리는 조장만 */
+    if (c) { manageKey = c.key; goTab('leader'); return; } /* 조원도 새 화면으로(2026-11-25 룡). 관리는 조장만 */
     groupOpen = groupOpen === b.dataset.g ? null : b.dataset.g; paintGroups(); if (groupOpen) byId('gDetail').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   });
   if (!social) loadSocial();
@@ -3425,7 +3435,7 @@ function paintGroups() {
     const code = byId('rjCode').value.trim();
     if (!code) { byId('rjErr').textContent = '조 코드를 넣어 주세요.'; return; }
     rj.disabled = true;
-    try { state = await rpc('life_rejoin', { p_token: token, p_code: code }); historyItems = []; historyDone = false; toast('조에 들어갔어요 🌱'); groupOpen = null; renderGroup(); loadChats(); }
+    try { state = await rpc('life_rejoin', { p_token: token, p_code: code }); historyItems = []; historyDone = false; toast('조에 들어갔어요 🌱'); groupOpen = null; if (byId('rjBox')) { byId('rjCode').value = ''; byId('rjBox').hidden = true; } renderGroup(); loadChats(); }
     catch (x) { byId('rjErr').textContent = x.message; rj.disabled = false; }
   };
 }
@@ -4692,7 +4702,7 @@ function renderChat() {
   byId('chatF').onsubmit = async e => {
     e.preventDefault(); const v = t.value.trim(); if (!v || chatSending) return;
     chatSending = true; byId('chatGo').disabled = true;
-    try { const m = await rpc('life_chat_send', { p_token: token, p_group: c.id, p_body: v }); chatDraft = ''; const n = byId('chatT'); if (n) { n.value = ''; n.style.height = 'auto'; } if (chatNow() && chatNow().id === c.id) { chatMerge([m]); paintChat(true); } }
+    try { const m = await rpc('life_chat_send', { p_token: token, p_group: c.id, p_body: v }); const n = byId('chatT'), here = chatNow() && chatNow().id === c.id, w = chatDraft.trimStart(); if (here && w.startsWith(v)) { /* 보낸 말만 지우고 그 사이 쓴 말은 남긴다 */ chatDraft = w.slice(v.length).trimStart(); if (n) { n.value = chatDraft; n.style.height = 'auto'; if (chatDraft) n.style.height = Math.min(n.scrollHeight + 2, 120) + 'px'; } } if (here) { chatMerge([m]); paintChat(true); } }
     catch (x) { toast(x.message); }
     chatSending = false; const g = byId('chatGo'); if (g) g.disabled = false;
   };
