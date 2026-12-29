@@ -1386,6 +1386,7 @@ function bindFix() {
 function tellPhone() {
   if (!hasMoments() || !token || !state) return;
   try { phone.setToken(token); phone.setMeals(state.today, ((state.day && state.day.meals) || []).join(',')); phone.moments(); } catch (e) {}
+  if (appPush) { paintPushItem(); appPushSync(); }
 }
 function momentsLine() {
   if (!hasMoments()) return '';
@@ -2140,8 +2141,8 @@ function renderToday() {
     ${s.camp3 || CAMP_SITE ? '' : dayNav(s.today)}
     <p class="sub" style="margin:-4px 0 12px">${s.camp3 || CAMP_SITE || fixTabs() ? '' : '<a href="#" id="weekGo">📊 내 한 주 보기 ›</a>'}${s.in_group === false && !CAMP_SITE ? ` · <a href="#" id="noGroupGo">조가 없어요. ${fixTabs() ? '채팅방' : '조 탭'}에서 들어가기 ›</a>` : ''}</p>
     ${CAMP_SITE ? '' : feedbackPin(s.feedback, '이번 주 적용점 (내가 정함)')}
-    ${fixTabs() && state.today < '2027-07-01' && (store.get('life_pv0106') !== '1' || store.get('life_pv0102') !== '1') ? '<details class="got" id="pvAll"><summary>📄 1월부터 개인정보 안내가 바뀌어요 · <u>보기</u></summary>' : ''}
-    ${!CAMP_SITE && state.today < '2027-07-01' && store.get('life_pv0106') !== '1' ? '<div class="got" id="pvChat">📄 1월 6일부터 개인정보처리방침에 조 채팅방과 식단 AI 한 줄이 들어가요. 둘 다 동의한 분만 써요(동의하면 1월 1일부터). <a href="privacy.html#바뀐것">바뀐 내용 보기</a><br><a href="#" id="pvChatOk">닫기</a></div>' : ''}
+    ${fixTabs() && state.today < '2027-07-01' && (store.get('life_pv0106b') !== '1' || store.get('life_pv0102') !== '1') ? '<details class="got" id="pvAll"><summary>📄 1월부터 개인정보 안내가 바뀌어요 · <u>보기</u></summary>' : ''}
+    ${!CAMP_SITE && state.today < '2027-07-01' && store.get('life_pv0106b') !== '1' ? '<div class="got" id="pvChat">📄 1월 6일부터 개인정보처리방침에 조 채팅방, 식단 AI 한 줄, 마이 라이프 앱의 바로 오는 알림이 들어가요. 셋 다 동의한 분만 써요. <a href="privacy.html#바뀐것">바뀐 내용 보기</a><br><a href="#" id="pvChatOk">닫기</a></div>' : ''}
     ${!CAMP_SITE && state.today < '2027-07-01' && store.get('life_pv0102') !== '1' ? '<div class="got" id="pvNote">📄 개인정보처리방침이 바뀌어요.<br>1월 1일부터는 로그아웃해도 앱이나 사이트를 마지막으로 쓴 날을 남겨요. 날짜만 남기고, 1년 동안 쓰지 않은 계정을 찾아 지우는 데에만 써요.<br>1월 2일부터는 같은 구글 계정으로 운영자의 다른 앱(업무 기록·SNS 코치 등)도 쓰는 분이 탈퇴하면 「건강 기록」과 「셀체인지 캠프」에 남긴 기록만 지워요. 다른 앱에 로그인하는 데 필요한 정보는 남겨요. <a href="privacy.html#바뀐것">바뀐 내용 보기</a><br><a href="#" id="pvOk">닫기</a></div>' : ''}
     ${fixTabs() ? '</details>' : ''}
     <div id="gotBox"></div>
@@ -2166,7 +2167,7 @@ function renderToday() {
   bindDayNav();
   const ml = byId('moLine'); if (ml) ml.onclick = openMoments;
   const pvEnd = () => { const a = byId('pvAll'); if (a && !byId('pvChat') && !byId('pvNote')) a.remove(); };
-  const pc = byId('pvChatOk'); if (pc) pc.onclick = e => { e.preventDefault(); store.set('life_pv0106', '1'); byId('pvChat').remove(); pvEnd(); };
+  const pc = byId('pvChatOk'); if (pc) pc.onclick = e => { e.preventDefault(); store.set('life_pv0106b', '1'); byId('pvChat').remove(); pvEnd(); };
   const wg = byId('weekGo'); if (wg) wg.onclick = e => { e.preventDefault(); goTab('mine'); };
   const pv = byId('pvOk'); if (pv) pv.onclick = e => { e.preventDefault(); store.set('life_pv0102', '1'); byId('pvNote').remove(); pvEnd(); };
   const ng = byId('noGroupGo'); if (ng) ng.onclick = e => { e.preventDefault(); goTab(fixTabs() ? 'chat' : 'group'); };
@@ -3026,7 +3027,7 @@ async function renderLeader() {
   const key = manageKey, seq = screenSeq, tk = token;
   const still = () => tab === 'leader' && key === manageKey && seq === screenSeq && tk === token;
   const back = '<button type="button" class="backb" id="mgBack">‹ 조</button>';
-  const bindBack = () => { const b = byId('mgBack'); if (b) { if (state.only3) b.hidden = true; const chat = fixTabs() && card && card.role !== 'leader' && key[0] !== 'r'; if (chat) b.textContent = '‹ 채팅방'; b.onclick = () => goTab(chat ? 'chat' : 'group'); } };
+  const bindBack = () => { const b = byId('mgBack'); if (b) { if (state.only3) b.hidden = true; const chat = fixTabs() && card && (card.role !== 'leader' || leadFrom === key) && key[0] !== 'r'; if (chat) b.textContent = '‹ 채팅방'; b.onclick = () => goTab(chat ? 'chat' : 'group'); } };
   const card = groupsView ? groupCards(groupsView).cards.find(c => c.key === key) : null;
   if (!key || !card) { tab = 'group'; renderTabs(); return renderGroup(); }
   const boss = card.role === 'leader';
@@ -3251,7 +3252,7 @@ function paintGroups() {
   /* 내가 조장인 조 칸 = 그 조 화면으로 넘어간다. 조원인 조 칸 = 아래에 오늘 모습을 편다(2026-11-24 룡) */
   $app.querySelectorAll('[data-g]').forEach(b => b.onclick = () => {
     const c = cards.find(x => x.key === b.dataset.g);
-    if (c) { manageKey = c.key; goTab('leader'); return; } /* 조원도 새 화면으로(2026-11-25 룡 「박인정셀 방식」). 관리는 조장만 */
+    if (c) { manageKey = c.key; leadFrom = null; goTab('leader'); return; } /* 조원도 새 화면으로(2026-11-25 룡 「박인정셀 방식」). 관리는 조장만 */
     groupOpen = groupOpen === b.dataset.g ? null : b.dataset.g; paintGroups(); if (groupOpen) byId('gDetail').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   });
   if (!social) loadSocial();
@@ -3307,7 +3308,7 @@ async function openTeam() {
   const tk = token, from = tab;
   try { const v = await rpc('life_groups_view', { p_token: token }); if (tk !== token || tab !== from) return; groupsView = v; } catch (x) { if (!groupsView) return goTab('group'); }
   const { cards, boss } = groupCards(groupsView), l = cards.filter(c => c.stage !== 2 || boss(c.role));
-  if (l.length === 1 && l[0].stage === 2 && !invCount && !(tabInfo.op && tabInfo.all.length)) { manageKey = l[0].key; return goTab('leader'); }
+  if (l.length === 1 && l[0].stage === 2 && !invCount && !(tabInfo.op && tabInfo.all.length)) { manageKey = l[0].key; leadFrom = null; return goTab('leader'); }
   goTab('group');
 }
 function goTab(k) {
@@ -4172,8 +4173,37 @@ const pushOk = () => !phone && 'serviceWorker' in navigator && 'PushManager' in 
 /* 처리방침의 알림 줄이 시행되는 날부터 연다(2026-11-25 법무사: 방침 공개가 먼저, 시행 7일 전 알림) */
 const PUSH_FROM = CAMP_SITE ? '2026-11-29' : '2026-12-02', /* 셀체인지 사이트는 11-29부터 알림(2026-11-26 룡) */ pushOpen = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10) >= PUSH_FROM;
 let pushSub = null, pendingCheer = null;
+/* 마이 라이프 앱의 바로 오는 알림(2026-12-29 룡). 구글에는 「새 소식 있음」 신호만 가고, 이름·종류는 앱이 우리 서버에서 직접 읽는다 */
+const appPush = !CAMP_SITE && phone && window.LifePush ? window.LifePush : null;
+const appPushOn = () => { try { return !!appPush && appPush.on(); } catch (e) { return false; } };
+let appPushWait = null;
+window.lifePushToken = t => { const w = appPushWait; appPushWait = null; if (w) w(String(t || '')); };
+const appPushGet = () => new Promise(res => { const w = r => { clearTimeout(tm); res(r); }, tm = setTimeout(() => { if (appPushWait === w) appPushWait = null; res(''); }, 15000); if (appPushWait) appPushWait(''); appPushWait = w; try { appPush.get(); } catch (e) { appPushWait = null; w(''); } });
+/* 앱을 열 때마다 한 번: 켜 둔 폰의 알림 주소가 바뀌었으면 새 주소로 고친다 */
+let appPushSynced = false;
+async function appPushSync() {
+  if (appPushSynced || !token || !appPushOn()) return; appPushSynced = true;
+  const tk = token, a = await appPushGet(); if (!a || tk !== token || !appPushOn()) { appPushSynced = false; return; }
+  try { await rpc('life_push_app', { p_token: tk, p_addr: a, p_old: store.get('life_app_push') || null }, true); store.set('life_app_push', a); } catch (e) { appPushSynced = false; }
+}
+async function appPushToggle() {
+  if (appPushOn()) {
+    if (!await ask('바로 오는 알림을 끌까요?', '끄기')) return;
+    const a = store.get('life_app_push') || await appPushGet();
+    appPush.set(false); paintPushItem(); paintSetup();
+    if (a) await rpc('life_push_off', { p_token: token, p_endpoint: 'app:' + a }).catch(() => {});
+    store.del('life_app_push'); toast('바로 오는 알림을 껐어요'); return;
+  }
+  if (!await ask('[선택] 조원이 기록을 올리거나 채팅을 쓰거나 응원하면 바로 알림을 받을까요?\n이 폰의 알림 주소를 서버에 저장하고, Cloudflare와 Google 알림 서버(미국 등)로 「새 소식 있음」 신호를 보내요. 이름과 내용은 보내지 않아요.\n끄거나 로그아웃하면 주소를 지워요. 켜지 않아도 앱은 그대로 쓸 수 있어요.', '알림 켜기')) return;
+  const tk = token, a = await appPushGet();
+  if (!a) { toast('알림을 켜지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.'); return; }
+  if (tk !== token) return;
+  try { await rpc('life_push_app', { p_token: tk, p_addr: a, p_old: null }); store.set('life_app_push', a); appPush.set(true); appPushSynced = true; paintPushItem(); paintSetup(); toast('바로 오는 알림을 켰어요 🔔'); if (!appPush.allowed()) phone.askNotif(); }
+  catch (x) { toast(x.message); }
+}
 function paintPushItem() {
   const b = byId('amPush'); if (!b) return;
+  if (appPush) { b.hidden = false; byId('amPushTxt').textContent = '🔔 바로 오는 알림: ' + (appPushOn() ? '켬' : '끔'); return; }
   b.hidden = !(pushOpen() && !phone && (pushOk() || isIOS));
   byId('amPushTxt').textContent = '🔔 알림 받기: ' + (pushSub && window.Notification && Notification.permission === 'granted' ? '켬' : '끔');
 }
@@ -4193,6 +4223,7 @@ byId('amAi').onclick = async () => {
   try { await rpc('life_ai_set', { p_token: token, p_on: false }); store.set('life_ai_no', '1'); toast('껐어요'); loadAi(true); } catch (x) { toast(x.message); }
 };
 byId('amPush').onclick = async () => {
+  if (appPush) return appPushToggle();
   if (!pushOk()) {
     alert(isIOS && !standalone ? '아이폰은 ' + APP_NAME + (CAMP_SITE ? '를' : '을') + ' 홈 화면에 추가해야 알림을 받을 수 있어요.\n\n1. Safari 화면 아래쪽의 공유 버튼을 누르세요.\n2. 「홈 화면에 추가」를 누르세요.\n3. 홈 화면의 ' + APP_NAME + ' 아이콘으로 열고 「알림 받기」를 다시 누르세요.\n\n예전에 추가한 아이콘이 있으면 지우고 다시 추가해 주세요.' : '이 폰에서는 알림을 받을 수 없어요. 아이폰이면 iOS를 16.4 이상으로 업데이트해 주세요.');
     return;
@@ -4231,6 +4262,11 @@ byId('amCt').onclick = async () => {
 };
 /* 로그아웃하면 이 기기 알림을 끈다(다른 사람이 이 기기를 써도 조원 소식이 안 뜨게) */
 function pushLogout() {
+  if (appPushOn()) {
+    const a = store.get('life_app_push'), t = token; try { appPush.set(false); } catch (e) {}
+    if (a && t) rpc('life_push_off', { p_token: t, p_endpoint: 'app:' + a }).catch(() => {});
+    store.del('life_app_push'); appPushSynced = false; paintPushItem();
+  }
   if (!pushSub) return;
   const sub = pushSub, t = token; pushSub = null;
   if (t) rpc('life_push_off', { p_token: t, p_endpoint: sub.endpoint }).catch(() => {});
@@ -4330,7 +4366,16 @@ const chatRooms = c => chats.length > 1 ? `<div style="display:flex;gap:6px;over
 const chatLinks = `<a href="#" style="color:var(--sub);white-space:nowrap" data-cl="new">➕ 새 조 만들기</a> · <a href="#" style="color:var(--sub);white-space:nowrap" data-cl="code">🔑 조 코드 넣기</a> · <a href="#" style="color:var(--sub);white-space:nowrap" data-cl="old">📖 지난 글 보기</a>`;
 const teamLink = c => c.role === 'member' ? `<a href="#" style="color:var(--sub);white-space:nowrap" data-cl="team">👥 우리 조 오늘</a> · ` : '';
 const chatInv = () => invCount ? `<button type="button" class="pick" data-cl="inv" style="width:100%;margin-top:12px">📩 조 초대 ${invCount}개 보기</button>` : '';
+/* 조장은 방 안에서 바로 그 방 설정(채팅방 켜기·초대·이름·내보내기·없애기)으로 간다(2026-12-29 룡) */
+const chatSet = c => c.role === 'leader' ? '<button type="button" data-cset style="min-height:44px;width:100%;margin-top:8px;font-size:15px">⚙ 방 설정</button>' : '';
+let leadFrom = null;
+async function openSet() {
+  const c = chatNow(); if (!c) return;
+  try { const v = await rpc('life_groups_view', { p_token: token }); if (tab !== 'chat') return; groupsView = v; } catch (x) { return toast(x.message); }
+  manageKey = leadKey = leadFrom = 'g' + c.id; leadView = 'set'; goTab('leader');
+}
 function bindChatFoot() {
+  $app.querySelectorAll('[data-cset]').forEach(b => b.onclick = openSet);
   $app.querySelectorAll('[data-croom]').forEach(b => b.onclick = () => { chatId = +b.dataset.croom; chatItems = []; chatDraft = ''; renderChat(); });
   const box = byId('clBox');
   const form = (title, ph, max, btn, go) => {
@@ -4357,16 +4402,16 @@ function renderChat() {
   const c = chatNow();
   if (!c || !c.on) { /* 조가 없거나 채팅방이 아직 안 열림 */
     chatItems = []; if (c) chatId = c.id;
-    $app.innerHTML = `<h1>💬 ${c ? esc(c.name) : '채팅방'}</h1>${c ? chatRooms(c) : ''}
+    $app.innerHTML = `<h1>💬 ${c ? esc(c.name) : '채팅방'}</h1>${c ? chatRooms(c) + chatSet(c) : ''}
       <div class="card" style="margin-top:12px"><b>${!chats ? (chatFail ? '채팅방을 불러오지 못했어요' : '불러오는 중…') : c ? '채팅방이 아직 안 열렸어요' : '아직 들어간 조가 없어요'}</b>
-      ${!chats ? (chatFail ? '<button type="button" class="pick" id="clAgain" style="margin-top:10px">다시 불러오기</button>' : '') : `<p class="sub" style="margin:6px 0 0">${c ? (c.role === 'leader' ? '「조 관리」의 「설정」에서 켤 수 있어요.' : '조장이 열면 여기에서 조원이 올린 운동·식단을 보고 이야기해요.') : '조 코드를 넣거나 새 조를 만들어 주세요.'}</p>`}</div>
+      ${!chats ? (chatFail ? '<button type="button" class="pick" id="clAgain" style="margin-top:10px">다시 불러오기</button>' : '') : `<p class="sub" style="margin:6px 0 0">${c ? (c.role === 'leader' ? '위의 「⚙ 방 설정」에서 켤 수 있어요.' : '조장이 열면 여기에서 조원이 올린 운동·식단을 보고 이야기해요.') : '조 코드를 넣거나 새 조를 만들어 주세요.'}</p>`}</div>
       ${chatInv()}<p style="margin:16px 0 0;line-height:2.2">${c ? teamLink(c) : ''}${chatLinks}</p><div id="clBox"></div>`;
     bindChatFoot(); if (byId('clAgain')) byId('clAgain').onclick = () => { chatFail = false; renderChat(); loadChats(); }; return;
   }
   if (chatId !== c.id) { chatId = c.id; chatItems = []; }
   if (!c.agreed) { /* 처음 한 번: 무엇이 누구에게 보이는지 알리고 들어간다(법무 2026-12-28) */
     chatItems = [];
-    $app.innerHTML = `<h1>💬 ${esc(c.name)}</h1>${chatRooms(c)}<div class="card" style="margin-top:12px"><b>우리 조 채팅방에 들어갈까요?</b>
+    $app.innerHTML = `<h1>💬 ${esc(c.name)}</h1>${chatRooms(c)}${chatSet(c)}<div class="card" style="margin-top:12px"><b>우리 조 채팅방에 들어갈까요?</b>
       <ul style="padding-left:20px;margin:10px 0;line-height:1.7"><li><b>들어간 뒤 올린 내 운동·식단 기록(건강 정보: 글, 작은 사진, 올린 시각)이 이름과 함께 채팅방에 떠요.</b></li><li><b>우리 조 조원과 조장만 봐요. 서로 응원하는 데만 써요.</b></li><li><b>채팅 글은 90일 뒤 지워요.</b> 내가 바로 지울 수도 있고, 탈퇴하면 모두 지워요.</li><li>잠든·일어난 시각과 「나만 보기」 기록은 안 떠요.</li><li>안 읽은 수를 세려고 마지막으로 읽은 때를 저장해요.</li><li>동의하지 않아도 기록은 지금처럼 할 수 있어요.</li></ul>
       <p class="sub"><a href="privacy.html">개인정보처리방침 보기</a></p><div class="err" id="caErr"></div><button type="button" class="main" id="caGo">[선택] 동의하고 들어가기</button></div>
       ${chatInv()}<p style="margin:16px 0 0;line-height:2.2">${teamLink(c)}${chatLinks}</p><div id="clBox"></div>`;
@@ -4377,8 +4422,10 @@ function renderChat() {
     };
     return;
   }
-  $app.innerHTML = `<div style="display:flex;align-items:center;gap:8px"><h1 style="flex:1;margin:0;min-width:0;overflow-wrap:anywhere">${esc(c.name)}</h1><button type="button" id="chatMute" style="min-height:40px;font-size:14px;flex:none;margin-right:76px">${c.muted ? '🔕 알림 꺼짐' : '🔔 알림 켜짐'}</button></div>
-    ${chatRooms(c)}
+  /* 조장의 「방 설정」은 말이 쌓여 화면이 아래로 내려가도 위에 붙어 있다 */
+  const lead = c.role === 'leader', mute = s => `<button type="button" id="chatMute" style="min-height:${s};font-size:14px">${c.muted ? '🔕 알림 꺼짐' : '🔔 알림 켜짐'}</button>`;
+  $app.innerHTML = `<div style="display:flex;align-items:center;gap:8px"><h1 style="flex:1;margin:0${lead ? ' 76px 0 0' : ''};min-width:0;overflow-wrap:anywhere">${esc(c.name)}</h1>${lead ? '' : mute('40px;flex:none;margin-right:76px')}</div>
+    ${lead ? `<div style="position:sticky;top:0;z-index:5;background:var(--bg);padding-bottom:6px">${chatRooms(c)}<div style="display:flex;gap:8px;padding-top:8px"><button type="button" data-cset style="min-height:44px;font-size:14px;flex:1">⚙ 방 설정</button>${mute('44px;flex:1')}</div></div>` : chatRooms(c)}
     <div id="chatList"><div class="loading">불러오는 중…</div></div>
     <div id="chatFoot"><p class="sub" style="margin:20px 0 0;line-height:2.2;font-size:13px">${teamLink(c)}${chatLinks} · <a href="#" style="color:var(--sub);white-space:nowrap" data-cl="out" id="chatOut">채팅방 나가기</a></p><div id="clBox"></div>${chatInv()}</div>
     <form id="chatF"><textarea id="chatT" rows="1" maxlength="500" placeholder="메시지 쓰기" aria-label="메시지 쓰기"></textarea><button type="submit" class="pick" id="chatGo">보내기</button></form>`;
@@ -4417,9 +4464,9 @@ addEventListener('appinstalled', () => { bip = null; paintSetup(); });
 function paintSetup() {
   const b = byId('setupBar'); if (!b) return;
   const granted = pushSub && window.Notification && Notification.permission === 'granted', today = new Date().toDateString();
-  const kind = phone || !chatOn() || !token || !state || state.wait || store.get('life_setup_later') === today ? null : isIOS && !standalone ? 'ios' : bip && !standalone ? 'inst' : pushOpen() && pushOk() && !granted ? 'push' : null;
+  const kind = appPush && chatOn() && token && state && !state.wait && store.get('life_setup_later') !== today && !appPushOn() ? 'app' : phone || !chatOn() || !token || !state || state.wait || store.get('life_setup_later') === today ? null : isIOS && !standalone ? 'ios' : bip && !standalone ? 'inst' : pushOpen() && pushOk() && !granted ? 'push' : null;
   b.hidden = !kind; if (!kind) { b.innerHTML = ''; return; }
-  const [msg, btn] = { ios: ['홈 화면에 추가하면 조원 소식이 알림으로 와요', '방법 보기'], inst: ['앱처럼 설치하면 바로 열 수 있어요', '설치하기'], push: ['조원이 올리면 바로 알려 드릴까요?', '알림 켜기'] }[kind];
+  const [msg, btn] = { ios: ['홈 화면에 추가하면 조원 소식이 알림으로 와요', '방법 보기'], inst: ['앱처럼 설치하면 바로 열 수 있어요', '설치하기'], push: ['조원이 올리면 바로 알려 드릴까요?', '알림 켜기'], app: ['조원이 올리면 바로 알려 드릴까요?', '알림 켜기'] }[kind];
   b.innerHTML = `<div class="card"><span>${msg}</span><button type="button" class="pick" id="suGo">${btn}</button><button type="button" id="suNo" aria-label="오늘은 닫기">✕</button></div>`;
   byId('suNo').onclick = () => { store.set('life_setup_later', today); paintSetup(); };
   byId('suGo').onclick = async () => {
@@ -4448,7 +4495,7 @@ function bindGm(d) {
     if (!await ask(nm + ' 조를 없앨까요?\n조와 채팅이 모두 지워져요. 조원들의 운동·식단·수면 기록은 각자에게 남아요.', '없애기')) return;
     if (!await ask('정말 없앨까요?\n' + nm + ' 조는 되돌릴 수 없어요.', '정말 없애기')) return;
     b.disabled = true;
-    try { await rpc('life_group_delete', { p_token: token, p_group: +b.dataset.gdel }); toast(nm + ' 조를 없앴어요'); groupsView = null; historyItems = []; historyDone = false; chatId = null; chatItems = []; chatDraft = ''; await loadChats(); if (tab === 'leader') { tab = 'group'; manageKey = null; } if (tab === 'group' && !tabInfo.boss && !tabInfo.op && !tabInfo.hero) tab = 'chat'; await refresh(); }
+    try { await rpc('life_group_delete', { p_token: token, p_group: +b.dataset.gdel }); toast(nm + ' 조를 없앴어요'); groupsView = null; historyItems = []; historyDone = false; chatId = null; chatItems = []; chatDraft = ''; await loadChats(); if (tab === 'leader') { tab = leadFrom === 'g' + b.dataset.gdel ? 'chat' : 'group'; manageKey = leadFrom = null; } if (tab === 'group' && !tabInfo.boss && !tabInfo.op && !tabInfo.hero) tab = 'chat'; await refresh(); }
     catch (x) { toast(x.message); b.disabled = false; }
   });
 }
