@@ -349,13 +349,14 @@
   .nu #app { padding-top: 0; } .nu #app > :first-child:not(.nu-head):not(.nu-top) { margin-top: 16px; } .nu #menuBtn { border: 0; background: #215441; color: #fff; min-height: 40px; padding: 0 10px; max-width: 98px; } .nu #menuBtn:not([hidden]) { display: flex; align-items: center; gap: 4px; } .nu #myName { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   .nu .nu-head { background: var(--deep); color: #fff; margin: 0 -16px 12px; padding: 6px 16px 14px; border-radius: 0 0 26px 26px; }
   .nu .nu-bar { display: flex; align-items: center; gap: 10px; min-height: 44px; padding-right: 96px; color: var(--mist); font-size: 15px; white-space: nowrap; } .nu .nu-bar h1 { font-size: 21px; margin: 0; color: #fff; }
-  .nu .nu-res { --z: clamp(168px, calc(100vh - 424px - env(safe-area-inset-bottom)), 264px); position: relative; width: var(--z); height: var(--z); margin: 0 auto; }
-  @supports (height: 100dvh) { .nu .nu-res { --z: clamp(168px, calc(100dvh - 424px - env(safe-area-inset-bottom)), 264px); } }
-  .nu-res .o { width: 100%; height: 100%; display: block; } .nu-res .o path { fill: none; stroke-width: 33; stroke-linecap: round; stroke: #205140; }
-  .nu-res .o path.new { stroke-dasharray: 1 2; animation: nufill .7s ease-out; } @keyframes nufill { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  .nu .nu-res { --z: max(240px, min(100vw - 24px, 100vh - 300px, 400px)); position: relative; width: var(--z); height: var(--z); margin: 0 auto; }
+  @supports (height: 100dvh) { .nu .nu-res { --z: max(240px, min(100vw - 24px, 100dvh - 300px, 400px)); } }
+  .nu-res .o { width: 100%; height: 100%; display: block; } .nu-res .o path { fill: #2b6350; stroke: #2b6350; stroke-width: 12; stroke-linejoin: round; cursor: pointer; } .nu-res .o path:active { opacity: .75; }
+  .nu-res .o path.new { animation: nufill .6s ease-out; } @keyframes nufill { from { fill: #2b6350; stroke: #2b6350; } }
   @media (prefers-reduced-motion: reduce) { .nu-res .o path.new { animation: none; } }
-  .nu-res i { position: absolute; transform: translate(-50%, -50%); font-style: normal; font-weight: 700; font-size: clamp(12px, calc(var(--z) * .057), 15px); line-height: 1; white-space: nowrap; color: var(--mist); } .nu-res i.ok { color: var(--deep); }
-  .nu-res i u { position: absolute; left: -14px; top: -14px; min-width: 18px; border-radius: 9px; background: #fff; color: #143a2c; font-size: 12px; line-height: 18px; font-weight: 700; text-align: center; text-decoration: none; font-style: normal; }
+  .nu .nu-sg { position: absolute; transform: translate(-50%, -50%); width: 23%; height: 20%; min-height: 0; margin: 0; padding: 0; background: none; border: 0; color: #fff; font-size: clamp(16px, calc(var(--z) * .054), 21px); font-weight: 700; line-height: 1.2; display: flex; flex-direction: column; align-items: center; justify-content: center; white-space: nowrap; }
+  .nu .nu-sg.ok { color: #143a2c; } .nu-sg em { font-style: normal; font-weight: 500; font-size: 13px; line-height: 18px; min-height: 18px; } .nu .nu-sg svg.i { width: 18px; height: 18px; stroke-width: 3; }
+  .nu .nu-cen { pointer-events: none; }
   .nu-cen { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; } .nu-cen b { font-size: 46px; line-height: 1; letter-spacing: -.03em; } .nu-cen b small { font-size: 22px; color: var(--mist); font-weight: 600; } .nu-cen span { color: var(--mist); font-size: 14px; margin-top: 6px; } .nu-cen .all { font-size: 21px; line-height: 1.3; }
   .nu-tb { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 12px; }
   .nu-tl { grid-column: span 2; position: relative; min-width: 0; min-height: 64px; font-size: 19px; border-radius: 18px; background: var(--card); color: var(--ink); border: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 6px; line-height: 1.3; }
@@ -365,6 +366,8 @@
   /* 이름을 .ck로 쓰지 않는다: 카드뉴스 파일(life-changer card-draw.js)의 카드가 .ck(540×675 흰 바탕)라서 체크 표시가 흰 네모로 커졌다(2026-12-29) */
   .nu-tl .nu-ck { position: absolute; top: 7px; right: 8px; display: flex; color: #143a2c; } .nu .nu-tl .nu-ck svg.i { width: 17px; height: 17px; stroke-width: 3; } .nu-tl .nu-ck svg + svg { margin-left: -6px; }
   .nu-sub { width: 100%; margin-top: 10px; } .nu-two { display: flex; gap: 12px; align-items: center; margin: 8px 0 12px; } .nu-two img { width: 72px; height: 72px; border-radius: 14px; object-fit: cover; }
+  .lk { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: -4px 0 4px; font-size: 13px; } .lk button { background: none; border: 0; min-height: 40px; padding: 0 8px; color: var(--accent, #2f7d5b); font-weight: 700; text-decoration: underline; } .lkb { padding: 12px; margin: 0 0 10px; border: 1px solid var(--line); border-radius: 12px; } .lkl { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; } .lkl button { min-height: 44px; } .lkl .on { outline: 2px solid #2f7d5b; }
+  .nu #aiBox > .ai1 { margin: 0 0 12px !important; padding: 14px 16px; } .ai1 p { margin: 0 0 6px; font-size: 17px; line-height: 1.55; font-weight: 600; word-break: keep-all; } .ai1 .sub { font-size: 12px; }
   .nu #aiBox > div:not(.card), .nu #aiBox > p { margin: 0 4px 12px !important; border: 0 !important; padding: 0 !important; }
   .nu .tabs { padding: 4px 8px calc(4px + env(safe-area-inset-bottom)); } .nu .tabs button { position: relative; min-height: 58px; padding: 0; border-radius: 14px; font-size: 14px; line-height: 1.3; border: 0; background: none; color: var(--sub); } .nu .tabs button.on { background: var(--main-soft); color: var(--main); } .nu .tabs svg.i { display: block; margin: 0 auto 2px; width: 24px; height: 24px; } .nu .tabs .num, .nu .tabs .dot { position: absolute; top: 5px; left: calc(50% + 8px); margin: 0; }
   .nu #chatF { bottom: calc(67px + env(safe-area-inset-bottom)); } .nu.kb #chatF { bottom: var(--kb, 0px); }
@@ -417,6 +420,8 @@
 <div class="am-bg" id="askBg" role="alertdialog" aria-modal="true" aria-labelledby="askMsg" style="z-index:30" hidden>
   <div class="am" style="max-width:320px;text-align:center;padding:22px 16px 16px">
     <p id="askMsg" style="margin:0 0 18px;font-size:16px;font-weight:700;line-height:1.5;white-space:pre-line"></p>
+    <p id="askNote" class="sub" style="margin:-10px 0 14px;font-size:14px;line-height:1.5" hidden></p>
+    <details id="askMore" class="sub" style="margin:-8px 0 16px;font-size:13px;text-align:left" hidden><summary style="text-align:center;min-height:32px;line-height:32px;text-decoration:underline;list-style:none;cursor:pointer">자세히</summary><p style="margin:4px 0 0;line-height:1.55;white-space:pre-line"></p></details>
     <div style="display:flex;gap:8px"><button type="button" id="askNo" style="flex:1">취소</button><button type="button" id="askYes" class="main" style="flex:1;margin:0">확인</button></div>
   </div>
 </div>
@@ -468,7 +473,7 @@
       <button type="button" class="am-item" id="amMo" hidden><span>📲 앱이 먼저 묻기</span><span class="am-go">›</span></button>
       <button type="button" class="am-item" id="amCt" hidden><span id="amCtTxt">📤 카톡 체크표에 내 줄 넣기</span><span class="am-go">›</span></button>
       <button type="button" class="am-item" id="amPush" hidden><span id="amPushTxt">🔔 알림 받기</span><span class="am-go">›</span></button>
-      <button type="button" class="am-item" id="amAi" hidden><span id="amAiTxt">🤖 식단 AI 한 줄</span><span class="am-go">›</span></button>
+      <button type="button" class="am-item" id="amAi" hidden><span id="amAiTxt">🤖 AI 한마디</span><span class="am-go">›</span></button>
       <button type="button" class="am-item danger" id="amDel"><span>탈퇴하고 내 기록 지우기</span><span class="am-go">›</span></button>
     </div>
     <form id="delForm" hidden>
@@ -549,7 +554,7 @@ function hm(t) { return t ? t.slice(0, 5) : '-'; }
 function seoulHour() { return new Date(Date.now() + 9 * 3600000).getUTCHours(); }
 function seoulToday() { return new Date(Date.now() + 5 * 3600000).toISOString().slice(0, 10); }
 
-const READS = ['life_state', 'life_my_ex_photo', 'life_history', 'life_mine', 'life_group_manage', 'life_room_table', 'life_op_view', 'life_day', 'life_my_feedback', 'life_mine_week', 'life_chat_info', 'life_chat_list', 'life_ai_get'];
+const READS = ['life_state', 'life_my_ex_photo', 'life_history', 'life_mine', 'life_group_manage', 'life_room_table', 'life_op_view', 'life_day', 'life_my_feedback', 'life_mine_week', 'life_chat_info', 'life_chat_list', 'life_ai_get', 'life_room_links'];
 const APK_URL = 'https://ggorotls-prog.github.io/life-room/app/life-room.apk';
 /* 인터넷이 느리거나 끊겨도 끝없이 기다리지 않는다(2026-12-23 점검). 답을 끝까지 받은 뒤에 돌려준다 */
 async function netCall(url, opt, sec) {
@@ -1287,11 +1292,11 @@ async function sendCheer() {
 }
 /* 앱 안 확인창(2026-11-24 룡): 폰 기본 확인창은 사이트 주소가 같이 떠서 쓰지 않는다. ask('글', '예 버튼', '아니오 버튼') → true/false */
 let askDone = null;
-function ask(msg, yes, no) {
+function ask(msg, yes, no, note, more) { /* more = 「자세히」를 눌러야 펴지는 글 */
   return new Promise(res => {
     if (askDone) askDone(false);
     const bg = byId('askBg');
-    byId('askMsg').textContent = msg; byId('askYes').textContent = yes || '확인'; byId('askNo').textContent = no || '취소';
+    byId('askMsg').textContent = msg; const am = byId('askMore'); am.hidden = !more; am.open = false; am.lastElementChild.textContent = more || ''; byId('askNote').hidden = !note; byId('askNote').textContent = note || ''; byId('askYes').textContent = yes || '확인'; byId('askNo').textContent = no || '취소';
     askDone = v => { askDone = null; bg.hidden = true; res(v); };
     bg.hidden = false; byId('askYes').focus();
   });
@@ -1312,7 +1317,7 @@ function dropKeys() {
   social = null; camp = null;
   try { if (phone && phone.setToken) phone.setToken(''); } catch (e) {}
 }
-function logout() { document.body.classList.remove('nu'); aiInfo = null; aiAsk = false; store.del('life_ai_no'); chats = null; chatId = null; chatItems = []; chatDraft = ''; tabInfo = { boss: false, op: false, hero: false, all: [] }; store.del('life_chats'); store.del('life_tabs'); setTimeout(paintSetup); pastDay = null; wakeForm = false; pushLogout(); store.del('life_token_op'); ctShareOn = null; store.del('life_ct_ok'); store.del('life_ct_later'); dropKeys(); lcTok = null; token = null; store.del('life_token'); store.del('life_unlocked'); exDraft = { photo: null, thumb: null, note: '' }; exShareData = null; exPrepping = null; state = null; tab = 'today'; camp = null; campEdit = false; campDraft = null; groupsView = null; groupOpen = null; manageKey = null; social = null; historyItems = []; historyDone = false; heroInfo = null; nameKind = null; loginKind = null; screenSeq++; byId('menuBtn').hidden = true; byId('amBg').hidden = true; closeCheer(); byId('invBg').hidden = true; invCount = 0; invLastCheck = 0; invLater.clear(); unforcePw(); renderAuth('login'); }
+function logout() { document.body.classList.remove('nu'); ['ios', 'inst', 'push', 'app'].forEach(k => store.del('life_su_' + k)); setupBusy = false; aiInfo = null; aiAsk = false; store.del('life_ai_no'); chats = null; chatId = null; chatItems = []; chatDraft = ''; tabInfo = { boss: false, op: false, hero: false, all: [] }; store.del('life_chats'); store.del('life_tabs'); setTimeout(paintSetup); pastDay = null; wakeForm = false; pushLogout(); store.del('life_token_op'); ctShareOn = null; store.del('life_ct_ok'); store.del('life_ct_later'); dropKeys(); lcTok = null; token = null; store.del('life_token'); store.del('life_unlocked'); exDraft = { photo: null, thumb: null, note: '' }; exShareData = null; exPrepping = null; state = null; tab = 'today'; camp = null; campEdit = false; campDraft = null; groupsView = null; groupOpen = null; manageKey = null; social = null; historyItems = []; historyDone = false; heroInfo = null; nameKind = null; loginKind = null; screenSeq++; byId('menuBtn').hidden = true; byId('amBg').hidden = true; closeCheer(); byId('invBg').hidden = true; invCount = 0; invLastCheck = 0; invLater.clear(); unforcePw(); renderAuth('login'); }
 
 /* 시간 고르기: 30분 단위, 00:00부터 위에서 아래로(2026-11-24 룡) */
 function timeOptions(startHour, selected) {
@@ -2179,42 +2184,46 @@ function dietCard(d) {
     <div id="aiBox"></div>
   </div>`;
 }
-/* 식단 AI 한 줄(2026-12-28 룡): 어제 하루 식단을 보고 만든 한 줄. 본인만 본다. 채팅방을 켠 조에서 동의한 사람만 */
-let aiInfo = null, aiDay = '', aiAsk = false;
+/* AI 한마디(2026-12-30 룡, 처음 12-28 식단 한 줄): 어제와 어젯밤 잠을 그 앞 며칠과 견줘 두세 문장. 오늘 기상을 적으면 서버가 만든다(1분 안팎). 본인만 본다. 채팅방을 켠 조에서 동의한 사람만 */
+let aiInfo = null, aiDay = '', aiAsk = false, aiWait = 0, aiTm = 0;
 async function loadAi(force) {
   if (CAMP_SITE || !token || !state) return;
+  if (aiDay !== state.today) aiWait = 0;
   if (force || !aiInfo || aiDay !== state.today) {
     const tk = token; let r; try { r = await rpc('life_ai_get', { p_token: tk }, true); } catch (e) { return; }
     if (tk !== token) return; aiInfo = r; aiDay = state.today;
   }
   byId('amAi').hidden = !(aiInfo.can || aiInfo.on);
-  byId('amAiTxt').textContent = '🤖 식단 AI 한 줄: ' + (aiInfo.on ? '켬' : '끔');
+  byId('amAiTxt').textContent = '🤖 AI 한마디: ' + (aiInfo.on ? '켬' : '끔');
   paintAi();
+  /* 기상을 막 적었으면 아직 만드는 중이다 → 20초마다 여섯 번까지 다시 본다 */
+  clearTimeout(aiTm); if (aiInfo.on && !aiInfo.line && aiWait < 6) aiTm = setTimeout(() => { if (tab === 'today' && !document.hidden) { aiWait++; loadAi(true); } }, 20000);
 }
 function paintAi() {
   const b = byId('aiBox'); if (!b || !aiInfo) return;
-  if (aiInfo.on) { b.innerHTML = aiInfo.line ? `<div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line)"><span class="sub">어제 식단</span><br><b>${esc(aiInfo.line)}</b><br><span class="sub" style="font-size:12px">AI가 만든 참고 글이에요. 틀릴 수 있어요. 나만 보여요.</span></div>` : ''; return; }
+  if (aiInfo.on) { b.innerHTML = aiInfo.line ? `<div class="card ai1"><p>${esc(aiInfo.line)}</p><span class="sub">AI가 만든 참고 글이에요. 틀릴 수 있어요. 나만 보여요.</span></div>` : ''; return; }
   if (!aiInfo.can || (!aiAsk && store.get('life_ai_no') === '1')) { b.innerHTML = ''; return; }
   if (!aiAsk) {
-    b.innerHTML = '<p class="sub" style="margin:12px 0 0">🤖 AI가 어제 식단을 보고 한 줄 적어 드릴까요? <a href="#" id="aiOpen">자세히</a> · <a href="#" id="aiNo">괜찮아요</a></p>';
+    b.innerHTML = '<p class="sub" style="margin:12px 0 0">🤖 아침마다 AI가 한마디 해 드릴까요? <a href="#" id="aiOpen">자세히</a> · <a href="#" id="aiNo">괜찮아요</a></p>';
     byId('aiOpen').onclick = e => { e.preventDefault(); aiAsk = true; paintAi(); };
     byId('aiNo').onclick = e => { e.preventDefault(); store.set('life_ai_no', '1'); paintAi(); };
     return;
   }
-  b.innerHTML = `<div class="card" style="margin-top:12px"><b>AI가 어제 식단을 보고 한 줄 적어 드릴까요?</b>
-    <p class="sub" style="margin:6px 0">「채소가 안 보여요」 같은 참고 글이에요. 나만 봐요. 틀릴 수 있고, 진단이나 치료가 아니에요.</p>
-    <ul style="padding-left:20px;margin:8px 0;line-height:1.6"><li><b>쓰는 것: 전날 식단 사진과 글(건강 정보)</b>. 「나만 보기」 식단은 빼요.</li><li><b>보관: AI가 쓴 한 줄은 30일 뒤 지워요. 끄거나 탈퇴하면 바로 지워요.</b></li><li>동의하지 않아도 앱은 그대로 쓸 수 있어요. 메뉴(☰) → 설정에서 언제든 끌 수 있어요.</li></ul>
-    <label style="display:flex;gap:8px;align-items:flex-start;margin:10px 0"><input type="checkbox" id="aiC1" style="width:20px;height:20px;flex:none"><span>[선택] AI가 내 식단 사진과 글을 보고 한 줄을 만드는 데 동의합니다</span></label>
-    <b>식단은 미국 회사로 보내요</b>
-    <ul style="padding-left:20px;margin:8px 0;line-height:1.6"><li><b>받는 곳: Anthropic, PBC (privacy@anthropic.com), 미국</b></li><li><b>보내는 것: 전날 식단 사진과 글. 이름은 보내지 않아요.</b> 사진에 얼굴·약봉지·이름이 안 나오게 찍어 주세요.</li><li>보내는 때와 방법: 하루 한 번(안 되면 몇 번 더), 인터넷으로 암호화해서</li><li><b>쓰는 곳과 보관: 한 줄을 만드는 데 쓰고 30일 안에 지워요.</b> 안전 검사에 걸린 내용은 최대 2년, 법으로 남겨야 하면 더 남을 수 있어요.</li><li>원하지 않으면 체크하지 않거나 설정에서 끄면 돼요. 그러면 AI 한 줄만 안 나와요.</li></ul>
-    <label style="display:flex;gap:8px;align-items:flex-start;margin:10px 0"><input type="checkbox" id="aiC2" style="width:20px;height:20px;flex:none"><span>[선택] 내 식단 사진과 글을 미국 Anthropic에 보내는 데 동의합니다</span></label>
-    <p class="sub"><a href="privacy.html">개인정보처리방침 보기</a></p><div class="err" id="aiErr"></div>
-    <button type="button" class="main" id="aiGo" disabled>한 줄 받기</button><p class="sub" style="text-align:center;margin:10px 0 0"><a href="#" id="aiNo">괜찮아요</a></p></div>`;
+  b.innerHTML = `<div class="card" style="margin-top:12px"><b>아침마다 AI가 한마디 해 드릴까요?</b>
+    <p class="sub" style="margin:6px 0">요 며칠과 비교해서 무엇이 달라졌는지 짧게 알려 줘요. 나만 봐요. AI라서 틀릴 수 있고, 병을 봐 주는 것은 아니에요.</p>
+    <p style="margin:12px 0 4px"><b>1. AI가 이것을 봐요 (건강 정보)</b></p>
+    <ul style="padding-left:20px;margin:0;line-height:1.6"><li><b>최근 사흘 동안 먹은 것과 운동한 것(쉰 날 포함), 어제 식단 사진, 최근 나흘 밤 잠든 시각과 일어난 시각</b></li><li>「나만 보기」로 둔 글과 사진은 안 봐요.</li><li><b>AI가 쓴 한마디는 30일 뒤에 지워요.</b> 끄거나 탈퇴하면 바로 지워요.</li></ul>
+    <label style="display:flex;gap:8px;align-items:flex-start;margin:10px 0"><input type="checkbox" id="aiC1" style="width:20px;height:20px;flex:none"><span>[선택] AI가 이 기록을 보고 한마디를 쓰는 데 동의해요</span></label>
+    <p style="margin:12px 0 4px"><b>2. 그 기록이 미국 회사로 가요</b></p>
+    <ul style="padding-left:20px;margin:0;line-height:1.6"><li><b>받는 회사: 미국의 AI 회사 Anthropic, PBC (privacy@anthropic.com)</b></li><li><b>1번에 적은 기록이 가요. 이름은 안 보내요.</b> 사진에 얼굴·약봉지·이름이 안 나오게 찍어 주세요.</li><li>하루에 한 번, 일어난 시각을 적은 뒤에 인터넷으로 잠가서 보내요. 안 되면 두 번까지 더 보내요.</li><li><b>그 회사는 한마디를 만들고 안전 검사를 하는 데 쓰고, 30일 안에 지워요.</b> 다만 안전 검사에 걸린 것은 2년까지, 그 검사 점수는 7년까지, 법으로 남겨야 하는 것은 더 남을 수 있어요.</li></ul>
+    <label style="display:flex;gap:8px;align-items:flex-start;margin:10px 0"><input type="checkbox" id="aiC2" style="width:20px;height:20px;flex:none"><span>[선택] 내 기록을 미국 Anthropic에 보내는 데 동의해요</span></label>
+    <p class="sub">동의하지 않아도 앱은 똑같이 쓸 수 있어요. AI 한마디만 안 나와요. 메뉴(☰) → 설정에서 언제든 끌 수 있어요. <a href="privacy.html">자세한 안내 보기</a></p><div class="err" id="aiErr"></div>
+    <button type="button" class="main" id="aiGo" disabled>한마디 받기</button><p class="sub" style="text-align:center;margin:10px 0 0"><a href="#" id="aiNo">괜찮아요</a></p></div>`;
   byId('aiC1').onchange = byId('aiC2').onchange = () => { byId('aiGo').disabled = !(byId('aiC1').checked && byId('aiC2').checked); };
   byId('aiNo').onclick = e => { e.preventDefault(); aiAsk = false; store.set('life_ai_no', '1'); paintAi(); };
   byId('aiGo').onclick = async () => {
     byId('aiGo').disabled = true;
-    try { await rpc('life_ai_set', { p_token: token, p_on: true, p_ver: '2026-12-29' }); aiAsk = false; toast('켰어요. 내일부터 식단 칸 맨 아래에 나와요 🥗'); loadAi(true); }
+    try { await rpc('life_ai_set', { p_token: token, p_on: true, p_ver: '2026-12-30' }); aiAsk = false; toast('켰어요. 일어난 시각을 적으면 동그라미 아래에 나와요'); loadAi(true); }
     catch (x) { const e = byId('aiErr'); if (e) { e.textContent = x.message; byId('aiGo').disabled = false; } }
   };
 }
@@ -2256,10 +2265,10 @@ function openGoal(e) {
         .finally(() => { const g = byId('offGo'); if (g) g.disabled = false; });
     };
   }
-const pvNotes = () => `${fixTabs() && state.today < '2027-07-01' && (store.get('life_pv0106c') !== '1' || store.get('life_pv0102') !== '1') ? '<details class="got" id="pvAll"><summary>📄 1월부터 개인정보 안내가 바뀌어요 · <u>보기</u></summary>' : ''}
-    ${!CAMP_SITE && state.today < '2027-07-01' && store.get('life_pv0106c') !== '1' ? '<div class="got" id="pvChat">📄 1월 6일부터 개인정보처리방침에 조 채팅방, 식단 AI 한 줄, 인바디 숫자, 마이 라이프 앱의 바로 오는 알림이 들어가요. 모두 동의한 분만 써요. <a href="privacy.html#바뀐것">바뀐 내용 보기</a><br><a href="#" id="pvChatOk">닫기</a></div>' : ''}
+const pvNotes = () => `${fixTabs() && state.today < '2027-07-01' && (store.get('life_pv0106d') !== '1' || store.get('life_pv0102') !== '1') ? '<details class="got" id="pvAll"><summary>📄 1월부터 개인정보 안내가 바뀌어요 · <u>보기</u></summary>' : ''}
+    ${!CAMP_SITE && state.today < '2027-07-01' && store.get('life_pv0106d') !== '1' ? '<div class="got" id="pvChat">📄 1월 6일부터 개인정보처리방침에 조 채팅방, AI 한마디, 인바디 숫자, 바로 오는 알림, 운동방 잇기가 들어가요. AI 한마디와 운동방 잇기는 1월 7일부터예요. 모두 켜거나 동의한 분만 써요. AI 한마디는 지난번에 알린 것보다 보는 기록이 늘었어요. <a href="privacy.html#바뀐것">바뀐 내용 보기</a><br><a href="#" id="pvChatOk">닫기</a></div>' : ''}
     ${!CAMP_SITE && state.today < '2027-07-01' && store.get('life_pv0102') !== '1' ? '<div class="got" id="pvNote">📄 개인정보처리방침이 바뀌어요.<br>1월 1일부터는 로그아웃해도 앱이나 사이트를 마지막으로 쓴 날을 남겨요. 날짜만 남기고, 1년 동안 쓰지 않은 계정을 찾아 지우는 데에만 써요.<br>1월 2일부터는 같은 구글 계정으로 운영자의 다른 앱(업무 기록·SNS 코치 등)도 쓰는 분이 탈퇴하면 「건강 기록」과 「셀체인지 캠프」에 남긴 기록만 지워요. 다른 앱에 로그인하는 데 필요한 정보는 남겨요. <a href="privacy.html#바뀐것">바뀐 내용 보기</a><br><a href="#" id="pvOk">닫기</a></div>' : ''}
-    ${fixTabs() && state.today < '2027-07-01' && (store.get('life_pv0106c') !== '1' || store.get('life_pv0102') !== '1') ? '</details>' : ''}`;
+    ${fixTabs() && state.today < '2027-07-01' && (store.get('life_pv0106d') !== '1' || store.get('life_pv0102') !== '1') ? '</details>' : ''}`;
 function renderToday() {
   const s = state, d = s.day;
   if (newUI()) $app.innerHTML = nuToday(s, d); else $app.innerHTML = `
@@ -2290,7 +2299,7 @@ function renderToday() {
   bindDayNav();
   const ml = byId('moLine'); if (ml) ml.onclick = openMoments;
   const pvEnd = () => { const a = byId('pvAll'); if (a && !byId('pvChat') && !byId('pvNote')) a.remove(); };
-  const pc = byId('pvChatOk'); if (pc) pc.onclick = e => { e.preventDefault(); store.set('life_pv0106c', '1'); byId('pvChat').remove(); pvEnd(); };
+  const pc = byId('pvChatOk'); if (pc) pc.onclick = e => { e.preventDefault(); store.set('life_pv0106d', '1'); byId('pvChat').remove(); pvEnd(); };
   const wg = byId('weekGo'); if (wg) wg.onclick = e => { e.preventDefault(); goTab('mine'); };
   const pv = byId('pvOk'); if (pv) pv.onclick = e => { e.preventDefault(); store.set('life_pv0102', '1'); byId('pvNote').remove(); pvEnd(); };
   const ng = byId('noGroupGo'); if (ng) ng.onclick = e => { e.preventDefault(); goTab('group'); };
@@ -2404,7 +2413,7 @@ function renderToday() {
 }
 
 /* 사진: 줄이면서 위치 정보가 함께 사라진다 */
-function shrink(file, big) { /* big = 채팅방 켜진 조의 끼니 사진: 식단 AI가 잘 보게 긴 쪽 1280px, 약 140KB까지(2026-12-28 룡 「사진을 디테일하게」). 5명쯤이라 무료 저장 공간 안 */
+function shrink(file, big) { /* big = 채팅방 켜진 조의 끼니 사진: AI가 잘 보게 긴 쪽 1280px, 약 140KB까지(2026-12-28 룡 「사진을 디테일하게」). 5명쯤이라 무료 저장 공간 안 */
   return new Promise((resolve, reject) => {
     const img = new Image(), url = URL.createObjectURL(file);
     img.onload = () => {
@@ -3497,7 +3506,11 @@ const nuI = n => `<svg class="i" aria-hidden="true"><use href="#nu-${n}"/></svg>
 /* [열쇠, 이름, 그림, 원 색, 칸 색] 원과 표가 같은 차례·같은 색 */
 const NU = [['wake', '기상', 'wake', '#f6bd4a', '#fdf0d2'], ['breakfast', '아침', 'bread', '#f79f72', '#fde7dc'], ['lunch', '점심', 'bowl', '#83d3a4', '#dff3e7'], ['dinner', '저녁', 'fork', '#86b4f5', '#e1edfd'], ['snack', '간식', 'cookie', '#f3a3b8', '#fce6ec'], ['ex', '운동', 'run', '#5ccaca', '#d9f2f2'], ['bed', '취침', 'moon', '#b9a0f2', '#ede6fc']];
 const nuV = v => newUI() ? ` data-view="${v}"${leadView === v ? '' : ' hidden'}` : '';
-const nuSeg = i => { const p = d => { const a = (d - 90) * Math.PI / 180; return [116 + 92 * Math.cos(a), 116 + 92 * Math.sin(a)].map(v => v.toFixed(1)); }, w = 360 / 7, m = (i + .5) * w; return { d: `M${p(m - 14)}A92 92 0 0 1 ${p(m + 14)}`, c: p(m) }; };
+/* 동그라미가 곧 단추(2026-12-30 룡 「아예 아래 버튼을 없애고 위 버튼만」). 기상은 이 화면에 오기 전에 적히므로 첫 칸이 늘 채워져 있고, 누르면 시각·컨디션을 고친다(12-30 룡 「기상도 넣긴해야지」) */
+const nuSeg = i => {
+  const R = Math.PI / 180, w = 360 / 7, m = (i + .5) * w, pt = (rr, sg) => { const t = (m - 90) * R + sg * (w / 2 * R - Math.asin(8.5 / rr)); return [116 + rr * Math.cos(t), 116 + rr * Math.sin(t)].map(v => v.toFixed(2)); };
+  return { d: `M${pt(70, -1)}L${pt(107, -1)}A107 107 0 0 1 ${pt(107, 1)}L${pt(70, 1)}A70 70 0 0 0 ${pt(70, -1)}Z`, c: [116 + 88 * Math.cos((m - 90) * R), 116 + 88 * Math.sin((m - 90) * R)] };
+};
 let nuPrev = { day: '', set: null };
 function nuDone(d) {
   const o = {}, meals = d.meals || [], n = snacksIn(meals);
@@ -3508,15 +3521,14 @@ function nuDone(d) {
   return o;
 }
 function nuToday(s, d) {
-  const o = nuDone(d), n = snacksIn(d.meals), k = Object.keys(o).length, old = nuPrev.day === s.today ? nuPrev.set : null;
+  const o = nuDone(d), n = snacksIn(d.meals), k = NU.filter(x => o[x[0]]).length, old = nuPrev.day === s.today ? nuPrev.set : null;
   nuPrev = { day: s.today, set: o };
-  const at = { wake: 'id="wakeFix"', bed: 'id="bedBtn"', ex: 'id="exBtn"' };
-  const tile = q => { const x = NU.find(y => y[0] === q), v = o[q]; return `<button type="button" ${at[q] || `data-slot="${q}"${v && q !== 'snack' ? ' data-done="1"' : ''}`} class="nu-tl${MEAL3.some(m => m[0] === q) ? '' : ' w'}${v ? ' ok' : ''}" style="--c:${x[3]};--t:${x[4]}">${MEAL3.some(m => m[0] === q) ? '' : `<span class="c">${nuI(x[2])}</span>`}<span class="tx">${x[1]}<em>${v ? esc(v) : q === 'bed' ? '잘게요' : '적기'}</em></span>${v ? `<span class="nu-ck">${nuI('ok').repeat(q === 'snack' && n ? Math.min(n, 4) : 1)}</span>` : ''}</button>`; };
+  const say = q => !o[q] ? (q === 'bed' ? '잘게요' : '적기') : q === 'snack' && n > 1 ? n + '번' : ['금식', '쉬었어요'].includes(o[q]) ? o[q] : o[q] === '안 먹었어요' ? '안 먹음' : q === 'bed' || q === 'wake' ? o[q] : nuI('ok');
+  const at = q => q === 'wake' ? 'id="wakeFix"' : q === 'bed' ? 'id="bedBtn"' : q === 'ex' ? 'id="exBtn"' : `data-slot="${q}"${o[q] && q !== 'snack' ? ' data-done="1"' : ''}`;
   return `<div class="nu-head"><div class="nu-bar"><h1>오늘</h1><span>${dayName(s.today)}</span></div>
-    <div class="nu-res" role="img" aria-label="일곱 가지 중 ${k}가지 적음"><svg class="o" viewBox="0 0 232 232" aria-hidden="true">${NU.map((x, i) => `<path d="${nuSeg(i).d}"/>${o[x[0]] ? `<path pathLength="1" class="${old && !old[x[0]] ? 'new' : ''}" d="${nuSeg(i).d}" style="stroke:${x[3]}"/>` : ''}`).join('')}</svg>
-    ${NU.map((x, i) => `<i class="${o[x[0]] ? 'ok' : ''}" style="left:${(nuSeg(i).c[0] / 2.32).toFixed(2)}%;top:${(nuSeg(i).c[1] / 2.32).toFixed(2)}%">${x[1]}${x[0] === 'snack' && n > 1 ? `<u>${n}</u>` : ''}</i>`).join('')}
+    <div class="nu-res"><svg class="o" viewBox="0 0 232 232" aria-hidden="true">${NU.map((x, i) => `<path data-seg="${i}" class="${o[x[0]] ? 'on' + (old && !old[x[0]] ? ' new' : '') : ''}" d="${nuSeg(i).d}"${o[x[0]] ? ` style="fill:${x[3]};stroke:${x[3]}"` : ''}/>`).join('')}</svg>
+    ${NU.map((x, i) => `<button type="button" ${at(x[0])} class="nu-sg${o[x[0]] ? ' ok' : ''}" style="left:${(nuSeg(i).c[0] / 2.32).toFixed(2)}%;top:${(nuSeg(i).c[1] / 2.32).toFixed(2)}%" aria-label="${x[1]} ${o[x[0]] ? esc(o[x[0]]) : '적기'}">${x[1]}<em>${say(x[0])}</em></button>`).join('')}
     <div class="nu-cen">${k === 7 ? '<b class="all">오늘 다<br>채웠어요</b>' : `<b>${k}<small>/7</small></b><span>오늘 채운 칸</span>`}</div></div></div>
-    <div class="nu-tb">${['wake', 'bed', 'breakfast', 'lunch', 'dinner', 'snack', 'ex'].map(tile).join('')}</div>
     <div id="bedBox"></div><div id="mealBox"></div><div id="exBox"></div>
     <div hidden>${d.bed ? '<button type="button" id="reSleep"></button>' : ''}${d.exercise ? '<button type="button" id="exShare"></button><a href="#" id="exOff"></a>' : ''}</div>
     ${s.in_group === false ? '<p style="margin:0 4px 12px"><a href="#" id="noGroupGo">조가 없어요. 조 탭에서 들어가기 ›</a></p>' : ''}
@@ -3530,6 +3542,7 @@ const nuMark = (box, what, on, t) => {
   box.appendChild(b);
 };
 function nuBind(d) {
+  const sg = $app.querySelectorAll('.nu-sg'); $app.querySelectorAll('[data-seg]').forEach(p => p.onclick = () => sg[+p.dataset.seg].click());
   const sn = $app.querySelector('[data-slot="snack"]'), open = sn.onclick;
   sn.onclick = () => { open(); if (!snacksIn(d.meals)) nuMark(byId('mealBox'), 'snack', d.snack_none, '안 먹었어요'); };
   byId('exBtn').onclick = () => {
@@ -4158,6 +4171,11 @@ async function roomManage(rid, week, still) {
       <div class="card">${line('💪 도전', go)}${line('🌴 쉼', rest)}${line('❔ 아직 응답 안 함', none)}</div>`;
   }
   const url = 'https://ggorotls-prog.github.io/life-changer/room/?r=' + encodeURIComponent(rid) + (d.room && d.room.secret ? '#k=' + d.room.secret : ''); // 방 비밀 붙은 주소(2026-12-07 룡, 옛 주소는 2027-01-02까지만)
+  /* 잇기(2026-12-30 룡 「여기서 운동체크하면 운동방도 체크되도록」): 참가자 이름에 건강 기록 계정을 한 번 이어 두면 그날부터 운동이 이 방에도 체크된다 */
+  let lk = null; if (newUI()) try { lk = await rpc('life_room_links', { p_token: token, p_room: rid }); } catch (e) {}
+  if (!still() || !box()) return;
+  const lkOf = n => lk && lk.links.find(x => x.name === n);
+  const lkRow = m => { if (!lk) return ''; const x = lkOf(m.name); return `<div class="lk"><span class="sub">${x ? (x.wait ? `${esc(x.who)}님이 아직 동의 전이라 체크되지 않아요` : `건강 기록 ${esc(x.who)}님과 이어짐`) : '건강 기록과 안 이어짐'}</span>${x && x.by === 'work' ? '' : `<button type="button" class="nu-ln" data-lk="${esc(m.name)}">${x ? '끊기' : '잇기'}</button>`}</div>`; };
   const nw = newUI(), sec = v => nw ? `<div${nuV(v)}>` : '', end = nw ? '</div>' : '';
   box().innerHTML = `${sec('set')}<h2>🔗 참가자 주소</h2>
     <div class="card"><p class="sub" style="margin:0">단톡방에 올려 주세요. 로그인 없이 이름만 골라요.</p>
@@ -4167,7 +4185,7 @@ async function roomManage(rid, week, still) {
       <div class="exbox"><input id="mgNewName" maxlength="20" placeholder="이름" autocomplete="off"><button class="pick" id="mgNewGo" type="button">추가</button></div>
       <select id="mgNewGoal" style="margin-top:6px">${[3, 4, 5, 6, 7].map(n => `<option value="${n}">주 ${n}회</option>`).join('')}</select>
       <div class="err" id="mgMemErr"></div>
-      <p style="margin:14px 0 0"><b>💪 참가 중 ${on.length}명</b></p>${on.map(m => row(m, 'out', '빼기')).join('') || '<p class="sub" style="margin:6px 0 0">없음</p>'}
+      <p style="margin:14px 0 0"><b>💪 참가 중 ${on.length}명</b></p>${lk ? `<p class="sub" style="margin:4px 0 0;font-size:13px">「잇기」를 하면 건강 기록에 적은 운동이 여기에도 체크돼요.${state.today < '2027-01-07' ? ' 새로 잇는 분은 1월 7일부터예요.' : ''}</p>` : ''}${on.map(m => row(m, 'out', '빼기') + lkRow(m)).join('') || '<p class="sub" style="margin:6px 0 0">없음</p>'}
       <p style="margin:14px 0 0"><b>🌴 쉬는 중 ${off.length}명</b></p>${off.map(m => row(m, 'back', '재참가')).join('') || '<p class="sub" style="margin:6px 0 0">없음</p>'}
       <p class="sub" style="margin:10px 0 0;font-size:12px">빼도 기록은 남아요. 「재참가」로 다시 넣을 수 있어요.</p></div>
     ${next}${end}${sec('set')}
@@ -4196,6 +4214,19 @@ async function roomManage(rid, week, still) {
     try { await lcCall('lc_set_member', { p_room: rid, p_name: name, p_goal: goal, p_active: active }); redo('저장했어요'); }
     catch (x) { (er || byId('mgMemErr')).textContent = x.message; btn.disabled = false; }
   };
+  box().querySelectorAll('[data-lk]').forEach(b => b.onclick = async () => {
+    const name = b.dataset.lk, x = lkOf(name), send = async id => {
+      try { lk = await rpc('life_room_link', { p_token: token, p_room: rid, p_name: name, p_member: id }); redo(id ? (state.today < '2027-01-07' ? '이었어요. 1월 7일부터 여기에도 체크돼요' : '이었어요. 오늘부터 여기에도 체크돼요') : '끊었어요. 오늘 체크만 지웠어요'); }
+      catch (e) { toast(e.message); }
+    };
+    if (x) { if (await ask(`${name}님과 건강 기록을 끊을까요?\n오늘 체크는 지우고, 지난 체크는 남아요.`, '끊기')) send(null); return; }
+    const old = byId('lkBox'); if (old) { const same = old.dataset.n === name; old.remove(); if (same) return; }
+    const d = document.createElement('div'); d.id = 'lkBox'; d.dataset.n = name; d.className = 'lkb';
+    const L = lk.can.slice().sort((p, q) => (q.nick === name) - (p.nick === name));
+    d.innerHTML = L.length ? `<b>${esc(name)}님은 건강 기록에서 누구인가요?</b><div class="lkl">${L.map(c => `<button type="button" data-id="${c.id}" class="${c.nick === name ? 'on' : ''}">${esc(c.nick)}</button>`).join('')}</div>` : '<p class="sub" style="margin:0">이을 수 있는 사람이 없어요. 건강 기록에 가입하고 내 조에 들어온 사람만 이을 수 있어요.</p>';
+    b.closest('.lk').after(d);
+    d.querySelectorAll('[data-id]').forEach(c => c.onclick = async () => { if (await ask(`운동방 「${name}」과 건강 기록 「${c.textContent}」을 이을까요?\n같은 사람이 맞는지 확인해 주세요.`, '잇기')) send(c.dataset.id); });
+  });
   byId('mgNewGo').onclick = () => {
     const name = byId('mgNewName').value.trim();
     if (!name) { byId('mgMemErr').textContent = '새 참가자 이름을 적어 주세요.'; return; }
@@ -4344,7 +4375,7 @@ function unforcePw() {
   byId('pwGo').textContent = '바꾸기';
 }
 function amView(v) { byId('amMain').hidden = v !== 'main'; byId('amSetView').hidden = v !== 'set'; byId('pwForm').hidden = v !== 'pw'; byId('delForm').hidden = v !== 'del'; byId('amMoView').hidden = v !== 'mo'; if (v === 'set') { paintPushItem(); paintCtItem(); byId('amMo').hidden = !hasMoments(); byId('amCamp').hidden = !(camp && camp.allowed); paintHeroItem(); if (!heroInfo && token) rpc('life_hero_info', { p_token: token }).then(r => { heroInfo = r; paintHeroItem(); }).catch(() => {}); } }
-function paintHeroItem() { const b = byId('amHero'); b.hidden = CAMP_SITE || pushOpen() || !(heroInfo && heroInfo.rooms > 0); /* 12-02부터는 늘 넣는다(2026-11-25 룡) */ byId('amHeroTxt').textContent = '🏃 운동방에도 같이 넣기: ' + (heroInfo && heroInfo.link ? '켬' : '끔'); }
+function paintHeroItem() { const b = byId('amHero'); if (!CAMP_SITE && heroInfo && heroInfo.lk > 0) { b.hidden = false; byId('amHeroTxt').textContent = '🏃 운동방과 이어짐: 끊기'; return; } b.hidden = CAMP_SITE || pushOpen() || !(heroInfo && heroInfo.rooms > 0); /* 12-02부터는 늘 넣는다(2026-11-25 룡) */ byId('amHeroTxt').textContent = '🏃 운동방에도 같이 넣기: ' + (heroInfo && heroInfo.link ? '켬' : '끔'); }
 byId('menuBtn').onclick = () => { amView('main'); byId('amName').textContent = state.me.nickname + '님'; byId('amOp').hidden = !state.op; byId('amBg').hidden = false; };
 byId('amOp').onclick = () => { byId('amBg').hidden = true; goTab('op'); };
 byId('amClose').onclick = () => { byId('amBg').hidden = true; };
@@ -4400,6 +4431,11 @@ byId('amG').onclick = async () => {
   googleStart('link').catch(x => toast(x.message || '다시 눌러 주세요.'));
 };
 byId('amHero').onclick = async () => {
+  if (!CAMP_SITE && heroInfo && heroInfo.lk > 0) { /* 조장이 이은 것을 본인이 끊는다 */
+    if (!await ask('운동방과 끊을까요?\n앞으로 내 운동이 운동방에 체크되지 않아요. 지난 체크는 남아요.', '끊기')) return;
+    try { heroInfo = await rpc('life_room_unlink_me', { p_token: token }); paintHeroItem(); toast('운동방과 끊었어요'); } catch (x) { toast(x.message); }
+    return;
+  }
   const on = !(heroInfo && heroInfo.link);
   if (on && !await ask('내가 누른 「운동했어요」를 내가 속한 1단계 운동방(실명 명단)에도 같이 넣을까요?\n\n켜면 운동방 조장이 이번 주 운동표를 사진으로 만들어 운동방 카톡방에 올릴 때 내 실명과 운동 여부가 들어가요. 카톡에 올라간 사진은 카카오에 남고 운영자가 지울 수 없어요.\n켜지 않아도 앱은 그대로 쓸 수 있어요.', '같이 넣기')) return;
   try { heroInfo = await rpc('life_set_hero_link', { p_token: token, p_on: on }); paintHeroItem(); toast(on ? '앞으로 운동방에도 같이 넣어요' : '이제 건강 기록에만 남겨요'); } catch (x) { toast(x.message); }
@@ -4481,7 +4517,7 @@ async function appPushToggle() {
     if (a) await rpc('life_push_off', { p_token: token, p_endpoint: 'app:' + a }).catch(() => {});
     store.del('life_app_push'); toast('바로 오는 알림을 껐어요'); return;
   }
-  if (!await ask('[선택] 조원이 기록을 올리거나 채팅을 쓰거나 응원하면 바로 알림을 받을까요?\n이 폰의 알림 주소를 서버에 저장하고, Cloudflare와 Google 알림 서버(미국 등)로 「새 소식 있음」 신호를 보내요. 이름과 내용은 보내지 않아요.\n끄거나 로그아웃하면 주소를 지워요. 켜지 않아도 앱은 그대로 쓸 수 있어요.', '알림 켜기')) return;
+  if (!await ask('조원 소식 알림을 켤까요?', '켜기', '나중에', '켜면 이 폰의 알림 주소를 저장하고, 구글 같은 해외 회사를 거쳐 보내요. 안 켜도 돼요.', '조원이 기록을 올리거나, 채팅을 쓰거나, 응원하면 폰으로 알려 드려요.\n\n알림을 보내려면 이 폰이 어디인지 알아야 해서 「알림 주소」를 저장해요. 집 주소가 아니라 이 폰에 붙는 긴 번호예요.\n\n알림은 미국 등 해외에 있는 구글(Google)과 클라우드플레어(Cloudflare)를 거쳐서 와요. 두 회사에는 알림 주소와 「새 소식이 왔다」는 것만 가고, 이름과 글은 안 가요.\n\n끄거나 로그아웃하면 알림 주소를 지워요. 안 켜도 앱은 똑같이 쓸 수 있어요.')) return;
   const tk = token, a = await appPushGet();
   if (!a) { toast('알림을 켜지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.'); return; }
   if (tk !== token) return;
@@ -4506,7 +4542,7 @@ if (!phone && 'serviceWorker' in navigator) {
 byId('amAi').onclick = async () => {
   if (!aiInfo) return;
   if (!aiInfo.on) { byId('amClose').click(); aiAsk = true; goTab('today'); setTimeout(() => { paintAi(); const b = byId('aiBox'); if (b) b.scrollIntoView({ block: 'center' }); }, 600); return; }
-  if (!await ask('식단 AI 한 줄을 끌까요?\n지금까지 만든 한 줄도 바로 지워요.', '끄기')) return;
+  if (!await ask('AI 한마디를 끌까요?\n지금까지 만든 한마디도 바로 지워요.', '끄기')) return;
   try { await rpc('life_ai_set', { p_token: token, p_on: false }); store.set('life_ai_no', '1'); toast('껐어요'); loadAi(true); } catch (x) { toast(x.message); }
 };
 byId('amPush').onclick = async () => {
@@ -4522,7 +4558,7 @@ byId('amPush').onclick = async () => {
     if (!off) { toast('알림을 끄지 못했어요. 다시 눌러 주세요.'); return; }
     pushSub = null; paintPushItem(); toast('알림을 껐어요'); return;
   }
-  if (!await ask('[선택] 조원이 올린 기록, 조 채팅, 내가 받은 응원, 아침 8시·밤 10시 안내를 알림으로 받아요.\n알림은 Apple·Google 알림 서버(미국 등)를 거쳐 가요. 내용은 암호화돼요.\n켜지 않아도 앱은 그대로 쓸 수 있어요.', '알림 켜기')) return;
+  if (!await (CAMP_SITE ? ask('[선택] 조원이 올린 기록, 조 채팅, 내가 받은 응원, 아침 8시·밤 10시 안내를 알림으로 받아요.\n알림은 Apple·Google 알림 서버(미국 등)를 거쳐 가요. 내용은 암호화돼요.\n켜지 않아도 앱은 그대로 쓸 수 있어요.', '알림 켜기') : ask('조원 소식 알림을 켤까요?', '켜기', '나중에', '켜면 이 기기의 알림 주소를 저장하고, 애플·구글 같은 해외 회사를 거쳐 보내요. 안 켜도 돼요.', '조원이 기록을 올리거나, 채팅을 쓰거나, 응원하면 알려 드려요. 아침 8시와 밤 10시에도 기록하라고 알려 드려요.\n\n알림을 보내려면 이 기기가 어디인지 알아야 해서 「알림 주소」를 저장해요. 집 주소가 아니라 이 기기에 붙는 긴 번호예요.\n\n알림은 미국 등 해외에 있는 애플(Apple)이나 구글(Google)을 거쳐서 와요. 알림 글은 잠가서 보내기 때문에 두 회사는 읽을 수 없어요.\n\n끄거나 로그아웃하면 알림이 안 와요. 안 켜도 앱은 똑같이 쓸 수 있어요.'))) return;
   if (await Notification.requestPermission() !== 'granted') { alert('알림이 꺼져 있어요.\n아이폰 설정 → 알림 → ' + APP_NAME + '에서 「알림 허용」을 켜 주세요.'); return; }
   try {
     const reg = await navigator.serviceWorker.ready, key = await rpc('life_push_key', {});
@@ -4728,17 +4764,33 @@ function renderChat() {
 /* 채팅방을 보고 있으면 3초마다, 다른 화면이면 30초마다 안 읽은 수만 */
 setInterval(() => { if (tab === 'chat' && !document.hidden && token && byId('chatList')) chatPull(); }, 3000);
 setInterval(() => { if ((tab === 'chat' ? !byId('chatList') : chatOn()) && !document.hidden && token && state && !state.wait) loadChats(); }, 30000);
-document.addEventListener('visibilitychange', () => { if (!document.hidden && token && state && !state.wait) { if (tab === 'chat' && byId('chatList')) chatPull(false, true); else loadChats(); } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && token && state && !state.wait) { if (tab === 'chat' && byId('chatList')) chatPull(false, true); else loadChats(); if (tab === 'today' && aiInfo && aiInfo.on && !aiInfo.line) { aiWait = 0; loadAi(true); } } });
 /* 아이폰은 키보드가 떠도 화면 높이가 안 줄어 글 칸이 가려진다 → 키보드만큼 올린다 */
 if (window.visualViewport) { const up = () => document.documentElement.style.setProperty('--kb', Math.max(0, Math.round(innerHeight - visualViewport.height - visualViewport.offsetTop)) + 'px'); visualViewport.addEventListener('resize', up); visualViewport.addEventListener('scroll', up); }
 
 /* 설치·알림 안내 한 줄: 채팅방이 있는 조 사람에게만. 앱(안드로이드)에서는 안 보인다 */
 addEventListener('beforeinstallprompt', e => { if (!chatOn()) return; e.preventDefault(); bip = e; paintSetup(); });
 addEventListener('appinstalled', () => { bip = null; paintSetup(); });
+let setupBusy = false;
+async function setupAsk(kind) {
+  const key = 'life_su_' + kind;
+  if (setupBusy || store.get(key) === '1' || !token || !state || tab !== 'today' || pastDay || !byId('wakeFix') || sheetOpen() || document.hidden || byId('askYes') && byId('askYes').offsetParent) return;
+  setupBusy = true;
+  if (kind === 'push') { /* 이미 켠 사람에게 끄기 창이 뜨지 않게, 켜져 있는지 먼저 읽는다 */
+    try { const r = await navigator.serviceWorker.getRegistration(); if (r && !pushSub) pushSub = await r.pushManager.getSubscription(); } catch (e) {}
+    if (pushSub || !token) { setupBusy = false; paintPushItem(); return; }
+  }
+  store.set(key, '1'); /* 여는 동안 한 번만. 다음 종류(설치 → 알림)는 다음에 열 때 */
+  if (kind === 'inst') { if (await ask('앱처럼 설치하면 홈 화면에서 바로 열 수 있어요.', '설치하기', '나중에') && bip) { const e = bip; bip = null; e.prompt(); } return; }
+  if (kind === 'ios' && !await ask('홈 화면에 추가하면 조원 소식을 알림으로 받을 수 있어요.', '방법 보기', '나중에')) return;
+  await byId('amPush').onclick(); /* 받는 것·거쳐 가는 곳을 적은 동의 창이 그대로 뜬다 */
+}
 function paintSetup() {
   const b = byId('setupBar'); if (!b) return;
   const granted = pushSub && window.Notification && Notification.permission === 'granted', today = new Date().toDateString();
-  const kind = appPush && chatOn() && token && state && !state.wait && store.get('life_setup_later') !== today && !appPushOn() ? 'app' : phone || !chatOn() || !token || !state || state.wait || store.get('life_setup_later') === today ? null : isIOS && !standalone ? 'ios' : bip && !standalone ? 'inst' : pushOpen() && pushOk() && !granted ? 'push' : null;
+  const kind = appPush && chatOn() && token && state && !state.wait && store.get('life_setup_later') !== today && !appPushOn() ? 'app' : phone || !chatOn() || !token || !state || state.wait || store.get('life_setup_later') === today ? null : isIOS && !standalone ? 'ios' : bip && !standalone && !(newUI() && store.get('life_su_inst') === '1') ? 'inst' : pushOpen() && pushOk() && !granted ? 'push' : null;
+  /* 새 화면(2026-12-30 룡 「알림은 밑에 두지말고 첫 로그인할때 뜨게」): 아래 줄 없이 로그인한 뒤 첫 화면에서 한 번만 묻는다. 나중에 켜는 곳 = ☰ */
+  if (token && state && !state.wait && newUI()) { b.hidden = true; b.innerHTML = ''; if (kind) setTimeout(() => setupAsk(kind), 700); return; }
   b.hidden = !kind; if (!kind) { b.innerHTML = ''; return; }
   const [msg, btn] = { ios: ['홈 화면에 추가하면 조원 소식이 알림으로 와요', '방법 보기'], inst: ['앱처럼 설치하면 바로 열 수 있어요', '설치하기'], push: ['조원이 올리면 바로 알려 드릴까요?', '알림 켜기'], app: ['조원이 올리면 바로 알려 드릴까요?', '알림 켜기'] }[kind];
   b.innerHTML = `<div class="card"><span>${msg}</span><button type="button" class="pick" id="suGo">${btn}</button><button type="button" id="suNo" aria-label="오늘은 닫기">✕</button></div>`;
