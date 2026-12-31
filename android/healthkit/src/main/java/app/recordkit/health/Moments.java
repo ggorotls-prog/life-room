@@ -69,7 +69,7 @@ public final class Moments {
     static void setToken(Context c, String token) {
         // 로그아웃하면 화면이 빈 글을 보낸다 → 열쇠를 지우고 조 소식 작업도 내린다(앞사람 알림이 남지 않게, 2026-11-20 점검)
         if (token == null || token.isEmpty()) {
-            p(c).edit().remove("m_token").remove("m_feed_since").remove("m_at").remove("m_at_done").remove("m_sleep_day").remove("m_sleep").apply();
+            p(c).edit().remove("m_token").remove("m_feed_since").remove("m_at").remove("m_times").remove("m_at_done").remove("m_sleep_day").remove("m_sleep").apply();
             schedule(c);
             return;
         }
@@ -252,8 +252,8 @@ public final class Moments {
                 PendingIntent open = openAt(c, 60 + i, "?meal=" + SLOTS[i]);
                 Notification.Builder b = new Notification.Builder(c, channel(c, CH_ASK))
                         .setSmallIcon(icon(c))
-                        .setContentTitle(before ? "곧 " + SLOT_NAMES[i] + " 시간이에요" : SLOT_NAMES[i] + " 드셨어요?")
-                        .setContentText(before ? "드시기 전에 사진 한 장 찍어 주세요" : "사진이나 글 한 줄로 적어 주세요")
+                        .setContentTitle(before ? "곧 " + SLOT_NAMES[i] + " 드실 시간이에요" : SLOT_NAMES[i] + " 드셨어요?")
+                        .setContentText(before ? "드시기 전에 사진 한 장 찍어 주세요" : "사진이나 글 한 줄 남겨 주세요")
                         .setContentIntent(open)
                         .setAutoCancel(true);
                 if (after) b.addAction(new Notification.Action.Builder(null, "📷 사진 올리기", open).build()).addAction(writeAction(c, i));
