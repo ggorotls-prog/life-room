@@ -1897,6 +1897,7 @@ function restartNote() {
   const s = state.sleep, d = new Date(s.at);
   return `<p class="sub" style="margin:0 0 10px">다시 시작해요 · 마지막 「잘게요」 ${d.getMonth() + 1}/${d.getDate()} ${hm(s.bed)} 뒤로 기록이 없어요.<br>사이 날은 빈칸으로 두고 오늘부터 다시 적어요.</p>`;
 }
+let wkPaint = null;
 function renderWake() {
   $tabs.innerHTML = ''; byId('invBg').hidden = true;
   faceSel = null;
@@ -1907,19 +1908,19 @@ function renderWake() {
     bindUnlock(() => renderWake());
     return;
   }
-  const t = nowHM(), sl = openSleep(), must = !!(sl && sl.hours >= 12), tonight = !!(sl && sl.day === state.today);
+  const t = nowHM(), sl = openSleep(), must = !!(sl && sl.hours >= 12), tonight = !!(sl && sl.day === state.today), nw = newUI();
   const bedRef = sl ? sl.bed : state.yesterday_bed;
   /* 「잘게요」에서 12시간이 넘었으면 지금 시각으로 넣지 않고 꼭 고른다(2026-11-29 룡) */
-  $app.innerHTML = `<div class="ask"><div class="big">☀️</div>${restartNote()}<h1>좋은 아침이에요!</h1>
-    <p class="sub">${must ? `「잘게요」 뒤 ${Math.floor(sl.hours)}시간이 지났어요. 일어난 시각을 골라 주세요` : `지금 <span id="nowT">${t}</span>에 일어난 걸로 적어요 · <a href="#" id="fixT">시간 고치기</a>`}</p>${lockLine()}${pinGuide()}
+  $app.innerHTML = `<div class="ask"><div class="big">☀️</div>${restartNote()}<h1>${nw ? '몇 시에 일어나셨어요?' : '좋은 아침이에요!'}</h1>
+    <p class="sub">${must ? `「잘게요」 뒤 ${Math.floor(sl.hours)}시간이 지났어요. 일어난 시각을 골라 주세요` : nw ? '좋은 아침이에요! 시각을 누르면 바꿀 수 있어요' : `지금 <span id="nowT">${t}</span>에 일어난 걸로 적어요 · <a href="#" id="fixT">시간 고치기</a>`}</p>${lockLine()}${pinGuide()}
     ${tonight ? `<p class="sub" style="margin-top:4px">취침 ${hm(sl.bed)}</p>` : ''}
     ${state.yesterday_bed && !tonight ? `<p class="sub" style="margin-top:4px">어제 취침 ${hm(state.yesterday_bed)} · <a href="#" id="ybFix">고치기</a></p>
     <div class="card" id="ybBox" hidden><label class="f" style="margin-top:0">어제 몇 시에 주무셨어요?</label>
       <select id="ybT" style="margin-top:6px">${timeOptions(0, hm(state.yesterday_bed))}</select>
       <div class="err" id="ybErr"></div><button type="button" id="ybGo" style="width:100%;margin-top:8px">저장</button></div>` : ''}
     <div class="card">
-      <div id="tBox"${must ? '' : ' hidden'}><label class="f" style="margin-top:0">몇 시에 일어나셨어요?</label>
-      <select id="t" style="margin-top:6px">${must ? '<option value="">고르기</option>' + timeOptions(0, '') : timeOptions(0, nowRounded())}</select></div>
+      ${nw ? '<select id="t" aria-label="일어난 시각" style="margin:0 0 18px;min-height:64px;font-size:26px;font-weight:800"></select>' : `<div id="tBox"${must ? '' : ' hidden'}><label class="f" style="margin-top:0">몇 시에 일어나셨어요?</label>
+      <select id="t" style="margin-top:6px">${must ? '<option value="">고르기</option>' + timeOptions(0, '') : timeOptions(0, nowRounded())}</select></div>`}
       <label class="f" style="margin-top:0">${newUI() ? '오늘 몸은 어때요? <span class="sub" style="font-weight:400">누르면 바로 시작해요</span>' : '오늘 컨디션은요?'}</label>
       ${facesHtml(null)}
       ${whyBox('', false)}
@@ -1930,6 +1931,16 @@ function renderWake() {
     </div></div>`;
   bindPinGuide(); keepLocked(); bindEmergency();
   let fixed = must;
+  /* 시각부터 고른다(2026-12-31 룡 「첫 화면이 시간 고르는 거」 「여러 개 해두지 말고 바로 토글로」). 맨 끝이 「지금」이고 위로 갈수록 이른 시각. 잠든 때보다 이른 시각은 뺀다 */
+  let pickT = must ? '' : 'now';
+  wkPaint = nw ? () => {
+    const el = byId('t'), d = new Date(), n = d.getHours() * 60 + d.getMinutes(), L = [];
+    for (let k = 46; k >= 0; k--) { const back = (n % 30 || 30) + 30 * k; if (sl && back >= sl.hours * 60) continue; const v = (n - back + 1440) % 1440; L.push(String(Math.floor(v / 60)).padStart(2, '0') + ':' + String(v % 60).padStart(2, '0')); }
+    if (pickT && pickT !== 'now' && !L.includes(pickT)) L.unshift(pickT);
+    el.innerHTML = (must ? '<option value="">고르기</option>' : '') + L.map(v => `<option value="${v}">${v}</option>`).join('') + (must ? '' : `<option value="now">지금 ${nowHM()}</option>`);
+    el.value = pickT;
+  } : null;
+  if (wkPaint) { wkPaint(); byId('t').onchange = () => { pickT = byId('t').value; byId('err').textContent = ''; if (must && faceSel && pickT && !byId('go').disabled) byId('go').onclick(); }; }
   const ft = byId('fixT'); if (ft) ft.onclick = e => { e.preventDefault(); fixed = true; document.getElementById('tBox').hidden = false; };
   document.querySelectorAll('.faces button').forEach(b => b.onclick = () => {
     faceSel = +b.dataset.v;
@@ -1938,13 +1949,13 @@ function renderWake() {
     showWhy(document, faceSel);
   });
   document.getElementById('go').onclick = async () => {
-    const wt = fixed ? document.getElementById('t').value : byId('nowT').textContent; /* 화면에 보이는 시각 = 저장하는 시각 */
-    if (!wt) { document.getElementById('err').textContent = '일어난 시각을 골라 주세요.'; byId('go').hidden = false; return; }
+    const wt = nw ? (pickT === 'now' ? byId('t').selectedOptions[0].textContent.slice(-5) : pickT) : fixed ? document.getElementById('t').value : byId('nowT').textContent; /* 화면에 보이는 시각 = 저장하는 시각 */
+    if (!wt) { document.getElementById('err').textContent = '일어난 시각을 골라 주세요.'; byId('go').hidden = nw; return; }
     if (!faceSel) { document.getElementById('err').textContent = '컨디션을 골라 주세요.'; return; }
     /* 이유는 좋음·나쁨일 때만 필수, 보통은 없이 저장(2026-11-22 룡. 이전: 셋 다 필수 11-20) */
     const v5 = newUI() && c5(faceSel), why = v5 ? v5.n : faceSel === 2 ? '' : byId('why').value.trim();
     if (!v5 && faceSel !== 2 && !why) { document.getElementById('err').textContent = `왜 ${FACE_NAMES[faceSel - 1]}인지 한 줄 적어 주세요.`; byId('why').focus(); return; }
-    if (!await sleepOk(bedRef, wt)) { fixed = true; byId('tBox').hidden = byId('go').hidden = false; return; }
+    if (!await sleepOk(bedRef, wt)) { fixed = true; if (!nw) byId('tBox').hidden = byId('go').hidden = false; return; }
     const wf = wakeForm;
     unlockPhone(); wakeForm = false;
     /* p_after_sleep: 새벽 4시 전에 일어났으면 서버가 그 밤 다음 아침의 기상으로 적는다 */
@@ -4943,7 +4954,7 @@ async function checkNewSite() {
 document.addEventListener('visibilitychange', async () => {
   if (document.visibilityState !== 'visible' || !token) return;
   if (!state) { retryFirst(); return; }
-  const nt = byId('nowT'); if (nt) nt.textContent = nowHM(); /* 기상 화면을 켜 두고 다녀왔으면 「지금」도 지금으로 */
+  const nt = byId('nowT'); if (nt) nt.textContent = nowHM(); else if (wkPaint && byId('t') && byId('t').getAttribute('aria-label') === '일어난 시각') wkPaint(); /* 기상 화면을 켜 두고 다녀왔으면 「지금」도 지금으로 */
   if (await checkNewSite()) return;
   if (state.today !== seoulToday()) { const past = pastDay && newUI(); tab = 'today'; pastDay = null; if (past) render(); refresh().catch(() => {}); return; }
   if ((tab === 'today' || tab === 'group') && !writing() && !askDone && !nightEnd && !stEnd) refresh().catch(() => {}); /* 확인창이 떠 있으면 다시 그리지 않는다 */
