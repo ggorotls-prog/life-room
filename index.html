@@ -273,8 +273,8 @@
   .consent summary { cursor: pointer; color: var(--main); font-weight: 700; padding: 6px 0; }
   .consent .cs-ck { display: flex; gap: 10px; align-items: center; margin-top: 10px; font-size: 15px; font-weight: 700; }
   .consent .cs-ck input { width: 24px; height: 24px; flex: none; margin: 0; }
-  .consent .cs-ck span { flex: 1; } .consent .tm ~ .cs-ck span { word-break: keep-all; }
-  .tm { margin: 8px 0 0; font-size: 14.5px; line-height: 1.5; word-break: keep-all; } .tm > div { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 8px; padding: 7px 0; border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent); } .tm dt { opacity: .72; } .tm dd { margin: 0; overflow-wrap: anywhere; }
+  .consent .cs-ck span { flex: 1; } .consent .tm-n ~ .cs-ck span { word-break: keep-all; }
+  .tm-n { margin: 8px 0 0 !important; font-size: 14px !important; line-height: 1.5; word-break: keep-all; color: inherit !important; }
   .tm-a { margin: 0 !important; } .tm-a a { display: inline-block; min-height: 44px; line-height: 44px; font-size: 15px; font-weight: 700; color: var(--main); } #start .tm-a a { color: var(--g-1f6a4a); }
   #tmBox { position: fixed; inset: 0; z-index: 90; display: flex; flex-direction: column; background: var(--bg, #f6f5f1); padding-top: env(safe-area-inset-top); } #tmBox > div { display: flex; align-items: center; justify-content: space-between; padding: 0 16px; min-height: 52px; } #tmBox button { width: auto; min-height: 44px; margin: 0; padding: 0 4px; background: none; border: 0; color: inherit; font-size: 16px; font-weight: 700; } #tmBox iframe { flex: 1; width: 100%; border: 0; }
   .pi { position: relative; width: 30px; height: 30px; display: inline-block; }
@@ -1664,9 +1664,9 @@ function nowRounded() {
    사이트·앱이 같은 흐름(PKCE)을 쓴다: 사이트는 구글 화면에 갔다가 이 주소로 돌아오고, 앱은 크롬 창을 열었다가 앱 전용 주소로 돌아온다(phone.openAuth).
    건강 기록 주소는 처리방침 시행일까지 꺼 둔다. 켤 때 GOOGLE_ON을 true로 */
 const GOOGLE_ON = true; /* 2026-11-27 앞당겨 켬(룡 「바로 바꿔도 상관없어」). 구글로 들어오는 사람은 새 방침(12-03판)에 화면에서 동의 → 그날부터 새 방침(법무사 11-26) */
-/* 약관은 짧은 줄만 보이고 나머지는 링크로(2026-12-31 룡 「간단 명료하게 줄여주고 줄글로 쓰지 말고 링크로」). 링크는 그 자리 위에 창으로 열어 적던 이름·답이 안 지워진다. 글은 privacy.html의 같은 이름 칸 */
-function tmRows(L) { return `<dl class="tm">${L.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`; }
-function tmLink(k) { return `<p class="tm-a"><a href="privacy.html#${k}" data-tm>약관 전체 보기 ›</a></p>`; }
+/* 약관은 링크로, 줄인 글은 그 안에(2026-12-31 룡 「약관을 링크로 만들고 그안에서 줄이라는 말이야」). 화면에는 체크 줄과 한두 줄(건강 정보라는 말·지우는 때·안 해도 되는지, 시행령 제17조 3항)만. 링크는 그 자리 위에 창으로 열어 적던 이름·답이 안 지워진다. 글은 privacy.html의 같은 이름 칸 */
+function tmNote(t) { return `<p class="tm-n">${t}</p>`; }
+function tmLink(k) { return `<p class="tm-a"><a href="privacy.html#${k}" data-tm>약관 보기 ›</a></p>`; }
 let tmEnd = null;
 document.addEventListener('click', e => {
   const a = e.target.closest && e.target.closest('a[data-tm]'); if (!a || e.ctrlKey || e.metaKey) return;
@@ -1674,7 +1674,7 @@ document.addEventListener('click', e => {
   const x = document.createElement('div'), key = v => { if (v.key === 'Escape') { v.stopImmediatePropagation(); tmEnd(); } };
   x.id = 'tmBox'; x.setAttribute('role', 'dialog'); x.setAttribute('aria-modal', 'true'); x.setAttribute('aria-label', '약관');
   x.innerHTML = '<div><b>약관</b><button type="button">✕ 닫기</button></div><iframe title="약관"></iframe>';
-  x.querySelector('iframe').src = a.getAttribute('href');
+  const fr = x.querySelector('iframe'); fr.onload = () => { try { fr.contentWindow.addEventListener('keydown', key, true); } catch (v) {} }; fr.src = a.getAttribute('href'); /* 약관 안을 누른 뒤에도 Esc로 닫히게 */
   tmEnd = () => { tmEnd = null; document.removeEventListener('keydown', key, true); x.remove(); if (a.isConnected) a.focus({ preventScroll: true }); };
   x.querySelector('button').onclick = () => tmEnd(); document.addEventListener('keydown', key, true);
   document.body.append(x); x.querySelector('button').focus();
@@ -1800,8 +1800,8 @@ function renderGoogleApply() {
           <li><a href="${PV}">개인정보처리방침 전체 보기</a></li>
         </ul></details>
         <label class="cs-ck"><input type="checkbox" id="cHealth"><span>[필수] 이름(실명)과 건강에 관한 기록 처리에 동의합니다</span></label>
-        <label class="cs-ck"><input type="checkbox" id="cAge"><span>[필수] 만 14세 이상입니다</span></label></div>` : `<div class="consent"><b>시작하기 전에</b>
-        ${tmRows([['저장', '이름(실명), <b>건강 기록</b>(잠·컨디션·식사·운동, 사진)'], ['쓰는 곳', '내 기록 남기기, 조에서 서로 챙기기, 운영자가 조 살피기'], ['보는 사람', '<b>조원: 이름·식사·운동<br>조장·조 관리자: 잠·컨디션까지</b><br>글·사진은 「나만 보기」로 숨김<br>잠·컨디션은 조에 안 들어가면 안 보임'], ['지우기', '<b>탈퇴하면 바로, 1년 안 쓰면 자동</b><br>운동방 체크·카톡에 올라간 사진은 남음'], ['동의', '안 할 수 있음. 대신 가입은 안 됨']])}
+        <label class="cs-ck"><input type="checkbox" id="cAge"><span>[필수] 만 14세 이상입니다</span></label></div>` : `<div class="consent"><b>약관 동의</b>
+        ${tmNote('<b>건강 정보(잠·컨디션·식사·운동)예요.<br>조원은 식사·운동, 조장·조 관리자는 잠·컨디션까지 봐요.</b><br>식사·운동 글과 사진은 「나만 보기」로 숨겨요. 잠·컨디션은 조에 안 들어가면 안 보여요.<br><b>탈퇴하면 바로, 1년 동안 안 쓰면 자동으로 지워요.</b><br>동의 안 할 수 있지만 가입은 안 돼요.')}
         ${tmLink('join')}
         <label class="cs-ck"><input type="checkbox" id="cName"><span>[필수] 이름(실명) 저장, 조에 들어가면 조에 공개 동의</span></label>
         <label class="cs-ck"><input type="checkbox" id="cHealth"><span>[필수] 건강 기록 저장, 조에 들어가면 조에 공개 동의</span></label>
@@ -2405,12 +2405,9 @@ function paintAi() {
   }
   b.innerHTML = `<div class="card" style="margin-top:12px"><b>하루를 마칠 때 AI가 한마디 해 드릴까요?</b>
     <p class="sub" style="margin:6px 0">최근 2주와 비교해서 오늘 무엇이 달라졌는지 짧게 알려 줘요. 나만 봐요. AI라서 틀릴 수 있고, 병을 봐 주는 것은 아니에요.</p>
-    <p style="margin:12px 0 4px"><b>1. AI가 보는 것 (건강 정보)</b></p>
-    ${tmRows([['보는 것', '<b>최근 2주 식사·운동(쉰 날 포함)·잠든 시각·일어난 시각, 오늘 식사 사진, 앱이 센 횟수와 시간</b>'], ['안 보는 것', '「나만 보기」로 둔 글과 사진'], ['지우기', '<b>AI 한마디는 30일 뒤</b>, 동의 취소·탈퇴하면 바로']])}
-    <label style="display:flex;gap:8px;align-items:flex-start;margin:10px 0"><input type="checkbox" id="aiC1" style="width:20px;height:20px;flex:none"><span>[선택] AI가 위 기록을 보고 한마디 쓰는 데 동의</span></label>
-    <p style="margin:12px 0 4px"><b>2. 미국 회사로 보내는 것</b></p>
-    ${tmRows([['받는 곳', '<b>미국 Anthropic, PBC</b><br>privacy@anthropic.com'], ['보내는 것', '<b>위 1번의 기록. 이름은 안 보냄</b><br>글·사진 속 이름은 함께 갈 수 있음<br>글·사진에서 이름·얼굴·약봉지는 빼 주세요'], ['보내는 때', '하루 한 번 「잘게요」를 누른 뒤, 암호로 잠가 인터넷으로'], ['쓰는 곳', '<b>한마디 만들기, 안전 검사</b>'], ['지우기', '<b>30일 안<br>안전 검사에 걸린 것 2년, 검사 점수 7년까지</b><br>법으로 정한 것은 더 오래 남음'], ['동의', '안 하면 AI 한마디만 안 나옴<br>☰ 설정에서 언제든 취소']])}
-    <label style="display:flex;gap:8px;align-items:flex-start;margin:10px 0"><input type="checkbox" id="aiC2" style="width:20px;height:20px;flex:none"><span>[선택] 내 기록을 미국 Anthropic에 보내는 데 동의</span></label>
+    <label style="display:flex;gap:8px;align-items:flex-start;margin:10px 0"><input type="checkbox" id="aiC1" style="width:20px;height:20px;flex:none"><span>[선택] AI가 내 최근 2주 식사·운동·잠 기록(건강 정보)과 오늘 식사 사진을 보고 한마디 쓰는 데 동의</span></label>
+    <label style="display:flex;gap:8px;align-items:flex-start;margin:10px 0"><input type="checkbox" id="aiC2" style="width:20px;height:20px;flex:none"><span>[선택] 위 기록과 사진을 <b>미국 회사 Anthropic</b>에 보내는 데 동의</span></label>
+    ${tmNote('<b>한마디는 30일 뒤 지워요. Anthropic은 받은 기록을 30일 안에 지워요.</b> 안전 검사에 걸린 것은 2년까지, 검사 점수는 7년까지 남아요.<br>글·사진에서 이름·얼굴·약봉지는 빼 주세요.<br>동의 안 해도 앱은 그대로 쓸 수 있어요.')}
     ${tmLink('ai')}<div class="err" id="aiErr"></div>
     <button type="button" class="main" id="aiGo" disabled>한마디 받기</button><p class="sub" style="text-align:center;margin:10px 0 0"><a href="#" id="aiNo">괜찮아요</a></p></div>`;
   byId('aiC1').onchange = byId('aiC2').onchange = () => { byId('aiGo').disabled = !(byId('aiC1').checked && byId('aiC2').checked); };
@@ -3033,8 +3030,7 @@ function ibCard(d) {
     ${chart && !ibEdit ? `<div style="margin-top:${form ? 20 : 4}px">${chart}</div>
       <details style="margin-top:12px"><summary class="sub">고치기 · 지우기</summary>${last.slice().reverse().map(r => `<div class="ibh"><span>${name(r.month)}</span><span>${r.month === mon && d.can && !form ? '<button type="button" class="pick" id="ibFix">고치기</button> ' : ''}<button type="button" class="pick" data-ibdel="${r.month}">지우기</button></span></div>`).join('')}</details>` : ''}</div>`;
 }
-const IB_AGREE = tmRows([['저장', '<b>체중(건강 정보)</b>, 적은 달과 시각'], ['쓰는 곳', '<b>지난달과 비교해 나에게 보여 주기, 체중 적은 것을 조 채팅방에 알리기</b>'], ['보는 사람', '숫자는 나만<br>조 채팅방: 이름과 「체중을 적었어요」만<br>운영자: 앱을 고칠 때만'], ['지우기', '<b>내가 지우거나 탈퇴하면 바로, 1년 안 쓰면 자동</b><br>채팅방 알림 글은 90일 뒤'], ['동의', '안 해도 앱은 그대로 쓸 수 있음']]) + `
-      <label style="display:flex;gap:8px;align-items:flex-start;margin:10px 0"><input type="checkbox" id="ibC" style="width:20px;height:20px;min-height:0;flex:none"><span>[선택] 체중 저장·비교와 조 채팅방 알림에 동의</span></label>${tmLink('weight')}`;
+const IB_AGREE = `<label style="display:flex;gap:8px;align-items:flex-start;margin:10px 0"><input type="checkbox" id="ibC" style="width:20px;height:20px;min-height:0;flex:none"><span>[선택] 체중(건강 정보) 저장·비교, 조 채팅방에 알리는 데 동의</span></label>${tmNote('채팅방에는 숫자 없이 이름과 「1월 체중을 적었어요」만 떠요.<br><b>내가 지우거나 탈퇴하면 바로, 1년 동안 안 쓰면 자동으로 지워요.</b> 동의 안 해도 앱은 그대로 쓸 수 있어요.')}${tmLink('weight')}`;
 async function loadIb() {
   if (!fixTabs() || !byId('ibTop')) return;
   const tk = token, q = ++ibSeq; let d; try { d = await rpc('life_inbody_get', { p_token: tk }, true); } catch (e) { return; }
@@ -4294,8 +4290,6 @@ const stMeal = r => {
   const v = !g ? n ? `하루 ${K[n]}쯤` : '거의 안 먹음' : n === 2 ? '하루 두세 끼' : n === 1 ? g === 1 ? '하루 한두 끼' : '하루 한 끼에서 세 끼' : '그날그날 다름';
   return { v, s: !g ? n ? `하루 ${K[n]}쯤 드시네요` : '세 끼 모두 거의 안 드시네요' : n ? v + ' 드시네요' : '끼니가 그날그날 다르네요', no: [3, 2].map(k => { const M = L.filter(x => x[1] === k).map(x => x[0]); return M.length === 3 ? '' : M.length ? jo(M.join('·'), '은', '는') + (k === 3 ? ' 거의 안 먹음' : ' 가끔') : ''; }).filter(Boolean).join(', ') };
 };
-/* 밖에 둘 것: 건강 정보라는 말·쓰는 곳·보는 사람·보관 기간·안 해도 된다는 말(시행령 제17조 3항). 나머지는 약관 링크 */
-const ST_AGREE = () => tmRows([['저장', '<b>건강 정보</b>(나이대·잠·끼니·바꾸고 싶은 것과 이유)'], ['쓰는 곳', '지금 내 모습 보기, 한 달 뒤와 비교, 응원, 조장이 챙기기(둘째 칸)'], ['보는 사람', '<b>나만. 아래 둘째 칸도 누르면 생활개선방 조장·조 관리자까지</b><br>나이대와 이유는 조장도 못 봄<br>운영자: 앱을 고칠 때만'], ['지우기', '<b>내가 지우거나 탈퇴하면 바로, 1년 안 쓰면 자동</b>'], ['동의', '안 해도 앱은 그대로 쓸 수 있음']]);
 /* 하루 보고의 「내일 하나」: 이틀에 한 번은 바꾸고 싶다고 한 것을 응원한다 */
 function stHint(today) {
   const r = stLast(); if (!r || CAMP_SITE || dayAdd(r.day, 38) < today) return '';
@@ -4336,7 +4330,7 @@ function stOpen() {
     if (step === 4 && stDid(A.goal, A)) A.goal = 0; /* 앞으로 가서 답을 바꾸면 고른 것이 보기에서 빠질 수 있다 */
     if (step === 0) return say('go', '몇 가지 인터뷰하고 갈게요!', '금방 끝나요.') + '<div class="st-c"><h3>요즘 생활을 여쭤볼게요</h3><p style="margin:0;line-height:1.6">잠과 끼니, 그리고 바꾸고 싶은 것 한 가지를 물어봐요.<br>잠과 끼니는 목표 말고 <b>요즘 실제로 하시는 대로</b> 골라 주세요.</p></div>';
     if (step === 1) return say('go', mon ? '한 달이 지났어요!' : again ? '다시 적어 볼까요?' : '나이대가 어떻게 되세요?', mon ? '요즘은 어떠신지 다시 여쭤볼게요.' : again ? '달라진 것만 고쳐 주세요.' : '나이에 맞는 수면 시간을 알려 드릴게요.') + `<div class="st-c"><h3>나이대를 골라 주세요</h3><div class="st-g">${ST_AGE.map((t, i) => opt('age', i + 1, t)).join('')}</div></div>`
-      + (again ? '' : `<div class="st-c st-a">${ST_AGREE()}<label><input type="checkbox" id="stOk"${ok ? ' checked' : ''}><span>[선택] 건강에 관한 답 저장에 동의</span></label><label><input type="checkbox" id="stSh"${share ? ' checked' : ''}><span>[선택] 잠·끼니·바꾸고 싶은 것을 생활개선방 조장·조 관리자에게 보여 주는 데 동의<small>첫 칸만 눌러도 저장돼요.</small></span></label>${tmLink('start')}</div>`);
+      + (again ? '' : `<div class="st-c st-a"><label><input type="checkbox" id="stOk"${ok ? ' checked' : ''}><span>[선택] 지금부터 적는 답(건강 정보: 나이대·잠·끼니·바꾸고 싶은 것과 이유) 저장에 동의</span></label><label><input type="checkbox" id="stSh"${share ? ' checked' : ''}><span>[선택] 잠·끼니·바꾸고 싶은 것을 생활개선방 조장·조 관리자가 챙겨 주도록 보여 주는 데 동의<small>첫 칸만 눌러도 저장돼요.</small></span></label>${tmNote('<b>내가 지우거나 탈퇴하면 바로, 1년 동안 안 쓰면 자동으로 지워요.</b> 동의 안 해도 앱은 그대로 쓸 수 있어요.')}${tmLink('start')}</div>`);
     if (step === 2) return say('sun', '요즘 몇 시에 자고 몇 시에 일어나세요?', '목표 말고 일하는 날 실제로 자고 일어나는 시각을 골라 주세요.') + `<div class="st-c">${[['sleep', '자는 시각'], ['wake', '일어나는 시각']].map(([k, t]) => `<div class="st-t"><span>${t}</span><button type="button" data-t="${k}" data-d="-30" aria-label="${t} 30분 앞으로">−</button><b id="st_${k}" aria-live="polite">${stT(A[k])}</b><button type="button" data-t="${k}" data-d="30" aria-label="${t} 30분 뒤로">+</button></div>`).join('')}<p class="st-r" id="stSum" aria-live="polite"></p><label class="st-o"><input type="checkbox" id="stOff"${A.off ? ' checked' : ''}><span>쉬는 날은 달라요</span></label></div>
       <div class="st-c"><h3>자고 나면 어떠세요?</h3><div class="st-f">${ST_FEEL.map((t, i) => opt('feel', i + 1, `<b>${CF5[i]}</b>${t}`)).join('')}</div></div>`;
     if (step === 3) return say('eat', '끼니는 챙겨 드세요?', '최근 한 달을 떠올려 주세요.') + `<div class="st-c">${[['b', '아침'], ['l', '점심'], ['d', '저녁']].map(([k, t]) => `<div class="st-m" role="group" aria-label="${t}"><span>${t}</span>${ST_EAT.map((v, i) => opt(k, i + 1, v)).join('')}</div>`).join('')}<p class="st-r" id="stSum" aria-live="polite"></p></div>
@@ -4713,8 +4707,8 @@ function renderNameSet(pre, again) {
         ${CAMP_SITE ? `<div class="consent"><b>바뀌는 것</b>
         <p><b>내 이름(실명)이 조 화면에 나옵니다.</b> 내가 속한 조의 사람과 그 조 카톡방에 있는 사람이 봅니다. 카톡에 올라간 사진은 카카오에 남고 운영자가 지울 수 없습니다.</p>
         <p>탈퇴하면 바로 지웁니다. 2027-01-02부터는 같은 구글 계정으로 운영자의 다른 앱도 쓰고 있으면, 구글에게서 받은 정보는 그 앱을 쓰는 동안 남습니다. 1년 동안 쓰지 않으면 지웁니다. 받는 것: 이름(실명), 구글 계정의 메일 주소·이름·프로필 사진 주소·구글 계정 번호(로그인에만 씁니다). 동의하지 않을 수 있지만, 동의하지 않으면 계속 쓸 수 없습니다. <a href="${PV}">개인정보처리방침</a></p>
-        <label class="cs-ck"><input type="checkbox" id="nsOk"><span>[필수] 이름(실명)을 적고 위 내용에 동의합니다</span></label></div>` : `<div class="consent"><b>동의하기 전에</b>
-        ${tmRows([['저장', '이름(실명), <b>건강 기록</b>(잠·컨디션·식사·운동, 사진)'], ['쓰는 곳', '내 기록 남기기, 조에서 서로 챙기기, 운영자가 조 살피기'], ['보는 사람', '<b>조원: 이름·식사·운동<br>조장·조 관리자: 잠·컨디션까지</b><br>글·사진은 「나만 보기」로 숨김<br>잠·컨디션은 조에 안 들어가면 안 보임'], ['지우기', '<b>탈퇴하면 바로, 1년 안 쓰면 자동</b><br>운동방 체크·카톡에 올라간 사진은 남음'], ['동의', '안 할 수 있음. 대신 앱을 더 쓸 수 없음']])}
+        <label class="cs-ck"><input type="checkbox" id="nsOk"><span>[필수] 이름(실명)을 적고 위 내용에 동의합니다</span></label></div>` : `<div class="consent"><b>약관 동의</b>
+        ${tmNote('<b>건강 정보(잠·컨디션·식사·운동)예요.<br>조원은 식사·운동, 조장·조 관리자는 잠·컨디션까지 봐요.</b><br>식사·운동 글과 사진은 「나만 보기」로 숨겨요. 잠·컨디션은 조에 안 들어가면 안 보여요.<br><b>탈퇴하면 바로, 1년 동안 안 쓰면 자동으로 지워요.</b><br>동의 안 할 수 있지만 앱을 더 쓸 수 없어요.')}
         ${tmLink('name')}
         <label class="cs-ck"><input type="checkbox" id="nsOk"><span>[필수] 이름(실명) 저장, 조에 들어가면 조에 공개 동의</span></label>
         <label class="cs-ck"><input type="checkbox" id="nsOk2"><span>[필수] 건강 기록 저장, 조에 들어가면 조에 공개 동의</span></label></div>`}
@@ -5889,7 +5883,7 @@ function renderChat() {
   if (!c.agreed) { /* 처음 한 번: 무엇이 누구에게 보이는지 알리고 들어간다(법무 2026-12-28) */
     chatItems = [];
     $app.innerHTML = `${chatHead(c)}${chatBar(c)}<div class="card" style="margin-top:12px"><b>우리 조 채팅방에 들어갈까요?</b>
-      ${tmRows([['보이는 것', '<b>들어간 뒤 올린 내 운동·식사(건강 정보: 글, 작은 사진, 시각)과 이름</b><br>잠든·일어난 시각과 「나만 보기」로 둔 것은 안 보임'], ['보는 사람', '<b>우리 조 조원·조장만</b><br>운영자: 앱을 고칠 때만'], ['쓰는 곳', '<b>서로 응원하기</b>'], ['지우기', '<b>채팅 글은 90일 뒤, 탈퇴하면 바로</b><br>내가 바로 지울 수도 있음'], ['동의', '안 해도 기록은 그대로 할 수 있음']])}
+      ${tmNote('서로 응원하도록, <b>들어간 뒤 올린 내 운동·식사(건강 정보)가 이름과 함께 우리 조에 보여요.</b><br>「나만 보기」로 둔 것은 안 보여요.<br><b>채팅 글은 90일 뒤, 탈퇴하면 바로 지워요.</b> 동의 안 해도 기록은 그대로 할 수 있어요.')}
       ${tmLink('chat')}<div class="err" id="caErr"></div><button type="button" class="main" id="caGo">[선택] 동의하고 들어가기</button></div>
       ${chatInv()}`;
     bindChatFoot();

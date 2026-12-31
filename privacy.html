@@ -17,6 +17,8 @@
   a { color: #2f7d5b; font-weight: 700; }
   @media (prefers-color-scheme: dark) { body { background: #161615; color: #ecebe6; } th { background: #2e2d29; } th, td { border-color: #34332f; } .sub { color: #a3a29b; } a { color: #7cc7a2; } }
   @media (max-width: 600px) { .wide, .wide tbody, .wide tr, .wide td { display: block; } .wide tr:first-child { display: none; } .wide tr { border: 1px solid #c9c6bc; border-radius: 10px; margin: 0 0 10px; padding: 4px 0; } .wide td { border: 0; padding: 4px 12px; overflow-wrap: anywhere; } .wide td::before { display: block; font-size: 13px; font-weight: 700; color: #6b6a64; } .wide td:nth-child(1)::before { content: "회사 (연락처)"; } .wide td:nth-child(2)::before { content: "맡기는 일"; } .wide td:nth-child(3)::before { content: "가는 항목"; } .wide td:nth-child(4)::before { content: "처리되는 나라"; } .wide td:nth-child(5)::before { content: "보관"; } }
+.tm{margin:0 0 12px;word-break:keep-all}.tm>div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid rgba(128,128,128,.28)}.tm dt{font-weight:700}.tm dd{margin:0;overflow-wrap:anywhere}
+#tmAll{display:inline-block;margin:12px 0 24px;min-height:44px;line-height:44px;font-weight:700}
 </style>
 </head>
 <body>
@@ -41,71 +43,17 @@
 </ul>
 <h2>화면별 약관</h2>
 <details id="join"><summary style="min-height:44px;line-height:44px;font-weight:700">가입할 때</summary>
-<ul>
-<li><b>무엇을 적나요?</b> 이름(실명)과 건강 기록(일어난 시각과 잠든 시각, 컨디션, 먹은 것과 운동의 글과 사진)이에요.</li>
-<li><b>어디에 쓰나요?</b> 내 기록을 남기고 조에서 서로 보고 챙겨 주는 데, 운영자가 조를 살피는 데만 써요. 광고에 쓰거나 팔지 않아요.</li>
-<li><b>누가 보나요?</b> 같은 조 사람은 내 이름과 먹은 것, 운동한 것을 봐요. 일어난 시각과 잠든 시각, 컨디션은 조장과 조 관리자만 봐요. 숨기고 싶은 글과 사진은 「나만 보기」를 누르면 돼요.</li>
-<li><b>카톡방에도 올라가나요?</b> 가입한 뒤에 따로 물어보고, 동의한 사람만 올라가요. 조장이 이름과 식사·운동을 기록했는지 적힌 표를 조 카톡방에 사진으로 올려요.</li>
-<li><b>언제 지우나요?</b> 탈퇴하면 바로 지워요. 1년 동안 안 써도 지워요. 운동방에 이미 체크된 것과 카톡에 올라간 사진은 남아요.</li>
-<li><b>동의하기 싫으면 어떻게 하나요?</b> 안 하셔도 돼요. 다만 이름과 건강 기록을 저장하는 앱이라 동의 없이는 가입할 수 없어요. 조에는 안 들어가도 돼요. 그러면 조 사람들은 내 이름과 기록을 못 봐요.</li>
-<li><b>구글에서 받는 것</b>: 메일 주소, 구글에 등록된 이름, 프로필 사진 주소, 구글 계정 번호예요. 로그인할 때만 써요.</li>
-<li><b>금식과 「나만 보기」</b>: 금식했다고 적은 것도 먹은 것에 들어가요. 「나만 보기」로 숨겨도 올렸다는 표시는 조에 보여요.</li>
-<li><b>운영자가 보는 것</b>: 가입한 사람 이름, 조 이름, 조장과 조원 이름, 누가 며칠째 기록이 없는지를 봐요. 앱을 고쳐야 할 때만 기록을 필요한 만큼 봐요.</li>
-<li><b>운동방에도 들어가 있으면</b>: 카톡 표에 동의한 뒤부터, 운동했는지가 이름과 함께 운동방과 운동방 카톡 표에도 나와요. 운동방 주소를 받은 사람은 가입하지 않아도 볼 수 있어요.</li>
-<li><b>더 빨리 지우는 것</b>: 큰 사진은 30일, 작은 사진은 90일이 지나면 지워요. 생활개선방 조원은 큰 사진을 3일이 지나면 지우고, 작은 사진은 똑같이 90일 동안 남겨 둬요.</li>
-<li><b>저장하는 곳</b>: Supabase라는 회사의 서울 서버예요. 그 회사가 서버를 관리하면서 싱가포르나 미국에서 내 정보를 다룰 수도 있어요.</li>
-<li><b>운영자가 만든 다른 앱도 쓰면</b>: 이 앱에서 탈퇴해도 구글에서 받은 정보는 그 앱을 쓰는 동안 남아요. 같은 구글 계정으로 쓸 때만 그래요. 2027년 1월 2일부터 이렇게 해요.</li>
-</ul></details>
+<dl class="tm"><div><dt>저장</dt><dd>이름(실명), 건강 기록(잠든·일어난 시각, 컨디션, 식사·운동의 글과 사진, 금식)</dd></div><div><dt>쓰는 곳</dt><dd>내 기록 남기기, 조에서 서로 챙기기, 운영자가 조 살피기<br>광고·판매 안 함</dd></div><div><dt>보는 사람</dt><dd>조원: 이름·식사·운동<br>조장·조 관리자: 잠·컨디션까지<br>운영자: 이름, 조, 기록이 없는 날수. 기록은 앱을 고칠 때만<br>조에 안 들어가면 조원·조장·조 관리자는 못 봄</dd></div><div><dt>숨기기</dt><dd>글·사진은 「나만 보기」. 올렸다는 표시는 조에 보임<br>잠·컨디션은 못 숨김. 조에 안 들어가거나 나가면 안 보임</dd></div><div><dt>카톡방</dt><dd>따로 동의한 분만. 이름, 식사·운동을 적었는지 여부만 표로 올라감</dd></div><div><dt>운동방</dt><dd>카톡방에 동의하면 운동했는지가 이름과 함께 운동방과 운동방 카톡 표에도 보임. 운동방 주소를 받은 사람은 가입 안 해도 볼 수 있음</dd></div><div><dt>구글에서 받는 것</dt><dd>메일 주소, 이름, 프로필 사진 주소, 구글 계정 번호. 로그인에만 씀</dd></div><div><dt>지우기</dt><dd>탈퇴하면 바로, 1년 동안 안 쓰면 자동<br>큰 사진은 올린 지 30일 뒤(생활개선방 조원은 3일 뒤), 작은 사진은 올린 지 90일 뒤</dd></div><div><dt>남는 것</dt><dd>운동방에 체크된 것, 카톡에 올라간 사진<br>구글 정보는 같은 계정으로 운영자의 다른 앱을 쓰는 동안 남음(2027년 1월 2일부터 적용)</dd></div><div><dt>저장 장소</dt><dd>Supabase 서울 서버. Supabase가 관리할 때 싱가포르·미국에서 다룰 수도 있음</dd></div><div><dt>동의</dt><dd>안 할 수 있지만 가입은 안 됨</dd></div></dl></details>
 <details id="name"><summary style="min-height:44px;line-height:44px;font-weight:700">이름을 적을 때</summary>
-<ul>
-<li><b>이름은 어디에 나오나요?</b> 조 화면에 실명이 나와요. 같은 조 사람과 운영자가 봐요. 조에서 누구 기록인지 알아보고 서로 챙겨 주는 데, 운영자가 조를 살피는 데만 써요.</li>
-<li><b>내 기록도 이름과 함께 보이나요?</b> 네. 같은 조 사람이 먹은 것과 운동을 내 이름과 함께 봐요. 일어난 시각과 잠든 시각, 컨디션은 조장과 조 관리자만 봐요.</li>
-<li><b>카톡방에도 올라가나요?</b> 따로 물어보고, 동의한 사람만 올라가요. 조장이 이름과 식사·운동을 기록했는지 적힌 표를 조 카톡방에 사진으로 올려요.</li>
-<li><b>언제 지우나요?</b> 탈퇴하면 바로 지워요. 1년 동안 안 써도 지워요. 운동방에 이미 체크된 것과 카톡에 올라간 사진은 남아요.</li>
-<li><b>동의하기 싫으면 어떻게 하나요?</b> 안 해도 괜찮아요. 다만 계속 쓸 수는 없어요. 아래 「동의하지 않고 탈퇴하기」로 탈퇴하면 기록이 지워지고 되돌릴 수 없어요.</li>
-<li><b>구글에서 받는 것</b>: 메일 주소, 구글에 등록된 이름, 프로필 사진 주소, 구글 계정 번호예요. 로그인할 때만 써요.</li>
-<li><b>운동방에도 들어가 있으면</b>: 카톡 표에 동의한 뒤부터, 운동했는지가 이름과 함께 운동방과 운동방 카톡 표에도 나와요. 운동방 주소를 받은 사람은 가입하지 않아도 볼 수 있어요.</li>
-<li><b>운영자가 만든 다른 앱도 쓰면</b>: 이 앱에서 탈퇴해도 구글에서 받은 정보는 그 앱을 쓰는 동안 남아요. 같은 구글 계정으로 쓸 때만 그래요. 2027년 1월 2일부터 이렇게 해요.</li>
-<li>동의한 날부터 이 개인정보처리방침이 적용돼요.</li>
-</ul></details>
+<dl class="tm"><div><dt>저장</dt><dd>이름(실명), 건강 기록(잠든·일어난 시각, 컨디션, 식사·운동의 글과 사진, 금식)</dd></div><div><dt>쓰는 곳</dt><dd>내 기록 남기기, 조에서 서로 챙기기, 운영자가 조 살피기<br>광고·판매 안 함</dd></div><div><dt>보는 사람</dt><dd>조원: 이름·식사·운동<br>조장·조 관리자: 잠·컨디션까지<br>운영자: 이름, 조, 기록이 없는 날수. 기록은 앱을 고칠 때만<br>조에 안 들어가면 조원·조장·조 관리자는 못 봄</dd></div><div><dt>숨기기</dt><dd>글·사진은 「나만 보기」. 올렸다는 표시는 조에 보임<br>잠·컨디션은 못 숨김. 조에 안 들어가거나 나가면 안 보임</dd></div><div><dt>카톡방</dt><dd>따로 동의한 분만. 이름, 식사·운동을 적었는지 여부만 표로 올라감</dd></div><div><dt>운동방</dt><dd>카톡방에 동의하면 운동했는지가 이름과 함께 운동방과 운동방 카톡 표에도 보임. 운동방 주소를 받은 사람은 가입 안 해도 볼 수 있음</dd></div><div><dt>구글에서 받는 것</dt><dd>메일 주소, 이름, 프로필 사진 주소, 구글 계정 번호. 로그인에만 씀</dd></div><div><dt>지우기</dt><dd>탈퇴하면 바로, 1년 동안 안 쓰면 자동<br>큰 사진은 올린 지 30일 뒤(생활개선방 조원은 3일 뒤), 작은 사진은 올린 지 90일 뒤</dd></div><div><dt>남는 것</dt><dd>운동방에 체크된 것, 카톡에 올라간 사진<br>구글 정보는 같은 계정으로 운영자의 다른 앱을 쓰는 동안 남음(2027년 1월 2일부터 적용)</dd></div><div><dt>저장 장소</dt><dd>Supabase 서울 서버. Supabase가 관리할 때 싱가포르·미국에서 다룰 수도 있음</dd></div><div><dt>동의</dt><dd>안 할 수 있지만 앱을 더 쓸 수 없음<br>「동의하지 않고 탈퇴하기」를 누르면 기록이 지워지고 되돌릴 수 없음<br>동의한 날부터 개인정보처리방침이 적용됨</dd></div></dl></details>
 <details id="start"><summary style="min-height:44px;line-height:44px;font-weight:700">시작할 때 묻는 질문</summary>
-<ul>
-<li><b>저장하는 것</b>: 나이대, 평소 잠드는 시각과 일어나는 시각, 쉬는 날은 다른지, 자고 일어난 느낌, 끼니를 챙겨 먹는지, 밤 9시 넘어 먹는 날, 바꾸고 싶은 것과 그 이유, 적은 날과 동의한 때</li>
-<li><b>쓰는 곳</b>: 「지금의 나」를 보여 주고 한 달 뒤와 비교하기, 나이에 맞는 수면 시간 알려 주기, 하루 보고에서 바꾸고 싶은 것 응원하기, 조장과 조 관리자가 챙겨 주기</li>
-<li><b>보는 사람</b>: 나이대와 이유는 조장도 못 봐요. 나머지는 둘째 칸에 동의하면 들어가 있는 생활개선방의 조장과 조 관리자도 봐요. 나중에 들어가도 똑같이 봐요. 운영자는 앱을 고쳐야 할 때만 필요한 만큼 볼 수 있어요.</li>
-<li>「돌아보기」에서 언제든 지우거나 조장에게 안 보이게 바꿀 수 있어요. 모두 지우면 동의도 없어져요.</li>
-<li>첫 칸만 눌러도 저장돼요. 직접 지우거나 탈퇴할 때까지 보관하고, 1년 동안 앱을 안 쓰면 지워요. 동의하지 않아도 앱은 그대로 쓸 수 있어요.</li>
-</ul></details>
+<dl class="tm"><div><dt>저장</dt><dd>나이대, 평소 잠드는·일어나는 시각, 쉬는 날은 다른지, 자고 난 느낌, 끼니, 밤 9시 넘어 먹는 날, 바꾸고 싶은 것과 이유, 적은 날과 동의한 때</dd></div><div><dt>쓰는 곳</dt><dd>「지금의 나」 보기, 한 달 뒤와 비교, 나이에 맞는 수면 시간 알리기, 바꾸고 싶은 것 응원, 조장·조 관리자가 챙기기</dd></div><div><dt>보는 사람</dt><dd>첫 칸만 동의: 나만<br>둘째 칸도 동의: 생활개선방 조장·조 관리자까지(생활개선방에 나중에 들어가도 보임)<br>나이대와 이유: 조장·조 관리자도 못 봄<br>운영자: 앱을 고칠 때만</dd></div><div><dt>지우기</dt><dd>내가 지우거나 탈퇴하면 바로, 1년 동안 안 쓰면 자동<br>「돌아보기」에서 지우거나 조장에게 숨길 수 있음. 모두 지우면 동의도 없어짐</dd></div><div><dt>동의</dt><dd>안 해도 앱은 그대로 쓸 수 있음</dd></div></dl></details>
 <details id="weight"><summary style="min-height:44px;line-height:44px;font-weight:700">체중</summary>
-<ul>
-<li><b>받는 것: 체중(건강 정보)과 적은 달, 적은 때, 동의한 때</b></li>
-<li><b>쓰는 곳: 지난달과 비교하는 그래프를 나에게 보여 주기, 들어가 있는 조 채팅방에 적었다고 알리기</b></li>
-<li><b>보관: 내가 지우거나 탈퇴할 때까지.</b> 1년 동안 앱을 안 쓰면 계정과 함께 지워요.</li>
-<li>들어가 있는 조 채팅방에는 이름과 「1월 체중을 적었어요」만 떠요. 숫자는 안 떠요. 이 글은 90일 뒤 지워지고, 내가 먼저 지울 수도 있어요.</li>
-<li>운영자는 앱을 고쳐야 할 때만 필요한 만큼 볼 수 있어요.</li>
-<li>동의하지 않아도 앱은 그대로 쓸 수 있어요. 적은 것을 모두 지우면 동의도 없어져요.</li>
-</ul></details>
+<dl class="tm"><div><dt>저장</dt><dd>체중(건강 정보), 적은 달, 적은 때, 동의한 때</dd></div><div><dt>쓰는 곳</dt><dd>지난달과 비교해 나에게 보여 주기, 적었다고 조 채팅방에 알리기</dd></div><div><dt>보는 사람</dt><dd>숫자: 나만<br>조 채팅방: 이름과 「1월 체중을 적었어요」만<br>운영자: 앱을 고칠 때만</dd></div><div><dt>지우기</dt><dd>내가 지우거나 탈퇴하면 바로, 1년 동안 안 쓰면 자동<br>채팅방 알림 글은 90일 뒤. 내가 먼저 지울 수도 있음</dd></div><div><dt>동의</dt><dd>안 해도 앱은 그대로 쓸 수 있음<br>적은 것을 모두 지우면 동의도 없어짐</dd></div></dl></details>
 <details id="ai"><summary style="min-height:44px;line-height:44px;font-weight:700">AI 한마디</summary>
-<ul>
-<li><b>AI가 보는 것: 최근 2주 동안 먹은 것과 운동한 것(쉰 날 포함), 잠든 시각과 일어난 시각, 오늘 식단 사진, 이것으로 앱이 셈한 횟수와 시간</b></li>
-<li>「나만 보기」로 둔 글과 사진은 안 봐요.</li>
-<li><b>AI가 쓴 한마디는 30일 뒤에 지워요.</b> 동의를 취소하거나 탈퇴하면 바로 지워요.</li>
-<li><b>받는 회사: 미국의 AI 회사 Anthropic, PBC (privacy@anthropic.com)</b></li>
-<li><b>위에 적은 기록이 가요. 이름은 안 보내요.</b> 글과 사진에 적힌 이름은 함께 갈 수 있어요. 이름·얼굴·약봉지가 안 나오게 해 주세요.</li>
-<li>하루에 한 번, 「잘게요」를 누른 뒤에 인터넷으로 잠가서 보내요. 안 되면 두 번까지 더 보내요.</li>
-<li><b>그 회사는 한마디를 만들고 안전 검사를 하는 데 쓰고, 30일 안에 지워요.</b> 다만 안전 검사에 걸린 것은 2년까지, 그 검사 점수는 7년까지, 법으로 남겨야 하는 것은 더 남을 수 있어요.</li>
-<li>동의하지 않아도 앱은 똑같이 쓸 수 있어요. AI 한마디만 안 나와요. 메뉴(☰)에서 설정을 누르면 맨 아래에 「AI 한마디 동의 취소하기」가 있어요.</li>
-</ul></details>
+<dl class="tm"><div><dt>AI가 보는 것</dt><dd>최근 2주 식사·운동(쉰 날 포함), 잠든·일어난 시각, 오늘 식사 사진, 이 기록으로 앱이 센 횟수와 시간</dd></div><div><dt>안 보는 것</dt><dd>「나만 보기」로 둔 글과 사진</dd></div><div><dt>받는 회사</dt><dd>미국 Anthropic, PBC<br>privacy@anthropic.com</dd></div><div><dt>보내는 것</dt><dd>위의 기록과 사진. 이름은 안 보냄<br>글·사진 속 이름은 함께 갈 수 있음</dd></div><div><dt>보내는 때</dt><dd>하루 한 번 「잘게요」를 누른 뒤, 암호화해 인터넷으로<br>안 보내지면 두 번까지 다시 보냄</dd></div><div><dt>회사가 쓰는 곳</dt><dd>한마디 만들기, 안전 검사</dd></div><div><dt>회사가 지우기</dt><dd>30일 안<br>안전 검사에 걸린 것 2년까지, 검사 점수 7년까지<br>법으로 남겨야 하는 것은 더 오래</dd></div><div><dt>한마디 지우기</dt><dd>30일 뒤. 동의를 취소하거나 탈퇴하면 바로</dd></div><div><dt>동의</dt><dd>안 하면 AI 한마디만 안 나옴<br>취소: ☰ → 설정 → 맨 아래 「AI 한마디 동의 취소하기」</dd></div></dl></details>
 <details id="chat"><summary style="min-height:44px;line-height:44px;font-weight:700">조 채팅방</summary>
-<ul>
-<li><b>들어간 뒤 올린 내 운동·식단 기록(건강 정보: 글, 작은 사진, 올린 시각)이 이름과 함께 채팅방에 떠요.</b></li>
-<li><b>우리 조 조원과 조장만 봐요. 서로 응원하는 데만 써요.</b></li>
-<li><b>사진은 올린 지 3일이 지나면 채팅방에서 안 보여요.</b></li>
-<li><b>채팅 글은 90일 뒤 지워요.</b> 내가 바로 지울 수도 있고, 탈퇴하면 모두 지워요.</li>
-<li>잠든·일어난 시각과 「나만 보기」 기록은 안 떠요.</li>
-<li>안 읽은 수를 세려고 마지막으로 읽은 때를 저장해요.</li>
-<li>동의하지 않아도 기록은 지금처럼 할 수 있어요.</li>
-</ul></details>
+<dl class="tm"><div><dt>보이는 것</dt><dd>들어간 뒤 올린 내 운동·식사(건강 정보: 글, 작은 사진, 올린 시각)와 이름</dd></div><div><dt>안 보이는 것</dt><dd>잠든·일어난 시각, 「나만 보기」로 둔 것</dd></div><div><dt>보는 사람</dt><dd>우리 조 조원·조장만<br>운영자: 앱을 고칠 때만</dd></div><div><dt>쓰는 곳</dt><dd>서로 응원하기</dd></div><div><dt>저장</dt><dd>위의 기록, 채팅방에 쓴 글과 시각, 동의한 때, 마지막으로 읽은 때(안 읽은 글 수를 세려고)</dd></div><div><dt>지우기</dt><dd>채팅 글은 90일 뒤, 탈퇴하면 바로. 내가 바로 지울 수도 있음<br>사진은 3일 뒤 채팅방에서 안 보임</dd></div><div><dt>동의</dt><dd>안 해도 기록은 그대로 할 수 있음</dd></div></dl></details>
 <p class="sub">아래는 법에 맞춰 빠짐없이 적은 전체 글입니다. 자세한 것은 아래가 기준입니다.</p>
 <details><summary style="min-height:44px;line-height:44px;font-weight:700">언제부터 적용되나요?</summary>
 <ul>
@@ -295,7 +243,13 @@
 
 <p style="margin-top:28px"><a href="./">건강 기록으로 돌아가기</a></p>
 </main>
-<script>/* 앱에서 누른 화면의 약관을 펴서 보여 준다 */
-const d = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (d && d.tagName === 'DETAILS') { d.open = true; d.scrollIntoView(); }</script>
+<script>/* 앱에서 누른 화면의 약관만 펴서 보여 준다. 전체 글은 맨 아래 링크로(2026-12-31 룡 「약관을 링크로 만들고 그안에서 줄이라는 말이야」) */
+const d = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+if (d && d.tagName === 'DETAILS') {
+  d.open = true;
+  const off = [...d.parentNode.children].filter(x => x !== d && !/^(SCRIPT|STYLE)$/.test(x.tagName)); off.forEach(x => { x.style.display = 'none'; });
+  const a = document.createElement('a'); a.id = 'tmAll'; a.href = '#'; a.textContent = '개인정보처리방침 전체 보기 ›';
+  a.onclick = e => { e.preventDefault(); off.forEach(x => { x.style.display = ''; }); a.remove(); scrollTo(0, 0); }; d.after(a);
+}</script>
 </body>
 </html>
