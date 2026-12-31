@@ -493,6 +493,7 @@
   #start input { background: #fff; color: #1f1f1d; border-color: #dcd9d0; } #start #stGt { margin-top: 8px; } #start details { font-size: 14px; } #start summary { min-height: 40px; line-height: 40px; color: #6b6a64; cursor: pointer; } #start details ul { margin: 0; padding: 0 0 0 18px; line-height: 1.55; } #start details li { margin-bottom: 6px; } #start details a { color: #1f6a4a; }
   #start .st-m0 { flex: 1; } #start .st-z { position: sticky; bottom: 0; background: #143a2c; padding: 4px 0 calc(14px + env(safe-area-inset-bottom)); } #start .st-e { margin: 0; color: #ffd0c7; font-weight: 600; text-align: center; } #start .st-e:not(:empty) { padding-bottom: 8px; } #start .st-go { width: 100%; min-height: 56px; border: 0; border-radius: 16px; background: #f6bd4a; color: #143a2c; font-size: 18px; font-weight: 800; } #start .st-go:disabled, #start .st-go.no { background: #2d5c49; color: #d6e6dd; } #start .st-s b:focus { outline: 0; } #start .st-g2 { width: 100%; min-height: 48px; margin-top: 8px; border: 1.5px solid #3f705b; border-radius: 16px; background: none; color: #d6e6dd; font-size: 16px; font-weight: 700; }
   .st-w { display: grid; grid-template-columns: 76px 1fr; gap: 8px; padding: 9px 0; } .st-w + .st-w { border-top: 1px solid var(--line); } .st-v.two .st-w { grid-template-columns: 64px 1fr 1fr; } .st-w > span { font-size: 14px; line-height: 26px; color: var(--sub); } .st-w b { display: block; font-size: 17px; font-weight: 800; line-height: 26px; } .st-w small { display: block; font-size: 13px; line-height: 1.4; color: var(--sub); } .st-w.hd { font-size: 13px; color: var(--sub); padding: 0 0 4px; } #start .st-w small, #start .st-w > span, #start .st-w.hd { color: #6b6a64; } #start .st-w + .st-w { border-color: #e4e2db; }
+  .ib-nk { width: 100%; margin-top: 12px; background: var(--card); color: var(--ink); border: 1.5px solid var(--line); } .ib-nk[aria-pressed="true"] { background: var(--main-soft); color: var(--main); border-color: var(--main); } .ib-nk + .sub { margin: 8px 0 0; } #start .ib-nk { width: 100%; min-height: 50px; margin-top: 10px; border: 1.5px solid #dcd9d0; border-radius: 14px; background: #fff; color: #1f1f1d; font-weight: 600; font-size: 16px; } #start .ib-nk[aria-pressed="true"] { background: #e4f2ea; border-color: #2f7d5b; color: #1f6a4a; font-weight: 800; } .ibf input:disabled, #start .st-t input:disabled { opacity: .4; }
   .st-1 { background: #143a2c; color: #fff; border-radius: 14px; padding: 10px 14px; margin-top: 10px; } .st-1 small { color: #b9d3c6; font-size: 13px; } .st-1 b { display: block; font-size: 18px; line-height: 1.35; } .st-k h3 { margin: 0 0 4px; font-size: 17px; } .st-k h3 small { font-size: 14px; font-weight: 500; color: var(--sub); } .st-k .st-u { margin: 8px 0 0; font-size: 13px; color: var(--sub); } .st-lead { margin: 6px 0; font-size: 14px; }
   @media (max-height: 700px) { #start .st-s { margin-bottom: 8px; } #start .st-s > div { width: 68px; } #start .st-s svg { width: 68px; height: 78px; } #start .st-c { padding: 12px 14px; margin-bottom: 8px; } #start .st-t { min-height: 52px; } #start [data-k] { min-height: 46px; } #start .st-f b { font-size: 25px; } #start .st-z { padding-bottom: calc(10px + env(safe-area-inset-bottom)); } }
 </style>
@@ -3055,22 +3056,32 @@ function weekReport(rows) {
 /* 인바디(2026-12-29 룡): 한 달에 한 번 숫자 세 개만. 본인만 본다(조장도 못 봄). 1~7일에 안 적었으면 맨 위, 적은 뒤에는 한 주 보고 아래 */
 const IB = [['weight', '체중'], ['muscle', '골격근량'], ['fat', '체지방량']];
 let ibEdit = false, ibSeq = 0;
+/* 골격근량·체지방량은 「몰라요」로 비워 두고 나중에 채운다(2026-12-31 룡 「몰라요도 넣어줘 나중에 1월안에 해서 적는걸로」). ibBy = 언제까지: 그달 안, 25일부터는 다음 달 안. id = 칸 이름 앞머리(ib_ 돌아보기, si_ 시작 설문) */
+const ibInc = r => !!r && (r.muscle == null || r.fat == null), ibBy = t => ((+t.slice(5, 7) + (+t.slice(8) > 24 ? 1 : 0)) % 12 || 12) + '월';
+const ibNk = (id, t) => `<button type="button" class="ib-nk" id="${id}nk" aria-pressed="false">골격근량·체지방량은 몰라요</button><p class="sub st-u" id="${id}nt" role="status" hidden>괜찮아요. ${ibBy(t)} 안에 ${id === 'si_' ? '인바디를 재서 「돌아보기」 화면에' : '재서 여기에'} 적어 주세요.</p>`;
+const ibNkOn = (r, id, er) => { const b = r.querySelector(`#${id}nk`); b.onclick = () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); r.querySelector(`#${id}nt`).hidden = !on; ['muscle', 'fat'].forEach(k => { const e = r.querySelector('#' + id + k); e.disabled = on; if (on) e.value = ''; }); er.textContent = ''; }; };
+const ibRead = (r, id) => {
+  const nk = r.querySelector(`#${id}nk`).getAttribute('aria-pressed') === 'true', v = IB.map(([k]) => nk && k !== 'weight' ? null : r.querySelector('#' + id + k).value.trim().replace(',', '.')), i = v.findIndex(y => y !== null && !/^\d{1,3}(\.\d)?$/.test(y));
+  return { v: v.map(y => y === null ? null : +y), bad: i < 0 ? null : r.querySelector('#' + id + IB[i][0]), msg: i < 0 ? '' : i && !v[i] ? `${IB[i][1]} 칸이 비어 있어요. 모르면 「몰라요」를 눌러 주세요.` : `${jo(IB[i][1], '을', '를')} 숫자로 적어 주세요. 예) 30.2` };
+};
 function ibCard(d) {
   const mon = d.today.slice(0, 7), m = k => +k.slice(5) + '월', rows = d.rows || [], cur = rows.find(r => r.month === mon), day = +d.today.slice(8), n = x => (+x).toFixed(1), last = rows.slice(-6), over = last.length && last[0].month.slice(0, 4) !== last[last.length - 1].month.slice(0, 4);
-  const form = d.can && (!cur || ibEdit), name = k => over ? k.slice(2, 4) + '.' + +k.slice(5) : m(k);
+  const form = d.can && (!cur || ibEdit || ibInc(cur)), name = k => over ? k.slice(2, 4) + '.' + +k.slice(5) : m(k);
   const chart = rows.length ? IB.map(([k, t]) => {
-    const a = last.map(r => +r[k]), mx = Math.max(...a), df = a.length > 1 ? Math.round((a[a.length - 1] - a[a.length - 2]) * 10) / 10 : null;
-    return `<div class="ibh"><b>${t}</b>${df === null ? '' : `<span>${name(last[last.length - 2].month)}보다 <b>${df > 0 ? '+' : ''}${n(df)}kg</b></span>`}</div>${last.map((r, i) => `<div class="ibr"><span>${name(r.month)}</span><i><u style="width:${(a[i] / mx * 100).toFixed(1)}%"${i === last.length - 1 ? ' class="on"' : ''}></u></i><span>${n(a[i])}kg</span></div>`).join('')}`;
+    const L = last.filter(r => r[k] != null); if (!L.length) return '';
+    const a = L.map(r => +r[k]), mx = Math.max(...a), df = a.length > 1 ? Math.round((a[a.length - 1] - a[a.length - 2]) * 10) / 10 : null;
+    return `<div class="ibh"><b>${t}</b>${df === null ? '' : `<span>${name(L[L.length - 2].month)}보다 <b>${df > 0 ? '+' : ''}${n(df)}kg</b></span>`}</div>${L.map((r, i) => `<div class="ibr"><span>${name(r.month)}</span><i><u style="width:${(a[i] / mx * 100).toFixed(1)}%"${i === L.length - 1 ? ' class="on"' : ''}></u></i><span>${n(a[i])}kg</span></div>`).join('')}`;
   }).join('') : '';
   return `<div class="card" style="margin-bottom:12px"><h2 style="margin:0 0 4px">📏 ${form ? m(mon) + ' 인바디' : '내 인바디'}</h2>
     <p class="sub" style="margin:0">🔒 숫자는 나만 봐요. 조장도 못 봐요. 운영자는 앱을 고쳐야 할 때만 봐요.</p>
-    ${form ? `${cur ? '' : `<p style="margin:8px 0 0">${day <= 7 ? m(mon) + ' 7일까지 적어요.' : m(mon) + ' 것을 아직 안 적었어요. 늦게라도 적을 수 있어요.'}</p>`}
+    ${form ? `${cur ? ibEdit ? '' : `<p style="margin:8px 0 0">체중은 적으셨어요. ${ibBy(d.today)} 안에 골격근량과 체지방량도 재서 적어 주세요.</p>` : `<p style="margin:8px 0 0">${ibInc(rows[rows.length - 1]) ? `지난번에는 체중만 적으셨어요. ${m(mon)} 안에 골격근량과 체지방량도 재서 적어 주세요.` : day <= 7 ? m(mon) + ' 7일까지 적어요.' : m(mon) + ' 것을 아직 안 적었어요. 늦게라도 적을 수 있어요.'}</p>`}
       <p class="sub" style="margin:4px 0 0">결과지 「골격근·지방분석」에 있는 숫자예요.</p>
-      ${IB.map(([k, t]) => `<div class="ibf"><label for="ib_${k}">${t}</label><input id="ib_${k}" type="text" inputmode="decimal" autocomplete="off" maxlength="5" value="${cur ? n(cur[k]) : ''}"><span>kg</span></div>`).join('')}
+      ${IB.map(([k, t]) => `<div class="ibf"><label for="ib_${k}">${t}</label><input id="ib_${k}" type="text" inputmode="decimal" autocomplete="off" maxlength="5" value="${cur && cur[k] != null ? n(cur[k]) : ''}"><span>kg</span></div>`).join('')}
+      ${ibNk('ib_', d.today)}
       ${rows.length ? '' : IB_AGREE}
-      <div class="err" id="ibErr"></div><button type="button" class="main" id="ibGo">저장</button>${cur ? '<button type="button" class="switch" id="ibNo">취소</button>' : ''}` : ''}
+      <div class="err" id="ibErr"></div><button type="button" class="main" id="ibGo">저장</button>${ibEdit ? '<button type="button" class="switch" id="ibNo">취소</button>' : ''}` : ''}
     ${chart && !ibEdit ? `<div style="margin-top:${form ? 20 : 4}px">${chart}</div>
-      <details style="margin-top:12px"><summary class="sub">고치기 · 지우기</summary>${last.slice().reverse().map(r => `<div class="ibh"><span>${name(r.month)}</span><span>${r.month === mon && d.can ? '<button type="button" class="pick" id="ibFix">고치기</button> ' : ''}<button type="button" class="pick" data-ibdel="${r.month}">지우기</button></span></div>`).join('')}</details>` : ''}</div>`;
+      <details style="margin-top:12px"><summary class="sub">고치기 · 지우기</summary>${last.slice().reverse().map(r => `<div class="ibh"><span>${name(r.month)}</span><span>${r.month === mon && d.can && !form ? '<button type="button" class="pick" id="ibFix">고치기</button> ' : ''}<button type="button" class="pick" data-ibdel="${r.month}">지우기</button></span></div>`).join('')}</details>` : ''}</div>`;
 }
 const IB_AGREE = `<ul style="padding-left:20px;margin:12px 0 8px;line-height:1.6"><li><b>받는 것: 체중, 골격근량, 체지방량(건강 정보)과 적은 달, 적은 때, 동의한 때</b></li><li><b>쓰는 곳: 지난달과 비교하는 그래프를 나에게 보여 주기, 들어가 있는 조 채팅방에 적었다고 알리기</b></li><li><b>보관: 내가 지우거나 탈퇴할 때까지.</b> 1년 동안 앱을 안 쓰면 계정과 함께 지워요.</li><li>들어가 있는 조 채팅방에는 이름과 「1월 인바디를 적었어요」만 떠요. 숫자는 안 떠요. 이 글은 90일 뒤 지워지고, 내가 먼저 지울 수도 있어요.</li><li>운영자는 앱을 고쳐야 할 때만 필요한 만큼 볼 수 있어요.</li><li>동의하지 않아도 앱은 그대로 쓸 수 있어요. 적은 것을 모두 지우면 동의도 없어져요.</li></ul>
       <label style="display:flex;gap:8px;align-items:flex-start;margin:10px 0"><input type="checkbox" id="ibC" style="width:20px;height:20px;min-height:0;flex:none"><span>[선택] 내 인바디 숫자를 저장하고 비교해 보여 주는 것과, 들어가 있는 조 채팅방에 적었다고 알리는 것에 동의합니다</span></label><p class="sub" style="margin:0"><a href="privacy.html">개인정보처리방침 보기</a></p>`;
@@ -3082,17 +3093,18 @@ async function loadIb() {
 function paintIb(d) {
   const top = byId('ibTop'), low = byId('ibLow'); if (!top || !low) return;
   if (newUI() && d.can2) d.can = true; /* 혼자 써도 적는다(2026-12-31 룡) */
-  const cur = d.rows.some(r => r.month === d.today.slice(0, 7)), up = d.can && !cur && +d.today.slice(8) <= 7;
+  const cur = d.rows.find(r => r.month === d.today.slice(0, 7)), up = d.can && (ibInc(d.rows[d.rows.length - 1]) || !cur && +d.today.slice(8) <= 7); /* 비워 둔 숫자가 있으면 적을 때까지 맨 위 */
   top.innerHTML = low.innerHTML = '';
   if (!d.can && !d.rows.length) return;
   (up ? top : low).innerHTML = ibCard(d);
   const go = byId('ibGo'), send = async (fn, args, msg) => { try { const r = await rpc(fn, { p_token: token, ...args }); ibEdit = false; paintIb(r); toast(msg); return true; } catch (x) { const e = byId('ibErr'); if (e) e.textContent = x.message; else toast(x.message); return false; } };
+  if (go) ibNkOn(document, 'ib_', byId('ibErr'));
   if (go) go.onclick = async () => {
-    const v = IB.map(([k]) => byId('ib_' + k).value.trim().replace(',', '.')), er = byId('ibErr'), bad = v.findIndex(x => !/^\d{1,3}(\.\d)?$/.test(x));
-    if (bad >= 0) { er.textContent = `${IB[bad][1]}을 숫자로 적어 주세요. 예) 30.2`; byId('ib_' + IB[bad][0]).focus(); return; }
+    const { v, bad, msg } = ibRead(document, 'ib_'), er = byId('ibErr');
+    if (bad) { er.textContent = msg; bad.focus(); return; }
     const c = byId('ibC'); if (c && !c.checked) { er.textContent = '아래 동의에 체크해 주세요.'; return; }
     go.disabled = true;
-    const ok = await send('life_inbody_save', { p_weight: +v[0], p_muscle: +v[1], p_fat: +v[2], p_ver: c ? '2026-12-29' : null }, '저장했어요');
+    const ok = await send('life_inbody_save', { p_weight: v[0], p_muscle: v[1], p_fat: v[2], p_ver: c ? '2026-12-29' : null }, '저장했어요');
     if (!ok) { if (byId('ibGo')) byId('ibGo').disabled = false; } else if (byId('ibLow') && byId('ibLow').firstChild) byId('ibLow').scrollIntoView({ block: 'start' });
   };
   if (byId('ibNo')) byId('ibNo').onclick = () => { ibEdit = false; paintIb(d); };
@@ -4240,6 +4252,8 @@ function nightSay(R, d, today) {
 const ST_VER = '2026-12-31', ST_AGE = ['20대 이하', '30대', '40대', '50대', '60대 이상'], ST_FEEL = ['많이 피곤', '피곤', '보통', '개운', '아주 개운'], ST_EAT = ['거의 매일', '가끔', '거의 안 먹음'], ST_NIGHT = ['없어요', '1~2일', '3~4일', '더 자주'], ST_GOAL = ['일찍 자기', '같은 시간에 일어나기', '아침 챙겨 먹기', '밤에 덜 먹기'];
 /* 미국수면재단 권고(2015년 발표, 2026년 재확인. 팩트체커 12-31). 나이대 버튼이 여러 나이를 품으므로 갈리는 나이를 그대로 적는다 */
 const ST_REC = ['18세부터는 하루 7~9시간, 14~17세는 8~10시간 자라고 권해요.', ...[30, 40, 50].map(n => n + '대는 하루 7~9시간 자라고 권해요.'), '64세까지는 하루 7~9시간, 65세부터는 7~8시간 자라고 권해요.'];
+/* 이미 하고 있다고 답한 것은 보기에서 뺀다(2026-12-31 룡 「난 아침 다 먹는다고 했는데 아침 챙겨 먹기가 나왔어」). 일찍 자기 = 밤 11시 전에 잠들고 7시간 이상. 「같은 시간에 일어나기」는 이미 하는지 묻지 않으므로 늘 둔다 */
+const stDid = (g, A) => g === 1 ? toMin(A.sleep) >= 1200 && toMin(A.sleep) < 1380 && stLen(A) >= 420 : g === 3 ? A.b === 1 : g === 4 && A.night === 1;
 let stD = null, stEnd = null, stBack = null, stTk = '' /* 물어본 사람과 날 */, stBusy = false; /* stBusy = 물을지 서버에 묻는 중(설치·알림 물음이 먼저 뜨지 않게) */
 const stLast = () => stD && stD.rows.length ? stD.rows[stD.rows.length - 1] : null, stGoal = r => r.goal === 5 ? r.goal_text : ST_GOAL[r.goal - 1], stLen = r => (toMin(r.wake) + 1440 - toMin(r.sleep)) % 1440, stNt = r => ['없음', '주 1~2일', '주 3~4일', '더 자주'][r.night - 1], stMd = d => +d.slice(5, 7) + '월 ' + +d.slice(8) + '일';
 const stT = v => { const m = toMin(v), h = Math.floor(m / 60); return `${h < 1 || h > 20 ? '밤' : h < 5 ? '새벽' : h < 11 ? '아침' : h < 12 ? '오전' : h < 13 ? '낮' : h < 18 ? '오후' : '저녁'} ${h % 12 || 12}:${String(m % 60).padStart(2, '0')}`; };
@@ -4289,15 +4303,16 @@ function stOpen() {
   const miss = () => step === 1 ? !A.age ? ['[data-k="age"]', '나이대를 골라 주세요'] : !ok ? ['#stOk', '저장하려면 첫 번째 칸에 동의해 주세요'] : null : step === 2 ? !lenOk() ? ['[data-t]', '시각을 한 번 더 봐 주세요'] : !A.feel ? ['[data-k="feel"]', '자고 나면 어떤지 골라 주세요'] : null
     : step === 3 ? ['b', 'l', 'd'].filter(k => !A[k]).map(k => [`[data-k="${k}"]`, '아침·점심·저녁을 모두 골라 주세요'])[0] || (!A.night ? ['[data-k="night"]', '밤 9시 넘어 먹는 날을 골라 주세요'] : null) : step === 4 ? !A.goal ? ['[data-k="goal"]', '하나를 골라 주세요'] : A.goal === 5 && !A.goal_text.trim() ? ['#stGt', '바꾸고 싶은 것을 적어 주세요'] : null : null;
   const body = () => {
+    if (step === 4 && stDid(A.goal, A)) A.goal = 0; /* 앞으로 가서 답을 바꾸면 고른 것이 보기에서 빠질 수 있다 */
     if (step === 1) return say('go', mon ? '한 달이 지났어요!' : again ? '다시 적어 볼까요?' : '반가워요!', mon ? '요즘은 어떠신지 다시 여쭤볼게요.' : again ? '달라진 것만 고쳐 주세요.' : '시작하기 전에 몇 가지만 여쭤볼게요.') + `<div class="st-c"><h3>나이대를 골라 주세요</h3><div class="st-g">${ST_AGE.map((t, i) => opt('age', i + 1, t)).join('')}</div></div>`
       + (again ? '' : `<div class="st-c st-a"><p class="st-u">여기 적는 답은 ${ST_KEEP}</p><label><input type="checkbox" id="stOk"${ok ? ' checked' : ''}><span>[선택] 건강에 관한 답을 저장하는 데 동의해요</span></label><label><input type="checkbox" id="stSh"${share ? ' checked' : ''}><span>[선택] 잠, 끼니, 바꾸고 싶은 것을 생활개선방 조장과 조 관리자에게 보여 주는 데 동의해요<small>첫 칸만 눌러도 저장돼요. 나이대와 바꾸려는 이유는 조장도 못 봐요.</small></span></label>${stFrom(stD.today)}${ST_AGREE}</div>`);
     if (step === 2) return say('sun', '요즘 잠은 어떠세요?', '평소 일하는 날 기준이에요.') + `<div class="st-c">${[['sleep', '잠드는 시각'], ['wake', '일어나는 시각']].map(([k, t]) => `<div class="st-t"><span>${t}</span><button type="button" data-t="${k}" data-d="-30" aria-label="${t} 30분 앞으로">−</button><b id="st_${k}" aria-live="polite">${stT(A[k])}</b><button type="button" data-t="${k}" data-d="30" aria-label="${t} 30분 뒤로">+</button></div>`).join('')}<p class="st-r" id="stSum" aria-live="polite"></p><label class="st-o"><input type="checkbox" id="stOff"${A.off ? ' checked' : ''}><span>쉬는 날은 달라요</span></label></div>
       <div class="st-c"><h3>자고 나면 어떠세요?</h3><div class="st-f">${ST_FEEL.map((t, i) => opt('feel', i + 1, `<b>${CF5[i]}</b>${t}`)).join('')}</div></div>`;
     if (step === 3) return say('eat', '끼니는 챙겨 드세요?', '최근 한 달을 떠올려 주세요.') + `<div class="st-c">${[['b', '아침'], ['l', '점심'], ['d', '저녁']].map(([k, t]) => `<div class="st-m" role="group" aria-label="${t}"><span>${t}</span>${ST_EAT.map((v, i) => opt(k, i + 1, v)).join('')}</div>`).join('')}<p class="st-r" id="stSum" aria-live="polite"></p></div>
       <div class="st-c"><h3>일주일에 밤 9시 넘어 먹는 날은요?</h3><div class="st-n">${ST_NIGHT.map((t, i) => opt('night', i + 1, t)).join('')}</div></div>`;
-    if (step === 4) return say('run', mon ? '이번에는 무엇을 바꿔 볼까요?' : '하나만 바꿔 볼까요?', '한 달 동안 제가 옆에서 응원할게요.') + `<div class="st-c"><div class="st-l">${[...ST_GOAL, '직접 적기'].map((t, i) => opt('goal', i + 1, t)).join('')}</div><input id="stGt" maxlength="30" autocomplete="off" aria-label="바꾸고 싶은 것" placeholder="바꾸고 싶은 것 예) 물 자주 마시기" value="${esc(A.goal_text)}"${A.goal === 5 ? '' : ' hidden'}><p class="st-u" id="stGn"${A.goal === 5 ? '' : ' hidden'}>${share ? '조장도 봐요. ' : ''}병이나 약 이름은 적지 말아 주세요.</p>
+    if (step === 4) return say('run', mon ? '이번에는 무엇을 바꿔 볼까요?' : '하나만 바꿔 볼까요?', '한 달 동안 제가 옆에서 응원할게요.') + `<div class="st-c"><div class="st-l">${[...ST_GOAL, '직접 적기'].map((t, i) => stDid(i + 1, A) ? '' : opt('goal', i + 1, t)).join('')}</div><input id="stGt" maxlength="30" autocomplete="off" aria-label="바꾸고 싶은 것" placeholder="바꾸고 싶은 것 예) 물 자주 마시기" value="${esc(A.goal_text)}"${A.goal === 5 ? '' : ' hidden'}><p class="st-u" id="stGn"${A.goal === 5 ? '' : ' hidden'}>${share ? '조장도 봐요. ' : ''}병이나 약 이름은 적지 말아 주세요.</p>
       <h3 style="margin-top:14px">왜 바꾸고 싶으세요?</h3><input id="stWhy" maxlength="60" autocomplete="off" aria-label="바꾸고 싶은 이유" placeholder="안 적어도 돼요" value="${esc(A.why)}"><p class="st-u">🔒 이유는 조장도 못 봐요.</p></div>`;
-    if (step === 5) return say('go', '인바디를 재 보셨어요?', '몸무게가 같아도 근육과 지방은 다를 수 있어요.') + `<div class="st-c"><h3>숫자 세 개만 적어 주세요</h3>${IB.map(([k, t]) => `<div class="st-t"><label for="si_${k}">${t}</label><input id="si_${k}" type="text" inputmode="decimal" autocomplete="off" maxlength="5"><span>kg</span></div>`).join('')}<p class="st-u">결과지 「골격근·지방분석」에 있는 숫자예요.<br>🔒 숫자는 조장도 못 봐요. 사진은 필요 없어요.</p>${ib.rows.length ? '' : `<p class="st-u">체중·골격근량·체지방량은 ${ST_KEEP}</p>` + stFrom(ib.today) + IB_AGREE.replace(/<ul[^>]*>/, '<details><summary>자세히 보기</summary><ul>').replace('</ul>', `<li><a href="${PV}">개인정보처리방침 보기</a></li></ul></details>`).replace('id="ibC"', 'id="siC"').replace(/<p class="sub"[^>]*>.*<\/p>$/, '')}</div>`;
+    if (step === 5) return say('go', '인바디를 재 보셨어요?', '몸무게가 같아도 근육과 지방은 다를 수 있어요.') + `<div class="st-c"><h3>숫자 세 개만 적어 주세요</h3>${IB.map(([k, t]) => `<div class="st-t"><label for="si_${k}">${t}</label><input id="si_${k}" type="text" inputmode="decimal" autocomplete="off" maxlength="5"><span>kg</span></div>`).join('')}${ibNk('si_', ib.today)}<p class="st-u">결과지 「골격근·지방분석」에 있는 숫자예요.<br>🔒 숫자는 조장도 못 봐요. 사진은 필요 없어요.</p>${ib.rows.length ? '' : `<p class="st-u">체중·골격근량·체지방량은 ${ST_KEEP}</p>` + stFrom(ib.today) + IB_AGREE.replace(/<ul[^>]*>/, '<details><summary>자세히 보기</summary><ul>').replace('</ul>', `<li><a href="${PV}">개인정보처리방침 보기</a></li></ul></details>`).replace('id="ibC"', 'id="siC"').replace(/<p class="sub"[^>]*>.*<\/p>$/, '')}</div>`;
     const r = stLast(), f = stD.rows.length > 1 ? stD.rows[0] : null;
     return say('party', mon ? '한 달 동안 애쓰셨어요!' : f ? '다시 적으셨네요!' : '이제 시작이에요!', f ? '처음과 비교해 봤어요.' : '한 달 뒤 다시 여쭤보고 지금과 비교해 드릴게요.') + `<div class="st-c">${stTable(r, f, ib)}</div>`;
   };
@@ -4318,11 +4333,11 @@ function stOpen() {
     } catch (e) { busy = false; if (x.isConnected) { err(e.message); sum(); } }
   };
   const saveIb = async () => {
-    const v = IB.map(([k]) => x.querySelector('#si_' + k).value.trim().replace(',', '.')), bad = v.findIndex(y => !/^\d{1,3}(\.\d)?$/.test(y)), c = x.querySelector('#siC');
-    if (bad >= 0) { err(`${jo(IB[bad][1], '을', '를')} 숫자로 적어 주세요. 예) 30.2`); x.querySelector('#si_' + IB[bad][0]).focus(); return; }
+    const { v, bad, msg } = ibRead(x, 'si_'), c = x.querySelector('#siC');
+    if (bad) { err(msg); bad.focus(); return; }
     if (c && !c.checked) { err('저장하려면 동의에 체크해 주세요.'); c.scrollIntoView({ block: 'center', behavior: moOn() ? 'smooth' : 'auto' }); return; }
     busy = true; err(''); sum();
-    try { const r = await rpc('life_inbody_save', { p_token: tk, p_weight: +v[0], p_muscle: +v[1], p_fat: +v[2], p_ver: c ? '2026-12-29' : null }); if (token !== tk) return; ib = r; busy = false; step = 6; paint(); }
+    try { const r = await rpc('life_inbody_save', { p_token: tk, p_weight: v[0], p_muscle: v[1], p_fat: v[2], p_ver: c ? '2026-12-29' : null }); if (token !== tk) return; ib = r; busy = false; step = 6; paint(); }
     catch (e) { busy = false; if (x.isConnected) { err(e.message); sum(); } }
   };
   const paint = () => {
@@ -4332,6 +4347,7 @@ function stOpen() {
     x.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { const k = b.dataset.t; A[k] = fromMin((toMin(A[k]) + +b.dataset.d + 1440) % 1440); $('#st_' + k).textContent = stT(A[k]); err(''); sum(); });
     if ($('#stOk')) $('#stOk').onchange = e => { ok = e.target.checked; err(''); sum(); }; if ($('#stSh')) $('#stSh').onchange = e => { share = e.target.checked; }; if ($('#stOff')) $('#stOff').onchange = e => { A.off = e.target.checked; };
     if ($('#stGt')) { $('#stGt').oninput = e => { A.goal_text = e.target.value; err(''); sum(); }; $('#stWhy').oninput = e => { A.why = e.target.value; }; }
+    if (step === 5) ibNkOn(x, 'si_', $('.st-e'));
     if ($('#siC')) $('#siC').onchange = () => err('');
     if ($('#stPrev')) $('#stPrev').onclick = () => stBack();
     if ($('#stSkip')) $('#stSkip').onclick = async () => { if (busy || !await leave() || stEnd !== end) return; if (auto) { rpc('life_start_skip', { p_token: tk }, true).catch(() => {}); stD.show = false; toast('나중에 ☰ 설정에서 할 수 있어요', 3500); } end(); };
@@ -4344,12 +4360,12 @@ function stOpen() {
 }
 /* 「지금의 나」 표. f = 처음 적은 것(있으면 나란히), ib = 내 인바디 */
 function stTable(r, f, ib) {
-  const m = stMeal(r), c = f && stMeal(f), I = ib && ib.rows || [], bi = I[I.length - 1], fi = f && I.length > 1 ? I[0] : null, n = v => (+v).toFixed(1), sp = f ? '<br>' : ' · '; /* 나란히 놓으면 칸이 좁아 줄을 나눈다 */
+  const m = stMeal(r), c = f && stMeal(f), I = ib && ib.rows || [], bi = I[I.length - 1], fi = f && I.length > 1 ? I[0] : null, n = v => (+v).toFixed(1), sp = f ? '<br>' : ' · ', it = r => ibInc(r) ? '골격근량·체지방량은 아직 비어 있어요' : `골격근 ${n(r.muscle)}${sp}체지방 ${n(r.fat)}`; /* 나란히 놓으면 칸이 좁아 줄을 나눈다 */
   const row = (t, a, s, b, bs) => `<div class="st-w"><span>${t}</span>${f ? `<div><b>${b || '-'}</b><small>${bs || ''}</small></div>` : ''}<div><b>${a}</b><small>${s || ''}</small></div></div>`;
   return `<h3>${f ? '처음과 지금' : `지금의 나 <small>${stMd(r.day)}</small>`}</h3><div class="st-v${f ? ' two' : ''}">${f ? `<div class="st-w hd"><span></span><div>${stMd(f.day)}</div><div>${stMd(r.day)}</div></div>` : ''}`
     + row('잠', chT(stLen(r)), `${stT(r.sleep)} → ${stT(r.wake)}${sp}${ST_FEEL[r.feel - 1]}`, f && chT(stLen(f)), f && `${stT(f.sleep)} → ${stT(f.wake)}${sp}${ST_FEEL[f.feel - 1]}`)
     + row('끼니', m.v, m.no, f && c.v, f && c.no) + row('야식', stNt(r), '', f && stNt(f))
-    + (bi ? row('인바디', n(bi.weight) + 'kg', `골격근 ${n(bi.muscle)}${sp}체지방 ${n(bi.fat)}`, fi && n(fi.weight) + 'kg', fi && `골격근 ${n(fi.muscle)}${sp}체지방 ${n(fi.fat)}`) : '')
+    + (bi ? row('인바디', n(bi.weight) + 'kg', it(bi), fi && n(fi.weight) + 'kg', fi && it(fi)) : '')
     + `</div><p class="st-u">${ST_REC[r.age - 1]} 필요한 잠은 사람마다 달라요. (미국수면재단)</p><div class="st-1"><small>한 달 동안 바꿀 것</small><b>${esc(stGoal(r))}</b></div>`;
 }
 /* 「돌아보기」 맨 아래 카드: 적은 것 보기 · 지우기 · 아직이면 적기 */
