@@ -217,8 +217,9 @@ public final class Moments {
                 s.edit().putString("m_mealask", key).apply();
                 Notification.Builder b = new Notification.Builder(c, channel(c, CH_ASK))
                         .setSmallIcon(icon(c))
-                        .setContentTitle(SLOT_NAMES[i] + " 드셨나요?")
-                        .setContentText("사진을 올리거나, 뭐 드셨는지 글로 적어 주세요")
+                        .setLargeIcon(chick(c))
+                        .setContentTitle(SLOT_NAMES[i] + " 드셨어요?")
+                        .setContentText("사진이나 글 한 줄 남겨 주세요.")
                         .setContentIntent(openApp(c, 6))
                         .addAction(new Notification.Action.Builder(null, "📷 사진 올리기", openApp(c, 6)).build())
                         .addAction(writeAction(c, i))
@@ -252,8 +253,9 @@ public final class Moments {
                 PendingIntent open = openAt(c, 60 + i, "?meal=" + SLOTS[i]);
                 Notification.Builder b = new Notification.Builder(c, channel(c, CH_ASK))
                         .setSmallIcon(icon(c))
-                        .setContentTitle(before ? "곧 " + SLOT_NAMES[i] + " 드실 시간이에요" : SLOT_NAMES[i] + " 드셨어요?")
-                        .setContentText(before ? "드시기 전에 사진 한 장 찍어 주세요" : "사진이나 글 한 줄 남겨 주세요")
+                        .setLargeIcon(chick(c))
+                        .setContentTitle(before ? "곧 " + SLOT_NAMES[i] + " 드실 시간이에요!" : SLOT_NAMES[i] + " 드셨어요?")
+                        .setContentText(before ? "드시기 전에 사진 한 장 찍어 주세요." : "사진이나 글 한 줄 남겨 주세요.")
                         .setContentIntent(open)
                         .setAutoCancel(true);
                 if (after) b.addAction(new Notification.Action.Builder(null, "📷 사진 올리기", open).build()).addAction(writeAction(c, i));
@@ -291,13 +293,14 @@ public final class Moments {
             java.util.ArrayList<String> lines = new java.util.ArrayList<>();
             for (int i = 0; cheers != null && i < cheers.length(); i++) {
                 JSONObject x = cheers.getJSONObject(i);
-                lines.add("👏 " + x.optString("nickname") + "님이 내 " + what(x) + " 기록을 응원했어요");
+                lines.add(x.optString("nickname") + "님이 " + rec(x) + "을 응원해 주셨어요");
             }
             // 받은 응원은 알림 하나로 모은다
             if (!lines.isEmpty()) {
                 Notification.Builder b = new Notification.Builder(c, channel(c, CH_FEED))
                         .setSmallIcon(icon(c))
-                        .setContentTitle(lines.size() == 1 ? lines.get(0) : "응원이 " + lines.size() + "개 왔어요")
+                        .setLargeIcon(chick(c))
+                        .setContentTitle(lines.size() == 1 ? cheers.getJSONObject(0).optString("nickname") + "님이 응원해 주셨어요!" : "응원이 " + lines.size() + "개 왔어요")
                         .setContentIntent(openAt(c, 5, "?tab=history"))
                         .setGroup(G_FEED)
                         .setAutoCancel(true);
@@ -305,7 +308,7 @@ public final class Moments {
                     Notification.InboxStyle st = new Notification.InboxStyle();
                     for (int i = 0; i < Math.min(lines.size(), 6); i++) st.addLine(lines.get(i));
                     b.setContentText(lines.get(lines.size() - 1)).setStyle(st);
-                }
+                } else b.setContentText(rec(cheers.getJSONObject(0)) + "에 뭐라고 남기셨는지 같이 봐요.");
                 notify(c, N_FEED, b.build());
             }
             // 조원이 올린 글은 글마다 알림 하나 + 「👏 응원 한마디」(2026-11-25 룡). 알림 안에서 한마디를 적어 보낸다(한마디는 꼭 적는다, 추천 문구 없음)
@@ -321,8 +324,9 @@ public final class Moments {
                 android.app.RemoteInput in = new android.app.RemoteInput.Builder("text").setLabel(who + "님께 응원 한마디").build();
                 Notification.Builder b = new Notification.Builder(c, channel(c, CH_FEED))
                         .setSmallIcon(icon(c))
-                        .setContentTitle(who + "님이 " + what(x) + "을 올렸어요")
-                        .setContentText(note.isEmpty() ? "응원 한마디를 남겨 주세요" : note)
+                        .setLargeIcon(chick(c))
+                        .setContentTitle(who + "님이 " + rec(x) + "을 올리셨어요!")
+                        .setContentText(note.isEmpty() ? "저랑 같이 응원해요. 한마디 남겨 주세요." : note)
                         .setContentIntent(openAt(c, 1000 + (int) (id % 500), "?cheer=" + id))
                         .addAction(new Notification.Action.Builder(null, "👏 응원 한마디", rp).addRemoteInput(in).build())
                         .setGroup(G_FEED)
@@ -365,6 +369,9 @@ public final class Moments {
             }
         } catch (Exception ignored) {}
     }
+
+    /** 알림 글에 넣는 이름: "점심 식단" · "운동 기록" */
+    private static String rec(JSONObject x) { String w = what(x); return "운동".equals(w) ? "운동 기록" : w; }
 
     /** "점심 식단" · "운동" */
     static String what(JSONObject x) {
@@ -449,6 +456,7 @@ public final class Moments {
 
         Notification.Builder b = new Notification.Builder(c, channel(c, CH_MEAL))
                 .setSmallIcon(icon(c))
+                .setLargeIcon(chick(c))
                 .setContentTitle(SLOT_NAMES[i] + " 사진인가요? 🥗")
                 .setContentText("「올리기」를 누르면 " + SLOT_NAMES[i] + "으로 올라가요")
                 .setContentIntent(openApp(c, 1))
@@ -514,6 +522,7 @@ public final class Moments {
             int nid = N_EX + (int) (end % 1000) * 10;
             Notification n = new Notification.Builder(c, channel(c, CH_EX))
                     .setSmallIcon(icon(c))
+                    .setLargeIcon(chick(c))
                     .setContentTitle(note + ", 운동으로 적을까요? 🏃")
                     .setContentText("「적기」를 누르면 오늘 운동에 「" + note + "」으로 올라가요")
                     .setContentIntent(openApp(c, 2))
@@ -603,6 +612,9 @@ public final class Moments {
                 .setContentIntent(openApp(c, 3))
                 .setAutoCancel(true).build());
     }
+
+    /** 알림 오른쪽 그림 = 힘내 병아리(2026-12-31 룡 「병아리가 말하는 걸로」). 사이트로 설치한 사람의 알림은 sw.js가 같은 그림·같은 말로 띄운다: 말을 고치면 두 곳을 같이 */
+    static android.graphics.drawable.Icon chick(Context c) { return android.graphics.drawable.Icon.createWithResource(c, R.drawable.health_chick); }
 
     /** 알림 작은 아이콘: 앱 아이콘을 쓴다(앱마다 ic_notify가 있으면 그것) */
     static int icon(Context c) {

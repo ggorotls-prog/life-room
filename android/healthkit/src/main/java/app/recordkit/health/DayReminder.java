@@ -54,8 +54,9 @@ public abstract class DayReminder extends BroadcastReceiver {
         try {
             nm.notify(morning ? 1 : 2, new Notification.Builder(c, channel())
                     .setSmallIcon(smallIcon())
-                    .setContentTitle(morning ? "좋은 아침이에요 ☀️" : "오늘 하루 수고하셨어요 🌙")
-                    .setContentText(morning ? "일어난 시간을 적어 주세요" : "주무시기 전에 하루를 마감해 주세요")
+                    .setLargeIcon(Moments.chick(c))
+                    .setContentTitle(morning ? "잘 주무셨어요?" : "오늘도 수고하셨어요!")
+                    .setContentText(morning ? "일어난 시간부터 적어 주세요. 오늘도 힘내요!" : "주무시기 전에 「잘게요」를 눌러 주세요.")
                     .setContentIntent(open)
                     .setAutoCancel(true)
                     .build());
