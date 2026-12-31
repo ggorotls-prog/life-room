@@ -1758,7 +1758,7 @@ function renderGoogleAuth(msg) {
     <div class="card" style="margin-top:20px">
       <button class="${inAppTip() ? 'pick" style="width:100%' : 'main'}" type="button" id="gGo">Google로 계속하기</button>
       <div class="err" id="gErr">${esc(msg || '')}</div>
-      <p class="sub" style="margin-top:10px;text-align:center">처음이면 이름을 적고 가입 신청을 해요.<br>운영자가 승인하면 시작할 수 있어요.</p>
+      <p class="sub" style="margin-top:10px;text-align:center">${CAMP_SITE ? '처음이면 이름을 적고 가입 신청을 해요.<br>운영자가 승인하면 시작할 수 있어요.' : '처음이면 이름을 적고 동의하면<br>바로 시작할 수 있어요.'}</p>
       <p class="sub" style="text-align:center;margin-top:12px"><a href="${PV}">개인정보처리방침</a></p>
       <button class="switch" type="button" id="gOld">예전 아이디로 들어가기</button>
     </div>`;
@@ -1768,18 +1768,18 @@ function renderGoogleAuth(msg) {
   byId('gGo').onclick = () => { byId('gGo').disabled = true; googleStart('login').catch(x => { byId('gErr').textContent = x.message || '다시 눌러 주세요.'; byId('gGo').disabled = false; }); };
   byId('gOld').onclick = () => renderAuth('old'); bindInst();
 }
-/* 처음 온 사람의 가입 신청: 이름(실명) · 누구 소개로(비워도 됨) · 동의 → 운영자 승인을 기다린다.
+/* 처음 온 사람의 가입: 이름(실명) · 동의 → 바로 시작(2026-12-31 룡 「운영자 승인 필요 없이 바로 가입」). 캠프 쪽만 누구 소개로를 받고 승인을 기다린다.
    동의 글은 처리방침과 같이 고친다(방침-고칠-문장-2026-11-26.md) */
 function renderGoogleApply() {
   $tabs.innerHTML = ''; byId('invBg').hidden = true;
   $app.innerHTML = `
-    <div class="ask"><div class="big">✍️</div><h1>가입 신청</h1>
-    <p class="sub">운영자가 확인하고 승인해요. 승인 전에는 기록할 수 없어요.</p></div>
+    <div class="ask"><div class="big">✍️</div><h1>${CAMP_SITE ? '가입 신청' : '가입하기'}</h1>
+    <p class="sub">${CAMP_SITE ? '운영자가 확인하고 승인해요. 승인 전에는 기록할 수 없어요.' : '이름을 적고 동의하면 바로 시작해요.'}</p></div>
     <div class="card" style="margin-top:20px">
       <form id="gaF">
         <label class="f">이름 (실명)<input id="gaName" maxlength="12" autocomplete="name" required></label>
-        <label class="f">누구 소개로 오셨어요? (선택 · 소개한 분의 이름 또는 아이디)<input id="gaWith" maxlength="20" autocomplete="off"></label>
-        <p class="sub" style="margin:6px 0 0;font-size:13px">전화번호는 적지 마세요.</p>
+        ${CAMP_SITE ? `<label class="f">누구 소개로 오셨어요? (선택 · 소개한 분의 이름 또는 아이디)<input id="gaWith" maxlength="20" autocomplete="off"></label>
+        <p class="sub" style="margin:6px 0 0;font-size:13px">전화번호는 적지 마세요.</p>` : ''}
         ${CAMP_SITE ? `<div class="consent"><b>시작하기 전에</b>
         <p>건강에 관한 기록을 받아, 우리 조와 함께 보고 돌보는 데만 씁니다. <b>내 이름(실명)이 조 화면에 나옵니다.</b> 탈퇴하면 바로 지웁니다.</p>
         <details><summary>자세히 보기</summary><ul>
@@ -1794,19 +1794,18 @@ function renderGoogleApply() {
         <label class="cs-ck"><input type="checkbox" id="cAge"><span>[필수] 만 14세 이상입니다</span></label></div>` : `<div class="consent"><b>시작하기 전에</b>
         <ul class="csq">
           <li><b>무엇을 적나요?</b>이름(실명)과 <strong>건강 기록(일어난 시각과 잠든 시각, 컨디션, 먹은 것과 운동의 글과 사진)</strong>이에요.</li>
-          <li><b>어디에 쓰나요?</b>내 기록을 남기고 조에서 서로 보고 챙겨 주는 데, 운영자가 가입을 승인하고 조를 살피는 데만 써요. 광고에 쓰거나 팔지 않아요.</li>
+          <li><b>어디에 쓰나요?</b>내 기록을 남기고 조에서 서로 보고 챙겨 주는 데, 운영자가 조를 살피는 데만 써요. 광고에 쓰거나 팔지 않아요.</li>
           <li><b>누가 보나요?</b>같은 조 사람은 내 이름과 먹은 것, 운동한 것을 봐요. 일어난 시각과 잠든 시각, 컨디션은 조장과 조 관리자만 봐요. 숨기고 싶은 글과 사진은 「나만 보기」를 누르면 돼요.</li>
           <li><b>카톡방에도 올라가나요?</b>가입한 뒤에 따로 물어보고, <strong>동의한 사람만</strong> 올라가요. 조장이 <strong>이름과 식사·운동을 기록했는지</strong> 적힌 표를 조 카톡방에 사진으로 올려요.</li>
           <li><b>언제 지우나요?</b><strong>탈퇴하면 바로 지워요. 1년 동안 안 써도 지워요.</strong> 운동방에 이미 체크된 것과 카톡에 올라간 사진은 남아요.</li>
-          <li><b>동의하기 싫으면 어떻게 하나요?</b>안 하셔도 돼요. 다만 운영자가 이름을 보고 승인하고 건강 기록을 저장하는 앱이라 동의 없이는 가입할 수 없어요. 조에는 안 들어가도 돼요. 그러면 조 사람들은 내 이름과 기록을 못 봐요.</li>
+          <li><b>동의하기 싫으면 어떻게 하나요?</b>안 하셔도 돼요. 다만 이름과 건강 기록을 저장하는 앱이라 동의 없이는 가입할 수 없어요. 조에는 안 들어가도 돼요. 그러면 조 사람들은 내 이름과 기록을 못 봐요.</li>
         </ul>
         <details><summary>자세히 보기</summary><ul>
           <li><b>구글에서 받는 것</b>: 메일 주소, 구글에 등록된 이름, 프로필 사진 주소, 구글 계정 번호예요. 로그인할 때만 써요.</li>
           <li><b>금식과 「나만 보기」</b>: 금식했다고 적은 것도 먹은 것에 들어가요. 「나만 보기」로 숨겨도 올렸다는 표시는 조에 보여요.</li>
-          <li><b>「누구 소개로 오셨어요?」</b>: 안 적어도 돼요. 운영자가 가입을 승인할지 정할 때만 보고, 정하고 나면 지워요.</li>
-          <li><b>운영자가 보는 것</b>: 가입 신청, 조 이름, 조장과 조원 이름, 누가 며칠째 기록이 없는지를 봐요. 앱을 고쳐야 할 때만 기록을 필요한 만큼 봐요.</li>
+          <li><b>운영자가 보는 것</b>: 가입한 사람 이름, 조 이름, 조장과 조원 이름, 누가 며칠째 기록이 없는지를 봐요. 앱을 고쳐야 할 때만 기록을 필요한 만큼 봐요.</li>
           <li><b>운동방에도 들어가 있으면</b>: 카톡 표에 동의한 뒤부터, 운동했는지가 이름과 함께 운동방과 운동방 카톡 표에도 나와요. 운동방 주소를 받은 사람은 가입하지 않아도 볼 수 있어요.</li>
-          <li><b>더 빨리 지우는 것</b>: 사진은 30일, 작게 보이는 사진은 90일이 지나면 지워요. 승인을 기다리는 신청은 30일, 거절된 신청은 7일이 지나면 지워요.</li>
+          <li><b>더 빨리 지우는 것</b>: 사진은 30일, 작게 보이는 사진은 90일이 지나면 지워요.</li>
           <li><b>저장하는 곳</b>: Supabase라는 회사의 서울 서버예요. 그 회사가 서버를 관리하면서 싱가포르나 미국에서 내 정보를 다룰 수도 있어요.</li>
           <li><b>운영자가 만든 다른 앱도 쓰면</b>: 이 앱에서 탈퇴해도 구글에서 받은 정보는 그 앱을 쓰는 동안 남아요. 같은 구글 계정으로 쓸 때만 그래요. 2027년 1월 2일부터 이렇게 해요.</li>
           <li><a href="${PV}">개인정보처리방침 전체 보기</a></li>
@@ -1816,7 +1815,7 @@ function renderGoogleApply() {
         <label class="cs-ck"><input type="checkbox" id="cAge"><span>[필수] 만 14세 이상이에요</span></label></div>`}
         ${CAMP_SITE ? campConsentBlock() : ''}
         <div class="err" id="gaErr"></div>
-        <button class="main" id="go">동의하고 가입 신청</button>
+        <button class="main" id="go">${CAMP_SITE ? '동의하고 가입 신청' : '동의하고 시작하기'}</button>
       </form>
       <button class="switch" type="button" id="gaNo">그만두기</button>
     </div>`;
@@ -1828,7 +1827,7 @@ function renderGoogleApply() {
     e.preventDefault();
     const err = byId('gaErr'); err.textContent = ''; go.disabled = true;
     try {
-      const d = await gRpc('life_google_apply', { p_name: byId('gaName').value, p_with: byId('gaWith').value, p_consent: true, ...(CAMP_SITE ? { p_camp: byId('cCamp').checked } : {}) });
+      const d = await gRpc('life_google_apply', { p_name: byId('gaName').value, p_with: CAMP_SITE ? byId('gaWith').value : null, p_consent: true, ...(CAMP_SITE ? { p_camp: byId('cCamp').checked } : {}) });
       if (d.error) { err.textContent = d.error; go.disabled = false; return; }
       token = d.token; store.set('life_token', token); gDone(); await splitSave();
       await refresh();
@@ -3744,7 +3743,7 @@ async function renderLeader() {
     <div class="card"><p class="sub" style="margin:0">이미 가입한 사람의 이름(실명)을 적어 주세요. 그 사람이 ${CAMP_SITE ? '조 탭에서' : '앱을 열면 뜨는 초대에서'} 「들어가기」를 누르면 들어와요.</p>
       <div class="exbox"><input id="mgInvNick" maxlength="12" placeholder="이름 (실명)" autocomplete="off"><button class="pick" id="mgInvGo" type="button">초대</button></div><div class="err" id="mgInvErr"></div>
       ${(g.invited || []).map(n => `<div class="codeRow"><span>${esc(n)} <span class="sub">· 답을 기다리는 중</span></span><button type="button" class="switch" data-uninv="${esc(n)}">초대 취소</button></div>`).join('')}
-      <p class="sub" style="margin:10px 0 0;font-size:12px">${'아직 가입하지 않은 사람은 ' + APP_NAME + ' 첫 화면 「Google로 계속하기」로 가입 신청을 해요. 운영자가 승인하면 ' + '조 탭' + '에서 위 조 코드를 넣어요.'}</p></div>`;
+      <p class="sub" style="margin:10px 0 0;font-size:12px">${'아직 가입하지 않은 사람은 ' + APP_NAME + ' 첫 화면 「Google로 계속하기」로 가입한 뒤 ' + '조 탭' + '에서 위 조 코드를 넣어요.'}</p></div>`;
   if (c3) { const cardEnd = $app.querySelector('details.card'); if (cardEnd) { let n = cardEnd.nextElementSibling; while (n) { const nx = n.nextElementSibling; cardEnd.appendChild(n); n = nx; } } } /* 조 코드·이름·초대를 조 관리 안으로 */
   if (fixTabs() && !c3) {
     if (!(chats || []).some(x => 'g' + x.id === key)) { $app.innerHTML = '<div class="loading">불러오는 중…</div>'; await loadChats(); if (!still()) return; }
@@ -5404,7 +5403,7 @@ async function roomManage(rid, week, still) {
   };
 }
 
-/* 가입 승인(2026-11-24 룡): 가입은 코드 없이 신청 → 운영자가 승인·반려. 승인 전에는 이 화면만 보인다 */
+/* 가입 승인(2026-11-24 룡): 캠프 쪽 가입만 신청 → 운영자가 승인·반려. 건강 기록은 승인 없이 바로 가입(2026-12-31 룡) */
 function renderWait() {
   $tabs.innerHTML = ''; byId('invBg').hidden = true; byId('menuBtn').hidden = true; byId('amBg').hidden = true;
   const rej = state.status === 'rejected', typed = byId('reNick') ? byId('reNick').value : ''; /* 다른 앱에 갔다 와도 적던 글이 남게 */
@@ -5475,8 +5474,8 @@ async function renderOp() {
       ${byLeader[name].map(g => `<p class="sub" style="margin:4px 0 0"><b style="color:var(--ink)">${esc(g.name)}</b> · ${SN[g.stage] || g.stage + '단계'} · ${g.members.length}명${g.members.filter(x => x.days >= 3).length ? ` · <span style="color:var(--warn-ink, #b3261e)">${g.members.filter(x => x.days >= 3).map(x => esc(x.nickname) + ' ' + x.days + '일째').join(', ')}</span>` : ''}</p>`).join('')}</div>`).join('');
   const roomsHtml = (v.rooms || []).map(r => `<p class="sub" style="margin:4px 0"><b style="color:var(--ink)">${esc(r.name)}</b> · 조장 ${esc(r.leader || '-')} · ${r.n}명</p>`).join('');
   $app.innerHTML = `${back}<h1>운영자 화면</h1><p class="sub" id="opSpace"></p><button type="button" class="switch" id="opTester">🧪 테스트 계정으로 들어가기</button>
-    <h2>가입 신청 ${v.apps.length}</h2>
-    <div class="card" style="padding:4px 16px">${v.apps.map(app).join('') || '<p class="sub" style="margin:12px 0">기다리는 신청이 없어요.</p>'}</div>
+    ${v.apps.length ? `<h2>가입 신청 ${v.apps.length}</h2>
+    <div class="card" style="padding:4px 16px">${v.apps.map(app).join('')}</div>` : ''}
     ${v.rejected.length ? `<h2>반려한 신청 ${v.rejected.length}</h2><p class="sub" style="margin:-4px 0 8px">본인이 고쳐 다시 신청하면 위로 올라와요.</p>
     <div class="card" style="padding:4px 16px">${v.rejected.map(rej).join('')}</div>` : ''}
     ${hn.free.length && hn.names.length ? `<h2>운동방과 안 이어진 사람 ${hn.free.length}</h2><p class="sub" style="margin:-4px 0 8px">이어 두면 운동이 양쪽에 같이 적혀요. 새 운동방이 생겨도 같은 이름이면 따라가요.</p>
