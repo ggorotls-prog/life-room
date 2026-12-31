@@ -4,6 +4,7 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "display_override": ["minimal-ui"],
   "background_color": "#f6f5f1",
   "theme_color": "#f6f5f1",
   "icons": [

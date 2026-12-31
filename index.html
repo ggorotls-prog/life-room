@@ -5697,7 +5697,7 @@ window.appBack = () => {
 };
 /* 사이트로 설치한 안드로이드 폰의 뒤로 가기(2026-12-31 룡 「나말고는 다 사이트 설치방식으로 진행」): 룡 앱은 앱이 appBack을 부르지만, 사이트는 그냥 두면 열린 창째로 꺼진다.
    누를 때 되돌아올 자리 하나를 만들어 두고, 뒤로 가기가 오면 앱과 같은 차례로 닫는다. 아이폰은 뒤로 가기 단추가 없어 하지 않는다 */
-if (!phone && !CAMP_SITE && /Android/i.test(navigator.userAgent) && matchMedia('(display-mode: standalone)').matches) {
+if (!phone && !CAMP_SITE && /Android/i.test(navigator.userAgent) && matchMedia('(display-mode: standalone), (display-mode: minimal-ui)').matches) {
   const hold = () => { if (!(history.state && history.state.hold)) history.pushState({ hold: 1 }, ''); };
   addEventListener('click', hold, true);
   addEventListener('popstate', () => { if (history.state && history.state.hold) return; if (window.appBack()) hold(); else toast('한 번 더 누르면 닫혀요'); });
@@ -5796,7 +5796,7 @@ byId('delForm').onsubmit = async e => {
 /* 사이트 알림(2026-11-25 룡 「아이폰도 동일하게」): 앱(안드로이드)은 폰이 알리므로 사이트(아이폰 홈 화면)에서만.
    서버 life-push가 조원 글·받은 응원·아침 8시·밤 10시를 보낸다 */
 const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const standalone = matchMedia('(display-mode: standalone), (display-mode: minimal-ui)').matches || navigator.standalone === true;
 const pushOk = () => !phone && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
 /* 처리방침의 알림 줄이 시행되는 날부터 연다(2026-11-25 법무사: 방침 공개가 먼저, 시행 7일 전 알림) */
 const PUSH_FROM = CAMP_SITE ? '2026-11-29' : '2026-12-02', /* 셀체인지 사이트는 11-29부터 알림(2026-11-26 룡) */ pushOpen = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10) >= PUSH_FROM;
