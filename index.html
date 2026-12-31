@@ -434,6 +434,7 @@
   .nu #chatF { bottom: calc(67px + env(safe-area-inset-bottom)); } .nu.kb #chatF { bottom: var(--kb, 0px); }
   .nu-top { position: sticky; top: 0; z-index: 4; background: var(--deep); color: #fff; margin: 0 -16px 12px; padding: 4px 16px 10px; border-radius: 0 0 22px 22px; } .nu .nu-top ~ h1 { display: none; }
   .nu-nm { display: flex; align-items: center; gap: 8px; min-height: 50px; padding-right: 92px; } .nu .nu-nm h1 { font-size: 19px; margin: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .nu .nu-bk { background: none; color: #fff; padding: 0; margin: 0 -6px 0 -12px; width: 44px; min-height: 44px; display: grid; place-items: center; flex: none; }
+  .nu .nu-nm .nu-bell { margin: 0 -4px 0 auto; } .nu-nm:has(.nu-bell) .nu-tg { margin-right: -8px; }
   .nu-tg { flex: none; font-size: 12px; font-weight: 700; border-radius: 8px; padding: 2px 7px; background: var(--deep2); color: var(--mist); white-space: nowrap; } .nu-tg.b { background: #f6bd4a; color: var(--g-143a2c); }
   .nu-st { display: flex; } .nu-st button { flex: 1; min-height: 46px; padding: 0; background: none; color: var(--mist); font-weight: 600; border-radius: 0; border-bottom: 3px solid transparent; } .nu-st button.on { color: #fff; border-color: #f6bd4a; } .nu-num { display: inline-block; min-width: 20px; border-radius: 10px; background: #c0311f; color: #fff; font: 700 12px/20px inherit; font-size: 12px; line-height: 20px; padding: 0 5px; margin-left: 4px; font-style: normal; }
   .nu-big { font-size: 40px; font-weight: 700; line-height: 1.1; letter-spacing: -.03em; } .nu-big small { font-size: 22px; margin: 0 6px 0 1px; } .nu-dim { color: var(--mist); font-size: 15px; }
@@ -516,7 +517,7 @@
 <symbol id="nu-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></symbol>
 <symbol id="nu-ppl" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 5a3.5 3.5 0 0 1 0 6.5M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></symbol>
 <symbol id="nu-lock" viewBox="0 0 24 24"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></symbol>
-<symbol id="nu-back" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol>
+<symbol id="nu-back" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol><symbol id="nu-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 21h4"/></symbol><symbol id="nu-belloff" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 21h4"/><path d="M4 3l16 18"/></symbol>
 <symbol id="nu-gear" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
 <symbol id="nu-send" viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6"/></symbol>
 </defs></svg>
@@ -4621,7 +4622,8 @@ const nuGroup = (v, cards, inv, warn, body, mk) => `<div class="nu-head nu-rel">
 function nuTop(key, name, role, view) {
   const lead = role === 'leader', c = (chats || []).find(x => 'g' + x.id === key);
   const L = key[0] === 'r' ? (lead ? [['today', '운동표'], ['mem', '참가자'], ['set', '설정']] : []) : [['today', '오늘'], ...(c ? [['chat', '채팅']] : []), ...(lead ? [['mem', '조원'], ['set', '설정']] : [])];
-  return `<div class="nu-top"><div class="nu-nm"><button type="button" class="nu-bk" id="mgBack" aria-label="조 목록으로">${nuI('back')}</button><h1>${esc(name)}</h1>${nuTag(role)}</div>${L.length > 1 ? `<div class="nu-st" data-seg="lead">${L.map(([k, n]) => `<button type="button" data-v="${k}" class="${k === view ? 'on' : ''}" aria-pressed="${k === view}">${n}${k === 'chat' && view !== 'chat' && c.n ? `<i class="nu-num">${c.n > 99 ? '99+' : c.n}</i>` : ''}</button>`).join('')}</div>` : ''}</div>`;
+  const bell = view === 'chat' && c && c.on && c.agreed; /* 종이 들어가면 메뉴 단추 너비만큼만 비워 방 이름이 덜 잘리게 */
+  return `<div class="nu-top"><div class="nu-nm"${bell ? ` style="padding-right:${byId('menuBtn').offsetWidth || 92}px"` : ''}><button type="button" class="nu-bk" id="mgBack" aria-label="조 목록으로">${nuI('back')}</button><h1>${esc(name)}</h1>${nuTag(role)}${bell ? `<button type="button" class="nu-bk nu-bell" id="chatMute" aria-label="${bellLabel(c)}">${bellIcon(c)}</button>` : ''}</div>${L.length > 1 ? `<div class="nu-st" data-seg="lead">${L.map(([k, n]) => `<button type="button" data-v="${k}" class="${k === view ? 'on' : ''}" aria-pressed="${k === view}">${n}${k === 'chat' && view !== 'chat' && c.n ? `<i class="nu-num">${c.n > 99 ? '99+' : c.n}</i>` : ''}</button>`).join('')}</div>` : ''}</div>`;
 }
 function nuTopBind(key) {
   const b = byId('mgBack'); if (!b) return;
@@ -4640,7 +4642,7 @@ function nuTopBind(key) {
     };
   });
 }
-const nuFoot = c => newUI() ? `${c.role === 'leader' ? '<button type="button" class="nu-cn" data-cl="card">오늘의 카드뉴스 보내기</button>' : ''}<div class="sub" style="font-size:13px">이 방 알림 <button type="button" class="nu-ln" id="chatMute">${bellTxt(c)}</button></div>` : '';
+const nuFoot = c => newUI() ? `${c.role === 'leader' ? '<button type="button" class="nu-cn" data-cl="card">오늘의 카드뉴스 보내기</button>' : ''}` : '';
 const nuMarks = b => { const m = b.meals || [], on = { wake: b.wake, bed: b.bed, ex: b.ex }, L = ['wake', 'bed', 'breakfast', 'lunch', 'dinner', 'ex'].map(k => NU.find(x => x[0] === k)), ok = x => on[x[0]] || m.includes(x[0]); return `<span class="nu-mk" role="img" aria-label="적은 것: ${L.filter(ok).map(x => x[1] + ((b.fasts || []).includes(x[0]) ? ' 금식' : '')).join(', ') || '없음'}">${L.map(x => `<i class="${(b.fasts || []).includes(x[0]) ? 'on fast' : ok(x) ? 'on' : ''}" style="--c:${x[3]}">${nuI(x[2])}</i>`).join('')}</span>`; };
 const nuLegend = () => newUI() ? '<p class="sub" style="margin:8px 0;font-size:13px">왼쪽부터 기상, 취침, 아침, 점심, 저녁, 운동이에요. 테두리만 있으면 금식이에요. 잔 시각은 조장과 조 관리자만 봐요.</p>' : '';
 const nuXt = w => `<div class="card" style="padding:10px 12px"><div class="nu-xg h"><span></span>${w.days.map(x => `<span>${'일월화수목금토'[dowOf(x)]}</span>`).join('')}<span></span></div>${w.members.map(m => { const q = w.done[m.name] || {}, n = w.days.filter(x => q[x]).length; return `<div class="nu-xg"><b>${esc(m.name)}</b>${w.days.map(x => q[x] ? `<i class="on">${nuI('ok')}</i>` : `<i class="${x > w.today ? 'nx' : ''}"></i>`).join('')}<em class="${m.goal && n >= m.goal ? 'y' : ''}">${m.goal ? n + '/' + m.goal : '휴무'}</em></div>`; }).join('')}</div>`;
@@ -5940,6 +5942,8 @@ async function chatPull(first, full) {
 /* 방 맨 위 한 줄: 조 목록으로 · 조원(조장은 살피기, 조원은 우리 조 오늘) · 방 설정(조장만) · 알림. 말이 쌓여 화면이 내려가도 위에 붙어 있다(2026-12-29 룡) */
 const chatBar = (c, bell) => newUI() ? '' : `<div id="chatBar" style="position:sticky;top:0;z-index:4;background:var(--bg);display:flex;gap:6px;padding:8px 0 6px">${[['data-cl="list"', '‹ 조'], ['data-cl="team"', '👥 조원'], ...(c.role === 'leader' ? [['data-cset', '⚙ 방 설정']] : []), ...(bell ? [['id="chatMute"', bellTxt(c)]] : [])].map(([a, n], i) => `<button type="button" ${a} style="min-height:44px;padding:0 10px;font-size:14px;white-space:nowrap;flex:${i ? '1 1 auto' : 'none'}">${n}</button>`).join('')}</div>`;
 const bellTxt = c => c.muted ? '🔕 꺼짐' : '🔔 켜짐';
+/* 새 화면은 방 오른쪽 위 종 하나. 꺼지면 빗금(2026-12-31 룡) */
+const bellIcon = c => nuI(c.muted ? 'belloff' : 'bell'), bellLabel = c => c.muted ? '이 방 알림 꺼짐, 누르면 켜기' : '이 방 알림 켜짐, 누르면 끄기';
 const chatHead = c => newUI() ? nuTop('g' + c.id, c.name, c.role, 'chat') : `<h1 style="margin:0 76px 0 0;overflow-wrap:anywhere">${esc(c.name)} <small class="sub" style="font-size:13px;font-weight:700;white-space:nowrap">${c.role === 'leader' ? '관리 중' : '참가 중'}</small></h1>`;
 const chatLinks = `<a href="#" style="color:var(--sub);white-space:nowrap" data-cl="old">📖 지난 글 보기</a>`;
 const cardLink = c => newUI() ? '' : c.role === 'leader' ? '<a href="#" style="color:var(--sub);white-space:nowrap" data-cl="card">🖼 카드뉴스 보내기</a> · ' : '';
@@ -5997,7 +6001,7 @@ function renderChat() {
     try { await rpc('life_chat_agree', { p_token: token, p_group: c.id, p_on: false }); c.agreed = false; c.n = 0; chatItems = []; chatDraft = ''; if (tab === 'chat') renderChat(); } catch (x) { toast(x.message); }
   };
   byId('chatMute').onclick = async () => {
-    try { const r = await rpc('life_chat_mute', { p_token: token, p_group: c.id, p_on: !c.muted }); c.muted = r.muted; byId('chatMute').textContent = bellTxt(c); toast(c.muted ? '이 방 알림을 껐어요' : '이 방 알림을 켰어요'); } catch (x) { toast(x.message); }
+    try { const r = await rpc('life_chat_mute', { p_token: token, p_group: c.id, p_on: !c.muted }); c.muted = r.muted; const b = byId('chatMute'); if (b) { if (newUI()) { b.innerHTML = bellIcon(c); b.setAttribute('aria-label', bellLabel(c)); } else b.textContent = bellTxt(c); } toast(c.muted ? '이 방 알림을 껐어요' : '이 방 알림을 켰어요'); } catch (x) { toast(x.message); }
   };
   const t = byId('chatT'), fit = () => { t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight + 2, 120) + 'px'; };
   t.value = chatDraft; t.oninput = () => { chatDraft = t.value; if (chatSent && t.value.trim() !== chatSent.v) chatSent = null; fit(); }; if (chatDraft) fit();
