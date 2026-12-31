@@ -5,8 +5,9 @@ self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('push', e => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (x) { d = { title: e.data ? e.data.text() : '건강 기록' }; }
+  /* 식사 알림은 1시간 전 것을 안 지웠어도 1시간 뒤 것이 다시 울린다(2026-12-31) */
   e.waitUntil(self.registration.showNotification(d.title || '건강 기록', {
-    body: d.body || '', tag: d.tag || undefined, icon: 'icon-192.png', data: { url: d.url || './' }
+    body: d.body || '', tag: d.tag || undefined, renotify: /^meal-/.test(d.tag || ''), icon: 'icon-192.png', data: { url: d.url || './' }
   }));
 });
 self.addEventListener('notificationclick', e => {
