@@ -1579,8 +1579,24 @@ function bindFix() {
   const L = fixItems();
   document.querySelectorAll('[data-fix]').forEach(b => b.onclick = () => { try { L[+b.dataset.fix][3](); } catch (e) {} });
 }
+/* ===== 마이 라이프 안의 건강 기록 잠시 쉬기 (2026-12-31 룡 「사이트로 설치해서 써 보게 내 마이 라이프 건강 기록 잠시 막아줘」 「오는 알림도 다」) =====
+   운영자가 마이 라이프 앱에서 열 때만 이 화면이 덮는다. 기록은 그대로 있고, 폰에 둔 열쇠만 지워 이 앱이 띄우는 알림을 멈춘다(아침·밤 알림은 앱의 HealthReminder가 열쇠를 보고 쉰다).
+   「다시 여기서 쓰기」를 누르면 바로 전처럼 돌아온다. 다 써 보면 REST_USE를 false로 바꾼다 */
+const REST_USE = true;
+const restHere = () => REST_USE && !!(phone && window.LifePush) && !!state && !!(state.op || store.get('life_token_op')) && store.get('life_rest') !== '0';
+function restShow() {
+  let x = byId('rest'); if (x) return;
+  try { phone.setToken(''); } catch (e) {}
+  x = document.createElement('div'); x.id = 'rest'; x.setAttribute('role', 'dialog'); x.setAttribute('aria-modal', 'true'); x.setAttribute('aria-labelledby', 'restT');
+  x.style.cssText = 'position:fixed;inset:0;z-index:33;background:var(--bg);overflow-y:auto;padding:24px 16px';
+  x.innerHTML = `<div class="ask" style="max-width:480px;margin:0 auto"><div class="big">🐥</div><h1 id="restT">여기서는 잠시 쉬어요</h1>
+    <p class="sub">지금은 health.mpyo.kr로 써 보는 중이에요.<br>기록은 그대로 있고, 이 앱의 건강 알림은 쉬어요.</p>
+    <button type="button" class="switch" id="restOff" style="margin-top:24px">다시 여기서 쓰기</button></div>`;
+  document.body.appendChild(x);
+  byId('restOff').onclick = async () => { if (!await ask('마이 라이프에서 다시 쓸까요?\n이 앱의 건강 알림도 다시 와요.', '다시 쓰기', '아니요')) return; store.set('life_rest', '0'); x.remove(); refresh().catch(e => toast(e.message)); };
+}
 function tellPhone() {
-  if (!hasMoments() || !token || !state) return;
+  if (!hasMoments() || !token || !state || restHere()) return;
   try { phone.setToken(token); phone.setMeals(state.today, ((state.day && state.day.meals) || []).join(',')); if (phone.setSleeping) { const z = openSleep(); phone.setSleeping(z ? z.day : ''); } /* 자는 중에는 알림을 쉰다 */ phone.moments(); } catch (e) {}
   if (appPush) { paintPushItem(); appPushSync(); }
 }
@@ -4849,6 +4865,7 @@ async function refresh(soft) { /* soft = 창을 열어 두었으면 닫은 뒤�
   const was = state, s = await rpc('life_state', { p_token: token });
   if (!token || (was && state !== was)) return; /* 불러오는 사이 저장했거나 나갔으면 늦게 온 옛 답은 버린다 */
   state = s;
+  if (restHere()) return restShow();
   historyItems = []; historyDone = false;
   if (await needName(asked, split)) return;
   if ((mlLive() || soft && sheetOpen()) && was && was.today === s.today) { if (!mlLive()) mlWas = allDone(s); mlDirty = true; } else render();
