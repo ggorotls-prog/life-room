@@ -149,7 +149,8 @@ public abstract class HealthScreen extends Activity {
         authIntent(i);
         String op = openOf(i);
         if (op != null) {
-            if (pageLoaded) js("openFromPush(" + org.json.JSONObject.quote(op) + ")");
+            if (offline || longAway()) wantOpen = op;   // 바로 뒤 onResume이 화면을 새로 열면서 간다(2026-12-31)
+            else if (pageLoaded) js("openFromPush(" + org.json.JSONObject.quote(op) + ")");
             else web.loadUrl(BASE + op);
         }
     }
@@ -477,6 +478,8 @@ public abstract class HealthScreen extends Activity {
     }
 
     private long pausedAt = 0;
+    private String wantOpen; // 알림이 가라고 한 곳. 오래 나가 있었으면 onResume이 새로 열면서 간다
+    private boolean longAway() { return pausedAt > 0 && System.currentTimeMillis() - pausedAt > 10 * 60 * 1000; }
     private boolean offline = false; // 인터넷이 없어 안내 화면을 띄운 상태
 
     @Override
@@ -485,11 +488,17 @@ public abstract class HealthScreen extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
-        if (pausedAt > 0 && offline && web != null) { offline = false; web.loadUrl(BASE); }
-        else if (pausedAt > 0 && System.currentTimeMillis() - pausedAt > 10 * 60 * 1000 && web != null) {
+        final String go = wantOpen; wantOpen = null;
+        if (pausedAt > 0 && offline && web != null) { offline = false; web.loadUrl(go == null ? BASE : BASE + go); }
+        else if (longAway() && web != null) {
             // 적던 글이 있으면 새로 열지 않는다(사이트의 writing()이 알려 준다)
             final WebView w = web;
-            w.evaluateJavascript("typeof writing==='function'&&writing()", v -> { if (w == web && !"true".equals(v)) w.reload(); });
+            w.evaluateJavascript("typeof writing==='function'&&writing()", v -> {
+                if (w != web) return;
+                if ("true".equals(v)) { if (go != null) js("openFromPush(" + org.json.JSONObject.quote(go) + ")"); }
+                else if (go != null) w.loadUrl(BASE + go);
+                else w.reload();
+            });
         }
         else if (pausedAt > 0) pushMoments(); // 설정에서 켜고 돌아오면 안내 칸을 바로 고친다
     }
@@ -524,14 +533,16 @@ public abstract class HealthScreen extends Activity {
         android.util.Log.i("LifeRoom", "battery dialog shown"); // 가상 폰 시험이 이 줄을 본다
     }
 
-    // 뒤로 가기: 사이트의 appBack(열린 창 → 직전 화면)을 먼저. 더 갈 데가 없으면 닫기. 자는 중에는 안 나간다.
+    // 뒤로 가기: 사이트의 appBack(열린 창 → 직전 화면)을 먼저. 더 갈 데가 없으면 이 창을 뒤로. 자는 중에는 안 나간다.
+    // 닫지 않고 뒤로 보내 둔다: 다시 누르면 새로 열지 않고 바로 보인다(2026-12-31 룡 「클릭하는 속도 0.1초로」). 못 연 화면·로그인 전이면 전처럼 닫는다
     // (2026-11-11 룡 「만든 앱들 뒤로 가기 하면 꺼지는 게 아니라 전 단계로」)
     @Override
     public void onBackPressed() {
         if (SleepLock.isLocked(this)) return;
         if (web == null) { super.onBackPressed(); return; }
-        web.evaluateJavascript("(function(){try{return window.appBack?appBack():false}catch(e){return false}})()", r -> {
-            if ("true".equals(r)) return;
+        web.evaluateJavascript("(function(){try{if(!window.appBack)return 'x';if(appBack())return 'back';return localStorage.getItem('life_token')?'keep':'x'}catch(e){return 'x'}})()", r -> {
+            if ("\"back\"".equals(r)) return;
+            if ("\"keep\"".equals(r) && isTaskRoot() && moveTaskToBack(true)) return;
             HealthScreen.super.onBackPressed();
         });
     }
