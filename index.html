@@ -2403,7 +2403,7 @@ function openGoal(e) {
     };
   }
 const pvNotes = () => `${fixTabs() && state.today < '2027-07-01' && (store.get('life_pv0106f') !== '1' || store.get('life_pv0102') !== '1') ? '<details class="got" id="pvAll"><summary>📄 1월부터 개인정보 안내가 바뀌어요 · <u>보기</u></summary>' : ''}
-    ${!CAMP_SITE && state.today < '2027-07-01' && store.get('life_pv0106f') !== '1' ? '<div class="got" id="pvChat">📄 개인정보처리방침에 새로 들어가요. 켜거나 동의한 분에게만 적용돼요.<br>· 1월 6일부터: 조 채팅방, 인바디 숫자, 바로 오는 알림<br>· 1월 8일부터: AI 한마디, 운동방 잇기, 시작할 때 묻는 질문<br>시작할 때 묻는 질문은 요즘 잠과 끼니에 관한 거예요. 따로 동의한 분의 답만 생활개선방 조장과 조 관리자도 봐요. 미리 동의하면 그날부터 적용돼요. 1월 8일부터는 조에 안 들어가도 인바디를 적을 수 있어요.<br>AI 한마디는 지난번에 알린 것보다 보는 기록이 늘어, 최근 2주의 식사·운동·잠을 봐요. 하루를 마칠 때 미국 회사 Anthropic으로 보내 만들어요. <a href="privacy.html#바뀐것">바뀐 내용 보기</a><br><a href="#" id="pvChatOk">닫기</a></div>' : ''}
+    ${!CAMP_SITE && state.today < '2027-07-01' && store.get('life_pv0106f') !== '1' ? '<div class="got" id="pvChat">📄 개인정보처리방침에 새로 들어가요. 켜거나 동의한 분에게만, 그때부터 적용돼요.<br>조 채팅방, 인바디 숫자, 바로 오는 알림, 운동방 잇기, 시작할 때 묻는 질문, AI 한마디예요.<br>시작할 때 묻는 질문은 요즘 잠과 끼니에 관한 거예요. 따로 동의한 분의 답만 생활개선방 조장과 조 관리자도 봐요. 조에 안 들어가도 인바디를 적을 수 있어요.<br>AI 한마디는 지난번에 알린 것보다 보는 기록이 늘어, 최근 2주의 식사·운동·잠을 봐요. 하루를 마칠 때 미국 회사 Anthropic으로 보내 만들어요. <a href="privacy.html#바뀐것">바뀐 내용 보기</a><br><a href="#" id="pvChatOk">닫기</a></div>' : ''}
     ${!CAMP_SITE && state.today < '2027-07-01' && store.get('life_pv0102') !== '1' ? '<div class="got" id="pvNote">📄 개인정보처리방침이 바뀌어요.<br>1월 1일부터는 로그아웃해도 앱이나 사이트를 마지막으로 쓴 날을 남겨요. 날짜만 남기고, 1년 동안 쓰지 않은 계정을 찾아 지우는 데에만 써요.<br>1월 2일부터는 같은 구글 계정으로 운영자의 다른 앱(업무 기록·SNS 코치 등)도 쓰는 분이 탈퇴하면 「건강 기록」과 「셀체인지 캠프」에 남긴 기록만 지워요. 다른 앱에 로그인하는 데 필요한 정보는 남겨요. <a href="privacy.html#바뀐것">바뀐 내용 보기</a><br><a href="#" id="pvOk">닫기</a></div>' : ''}
     ${fixTabs() && state.today < '2027-07-01' && (store.get('life_pv0106f') !== '1' || store.get('life_pv0102') !== '1') ? '</details>' : ''}`;
 function renderToday() {
@@ -4202,7 +4202,7 @@ function nightSay(R, d, today) {
 /* 시작할 때 묻는 설문(2026-12-31 룡 「시작할 때 상태를 지금 진단하는 걸 조금 했으면」 「혼자라도 쓸 수 있고 같이 하면 더 좋고」 「풍성하게, 대신에 기록은 간단해야 된다」).
    처음 열 때 한 번(건너뛸 수 있음), 그 뒤 한 달마다 한 번 다시 물어 나란히 보여 준다. 매일 적는 화면은 그대로다.
    나이대와 이유는 본인만. 잠·끼니·바꿀 것은 「조장에게 보여 주기」에 따로 동의한 사람만 생활개선방 조장과 조 관리자도 본다(법무팀 12-31). 셀체인지 주소에는 띄우지 않는다(룡). stD = 서버가 준 내 답, stEnd = 떠 있는 창을 닫는 일 */
-const ST_VER = '2026-12-31', ST_ON = '2027-01-08', ST_AGE = ['20대 이하', '30대', '40대', '50대', '60대 이상'], ST_FEEL = ['많이 피곤', '피곤', '보통', '개운', '아주 개운'], ST_EAT = ['거의 매일', '가끔', '거의 안 먹음'], ST_NIGHT = ['없어요', '1~2일', '3~4일', '더 자주'], ST_GOAL = ['일찍 자기', '같은 시간에 일어나기', '아침 챙겨 먹기', '밤에 덜 먹기'];
+const ST_VER = '2026-12-31', ST_AGE = ['20대 이하', '30대', '40대', '50대', '60대 이상'], ST_FEEL = ['많이 피곤', '피곤', '보통', '개운', '아주 개운'], ST_EAT = ['거의 매일', '가끔', '거의 안 먹음'], ST_NIGHT = ['없어요', '1~2일', '3~4일', '더 자주'], ST_GOAL = ['일찍 자기', '같은 시간에 일어나기', '아침 챙겨 먹기', '밤에 덜 먹기'];
 /* 미국수면재단 권고(2015년 발표, 2026년 재확인. 팩트체커 12-31). 나이대 버튼이 여러 나이를 품으므로 갈리는 나이를 그대로 적는다 */
 const ST_REC = ['18세부터는 하루 7~9시간, 14~17세는 8~10시간 자라고 권해요.', ...[30, 40, 50].map(n => n + '대는 하루 7~9시간 자라고 권해요.'), '64세까지는 하루 7~9시간, 65세부터는 7~8시간 자라고 권해요.'];
 let stD = null, stEnd = null, stBack = null, stTk = '' /* 물어본 사람과 날 */, stBusy = false; /* stBusy = 물을지 서버에 묻는 중(설치·알림 물음이 먼저 뜨지 않게) */
@@ -4215,7 +4215,7 @@ const stMeal = r => {
   return { v, s: !g ? n ? `하루 ${K[n]}쯤 드시네요` : '세 끼 모두 거의 안 드시네요' : n ? v + ' 드시네요' : '끼니가 그날그날 다르네요', no: [3, 2].map(k => { const M = L.filter(x => x[1] === k).map(x => x[0]); return M.length === 3 ? '' : M.length ? jo(M.join('·'), '은', '는') + (k === 3 ? ' 거의 안 먹음' : ' 가끔') : ''; }).filter(Boolean).join(', ') };
 };
 /* 밖에 둘 것: 건강 정보라는 말·보관 기간·안 해도 된다는 말(시행령 제17조 3항). 새 방침이 시작하는 날까지는 언제부터인지도 적는다 */
-const ST_KEEP = '<b>건강에 관한 정보</b>예요. <b>직접 지우거나 탈퇴할 때까지 보관하고, 1년 동안 앱을 안 쓰면 지워요.</b> 동의하지 않아도 앱은 그대로 쓸 수 있어요.', stFrom = t => t < ST_ON ? `<p class="st-u">이 내용은 ${stMd(ST_ON)}부터예요. 지금 동의하면 오늘부터 적용돼요. <a href="${PV}">개인정보처리방침</a></p>` : '';
+const ST_KEEP = '<b>건강에 관한 정보</b>예요. <b>직접 지우거나 탈퇴할 때까지 보관하고, 1년 동안 앱을 안 쓰면 지워요.</b> 동의하지 않아도 앱은 그대로 쓸 수 있어요.', stFrom = () => `<p class="st-u"><a href="${PV}">개인정보처리방침</a></p>`;
 const ST_AGREE = `<details><summary>자세히 보기</summary><ul><li><b>저장하는 것</b>: 나이대, 평소 잠드는 시각과 일어나는 시각, 쉬는 날은 다른지, 자고 일어난 느낌, 끼니를 챙겨 먹는지, 밤 9시 넘어 먹는 날, 바꾸고 싶은 것과 그 이유, 적은 날과 동의한 때</li><li><b>쓰는 곳</b>: 「지금의 나」를 보여 주고 한 달 뒤와 비교하기, 나이에 맞는 수면 시간 알려 주기, 하루 보고에서 바꾸고 싶은 것 응원하기, 조장과 조 관리자가 챙겨 주기</li><li><b>보는 사람</b>: 나이대와 이유는 조장도 못 봐요. 나머지는 둘째 칸에 동의하면 들어가 있는 생활개선방의 조장과 조 관리자도 봐요. 나중에 들어가도 똑같이 봐요. 운영자는 앱을 고쳐야 할 때만 필요한 만큼 볼 수 있어요.</li><li>「돌아보기」에서 언제든 지우거나 조장에게 안 보이게 바꿀 수 있어요. 모두 지우면 동의도 없어져요.</li><li><a href="${PV}">개인정보처리방침 보기</a></li></ul></details>`;
 /* 하루 보고의 「내일 하나」: 이틀에 한 번은 바꾸고 싶다고 한 것을 응원한다 */
 function stHint(today) {
@@ -4323,7 +4323,7 @@ async function loadSt() {
   const tk = token; let d, ib = null;
   try { [d, ib] = await Promise.all([rpc('life_start_get', { p_token: tk }, true), rpc('life_inbody_get', { p_token: tk }, true).catch(() => null)]); } catch (e) { return; }
   if (tk !== token || byId('stCard') !== b) return;
-  stD = d; const r = stLast(), f = d.rows.length > 1 ? d.rows[0] : null; if (!r && d.today < '2027-01-01') { b.innerHTML = ''; return; }
+  stD = d; const r = stLast(), f = d.rows.length > 1 ? d.rows[0] : null;
   if (!r) { b.innerHTML = '<div class="card rv-c st-k"><h3>🌱 지금의 나</h3><p class="sub" style="margin:4px 0 10px">요즘 잠과 끼니를 적어 두면 한 달 뒤에 비교해 볼 수 있어요. 금방 끝나요.</p><button type="button" class="pick" id="stStart" style="width:100%">적어 볼게요</button></div>'; byId('stStart').onclick = stOpen; return; }
   b.innerHTML = `<div class="card rv-c st-k">${stTable(r, f, ib)}${r.why ? `<p class="sub" style="margin:8px 0 0">🔒 바꾸고 싶은 이유: ${esc(r.why)}</p>` : ''}<details style="margin-top:8px"><summary class="sub">다시 적기 · 지우기</summary><p class="sub" style="margin:4px 0">한 달마다 다시 여쭤봐요. 오늘 다시 적어도 돼요.</p><button type="button" class="pick" id="stStart" style="width:100%">다시 적기</button>${d.rows.slice().reverse().map(v => `<div class="ibh"><span>${stMd(v.day)}</span><button type="button" class="pick" data-stdel="${v.day}">지우기</button></div>`).join('')}<div class="ibh"><span>생활개선방 조장에게 ${d.share ? '보여요' : '안 보여요'}</span><button type="button" class="pick" id="stShare">${d.share ? '안 보이게 하기' : '보여 주기'}</button></div><div class="ibh"><span>모두 지우면 동의도 없어져요</span><button type="button" class="pick" data-stdel="">모두 지우기</button></div></details></div>`;
   byId('stStart').onclick = stOpen;
@@ -5152,7 +5152,7 @@ async function roomManage(rid, week, still) {
       <div class="exbox"><input id="mgNewName" maxlength="20" placeholder="이름" autocomplete="off"><button class="pick" id="mgNewGo" type="button">추가</button></div>
       <select id="mgNewGoal" style="margin-top:6px">${[3, 4, 5, 6, 7].map(n => `<option value="${n}">주 ${n}회</option>`).join('')}</select>
       <div class="err" id="mgMemErr"></div>
-      <p style="margin:14px 0 0"><b>💪 참가 중 ${on.length}명</b></p>${lk ? `<p class="sub" style="margin:4px 0 0;font-size:13px">「잇기」를 하면 건강 기록에 적은 운동이 여기에도 체크돼요.${state.today < '2027-01-08' ? ' 새로 잇는 분은 1월 8일부터예요.' : ''}</p>` : ''}${on.map(m => row(m, 'out', '빼기') + lkRow(m)).join('') || '<p class="sub" style="margin:6px 0 0">없음</p>'}
+      <p style="margin:14px 0 0"><b>💪 참가 중 ${on.length}명</b></p>${lk ? `<p class="sub" style="margin:4px 0 0;font-size:13px">「잇기」를 하면 건강 기록에 적은 운동이 여기에도 체크돼요.</p>` : ''}${on.map(m => row(m, 'out', '빼기') + lkRow(m)).join('') || '<p class="sub" style="margin:6px 0 0">없음</p>'}
       <p style="margin:14px 0 0"><b>🌴 쉬는 중 ${off.length}명</b></p>${off.map(m => row(m, 'back', '재참가')).join('') || '<p class="sub" style="margin:6px 0 0">없음</p>'}
       <p class="sub" style="margin:10px 0 0;font-size:12px">빼도 기록은 남아요. 「재참가」로 다시 넣을 수 있어요.</p></div>
     ${next}${end}${sec('set')}
@@ -5183,7 +5183,7 @@ async function roomManage(rid, week, still) {
   };
   box().querySelectorAll('[data-lk]').forEach(b => b.onclick = async () => {
     const name = b.dataset.lk, x = lkOf(name), send = async id => {
-      try { lk = await rpc('life_room_link', { p_token: token, p_room: rid, p_name: name, p_member: id }); redo(id ? (state.today < '2027-01-08' ? '이었어요. 1월 8일부터 여기에도 체크돼요' : '이었어요. 오늘부터 여기에도 체크돼요') : '끊었어요. 오늘 체크만 지웠어요'); }
+      try { lk = await rpc('life_room_link', { p_token: token, p_room: rid, p_name: name, p_member: id }); redo(id ? '이었어요. 오늘부터 여기에도 체크돼요' : '끊었어요. 오늘 체크만 지웠어요'); }
       catch (e) { toast(e.message); }
     };
     if (x) { if (await ask(`${name}님과 건강 기록을 끊을까요?\n오늘 체크는 지우고, 지난 체크는 남아요.`, '끊기')) send(null); return; }
