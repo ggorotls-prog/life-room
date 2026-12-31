@@ -5314,7 +5314,7 @@ async function roomManage(rid, week, still) {
       <div class="exbox"><input id="mgNewName" maxlength="20" placeholder="이름" autocomplete="off"><button class="pick" id="mgNewGo" type="button">추가</button></div>
       <select id="mgNewGoal" style="margin-top:6px">${[3, 4, 5, 6, 7].map(n => `<option value="${n}">주 ${n}회</option>`).join('')}</select>
       <div class="err" id="mgMemErr"></div>
-      <p style="margin:14px 0 0"><b>💪 참가 중 ${on.length}명</b></p>${lk ? `<p class="sub" style="margin:4px 0 0;font-size:13px">「잇기」를 하면 건강 기록에 적은 운동이 여기에도 체크돼요.</p>` : ''}${on.map(m => row(m, 'out', '빼기') + lkRow(m)).join('') || '<p class="sub" style="margin:6px 0 0">없음</p>'}
+      <p style="margin:14px 0 0"><b>💪 참가 중 ${on.length}명</b></p>${lk ? `<p class="sub" style="margin:4px 0 0;font-size:13px">「잇기」를 하면 운동이 건강 기록과 여기에 같이 체크돼요. 새 운동방에 같은 이름을 넣으면 저절로 이어져요.</p>` : ''}${on.map(m => row(m, 'out', '빼기') + lkRow(m)).join('') || '<p class="sub" style="margin:6px 0 0">없음</p>'}
       <p style="margin:14px 0 0"><b>🌴 쉬는 중 ${off.length}명</b></p>${off.map(m => row(m, 'back', '재참가')).join('') || '<p class="sub" style="margin:6px 0 0">없음</p>'}
       <p class="sub" style="margin:10px 0 0;font-size:12px">빼도 기록은 남아요. 「재참가」로 다시 넣을 수 있어요.</p></div>
     ${next}${end}${sec('set')}
@@ -5354,7 +5354,7 @@ async function roomManage(rid, week, still) {
     const L = lk.can.slice().sort((p, q) => (q.nick === name) - (p.nick === name));
     d.innerHTML = L.length ? `<b>${esc(name)}님은 건강 기록에서 누구인가요?</b><div class="lkl">${L.map(c => `<button type="button" data-id="${c.id}" class="${c.nick === name ? 'on' : ''}">${esc(c.nick)}</button>`).join('')}</div>` : '<p class="sub" style="margin:0">이을 수 있는 사람이 없어요. 건강 기록에 가입하고 내 조에 들어온 사람만 이을 수 있어요.</p>';
     b.closest('.lk').after(d);
-    d.querySelectorAll('[data-id]').forEach(c => c.onclick = async () => { if (await ask(`운동방 「${name}」과 건강 기록 「${c.textContent}」을 이을까요?\n같은 사람이 맞는지 확인해 주세요.`, '잇기')) send(c.dataset.id); });
+    d.querySelectorAll('[data-id]').forEach(c => c.onclick = async () => { if (await ask(`운동방 「${name}」과 건강 기록 「${c.textContent}」을 이을까요?\n같은 사람이 맞는지 확인해 주세요. 내 다른 운동방에 있는 같은 이름도 같이 이어져요.`, '잇기')) send(c.dataset.id); });
   });
   byId('mgNewGo').onclick = () => {
     const name = byId('mgNewName').value.trim();
@@ -5443,9 +5443,14 @@ async function renderOp() {
   let v;
   try { v = await rpc('life_op_view', { p_token: token }); }
   catch (x) { if (still() && token) { $app.innerHTML = `${back}<p class="err">${esc(x.message)}</p>`; bindBack(); } return; }
+  /* 운동방 이름 잇기(2026-12-31 룡): 승인할 때 바로 고른다. 못 받아도 승인은 된다 */
+  let hn = { names: [], free: [] }; try { hn = await rpc('life_op_names', { p_token: token }); } catch (e) {}
   if (!still()) return;
+  const hopt = nick => `<label class="f" style="margin:0 0 8px">운동방 이름<select data-hero><option value="">운동방에 없음 · 나중에</option>${hn.names.map((x, i) => `<option value="${i}"${x.name === nick && hn.names.filter(y => y.name === nick).length === 1 ? ' selected' : ''}>${esc(x.name)} (${x.rooms.map(esc).join(' · ')})</option>`).join('')}</select></label>`;
+  const freeRow = a => `<div class="mem" data-free="${esc(a.id)}"><div class="mem-h"><b>${esc(a.nick)}</b></div>${hopt(a.nick)}<button type="button" data-link style="width:100%">잇기</button></div>`;
   const app = a => `<div class="mem" data-app="${esc(a.id)}"><div class="mem-h"><b>${esc(a.nick)}${a.bad ? ' <small style="color:var(--warn-ink, #b3261e)">4자 아님</small>' : ''}</b>${a.google ? ' <small class="sub">구글</small>' : ''}<small class="sub">${esc(a.at || '')}</small></div>
       <p class="sub" style="margin:2px 0 8px">소개: ${esc(a.with || '없음')}</p>
+      ${hn.names.length ? hopt(a.nick) : ''}
       <div class="exbox" style="margin-top:0"><button type="button" data-ok style="flex:1">승인</button><button type="button" data-no style="flex:1;background:var(--card);border:1.5px solid var(--line);color:var(--ink)">반려</button></div>
       <div data-nobox hidden><label class="f" style="margin-top:8px">반려 이유 (비우면 「이름을 실명으로 다시 적어 주세요」)<input maxlength="60" placeholder="예: 실명(성과 이름)으로 적어 주세요"></label>
       <button type="button" data-no2 style="width:100%">반려 보내기</button></div></div>`;
@@ -5463,6 +5468,8 @@ async function renderOp() {
     <div class="card" style="padding:4px 16px">${v.apps.map(app).join('') || '<p class="sub" style="margin:12px 0">기다리는 신청이 없어요.</p>'}</div>
     ${v.rejected.length ? `<h2>반려한 신청 ${v.rejected.length}</h2><p class="sub" style="margin:-4px 0 8px">본인이 고쳐 다시 신청하면 위로 올라와요.</p>
     <div class="card" style="padding:4px 16px">${v.rejected.map(rej).join('')}</div>` : ''}
+    ${hn.free.length && hn.names.length ? `<h2>운동방과 안 이어진 사람 ${hn.free.length}</h2><p class="sub" style="margin:-4px 0 8px">이어 두면 운동이 양쪽에 같이 적혀요. 새 운동방이 생겨도 같은 이름이면 따라가요.</p>
+    <div class="card" style="padding:4px 16px">${hn.free.map(freeRow).join('')}</div>` : ''}
     <h2>조장별 조 ${(v.groups || []).length}</h2><p class="sub" style="margin:-4px 0 8px">빨간 글씨 = 3일 넘게 기록이 없는 사람</p>
     <div class="card" style="padding:4px 16px">${leadersHtml || '<p class="sub" style="margin:12px 0">아직 조가 없어요.</p>'}</div>
     ${roomsHtml ? `<h2>1단계 운동방 ${(v.rooms || []).length}</h2><div class="card" style="padding:8px 16px">${roomsHtml}</div>` : ''}`;
@@ -5471,14 +5478,23 @@ async function renderOp() {
   byId('opTester').onclick = async () => { try { const d = await rpc('life_op_tester', { p_token: token }); store.set('life_token_op', token); store.set('life_token', d.token); try { Object.keys(localStorage).forEach(k => { if (/^life_(cprep|ctodo)_테스터/.test(k)) localStorage.removeItem(k); }); } catch (x) {} location.reload(); } catch (x) { toast(x.message); } };
   /* 저장 공간(무료 요금제 한도): 80%가 넘으면 빨갛게(2026-11-27 룡) */
   rpc('life_space', { p_token: token }).then(sp => { const el = byId('opSpace'); if (!el || !sp) return; const a = Math.round(sp.store / sp.store_max * 100), b = Math.round(sp.db / sp.db_max * 100), hot = a >= 80 || b >= 80; el.innerHTML = `${hot ? '<b style="color:#b3261e">⚠ 사진 저장 공간이나 데이터베이스가 80%를 넘었어요. Claude에게 알려 주세요.</b><br>' : ''}사진 저장 공간 ${a}% · 데이터베이스 ${b}% (무료 한도 기준)`; }).catch(() => {});
-  const decide = async (btn, id, what, note) => {
+  const heroLink = async (id, i) => { const x = hn.names[+i]; await rpc('life_op_link', { p_token: token, p_id: id, p_name: x.name, p_admin: x.admin }); return x.name; };
+  $app.querySelectorAll('[data-free]').forEach(box => { const b = box.querySelector('[data-link]'), sel = box.querySelector('[data-hero]');
+    b.onclick = async () => {
+      if (!sel.value) { toast('운동방 이름을 골라 주세요'); return; }
+      const nick = box.querySelector('b').textContent; if (!await ask(`운동방 「${hn.names[+sel.value].name}」과 건강 기록 「${nick}」을 이을까요?\n같은 사람이 맞는지 확인해 주세요.`, '잇기')) return;
+      b.disabled = true; try { await heroLink(box.dataset.free, sel.value); toast('이었어요'); if (still()) renderOp(); } catch (x) { toast(x.message); b.disabled = false; }
+    }; });
+  const decide = async (btn, id, what, note, hero) => {
     btn.disabled = true;
-    try { await rpc('life_op_decide', { p_token: token, p_id: id, p_what: what, p_note: note || null }); toast(what === 'ok' ? '승인했어요' : what === 'no' ? '반려했어요' : '지웠어요'); if (still()) renderOp(); }
+    try { await rpc('life_op_decide', { p_token: token, p_id: id, p_what: what, p_note: note || null });
+      let ln = ''; if (hero) try { ln = await heroLink(id, hero); } catch (x) { ln = null; }
+      toast(ln === null ? '승인했어요. 운동방은 아직 못 이었으니 아래에서 이어 주세요' : ln ? `승인하고 운동방 「${ln}」과 이었어요` : what === 'ok' ? '승인했어요' : what === 'no' ? '반려했어요' : '지웠어요'); if (still()) renderOp(); }
     catch (x) { toast(x.message); btn.disabled = false; }
   };
   $app.querySelectorAll('[data-app]').forEach(box => {
     const id = box.dataset.app, ok = box.querySelector('[data-ok]'), no = box.querySelector('[data-no]'), no2 = box.querySelector('[data-no2]'), del = box.querySelector('[data-del]');
-    if (ok) ok.onclick = () => { if (ok.dataset.sure !== '1') { ok.dataset.sure = '1'; ok.textContent = '정말 승인'; return; } decide(ok, id, 'ok'); };
+    if (ok) ok.onclick = () => { if (ok.dataset.sure !== '1') { ok.dataset.sure = '1'; ok.textContent = '정말 승인'; return; } const h = box.querySelector('[data-hero]'); decide(ok, id, 'ok', null, h && h.value); };
     if (no) no.onclick = () => { const b = box.querySelector('[data-nobox]'); b.hidden = !b.hidden; };
     if (no2) no2.onclick = () => decide(no2, id, 'no', box.querySelector('[data-nobox] input').value.trim());
     if (del) del.onclick = () => { if (del.dataset.sure !== '1') { del.dataset.sure = '1'; del.textContent = '정말 지우기'; return; } decide(del, id, 'del'); };
