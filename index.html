@@ -2418,7 +2418,7 @@ function paintAi() {
   byId('aiNo').onclick = e => { e.preventDefault(); aiAsk = false; store.set('life_ai_no', '1'); paintAi(); };
   byId('aiGo').onclick = async () => {
     byId('aiGo').disabled = true;
-    try { await rpc('life_ai_set', { p_token: token, p_on: true, p_ver: '2026-12-31' }); aiAsk = false; toast('켰어요. 「잘게요」를 누르면 하루 보고에 나와요'); loadAi(true); }
+    try { await rpc('life_ai_set', { p_token: token, p_on: true, p_ver: TM_VER }); aiAsk = false; toast('켰어요. 「잘게요」를 누르면 하루 보고에 나와요'); loadAi(true); }
     catch (x) { const e = byId('aiErr'); if (e) { e.textContent = x.message; byId('aiGo').disabled = false; } }
   };
 }
@@ -3053,7 +3053,7 @@ function paintIb(d) {
     if (v === null) { er.textContent = IB_BAD; e.focus(); return; }
     const c = byId('ibC'); if (c && !c.checked) { er.textContent = '아래 동의에 체크해 주세요.'; return; }
     go.disabled = true;
-    const ok = await send('life_inbody_save', { p_weight: v, p_muscle: null, p_fat: null, p_ver: c ? '2026-12-29' : null }, '저장했어요');
+    const ok = await send('life_inbody_save', { p_weight: v, p_muscle: null, p_fat: null, p_ver: c ? TM_VER : null }, '저장했어요');
     if (!ok) { if (byId('ibGo')) byId('ibGo').disabled = false; } else if (byId('ibLow') && byId('ibLow').firstChild) byId('ibLow').scrollIntoView({ block: 'start' });
   };
   if (byId('ibNo')) byId('ibNo').onclick = () => { ibEdit = false; paintIb(d); };
@@ -4279,7 +4279,8 @@ function nightSay(R, d, today) {
 /* 시작할 때 묻는 설문(2026-12-31 룡 「시작할 때 상태를 지금 진단하는 걸 조금 했으면」 「혼자라도 쓸 수 있고 같이 하면 더 좋고」 「풍성하게, 대신에 기록은 간단해야 된다」).
    처음 열 때 한 번(건너뛸 수 있음), 그 뒤 한 달마다 한 번 다시 물어 나란히 보여 준다. 매일 적는 화면은 그대로다.
    나이대와 이유는 본인만. 잠·끼니·바꿀 것은 「조장에게 보여 주기」에 따로 동의한 사람만 생활개선방 조장과 조 관리자도 본다(법무팀 12-31). 셀체인지 주소에는 띄우지 않는다(룡). stD = 서버가 준 내 답, stEnd = 떠 있는 창을 닫는 일 */
-const ST_VER = '2026-12-31', ST_AGE = ['20대 이하', '30대', '40대', '50대', '60대 이상'], ST_FEEL = ['많이 피곤', '피곤', '보통', '개운', '아주 개운'], ST_EAT = ['거의 매일', '가끔', '거의 안 먹음'], ST_NIGHT = ['없어요', '1~2일', '3~4일', '더 자주'], ST_GOAL = ['일찍 자기', '같은 시간에 일어나기', '아침 챙겨 먹기', '밤에 덜 먹기', '직접 적기', '점심 챙겨 먹기', '저녁 챙겨 먹기'], ST_GORD = [1, 2, 3, 6, 7, 4, 5]; /* 번호는 저장되므로 바꾸지 않고 뒤에만 더한다. ST_GORD = 보이는 순서 */
+/* 동의 기록에 남는 약관 글의 번호. 동의 글(화면·privacy.html 「화면별 약관」)의 뜻이 바뀌면 이것도 새로 바꾼다. 이미 동의한 분의 번호는 서버가 그대로 두고, 다시 묻지 않는다(2026-12-31 룡) */
+const TM_VER = '2026-12-31b', ST_AGE = ['20대 이하', '30대', '40대', '50대', '60대 이상'], ST_FEEL = ['많이 피곤', '피곤', '보통', '개운', '아주 개운'], ST_EAT = ['거의 매일', '가끔', '거의 안 먹음'], ST_NIGHT = ['없어요', '1~2일', '3~4일', '더 자주'], ST_GOAL = ['일찍 자기', '같은 시간에 일어나기', '아침 챙겨 먹기', '밤에 덜 먹기', '직접 적기', '점심 챙겨 먹기', '저녁 챙겨 먹기'], ST_GORD = [1, 2, 3, 6, 7, 4, 5]; /* 번호는 저장되므로 바꾸지 않고 뒤에만 더한다. ST_GORD = 보이는 순서 */
 /* 미국수면재단 권고(2015년 발표, 2026년 재확인. 팩트체커 12-31). 나이대 버튼이 여러 나이를 품으므로 갈리는 나이를 그대로 적는다 */
 const ST_REC = ['18세부터는 하루 7~9시간, 14~17세는 8~10시간 자라고 권해요.', ...[30, 40, 50].map(n => n + '대는 하루 7~9시간 자라고 권해요.'), '64세까지는 하루 7~9시간, 65세부터는 7~8시간 자라고 권해요.'];
 /* 이미 하고 있다고 답한 것은 보기에서 뺀다(2026-12-31 룡 「난 아침 다 먹는다고 했는데 아침 챙겨 먹기가 나왔어」). 일찍 자기 = 밤 11시 전에 잠들고 7시간 이상(룡 확인). 점심·저녁도 거르는 사람에게만(룡). 「같은 시간에 일어나기」는 이미 하는지 묻지 않으므로 늘 둔다 */
@@ -4357,7 +4358,7 @@ function stOpen() {
   const save = async () => {
     busy = true; err(''); sum();
     try {
-      const v = await rpc('life_start_save', { p_token: tk, p_age: A.age, p_sleep: A.sleep, p_wake: A.wake, p_off: A.off, p_feel: A.feel, p_b: A.b, p_l: A.l, p_d: A.d, p_night: A.night, p_goal: A.goal, p_goal_text: A.goal === 5 ? A.goal_text.trim() : null, p_why: A.why.trim() || null, p_ver: again ? null : ST_VER, p_share: again ? null : share });
+      const v = await rpc('life_start_save', { p_token: tk, p_age: A.age, p_sleep: A.sleep, p_wake: A.wake, p_off: A.off, p_feel: A.feel, p_b: A.b, p_l: A.l, p_d: A.d, p_night: A.night, p_goal: A.goal, p_goal_text: A.goal === 5 ? A.goal_text.trim() : null, p_why: A.why.trim() || null, p_ver: again ? null : TM_VER, p_share: again ? null : share });
       if (token !== tk) return; stD = v; await Promise.race([got, new Promise(r => setTimeout(r, 3000))]); busy = false; step = ibOn() ? 5 : 6; paint();
     } catch (e) { busy = false; if (x.isConnected) { err(e.message); sum(); } }
   };
@@ -4366,7 +4367,7 @@ function stOpen() {
     if (v === null) { err(IB_BAD); e.focus(); return; }
     if (c && !c.checked) { err('저장하려면 동의에 체크해 주세요.'); c.scrollIntoView({ block: 'center', behavior: moOn() ? 'smooth' : 'auto' }); return; }
     busy = true; err(''); sum();
-    try { const r = await rpc('life_inbody_save', { p_token: tk, p_weight: v, p_muscle: null, p_fat: null, p_ver: c ? '2026-12-29' : null }); if (token !== tk) return; ib = r; busy = false; step = 6; paint(); }
+    try { const r = await rpc('life_inbody_save', { p_token: tk, p_weight: v, p_muscle: null, p_fat: null, p_ver: c ? TM_VER : null }); if (token !== tk) return; ib = r; busy = false; step = 6; paint(); }
     catch (e) { busy = false; if (x.isConnected) { err(e.message); sum(); } }
   };
   const joinCode = async () => {
@@ -5931,7 +5932,7 @@ function renderChat() {
     bindChatFoot();
     byId('caGo').onclick = async () => {
       byId('caGo').disabled = true;
-      try { await rpc('life_chat_agree', { p_token: token, p_group: c.id, p_on: true, p_ver: '2026-12-29' }); c.agreed = true; if (tab === 'chat') renderChat(); } catch (x) { const e = byId('caErr'); if (e) { e.textContent = x.message; byId('caGo').disabled = false; } }
+      try { await rpc('life_chat_agree', { p_token: token, p_group: c.id, p_on: true, p_ver: TM_VER }); c.agreed = true; if (tab === 'chat') renderChat(); } catch (x) { const e = byId('caErr'); if (e) { e.textContent = x.message; byId('caGo').disabled = false; } }
     };
     return;
   }
