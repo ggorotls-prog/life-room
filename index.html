@@ -1738,12 +1738,21 @@ function inAppTip() {
   return `<div class="got" data-inapp="1" style="margin-top:20px"><b>${kakao ? '카톡 안에서는 구글 로그인이 안 될 수 있어요' : '이 화면에서는 구글 로그인이 안 될 수 있어요'}</b><br>${kakao ? '아래 버튼을 누르면 이 화면이 크롬이나 사파리에서 열려요.' : '아래 버튼을 눌러 주소를 복사하세요. 그다음 크롬이나 사파리를 열어 주소창에 붙여 넣어 주세요.'}
     <div style="margin-top:8px">${kakao ? '<button class="main" type="button" id="inOpen">크롬·사파리로 열기</button>' : '<button class="main" type="button" id="inCopy">주소 복사</button>'}</div></div>`;
 }
+/* 처음 온 사람이 로그인하기 전에 설치부터(2026-12-31 룡 「열었을 때 설치까지 되는지」). 아이폰은 설치한 아이콘에서 다시 로그인해야 해서 먼저 설치하는 편이 쉽다. 카톡 안이면 크롬·사파리로 먼저 보낸다 */
+let instDone = false;
+function instCard() {
+  if (CAMP_SITE || phone || standalone || inAppTip() || !(isIOS || isAND)) return '';
+  return `<div class="card" id="inst0" style="margin-top:20px;text-align:center">${instDone ? '<b>설치가 끝났어요!</b><p class="sub" style="margin:4px 0 0">이제 홈 화면에 생긴 「건강 기록」 아이콘을 눌러 들어오세요.</p>'
+    : '<b>먼저 「건강 기록」을 설치해 주세요</b><p class="sub" style="margin:4px 0 10px">설치하면 홈 화면에서 바로 열고 알림도 받을 수 있어요.</p><button class="pick" type="button" id="instGo" style="width:100%">📲 홈 화면에 설치</button>'}</div>`;
+}
+function bindInst() { const b = byId('instGo'); if (b) b.onclick = () => byId('amInst').onclick(); }
+addEventListener('appinstalled', () => { instDone = true; const c = byId('inst0'); if (c) c.outerHTML = instCard(); });
 function renderGoogleAuth(msg) {
   $tabs.innerHTML = ''; byId('invBg').hidden = true;
   $app.innerHTML = `
     <div class="ask"><div class="big">${CAMP_SITE ? '💙' : '🌱'}</div><h1>${APP_NAME}</h1>
     ${CAMP_SITE ? '' : '<p class="sub">기상부터 취침까지, 하루 30초</p>'}</div>
-    ${inAppTip()}
+    ${inAppTip()}${instCard()}
     <div class="card" style="margin-top:20px">
       <button class="${inAppTip() ? 'pick" style="width:100%' : 'main'}" type="button" id="gGo">Google로 계속하기</button>
       <div class="err" id="gErr">${esc(msg || '')}</div>
@@ -1755,7 +1764,7 @@ function renderGoogleAuth(msg) {
   if (byId('inOpen')) byId('inOpen').onclick = () => { location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(here); };
   if (byId('inCopy')) byId('inCopy').onclick = async () => { try { await navigator.clipboard.writeText(here); toast('주소를 복사했어요'); } catch (e) { toast('주소: ' + here, 6000); } };
   byId('gGo').onclick = () => { byId('gGo').disabled = true; googleStart('login').catch(x => { byId('gErr').textContent = x.message || '다시 눌러 주세요.'; byId('gGo').disabled = false; }); };
-  byId('gOld').onclick = () => renderAuth('old');
+  byId('gOld').onclick = () => renderAuth('old'); bindInst();
 }
 /* 처음 온 사람의 가입 신청: 이름(실명) · 누구 소개로(비워도 됨) · 동의 → 운영자 승인을 기다린다.
    동의 글은 처리방침과 같이 고친다(방침-고칠-문장-2026-11-26.md) */
