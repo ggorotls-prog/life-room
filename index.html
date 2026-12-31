@@ -344,13 +344,13 @@
   .tabs div { max-width: 480px; margin: 0 auto; display: flex; }
   .tabs button { flex: 1; background: none; color: var(--sub); border-radius: 0; min-height: 60px; padding: 0; font-size: 13px; }
   .tabs button.on { color: var(--main); font-weight: 900; }
-  /* 채팅방 안 카드뉴스: 공유용 사진(.cn)과 같은 모양을 폰에서 읽기 좋은 글자 크기로(2026-12-29 룡). --im = 그림 한 변 */
-  .ccard { width: 100%; max-width: 380px; --im: min(150px, 40vw); }
-  .ccard .cn { width: auto; height: auto; display: grid; grid-template-columns: minmax(0, 1fr) var(--im); column-gap: 6px; padding: 14px 16px 16px; border-radius: 14px; background: linear-gradient(180deg, #e6f4ea calc(26px + var(--im)), #ffffff calc(50px + var(--im))); }
+  /* 채팅방 안 카드뉴스: 공유용 사진(.cn)과 같은 모양을 말풍선만 한 크기로(2026-12-31 룡 「너무 크다 줄여줘」). --im = 그림 한 변 */
+  .ccard { width: 100%; max-width: 264px; --im: 72px; }
+  .ccard .cn { width: auto; height: auto; display: grid; grid-template-columns: minmax(0, 1fr) var(--im); column-gap: 4px; padding: 8px 12px 9px; border-radius: 12px; background: linear-gradient(180deg, #e6f4ea calc(26px + var(--im)), #ffffff calc(50px + var(--im))); }
   .ccard .cn > * { position: static; grid-column: 1 / -1; }
-  .ccard .cn-top { grid-row: 1; font-size: 12px; } .ccard .cn .cn-im { grid-column: 2; grid-row: 2; width: var(--im); height: var(--im); margin-right: -8px; } .ccard .cn .cn-big { grid-column: 1; grid-row: 2; height: var(--im); font-size: min(27px, 7.4vw); white-space: normal; text-wrap: balance; }
-  .ccard .cn-t { margin-top: 18px; font-size: 19px; } .ccard .cn-b { margin-top: 8px; font-size: 15px; line-height: 1.6; } .ccard .cn-b .ln, .cmsg .ccard .cn-b .ln { display: block; white-space: normal; }
-  .ccard .cn-do { height: auto; margin-top: 14px; padding: 11px 14px; border-radius: 13px; gap: 12px; } .ccard .cn-box { width: 26px; height: 26px; } .ccard .cn-do .cn-m { font-size: 17px; white-space: normal; text-wrap: balance; } .ccard .cn-s { margin-top: 10px; font-size: 12px; overflow-wrap: anywhere; }
+  .ccard .cn-top { grid-row: 1; font-size: 11px; } .ccard .cn .cn-im { grid-column: 2; grid-row: 2; width: var(--im); height: var(--im); margin-right: -8px; } .ccard .cn .cn-big { grid-column: 1; grid-row: 2; height: var(--im); font-size: 18px; white-space: normal; text-wrap: balance; }
+  .ccard .cn-t { margin-top: 6px; font-size: 15px; } .ccard .cn-b { margin-top: 4px; font-size: 13px; line-height: 1.45; } .ccard .cn-b .ln, .cmsg .ccard .cn-b .ln { display: block; white-space: normal; }
+  .ccard .cn-do { height: auto; margin-top: 7px; padding: 6px 10px; border-radius: 10px; gap: 9px; } .ccard .cn-box { width: 20px; height: 20px; } .ccard .cn-do b { font-size: 10px; } .ccard .cn-do .cn-m { font-size: 14px; line-height: 1.35; white-space: normal; text-wrap: balance; } .ccard .cn-s { margin-top: 6px; font-size: 10px; line-height: 1.4; overflow-wrap: anywhere; }
   .cmsg.me .ccard { margin-left: auto; } .cmsg.me.cd { text-align: right; } .cmsg.cd .ccard { text-align: left; } .cmsg .cdelc { color: var(--sub); font-size: 13px; }
   #chatList { padding: 12px 0 0; } #chatFoot { padding-bottom: 90px; } .cday { text-align: center; color: var(--sub); font-size: 13px; margin: 16px 0 8px; }
   .cmsg { margin: 10px 0; } .cmsg .who { font-size: 13px; color: var(--sub); margin-bottom: 4px; } .cmsg .ln { display: flex; align-items: flex-end; gap: 6px; } .cmsg.me .ln { flex-direction: row-reverse; } .cmsg small { color: var(--sub); font-size: 12px; flex: none; }
@@ -453,7 +453,7 @@
   .nu-mk { display: flex; gap: 4px; } .nu-mk i { display: grid; place-items: center; width: 27px; height: 27px; border-radius: 50%; background: var(--bg); color: #a5a39b; } .nu .nu-mk svg.i { width: 15px; height: 15px; } .nu-mk i.on { background: var(--c); color: var(--g-143a2c); }
   .nu-xg { display: grid; grid-template-columns: minmax(50px, 1fr) repeat(7, 28px) 36px; gap: 4px; align-items: center; font-size: 14px; min-height: 38px; } .nu-xg b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .nu-xg i { height: 28px; border-radius: 9px; background: var(--bg); display: grid; place-items: center; } .nu-xg i.on { background: var(--main); color: var(--main-ink); } .nu-xg i.nx { background: none; border: 1px dashed var(--line); } .nu .nu-xg svg.i { width: 16px; height: 16px; } .nu-xg em { font-style: normal; text-align: right; font-weight: 700; color: var(--sub); } .nu-xg em.y { color: var(--main); } .nu-xg.h { color: var(--sub); text-align: center; font-size: 13px; min-height: 26px; }
   .nu-more > summary { min-height: 44px; line-height: 44px; font-weight: 700; } .nu-more .card { border: 0; padding: 0; margin: 0 !important; }
-  .nu .nu-cn { width: 100%; background: #fff8e6; color: #1f1f1d; border: 1px solid #f0dca8; border-radius: 16px; min-height: 52px; text-align: left; } .nu .nu-ln { background: none; color: var(--sub); padding: 0; min-height: 44px; font-size: 13px; font-weight: 500; text-decoration: underline; }
+  .nu .nu-ln { background: none; color: var(--sub); padding: 0; min-height: 44px; font-size: 13px; font-weight: 500; text-decoration: underline; }
   @media (max-width: 375px) { .nu-xg { grid-template-columns: minmax(42px, 1fr) repeat(7, 24px) 32px; gap: 3px; } .nu-xg i { height: 26px; } }
   @media (max-width: 355px) { .nu-tl { font-size: 17px; } .nu-tl .nu-ck svg + svg { margin-left: -11px; } .nu-xg { grid-template-columns: minmax(42px, 1fr) repeat(7, 21px) 30px; gap: 3px; } .nu-xg i { height: 24px; } .nu-mk { gap: 2px; } .nu-mk i { width: 23px; height: 23px; } .nu-st button { font-size: 15px; } }
   /* 설치·알림 안내는 새 화면에서 맨 아래로(첫 화면이 넘치지 않게) */
@@ -467,7 +467,7 @@
   .mo:has(#sheetBg:not([hidden])), .mo:has(#sheetBg:not([hidden])) body, .mo:has(#night), .mo:has(#night) body { overscroll-behavior-y: none; }
   @media (prefers-reduced-motion: no-preference) {
     .mo button, .mo summary, .mo a.btn, .mo .nu-res path { transition: scale .45s var(--mo), opacity .3s var(--mo), background-color .3s var(--mo), color .3s var(--mo), fill .3s var(--mo); }
-    .mo .pr { scale: .95; transition-duration: .13s !important; } .mo button.main.pr, .mo #ntGo.pr, .mo .nu-rc.pr, .mo .nu-cn.pr { scale: .97; } .mo .nu-sg.pr, .mo .faces button.pr, .mo .tabs button.pr { scale: .9; }
+    .mo .pr { scale: .95; transition-duration: .13s !important; } .mo button.main.pr, .mo #ntGo.pr, .mo .nu-rc.pr { scale: .97; } .mo .nu-sg.pr, .mo .faces button.pr, .mo .tabs button.pr { scale: .9; }
     .mo summary.pr, .mo .rv-w.pr, .mo .am-item.pr, .mo .nu-ln.pr { scale: 1; opacity: .5; }
     .mo .nu-res path { transform-box: fill-box; transform-origin: center; } .mo .nu-res .o path:active { opacity: 1; } .mo .nu-one .o path.pr:not(.on) { fill: var(--g-2a5c48); }
     .mo .nu-res .o path.new { animation: mofill .6s var(--mo); } @keyframes mofill { from { fill: var(--g-173f30); stroke: var(--g-5f8f7b); stroke-width: 1.6; scale: .8; } }
@@ -4674,7 +4674,6 @@ function nuTopBind(key) {
     };
   });
 }
-const nuFoot = c => newUI() ? `${c.role === 'leader' ? '<button type="button" class="nu-cn" data-cl="card">오늘의 카드뉴스 보내기</button>' : ''}` : '';
 const nuMarks = b => { const m = b.meals || [], on = { wake: b.wake, bed: b.bed, ex: b.ex }, L = ['wake', 'bed', 'breakfast', 'lunch', 'dinner', 'ex'].map(k => NU.find(x => x[0] === k)), ok = x => on[x[0]] || m.includes(x[0]); return `<span class="nu-mk" role="img" aria-label="적은 것: ${L.filter(ok).map(x => x[1] + ((b.fasts || []).includes(x[0]) ? ' 금식' : '')).join(', ') || '없음'}">${L.map(x => `<i class="${(b.fasts || []).includes(x[0]) ? 'on fast' : ok(x) ? 'on' : ''}" style="--c:${x[3]}">${nuI(x[2])}</i>`).join('')}</span>`; };
 const nuLegend = () => newUI() ? '<p class="sub" style="margin:8px 0;font-size:13px">왼쪽부터 기상, 취침, 아침, 점심, 저녁, 운동이에요. 테두리만 있으면 금식이에요. 잔 시각은 조장과 조 관리자만 봐요.</p>' : '';
 const nuXt = w => `<div class="card" style="padding:10px 12px"><div class="nu-xg h"><span></span>${w.days.map(x => `<span>${'일월화수목금토'[dowOf(x)]}</span>`).join('')}<span></span></div>${w.members.map(m => { const q = w.done[m.name] || {}, n = w.days.filter(x => q[x]).length; return `<div class="nu-xg"><b>${esc(m.name)}</b>${w.days.map(x => q[x] ? `<i class="on">${nuI('ok')}</i>` : `<i class="${x > w.today ? 'nx' : ''}"></i>`).join('')}<em class="${m.goal && n >= m.goal ? 'y' : ''}">${m.goal ? n + '/' + m.goal : '휴무'}</em></div>`; }).join('')}</div>`;
@@ -6015,7 +6014,6 @@ const bellTxt = c => c.muted ? '🔕 꺼짐' : '🔔 켜짐';
 const bellIcon = c => nuI(c.muted ? 'belloff' : 'bell'), bellLabel = c => c.muted ? '이 방 알림 꺼짐, 누르면 켜기' : '이 방 알림 켜짐, 누르면 끄기';
 const chatHead = c => newUI() ? nuTop('g' + c.id, c.name, c.role, 'chat') : `<h1 style="margin:0 76px 0 0;overflow-wrap:anywhere">${esc(c.name)} <small class="sub" style="font-size:13px;font-weight:700;white-space:nowrap">${c.role === 'leader' ? '관리 중' : '참가 중'}</small></h1>`;
 const chatLinks = `<a href="#" style="color:var(--sub);white-space:nowrap" data-cl="old">📖 지난 글 보기</a>`;
-const cardLink = c => newUI() ? '' : c.role === 'leader' ? '<a href="#" style="color:var(--sub);white-space:nowrap" data-cl="card">🖼 카드뉴스 보내기</a> · ' : '';
 const chatInv = () => invCount ? `<button type="button" class="pick" data-cl="inv" style="width:100%;margin-top:12px">📩 조 초대 ${invCount}개 보기</button>` : '';
 /* 조장은 방 안에서 바로 그 방 설정(채팅방 켜기·초대·이름·내보내기·없애기)으로 간다(2026-12-29 룡) */
 async function openSet() {
@@ -6029,7 +6027,6 @@ function bindChatFoot() {
   $app.querySelectorAll('[data-cl]:not(#chatOut)').forEach(b => b.onclick = e => {
     e.preventDefault(); const k = b.dataset.cl;
     if (k === 'old') return goTab('history');
-    if (k === 'card') return cnOpen(2, b);
     if (k === 'inv' || k === 'list') return goTab('group');
     if (k === 'team') { const g = chatNow(); if (!g) return; (async () => { try { groupsView = await rpc('life_groups_view', { p_token: token }); } catch (x) { return toast(x.message); } if (tab !== 'chat') return; manageKey = leadKey = 'g' + g.id; leadView = 'mem'; goTab('leader'); })(); return; }
   });
@@ -6061,7 +6058,7 @@ function renderChat() {
   }
   $app.innerHTML = `${chatHead(c)}${chatBar(c, true)}
     <div id="chatList"><div class="loading">불러오는 중…</div></div>
-    <div id="chatFoot">${nuFoot(c)}<p class="sub" style="margin:20px 0 0;line-height:2.2;font-size:13px">${cardLink(c)}${chatLinks} · <a href="#" style="color:var(--sub);white-space:nowrap" data-cl="out" id="chatOut">채팅방 나가기</a></p>${chatInv()}</div>
+    <div id="chatFoot"><p class="sub" style="margin:20px 0 0;line-height:2.2;font-size:13px">${chatLinks} · <a href="#" style="color:var(--sub);white-space:nowrap" data-cl="out" id="chatOut">채팅방 나가기</a></p>${chatInv()}</div>
     <form id="chatF"><textarea id="chatT" rows="1" maxlength="500" placeholder="메시지 쓰기" aria-label="메시지 쓰기"></textarea><button type="submit" class="pick" id="chatGo">보내기</button></form>`;
   bindChatFoot();
   byId('chatOut').onclick = async e => {
