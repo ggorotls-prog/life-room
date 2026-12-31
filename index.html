@@ -407,7 +407,7 @@
   .nu-ch .bd { animation: nubob 1.8s ease-in-out infinite; transform-origin: 70px 150px; } .nu-ch .al { animation: nual .9s ease-in-out infinite alternate; transform-origin: 34px 92px; } .nu-ch .ar { animation: nuar .9s ease-in-out infinite alternate; transform-origin: 106px 92px; } .nu-ch .tl { animation: nual 1.2s ease-in-out infinite alternate; transform-origin: 112px 52px; } .nu-ch .hop { animation: nuhop .5s ease-out 2; }
   .chd { display: flex; margin-top: 8px; align-items: flex-end; }
   .chd { gap: 3px; } .chd span { flex: 1; max-width: 26px; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; font-size: 12px; background: #eceae4; color: #6b6a64; } .chd .on { background: var(--g-2f7d5b); color: #fff; font-weight: 700; }
-  .consent .csq { list-style: none; margin: 10px 0 0; padding: 0; } .csq li { margin: 0 0 11px; padding: 0; line-height: 1.5; word-break: keep-all; } .csq b { display: block; color: var(--ink, var(--g-143a2c)); } 
+  .consent:has(.csq) p, .consent:has(.csq) .cs-ck span { word-break: keep-all; } .consent .csq { list-style: none; margin: 10px 0 0; padding: 0; } .csq li { margin: 0 0 11px; padding: 0; line-height: 1.5; word-break: keep-all; } .csq b { display: block; color: var(--ink, var(--g-143a2c)); } 
   #night { position: fixed; inset: 0; z-index: 30; background: var(--g-143a2c); color: #fff; overflow-y: auto; } #night .nb { max-width: 480px; min-height: 100%; box-sizing: border-box; margin: 0 auto; padding: 10px 16px calc(16px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; }
   #night .nt { display: flex; align-items: baseline; gap: 10px; } #night h2 { font-size: 22px; margin: 0; color: #fff; border: 0; padding: 0; } #night .nt span { color: var(--mist); font-size: 14px; flex: 1; } #night #ntX { background: none; border: 0; color: #fff; width: 48px; min-height: 48px; margin: 0 -12px 0 0; padding: 0; font-size: 18px; }
   #night .nu-ch { flex: none; min-height: 0; margin: 2px 0; padding: 4px 0; } #night .nu-ch > button { width: 88px; } #night .nu-say { padding: 11px 16px; } #night .n4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 8px 0 0; } #night .n4 > div { text-align: center; font-size: 13px; line-height: 18px; color: var(--mist); min-width: 0; } #night .n4 i { position: relative; display: grid; place-items: center; aspect-ratio: 1.12; border-radius: 16px; font-size: 36px; font-style: normal; margin-bottom: 6px; } #night .n4 b { display: block; color: #fff; font-size: 14px; letter-spacing: -.03em; white-space: nowrap; } #night .n4 .no i { filter: grayscale(1); opacity: .35; } #night .n4 u { position: absolute; right: -4px; top: -4px; width: 22px; height: 22px; border-radius: 50%; background: #f6bd4a; color: var(--g-143a2c); font-size: 11px; line-height: 21px; text-decoration: none; }
@@ -498,7 +498,7 @@
   #start input { background: #fff; color: #1f1f1d; border-color: #dcd9d0; } #start #stGt { margin-top: 8px; } #start details { font-size: 14px; } #start summary { min-height: 40px; line-height: 40px; color: #6b6a64; cursor: pointer; } #start details ul { margin: 0; padding: 0 0 0 18px; line-height: 1.55; } #start details li { margin-bottom: 6px; } #start details a { color: var(--g-1f6a4a); }
   #start .st-m0 { flex: 1; } #start .st-z { position: sticky; bottom: 0; background: var(--g-143a2c); padding: 4px 0 calc(14px + env(safe-area-inset-bottom)); } #start .st-e { margin: 0; color: #ffd0c7; font-weight: 600; text-align: center; } #start .st-e:not(:empty) { padding-bottom: 8px; } #start .st-go { width: 100%; min-height: 56px; border: 0; border-radius: 16px; background: #f6bd4a; color: var(--g-143a2c); font-size: 18px; font-weight: 800; } #start .st-go:disabled, #start .st-go.no { background: var(--g-2d5c49); color: var(--g-d6e6dd); } #start .st-s b:focus { outline: 0; } #start .st-g2 { width: 100%; min-height: 48px; margin-top: 8px; border: 1.5px solid var(--g-3f705b); border-radius: 16px; background: none; color: var(--g-d6e6dd); font-size: 16px; font-weight: 700; }
   .st-w { display: grid; grid-template-columns: 76px 1fr; gap: 8px; padding: 9px 0; } .st-w + .st-w { border-top: 1px solid var(--line); } .st-v.two .st-w { grid-template-columns: 64px 1fr 1fr; } .st-w > span { font-size: 14px; line-height: 26px; color: var(--sub); } .st-w b { display: block; font-size: 17px; font-weight: 800; line-height: 26px; } .st-w small { display: block; font-size: 13px; line-height: 1.4; color: var(--sub); } .st-w.hd { font-size: 13px; color: var(--sub); padding: 0 0 4px; } #start .st-w small, #start .st-w > span, #start .st-w.hd { color: #6b6a64; } #start .st-w + .st-w { border-color: #e4e2db; }
-  .ib-nk { width: 100%; margin-top: 12px; background: var(--card); color: var(--ink); border: 1.5px solid var(--line); } .ib-nk[aria-pressed="true"] { background: var(--main-soft); color: var(--main); border-color: var(--main); } .ib-nk + .sub { margin: 8px 0 0; } #start .ib-nk { width: 100%; min-height: 50px; margin-top: 10px; border: 1.5px solid #dcd9d0; border-radius: 14px; background: #fff; color: #1f1f1d; font-weight: 600; font-size: 16px; } #start .ib-nk[aria-pressed="true"] { background: var(--g-e4f2ea); border-color: var(--g-2f7d5b); color: var(--g-1f6a4a); font-weight: 800; } .ibf input:disabled, #start .st-t input:disabled { opacity: .4; }
+  .ib-nk { width: 100%; margin-top: 12px; background: var(--card); color: var(--ink); border: 1.5px solid var(--line); } .ib-nk[aria-pressed="true"] { background: var(--main-soft); color: var(--main); border-color: var(--main); } .ib-nk + .sub { margin: 8px 0 0; } #start .ib-nk { width: 100%; min-height: 50px; margin-top: 10px; border: 1.5px solid #dcd9d0; border-radius: 14px; background: #fff; color: #1f1f1d; font-weight: 600; font-size: 16px; } #start .ib-nk[aria-pressed="true"] { background: var(--g-e4f2ea); border-color: var(--g-2f7d5b); color: var(--g-1f6a4a); font-weight: 800; } .ibf input:disabled, #start .st-t input:disabled { opacity: 1; background: var(--main-soft); color: var(--main); -webkit-text-fill-color: var(--main); }
   .st-1 { background: var(--g-143a2c); color: #fff; border-radius: 14px; padding: 10px 14px; margin-top: 10px; } .st-1 small { color: var(--g-b9d3c6); font-size: 13px; } .st-1 b { display: block; font-size: 18px; line-height: 1.35; } .st-k h3 { margin: 0 0 4px; font-size: 17px; } .st-k h3 small { font-size: 14px; font-weight: 500; color: var(--sub); } .st-k .st-u { margin: 8px 0 0; font-size: 13px; color: var(--sub); } .st-lead { margin: 6px 0; font-size: 14px; }
   @media (max-height: 700px) { #start .st-s { margin-bottom: 8px; } #start .st-s > div { width: 68px; } #start .st-s svg { width: 68px; height: 78px; } #start .st-c { padding: 12px 14px; margin-bottom: 8px; } #start .st-t { min-height: 52px; } #start [data-k] { min-height: 46px; } #start .st-f b { font-size: 25px; } #start .st-z { padding-bottom: calc(10px + env(safe-area-inset-bottom)); } }
 </style>
@@ -1795,39 +1795,52 @@ async function googleReturn(code) {
   catch (x) { gDone(); if (token) { try { await refresh(); } catch (e) {} toast(x.message); } else renderGoogleAuth(x.message); }
 }
 window.lifeAuthCode = c => { googleReturn(String(c || '')); };
-function inAppTip() {
-  const ua = navigator.userAgent || '', kakao = /KAKAOTALK/i.test(ua);
-  if (CAMP_SITE || phone || !(kakao || /Instagram|FBAN|FBAV|NAVER\(inapp|; wv\)/i.test(ua))) return '';
-  return `<div class="got" data-inapp="1" style="margin-top:20px"><b>${kakao ? '카톡 안에서는 구글 로그인이 안 될 수 있어요' : '이 화면에서는 구글 로그인이 안 될 수 있어요'}</b><br>${kakao ? '아래 버튼을 누르면 이 화면이 크롬이나 사파리에서 열려요.' : '아래 버튼을 눌러 주소를 복사하세요. 그다음 크롬이나 사파리를 열어 주소창에 붙여 넣어 주세요.'}
-    <div style="margin-top:8px">${kakao ? '<button class="main" type="button" id="inOpen">크롬·사파리로 열기</button>' : '<button class="main" type="button" id="inCopy">주소 복사</button>'}</div></div>`;
+/* 한 화면에 하나씩(2026-12-31 룡 「대부분 카톡으로 보내니 링크 첫 화면을 크롬·사파리로 열기, 그다음 로그인 전에 홈 화면 설치, 그다음이 로그인」).
+   컴퓨터·설치한 아이콘·룡 앱·셀체인지에는 안 뜬다. 넘어간 사람에게는 이 폰에서 다시 안 묻는다(하는 곳 = ☰ 설정) */
+let gateIn = false, instDone = false;
+const inApp = () => { const ua = navigator.userAgent || ''; return CAMP_SITE || phone || standalone ? '' : /KAKAOTALK/i.test(ua) ? 'kakao' : /Instagram|FBAN|FBAV|NAVER\(inapp|; wv\)/i.test(ua) ? 'etc' : ''; };
+const gateHead = (e, h, p) => `<div class="ask"><div class="big">${e}</div><h1>${h}</h1><p class="sub">${p}</p></div>`;
+function firstGate() {
+  const app = gateIn ? '' : inApp();
+  if (app) {
+    const here = location.origin + location.pathname, kakao = app === 'kakao', br = isIOS ? '사파리' : '크롬';
+    $app.innerHTML = gateHead('🌱', APP_NAME, kakao ? `카톡에서는 로그인이 안 될 수 있어요.<br>${br}에서 열어 주세요.` : `이 화면에서는 로그인이 안 될 수 있어요.<br>${br}에서 열어 주세요.`)
+      + `<div class="card" data-inapp="1" style="margin-top:20px"><button class="main" type="button" id="${kakao ? 'inOpen' : 'inCopy'}">${kakao ? br + '로 열기' : '주소 복사'}</button>
+      <p class="sub" style="margin-top:12px;text-align:center">${kakao ? `안 열리면 주소를 복사해서<br>${br} 주소창에 붙여 넣어 주세요.` : `복사한 주소를 ${br} 주소창에 붙여 넣어 주세요.`}</p>
+      ${kakao ? '<button class="pick" type="button" id="inCopy" style="width:100%;margin-top:8px">주소 복사</button>' : ''}<button class="switch" type="button" id="gateNo">그냥 여기서 계속하기</button></div>`.replace('크롬로', '크롬으로');
+    if (byId('inOpen')) byId('inOpen').onclick = () => { location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(here); };
+    byId('inCopy').onclick = async () => { try { await navigator.clipboard.writeText(here); toast('주소를 복사했어요'); } catch (e) { toast('주소: ' + here, 6000); } };
+    byId('gateNo').onclick = () => { gateIn = true; renderGoogleAuth(); };
+    return true;
+  }
+  if (CAMP_SITE || phone || standalone || gateIn || !(isIOS || isAND) || store.get('life_inst0') === '1' && !instDone) return false;
+  const how = t => `<div style="white-space:pre-line;word-break:keep-all;line-height:1.6;text-align:left">${esc(t.split('\n\n').slice(1).join('\n\n').replace('로그인 화면이 나오면 한 번 더 로그인해 주세요.', '로그인은 거기서 해요.'))}</div>`;
+  $app.innerHTML = (instDone ? gateHead('🎉', '설치가 끝났어요!', '홈 화면에 생긴 「' + APP_NAME + '」 아이콘을<br>눌러 들어오세요. 로그인은 거기서 해요.') : gateHead('📲', '먼저 홈 화면에 설치해요', '설치하면 앱처럼 바로 열 수 있어요.<br>로그인은 설치한 다음에 해요.'))
+    + `<div class="card" style="margin-top:20px">${instDone ? '' : isIOS ? how(IOS_HOW) : '<button class="main" type="button" id="instGo">홈 화면에 설치</button><div id="instHow" style="margin-top:12px" hidden></div>'}
+    <button class="switch" type="button" id="gateNo">${instDone ? '여기서 로그인하기' : '설치는 나중에 하고 로그인하기'}</button></div>`;
+  if (byId('instGo')) byId('instGo').onclick = async () => {
+    if (!bip) { byId('instHow').innerHTML = how(AND_HOW); byId('instHow').hidden = false; return; } /* 폰 설치 창을 못 부르는 브라우저(삼성 인터넷 등)는 순서를 보여 준다 */
+    const e = bip; bip = null; e.prompt(); await e.userChoice.catch(() => {}); paintInst();
+  };
+  byId('gateNo').onclick = () => { gateIn = true; instDone = false; ['life_inst0', 'life_su_inst', 'life_su_ios'].forEach(k => store.set(k, '1')); renderGoogleAuth(); };
+  return true;
 }
-/* 처음 온 사람이 로그인하기 전에 설치부터(2026-12-31 룡 「열었을 때 설치까지 되는지」). 아이폰은 설치한 아이콘에서 다시 로그인해야 해서 먼저 설치하는 편이 쉽다. 카톡 안이면 크롬·사파리로 먼저 보낸다 */
-let instDone = false;
-function instCard() {
-  if (CAMP_SITE || phone || standalone || inAppTip() || !(isIOS || isAND)) return '';
-  return `<div class="card" id="inst0" style="margin-top:20px;text-align:center">${instDone ? '<b>설치가 끝났어요!</b><p class="sub" style="margin:4px 0 0">이제 홈 화면에 생긴 「건강 기록」 아이콘을 눌러 들어오세요.</p>'
-    : '<b>먼저 「건강 기록」을 설치해 주세요</b><p class="sub" style="margin:4px 0 10px">설치하면 홈 화면에서 바로 열고 알림도 받을 수 있어요.</p><button class="pick" type="button" id="instGo" style="width:100%">📲 홈 화면에 설치</button>'}</div>`;
-}
-function bindInst() { const b = byId('instGo'); if (b) b.onclick = () => byId('amInst').onclick(); }
-addEventListener('appinstalled', () => { instDone = true; const c = byId('inst0'); if (c) c.outerHTML = instCard(); });
+addEventListener('appinstalled', () => { if (CAMP_SITE) return; store.set('life_inst0', '1'); if (!token) { instDone = true; if (byId('instGo')) firstGate(); } });
 function renderGoogleAuth(msg) {
   $tabs.innerHTML = ''; byId('invBg').hidden = true;
+  if (!msg && firstGate()) return;
   $app.innerHTML = `
     <div class="ask"><div class="big">${CAMP_SITE ? '💙' : '🌱'}</div><h1>${APP_NAME}</h1>
     ${CAMP_SITE ? '' : '<p class="sub">기상부터 취침까지, 하루 30초</p>'}</div>
-    ${inAppTip()}${instCard()}
     <div class="card" style="margin-top:20px">
-      <button class="${inAppTip() ? 'pick" style="width:100%' : 'main'}" type="button" id="gGo">Google로 계속하기</button>
+      <button class="main" type="button" id="gGo">Google로 계속하기</button>
       <div class="err" id="gErr">${esc(msg || '')}</div>
       <p class="sub" style="margin-top:10px;text-align:center">${CAMP_SITE ? '처음이면 이름을 적고 가입 신청을 해요.<br>운영자가 승인하면 시작할 수 있어요.' : '처음이면 이름을 적고 동의하면<br>바로 시작할 수 있어요.'}</p>
       <p class="sub" style="text-align:center;margin-top:12px"><a href="${PV}">개인정보처리방침</a></p>
       <button class="switch" type="button" id="gOld">예전 아이디로 들어가기</button>
     </div>`;
-  const here = location.origin + location.pathname;
-  if (byId('inOpen')) byId('inOpen').onclick = () => { location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(here); };
-  if (byId('inCopy')) byId('inCopy').onclick = async () => { try { await navigator.clipboard.writeText(here); toast('주소를 복사했어요'); } catch (e) { toast('주소: ' + here, 6000); } };
   byId('gGo').onclick = () => { byId('gGo').disabled = true; googleStart('login').catch(x => { byId('gErr').textContent = x.message || '다시 눌러 주세요.'; byId('gGo').disabled = false; }); };
-  byId('gOld').onclick = () => renderAuth('old'); bindInst();
+  byId('gOld').onclick = () => renderAuth('old');
 }
 /* 처음 온 사람의 가입: 이름(실명) · 동의 → 바로 시작(2026-12-31 룡 「운영자 승인 필요 없이 바로 가입」). 캠프 쪽만 누구 소개로를 받고 승인을 기다린다.
    동의 글은 처리방침과 같이 고친다(방침-고칠-문장-2026-11-26.md) */
@@ -1853,15 +1866,17 @@ function renderGoogleApply() {
         </ul></details>
         <label class="cs-ck"><input type="checkbox" id="cHealth"><span>[필수] 이름(실명)과 건강에 관한 기록 처리에 동의합니다</span></label>
         <label class="cs-ck"><input type="checkbox" id="cAge"><span>[필수] 만 14세 이상입니다</span></label></div>` : `<div class="consent"><b>시작하기 전에</b>
-        <ul class="csq">
+        <p>이름(실명)과 <b>건강 기록(일어난·잠든 시각, 컨디션, 먹은 것과 운동의 글과 사진)</b>을 저장해요. 내 기록을 남기고, 조에서 서로 챙기고, 운영자가 조를 살피는 데만 써요.</p>
+        <p><b>조에 들어가면 같은 조 사람들이 내 이름과 먹은 것, 운동한 것을 볼 수 있어요. 일어난·잠든 시각과 컨디션은 조장과 조 관리자만 봐요.</b> 글과 사진은 「나만 보기」로 숨길 수 있어요.</p>
+        <p><b>탈퇴하면 이름과 기록을 바로 지워요. 1년 동안 앱을 안 써도 지워요.</b> 운동방에 체크된 것과 카톡에 올라간 사진은 남아요. 동의하지 않으셔도 돼요. 다만 동의하셔야 가입할 수 있어요.</p>
+        <details><summary>자세히 보기</summary><ul class="csq">
           <li><b>무엇을 적나요?</b>이름(실명)과 <strong>건강 기록(일어난 시각과 잠든 시각, 컨디션, 먹은 것과 운동의 글과 사진)</strong>이에요.</li>
           <li><b>어디에 쓰나요?</b>내 기록을 남기고 조에서 서로 보고 챙겨 주는 데, 운영자가 조를 살피는 데만 써요. 광고에 쓰거나 팔지 않아요.</li>
           <li><b>누가 보나요?</b>같은 조 사람은 내 이름과 먹은 것, 운동한 것을 봐요. 일어난 시각과 잠든 시각, 컨디션은 조장과 조 관리자만 봐요. 숨기고 싶은 글과 사진은 「나만 보기」를 누르면 돼요.</li>
           <li><b>카톡방에도 올라가나요?</b>가입한 뒤에 따로 물어보고, <strong>동의한 사람만</strong> 올라가요. 조장이 <strong>이름과 식사·운동을 기록했는지</strong> 적힌 표를 조 카톡방에 사진으로 올려요.</li>
           <li><b>언제 지우나요?</b><strong>탈퇴하면 바로 지워요. 1년 동안 안 써도 지워요.</strong> 운동방에 이미 체크된 것과 카톡에 올라간 사진은 남아요.</li>
           <li><b>동의하기 싫으면 어떻게 하나요?</b>안 하셔도 돼요. 다만 이름과 건강 기록을 저장하는 앱이라 동의 없이는 가입할 수 없어요. 조에는 안 들어가도 돼요. 그러면 조 사람들은 내 이름과 기록을 못 봐요.</li>
-        </ul>
-        <details><summary>자세히 보기</summary><ul>
+        </ul><ul>
           <li><b>구글에서 받는 것</b>: 메일 주소, 구글에 등록된 이름, 프로필 사진 주소, 구글 계정 번호예요. 로그인할 때만 써요.</li>
           <li><b>금식과 「나만 보기」</b>: 금식했다고 적은 것도 먹은 것에 들어가요. 「나만 보기」로 숨겨도 올렸다는 표시는 조에 보여요.</li>
           <li><b>운영자가 보는 것</b>: 가입한 사람 이름, 조 이름, 조장과 조원 이름, 누가 며칠째 기록이 없는지를 봐요. 앱을 고쳐야 할 때만 기록을 필요한 만큼 봐요.</li>
@@ -3141,7 +3156,7 @@ let ibEdit = false, ibSeq = 0;
 /* 골격근량·체지방량은 「몰라요」로 비워 두고 나중에 채운다(2026-12-31 룡 「몰라요도 넣어줘 나중에 1월안에 해서 적는걸로」). ibBy = 언제까지: 그달 안, 25일부터는 다음 달 안. id = 칸 이름 앞머리(ib_ 돌아보기, si_ 시작 설문) */
 const ibInc = r => !!r && (r.muscle == null || r.fat == null), ibBy = t => ((+t.slice(5, 7) + (+t.slice(8) > 24 ? 1 : 0)) % 12 || 12) + '월';
 const ibNk = (id, t) => `<button type="button" class="ib-nk" id="${id}nk" aria-pressed="false">골격근량·체지방량은 몰라요</button><p class="sub st-u" id="${id}nt" role="status" hidden>괜찮아요. ${ibBy(t)} 안에 ${id === 'si_' ? '인바디를 재서 「돌아보기」 화면에' : '재서 여기에'} 적어 주세요.</p>`;
-const ibNkOn = (r, id, er) => { const b = r.querySelector(`#${id}nk`); b.onclick = () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); r.querySelector(`#${id}nt`).hidden = !on; ['muscle', 'fat'].forEach(k => { const e = r.querySelector('#' + id + k); e.disabled = on; if (on) e.value = ''; }); er.textContent = ''; }; };
+const ibNkOn = (r, id, er) => { const b = r.querySelector(`#${id}nk`); b.onclick = () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); r.querySelector(`#${id}nt`).hidden = !on; ['muscle', 'fat'].forEach(k => { const e = r.querySelector('#' + id + k); e.disabled = on; e.value = on ? '몰라요' : ''; }); er.textContent = ''; }; };
 const ibRead = (r, id) => {
   const nk = r.querySelector(`#${id}nk`).getAttribute('aria-pressed') === 'true', v = IB.map(([k]) => nk && k !== 'weight' ? null : r.querySelector('#' + id + k).value.trim().replace(',', '.')), i = v.findIndex(y => y !== null && !/^\d{1,3}(\.\d)?$/.test(y));
   return { v: v.map(y => y === null ? null : +y), bad: i < 0 ? null : r.querySelector('#' + id + IB[i][0]), msg: i < 0 ? '' : i && !v[i] ? `${IB[i][1]} 칸이 비어 있어요. 모르면 「몰라요」를 눌러 주세요.` : `${jo(IB[i][1], '을', '를')} 숫자로 적어 주세요. 예) 30.2` };
@@ -4451,11 +4466,11 @@ function stOpen() {
   /* 한 달 뒤에는 새로 고르고, 며칠 만에 다시 적을 때는 적었던 답에서 고친다 */
   const A = !L ? { age: 0, sleep: '23:30', wake: '07:00', off: false, ...F } : { ...L, ...(mon ? F : {}), goal_text: mon ? '' : L.goal_text || '', why: mon ? '' : L.why || '' };
   const auto = stD.show, was = JSON.stringify(A), leave = async () => JSON.stringify(A) === was || await ask('지금까지 고른 답은 저장되지 않아요. 그만 적을까요?', '그만 적기', '계속 적기');
-  let step = 1, ok = again, share = !!stD.share, ib = null, busy = false; const x = document.createElement('div');
+  let step = again ? 1 : 0 /* 0 = 처음 한 번 「몇 가지 인터뷰하고 갈게요」(2026-12-31 룡) */, ok = again, share = !!stD.share, ib = null, busy = false; const x = document.createElement('div');
   x.id = 'start'; x.setAttribute('role', 'dialog'); x.setAttribute('aria-modal', 'true'); x.setAttribute('aria-label', '요즘 생활 묻기');
   const end = stEnd = now => { if (stEnd !== end) return; stEnd = stBack = null; document.removeEventListener('keydown', key); if (now === true) return x.remove(); const a = moGo(x, [{ opacity: 1 }, { opacity: 0 }], 280); x.inert = true; if (a) setTimeout(() => x.remove(), 270); else x.remove(); if (token === tk && state) { if (tab === 'mine') loadSt(); paintSetup(); checkInvites(true); } };
   const key = e => { if (e.key === 'Escape' && !askDone) stBack(); };
-  stBack = () => { if (busy) return; if (step === 5) { step = 6; paint(); } else if (step > 1 && step < 5) { step--; paint(); } else if (step === 1) leave().then(y => { if (y) end(); }); else end(); }; /* 저장한 뒤(5)에는 앞 물음으로 돌아가지 않는다 */
+  stBack = () => { if (busy) return; if (step === 5 || step === 7) { step = 6; paint(); } else if (step > 1 && step < 5) { step--; paint(); } else if (step === 1 && !again) { step = 0; paint(); } else if (step < 2) leave().then(y => { if (y) end(); }); else end(); }; /* 저장한 뒤(5)에는 앞 물음으로 돌아가지 않는다 */
   document.addEventListener('keydown', key);
   const ibMon = () => ib && ib.rows.find(r => r.month === ib.today.slice(0, 7)), ibOn = () => !!(ib && ib.can2 && !ibMon()), steps = () => ibOn() ? 5 : 4;
   const got = rpc('life_inbody_get', { p_token: tk }, true).then(v => { ib = v; if (step < 5 && x.isConnected) bars(); }).catch(() => {});
@@ -4468,20 +4483,22 @@ function stOpen() {
     : step === 3 ? ['b', 'l', 'd'].filter(k => !A[k]).map(k => [`[data-k="${k}"]`, '아침·점심·저녁을 모두 골라 주세요'])[0] || (!A.night ? ['[data-k="night"]', '밤 9시 넘어 먹는 날을 골라 주세요'] : null) : step === 4 ? !A.goal ? ['[data-k="goal"]', '하나를 골라 주세요'] : A.goal === 5 && !A.goal_text.trim() ? ['#stGt', '바꾸고 싶은 것을 적어 주세요'] : null : null;
   const body = () => {
     if (step === 4 && stDid(A.goal, A)) A.goal = 0; /* 앞으로 가서 답을 바꾸면 고른 것이 보기에서 빠질 수 있다 */
-    if (step === 1) return say('go', mon ? '한 달이 지났어요!' : again ? '다시 적어 볼까요?' : '반가워요!', mon ? '요즘은 어떠신지 다시 여쭤볼게요.' : again ? '달라진 것만 고쳐 주세요.' : '시작하기 전에 몇 가지만 여쭤볼게요.') + `<div class="st-c"><h3>나이대를 골라 주세요</h3><div class="st-g">${ST_AGE.map((t, i) => opt('age', i + 1, t)).join('')}</div></div>`
+    if (step === 0) return say('go', '몇 가지 인터뷰하고 갈게요!', '금방 끝나요.') + '<div class="st-c"><h3>요즘 생활을 여쭤볼게요</h3><p style="margin:0;line-height:1.6">잠과 끼니, 그리고 바꾸고 싶은 것 한 가지를 물어봐요.<br>잠과 끼니는 목표 말고 <b>요즘 실제로 하시는 대로</b> 골라 주세요.</p></div>';
+    if (step === 1) return say('go', mon ? '한 달이 지났어요!' : again ? '다시 적어 볼까요?' : '나이대가 어떻게 되세요?', mon ? '요즘은 어떠신지 다시 여쭤볼게요.' : again ? '달라진 것만 고쳐 주세요.' : '나이에 맞는 수면 시간을 알려 드릴게요.') + `<div class="st-c"><h3>나이대를 골라 주세요</h3><div class="st-g">${ST_AGE.map((t, i) => opt('age', i + 1, t)).join('')}</div></div>`
       + (again ? '' : `<div class="st-c st-a"><p class="st-u">여기 적는 답은 ${ST_KEEP}</p><label><input type="checkbox" id="stOk"${ok ? ' checked' : ''}><span>[선택] 건강에 관한 답을 저장하는 데 동의해요</span></label><label><input type="checkbox" id="stSh"${share ? ' checked' : ''}><span>[선택] 잠, 끼니, 바꾸고 싶은 것을 생활개선방 조장과 조 관리자에게 보여 주는 데 동의해요<small>첫 칸만 눌러도 저장돼요. 나이대와 바꾸려는 이유는 조장도 못 봐요.</small></span></label>${stFrom(stD.today)}${ST_AGREE}</div>`);
-    if (step === 2) return say('sun', '요즘 잠은 어떠세요?', '평소 일하는 날 기준이에요.') + `<div class="st-c">${[['sleep', '잠드는 시각'], ['wake', '일어나는 시각']].map(([k, t]) => `<div class="st-t"><span>${t}</span><button type="button" data-t="${k}" data-d="-30" aria-label="${t} 30분 앞으로">−</button><b id="st_${k}" aria-live="polite">${stT(A[k])}</b><button type="button" data-t="${k}" data-d="30" aria-label="${t} 30분 뒤로">+</button></div>`).join('')}<p class="st-r" id="stSum" aria-live="polite"></p><label class="st-o"><input type="checkbox" id="stOff"${A.off ? ' checked' : ''}><span>쉬는 날은 달라요</span></label></div>
+    if (step === 2) return say('sun', '요즘 몇 시에 자고 몇 시에 일어나세요?', '목표 말고 일하는 날 실제로 자고 일어나는 시각을 골라 주세요.') + `<div class="st-c">${[['sleep', '자는 시각'], ['wake', '일어나는 시각']].map(([k, t]) => `<div class="st-t"><span>${t}</span><button type="button" data-t="${k}" data-d="-30" aria-label="${t} 30분 앞으로">−</button><b id="st_${k}" aria-live="polite">${stT(A[k])}</b><button type="button" data-t="${k}" data-d="30" aria-label="${t} 30분 뒤로">+</button></div>`).join('')}<p class="st-r" id="stSum" aria-live="polite"></p><label class="st-o"><input type="checkbox" id="stOff"${A.off ? ' checked' : ''}><span>쉬는 날은 달라요</span></label></div>
       <div class="st-c"><h3>자고 나면 어떠세요?</h3><div class="st-f">${ST_FEEL.map((t, i) => opt('feel', i + 1, `<b>${CF5[i]}</b>${t}`)).join('')}</div></div>`;
     if (step === 3) return say('eat', '끼니는 챙겨 드세요?', '최근 한 달을 떠올려 주세요.') + `<div class="st-c">${[['b', '아침'], ['l', '점심'], ['d', '저녁']].map(([k, t]) => `<div class="st-m" role="group" aria-label="${t}"><span>${t}</span>${ST_EAT.map((v, i) => opt(k, i + 1, v)).join('')}</div>`).join('')}<p class="st-r" id="stSum" aria-live="polite"></p></div>
       <div class="st-c"><h3>일주일에 밤 9시 넘어 먹는 날은요?</h3><div class="st-n">${ST_NIGHT.map((t, i) => opt('night', i + 1, t)).join('')}</div></div>`;
     if (step === 4) return say('run', mon ? '이번에는 무엇을 바꿔 볼까요?' : '하나만 바꿔 볼까요?', '한 달 동안 제가 옆에서 응원할게요.') + `<div class="st-c"><div class="st-l">${ST_GORD.map(g => stDid(g, A) ? '' : opt('goal', g, ST_GOAL[g - 1])).join('')}</div><input id="stGt" maxlength="30" autocomplete="off" aria-label="바꾸고 싶은 것" placeholder="바꾸고 싶은 것 예) 물 자주 마시기" value="${esc(A.goal_text)}"${A.goal === 5 ? '' : ' hidden'}><p class="st-u" id="stGn"${A.goal === 5 ? '' : ' hidden'}>${share ? '조장도 봐요. ' : ''}병이나 약 이름은 적지 말아 주세요.</p>
       <h3 style="margin-top:14px">왜 바꾸고 싶으세요?</h3><input id="stWhy" maxlength="60" autocomplete="off" aria-label="바꾸고 싶은 이유" placeholder="안 적어도 돼요" value="${esc(A.why)}"><p class="st-u">🔒 이유는 조장도 못 봐요.</p></div>`;
     if (step === 5) return say('go', '인바디를 재 보셨어요?', '몸무게가 같아도 근육과 지방은 다를 수 있어요.') + `<div class="st-c"><h3>숫자 세 개만 적어 주세요</h3>${IB.map(([k, t]) => `<div class="st-t"><label for="si_${k}">${t}</label><input id="si_${k}" type="text" inputmode="decimal" autocomplete="off" maxlength="5"><span>kg</span></div>`).join('')}${ibNk('si_', ib.today)}<p class="st-u">결과지 「골격근·지방분석」에 있는 숫자예요.<br>🔒 숫자는 조장도 못 봐요. 사진은 필요 없어요.</p>${ib.rows.length ? '' : `<p class="st-u">체중·골격근량·체지방량은 ${ST_KEEP}</p>` + stFrom(ib.today) + IB_AGREE.replace(/<ul[^>]*>/, '<details><summary>자세히 보기</summary><ul>').replace('</ul>', `<li><a href="${PV}">개인정보처리방침 보기</a></li></ul></details>`).replace('id="ibC"', 'id="siC"').replace(/<p class="sub"[^>]*>.*<\/p>$/, '')}</div>`;
+    if (step === 7) return say('go', '조 코드를 넣어 주세요', '조장에게 받은 코드예요.') + `<div class="st-c"><input id="stCode" maxlength="12" placeholder="조 코드" aria-label="조 코드" autocomplete="off" autocapitalize="characters" style="text-transform:uppercase"><p class="st-u">${invWhat(2)}</p></div><div class="st-c"><h3>코드가 없으세요?</h3><p style="margin:0;line-height:1.6">조장에게 내 이름으로 초대해 달라고 하세요. 초대가 오면 앱을 열 때 알려 드려요.</p></div>`;
     const r = stLast(), f = stD.rows.length > 1 ? stD.rows[0] : null;
     return say('party', mon ? '한 달 동안 애쓰셨어요!' : f ? '다시 적으셨네요!' : '이제 시작이에요!', f ? '처음과 비교해 봤어요.' : '한 달 뒤 다시 여쭤보고 지금과 비교해 드릴게요.') + `<div class="st-c">${stTable(r, f, ib)}</div>`;
   };
-  const foot = () => step < 5 ? '<button type="button" class="st-go" id="stGo">다음</button>' : step === 5 ? '<button type="button" class="st-go" id="stGo">저장</button><button type="button" class="st-g2" id="stNo">나중에 할게요</button>'
-    : stD.grp || again ? `<button type="button" class="st-go" id="stGo">${again ? '계속하기' : '시작하기'}</button>` : '<button type="button" class="st-go" id="stGo">혼자 시작하기</button><button type="button" class="st-g2" id="stGrp">조에 들어가서 같이 하기</button>';
+  const foot = () => step < 5 ? '<button type="button" class="st-go" id="stGo">' + (step ? '다음' : '시작할게요') + '</button>' : step === 5 ? '<button type="button" class="st-go" id="stGo">저장</button><button type="button" class="st-g2" id="stNo">나중에 할게요</button>'
+    : step === 7 ? '<button type="button" class="st-go" id="stGo">들어가기</button><button type="button" class="st-g2" id="stLater">나중에 할게요</button>' : stD.grp || again ? `<button type="button" class="st-go" id="stGo">${again ? '계속하기' : '시작하기'}</button>` : '<button type="button" class="st-go" id="stGo">혼자 시작하기</button><button type="button" class="st-g2" id="stGrp">조에 들어가서 같이 하기</button>';
   const sum = () => {
     const s = x.querySelector('#stSum'), go = x.querySelector('#stGo');
     if (step === 2) { const n = stLen(A); s.textContent = lenOk() ? `하루 ${chT(n)}쯤 주무시네요` : '시각을 한 번 더 봐 주세요'; }
@@ -4504,8 +4521,14 @@ function stOpen() {
     try { const r = await rpc('life_inbody_save', { p_token: tk, p_weight: v[0], p_muscle: v[1], p_fat: v[2], p_ver: c ? '2026-12-29' : null }); if (token !== tk) return; ib = r; busy = false; step = 6; paint(); }
     catch (e) { busy = false; if (x.isConnected) { err(e.message); sum(); } }
   };
+  const joinCode = async () => {
+    const c = x.querySelector('#stCode').value.trim(); if (!c) { err('조 코드를 넣어 주세요.'); x.querySelector('#stCode').focus(); return; }
+    busy = true; err(''); sum();
+    try { const v = await rpc('life_rejoin', { p_token: tk, p_code: c }); if (token !== tk) return; state = v; historyItems = []; historyDone = false; groupsView = null; busy = false; render(); loadChats(); end(); toast('조에 들어갔어요 🌱'); }
+    catch (e) { busy = false; if (x.isConnected) { err(e.message); sum(); } }
+  };
   const paint = () => {
-    x.innerHTML = `<div class="sb"><div class="st-h">${step > 1 && step < 5 ? '<button type="button" id="stPrev" aria-label="앞 물음으로">‹</button>' : ''}<div class="st-b"></div>${step < 5 ? `<button type="button" id="stSkip">${auto ? '건너뛰기' : '닫기'}</button>` : ''}</div><div class="st-m0">${body()}</div><div class="st-z"><p class="st-e" role="alert"></p>${foot()}</div></div>`;
+    x.innerHTML = `<div class="sb"><div class="st-h">${step > (again ? 1 : 0) && step < 5 ? '<button type="button" id="stPrev" aria-label="앞 물음으로">‹</button>' : ''}<div class="st-b"></div>${step < 5 ? `<button type="button" id="stSkip">${auto ? '건너뛰기' : '닫기'}</button>` : ''}</div><div class="st-m0">${body()}</div><div class="st-z"><p class="st-e" role="alert"></p>${foot()}</div></div>`;
     if (step < 6) bars(); sum(); x.scrollTop = 0; const $ = q => x.querySelector(q);
     x.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { const k = b.dataset.k; A[k] = +b.dataset.v; x.querySelectorAll(`[data-k="${k}"]`).forEach(y => y.setAttribute('aria-pressed', y === b)); err(''); if (k === 'goal') { $('#stGt').hidden = $('#stGn').hidden = A.goal !== 5; if (A.goal === 5) $('#stGt').focus(); } sum(); });
     x.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { const k = b.dataset.t; A[k] = fromMin((toMin(A[k]) + +b.dataset.d + 1440) % 1440); $('#st_' + k).textContent = stT(A[k]); err(''); sum(); });
@@ -4516,8 +4539,9 @@ function stOpen() {
     if ($('#stPrev')) $('#stPrev').onclick = () => stBack();
     if ($('#stSkip')) $('#stSkip').onclick = async () => { if (busy || !await leave() || stEnd !== end) return; if (auto) { rpc('life_start_skip', { p_token: tk }, true).catch(() => {}); stD.show = false; toast('나중에 ☰ 설정에서 할 수 있어요', 3500); } end(); };
     if ($('#stNo')) $('#stNo').onclick = () => { if (!busy) { step = 6; paint(); } };
-    if ($('#stGrp')) $('#stGrp').onclick = () => { end(); const b = $tabs.querySelector('[data-tab="group"]'); if (b) b.click(); else { tab = 'group'; toast('일어난 시각을 적으면 조 화면이 열려요', 3500); } }; /* 기상 화면에는 아래 탭이 없다 */
-    $('#stGo').onclick = () => { if (busy) return; const m = miss(); if (m) { err(m[1]); const t = $(m[0]); t.focus({ preventScroll: true }); t.scrollIntoView({ block: 'center', behavior: moOn() ? 'smooth' : 'auto' }); return; } if (step === 6) return end(); if (step === 5) return saveIb(); if (step === 4) return save(); step++; paint(); };
+    if ($('#stGrp')) $('#stGrp').onclick = () => { step = 7; paint(); }; if ($('#stLater')) $('#stLater').onclick = () => { if (!busy) end(); };
+    if ($('#stCode')) $('#stCode').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('#stGo').click(); } };
+    $('#stGo').onclick = () => { if (busy) return; const m = miss(); if (m) { err(m[1]); const t = $(m[0]); t.focus({ preventScroll: true }); t.scrollIntoView({ block: 'center', behavior: moOn() ? 'smooth' : 'auto' }); return; } if (step === 6) return end(); if (step === 7) return joinCode(); if (step === 5) return saveIb(); if (step === 4) return save(); step++; paint(); };
     $('.st-s b').focus({ preventScroll: true }); moGo($('.st-m0'), [{ opacity: 0, translate: '14px 0' }, { opacity: 1, translate: '0 0' }], 320);
   };
   document.body.appendChild(x); paint(); moGo(x, [{ opacity: 0 }, { opacity: 1 }], 320);
@@ -4842,14 +4866,16 @@ function renderNameSet(pre, again) {
         <p><b>내 이름(실명)이 조 화면·히스토리·응원에 나옵니다.</b> 내가 속한 조의 사람과 그 조 카톡방에 있는 사람이 봅니다. 카톡에 올라간 사진은 카카오에 남고 운영자가 지울 수 없습니다.</p>
         <p>탈퇴하면 바로 지웁니다. 2027-01-02부터는 같은 구글 계정으로 운영자의 다른 앱도 쓰고 있으면, 구글에게서 받은 정보는 그 앱을 쓰는 동안 남습니다. 1년 동안 쓰지 않으면 지웁니다. 받는 것: 이름(실명), 구글 계정의 메일 주소·이름·프로필 사진 주소·구글 계정 번호(로그인에만 씁니다). 동의하지 않을 수 있지만, 동의하지 않으면 계속 쓸 수 없습니다. <a href="${PV}">개인정보처리방침</a></p>
         <label class="cs-ck"><input type="checkbox" id="nsOk"><span>[필수] 이름(실명)을 적고 위 내용에 동의합니다</span></label></div>` : `<div class="consent"><b>동의하기 전에 읽어 주세요</b>
-        <ul class="csq">
+        <p>이름(실명)과 <b>건강 기록(일어난·잠든 시각, 컨디션, 먹은 것과 운동의 글과 사진)</b>을 저장해요. 내 기록을 남기고, 조에서 서로 챙기고, 운영자가 조를 살피는 데만 써요.</p>
+        <p><b>같은 조 사람들이 내 이름과 먹은 것, 운동한 것을 볼 수 있어요. 일어난·잠든 시각과 컨디션은 조장과 조 관리자만 봐요.</b> 글과 사진은 「나만 보기」로 숨길 수 있어요.</p>
+        <p><b>탈퇴하면 이름과 기록을 바로 지워요. 1년 동안 앱을 안 써도 지워요.</b> 운동방에 체크된 것과 카톡에 올라간 사진은 남아요. 동의하지 않으셔도 돼요. 다만 동의하셔야 계속 쓸 수 있어요.</p>
+        <details><summary>자세히 보기</summary><ul class="csq">
           <li><b>이름은 어디에 나오나요?</b><strong>조 화면과 히스토리, 응원에 실명이 나와요.</strong> 같은 조 사람과 운영자가 봐요. 조에서 누구 기록인지 알아보고 서로 챙겨 주는 데, 운영자가 조를 살피는 데만 써요.</li>
           <li><b>내 기록도 이름과 함께 보이나요?</b>네. 같은 조 사람이 <strong>먹은 것과 운동</strong>을 내 이름과 함께 봐요. <strong>일어난 시각과 잠든 시각, 컨디션</strong>은 조장과 조 관리자만 봐요.</li>
           <li><b>카톡방에도 올라가나요?</b>따로 물어보고, <strong>동의한 사람만</strong> 올라가요. 조장이 <strong>이름과 식사·운동을 기록했는지</strong> 적힌 표를 조 카톡방에 사진으로 올려요.</li>
           <li><b>언제 지우나요?</b><strong>탈퇴하면 바로 지워요. 1년 동안 안 써도 지워요.</strong> 운동방에 이미 체크된 것과 카톡에 올라간 사진은 남아요.</li>
           <li><b>동의하기 싫으면 어떻게 하나요?</b>안 해도 괜찮아요. 다만 계속 쓸 수는 없어요. 아래 「동의하지 않고 탈퇴하기」로 탈퇴하면 기록이 지워지고 되돌릴 수 없어요.</li>
-        </ul>
-        <details><summary>자세히 보기</summary><ul>
+        </ul><ul>
           <li><b>구글에서 받는 것</b>: 메일 주소, 구글에 등록된 이름, 프로필 사진 주소, 구글 계정 번호예요. 로그인할 때만 써요.</li>
           <li><b>운동방에도 들어가 있으면</b>: 카톡 표에 동의한 뒤부터, 운동했는지가 이름과 함께 운동방과 운동방 카톡 표에도 나와요. 운동방 주소를 받은 사람은 가입하지 않아도 볼 수 있어요.</li>
           <li><b>운영자가 만든 다른 앱도 쓰면</b>: 이 앱에서 탈퇴해도 구글에서 받은 정보는 그 앱을 쓰는 동안 남아요. 같은 구글 계정으로 쓸 때만 그래요. 2027년 1월 2일부터 이렇게 해요.</li>
