@@ -14,7 +14,9 @@
 <title>🌱 건강 기록</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
 <link rel="preconnect" href="https://trlnatdkebjvgiqneulv.supabase.co" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<!-- 글꼴은 늦게 와도 화면이 먼저 뜬다(2026-12-31): 화면을 막지 않게 받아 두고, 오면 입힌다. 그림(사진·표)을 그리는 곳은 fontIn을 기다린 뒤 그린다(길어야 8초, 그때까지 안 오면 글꼴 줄을 빼서 사진 만들기가 멈추지 않게 한다) -->
+<script>window.fontIn = new Promise(function (ok) { window.fontOk = ok; setTimeout(function () { var l = document.getElementById('fontCss'); if (l && l.media === 'print') l.remove(); ok(); }, 8000); });</script>
+<link id="fontCss" rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'; window.fontOk && fontOk()" onerror="window.fontOk && fontOk()">
 <style>
   /* 기록 앱 공통 바탕(브랜드 가이드 「기록 앱 화면」, 2026-11-11): 바탕·카드·글자·선·글꼴은 네 기록 앱이 같고, 포인트 색(--main)만 앱마다 다르다. */
   :root {
@@ -4504,9 +4506,9 @@ function cnLoad(st) {
 /* 사진 뽑는 도구만(운동표는 카드 문구 파일이 없어도 되게) */
 let shotLibP = null;
 function shotLib() {
-  if (window.html2canvas) return Promise.resolve();
+  if (window.html2canvas) return fontIn;
   if (!shotLibP) shotLibP = loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js', 'sha512-BNaRQnYJYiPSqHHDb58B0yaPfCu+Wgds8Gp/gU33kqBtgNS4tSPHuGibyoeqMV/TJlSKda6FXzoEyYGjTe+vXA==').catch(e => { shotLibP = null; throw e; });
-  return shotLibP;
+  return shotLibP.then(() => fontIn);
 }
 function cnPick(st, today) {
   const mod = (a, b) => ((a % b) + b) % b;
