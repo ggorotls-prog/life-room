@@ -4529,7 +4529,7 @@ function nightAsk(d) {
 }
 function cheerHop() { const g = $app.querySelector('.hopg'); if (!g) return; g.classList.remove('hop'); void g.getBoundingClientRect(); g.classList.add('hop'); }
 function nuBind(d) {
-  cheerPaint(); if (chJust) { cheerHop(); chFly(); }
+  cheerPaint(); if (chJust && !chJust.flew) { chJust.flew = true; cheerHop(); chFly(); } /* 기록 하나에 한 번만 난다. 말은 3분 동안 그대로(2026-12-31 룡) */
   if (chEv && chEv.pop) { chEv.pop = false; const k = chEv.k; setTimeout(() => mealNext(k), 900); } /* 칸이 채워지는 것을 보고 나서 */
   const sg = $app.querySelectorAll('.nu-sg'); $app.querySelectorAll('[data-seg]').forEach(p => p.onclick = () => sg[+p.dataset.seg].click());
   const sn = $app.querySelector('[data-slot="snack"]'), open = sn.onclick;
