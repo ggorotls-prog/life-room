@@ -389,6 +389,7 @@
   .nu-ch .bd { animation: nubob 1.8s ease-in-out infinite; transform-origin: 70px 150px; } .nu-ch .al { animation: nual .9s ease-in-out infinite alternate; transform-origin: 34px 92px; } .nu-ch .ar { animation: nuar .9s ease-in-out infinite alternate; transform-origin: 106px 92px; } .nu-ch .tl { animation: nual 1.2s ease-in-out infinite alternate; transform-origin: 112px 52px; } .nu-ch .hop { animation: nuhop .5s ease-out 2; }
   .chg, .chd { display: flex; gap: 6px; margin-top: 8px; align-items: flex-end; } .chg span { flex: 1; max-width: 40px; text-align: center; font-size: 12px; line-height: 16px; color: #6b6a64; } .chg i { display: block; border-radius: 5px; background: #cfe0d7; } .chg .on { color: #1f6a4a; font-weight: 700; } .chg .on i { background: #2f7d5b; }
   .chd { gap: 3px; } .chd span { flex: 1; max-width: 26px; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; font-size: 12px; background: #eceae4; color: #6b6a64; } .chd .on { background: #2f7d5b; color: #fff; font-weight: 700; }
+  .consent .csq { list-style: none; margin: 10px 0 0; padding: 0; } .csq li { margin: 0 0 11px; padding: 0; line-height: 1.5; word-break: keep-all; } .csq b { display: block; color: var(--ink, #143a2c); } 
   #night { position: fixed; inset: 0; z-index: 30; background: #143a2c; color: #fff; overflow-y: auto; } #night .nb { max-width: 480px; min-height: 100%; box-sizing: border-box; margin: 0 auto; padding: 10px 16px calc(16px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; }
   #night .nt { display: flex; align-items: baseline; gap: 10px; } #night h2 { font-size: 22px; margin: 0; color: #fff; border: 0; padding: 0; } #night .nt span { color: var(--mist); font-size: 14px; flex: 1; } #night #ntX { background: none; border: 0; color: #fff; width: 48px; min-height: 48px; margin: 0 -12px 0 0; padding: 0; font-size: 18px; }
   #night .nu-ch { flex: none; min-height: 0; margin: 2px 0; padding: 4px 0; } #night .nu-ch > button { width: 88px; } #night .nu-say { padding: 11px 16px; } #night .n4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 8px 0 0; } #night .n4 > div { text-align: center; font-size: 13px; line-height: 18px; color: var(--mist); min-width: 0; } #night .n4 i { position: relative; display: grid; place-items: center; aspect-ratio: 1.12; border-radius: 16px; font-size: 36px; font-style: normal; margin-bottom: 6px; } #night .n4 b { display: block; color: #fff; font-size: 14px; letter-spacing: -.03em; white-space: nowrap; } #night .n4 .no i { filter: grayscale(1); opacity: .35; } #night .n4 u { position: absolute; right: -4px; top: -4px; width: 22px; height: 22px; border-radius: 50%; background: #f6bd4a; color: #143a2c; font-size: 11px; line-height: 21px; text-decoration: none; }
@@ -1689,8 +1690,6 @@ function renderGoogleAuth(msg) {
    동의 글은 처리방침과 같이 고친다(방침-고칠-문장-2026-11-26.md) */
 function renderGoogleApply() {
   $tabs.innerHTML = ''; byId('invBg').hidden = true;
-  const rec = CAMP_SITE ? '기상·취침 시각, 컨디션, 식단 사진·글, 운동, 영양제 체크. 선포·셀프 체크는 아래 캠프 동의를 따로 받습니다'
-                        : '기상·취침 시각, 컨디션, 운동, 식단 사진·글(금식 포함)';
   $app.innerHTML = `
     <div class="ask"><div class="big">✍️</div><h1>가입 신청</h1>
     <p class="sub">운영자가 확인하고 승인해요. 승인 전에는 기록할 수 없어요.</p></div>
@@ -1699,10 +1698,10 @@ function renderGoogleApply() {
         <label class="f">이름 (실명)<input id="gaName" maxlength="12" autocomplete="name" required></label>
         <label class="f">누구 소개로 오셨어요? (선택 · 소개한 분의 이름 또는 아이디)<input id="gaWith" maxlength="20" autocomplete="off"></label>
         <p class="sub" style="margin:6px 0 0;font-size:13px">전화번호는 적지 마세요.</p>
-        <div class="consent"><b>시작하기 전에</b>
-        <p>건강에 관한 기록을 받아, 우리 조와 함께 보고 돌보는 데만 씁니다. <b>내 이름(실명)이 조 화면${CAMP_SITE ? '에 나옵니다.' : '과, 조장이 조 카톡방에 올리는 체크표 사진에 나옵니다.'}</b> 탈퇴하면 바로 지웁니다.</p>
+        ${CAMP_SITE ? `<div class="consent"><b>시작하기 전에</b>
+        <p>건강에 관한 기록을 받아, 우리 조와 함께 보고 돌보는 데만 씁니다. <b>내 이름(실명)이 조 화면에 나옵니다.</b> 탈퇴하면 바로 지웁니다.</p>
         <details><summary>자세히 보기</summary><ul>
-          <li><b>받는 것</b>: 구글 계정의 메일 주소·이름·프로필 사진 주소·구글 계정 번호(로그인에만 씁니다), 이름(실명), [선택] 「누구 소개로 오셨어요?」에 적은 이름 또는 아이디(가입 승인에만 쓰고 승인·반려하면 지웁니다), 건강에 관한 기록(${rec})</li>
+          <li><b>받는 것</b>: 구글 계정의 메일 주소·이름·프로필 사진 주소·구글 계정 번호(로그인에만 씁니다), 이름(실명), [선택] 「누구 소개로 오셨어요?」에 적은 이름 또는 아이디(가입 승인에만 쓰고 승인·반려하면 지웁니다), 건강에 관한 기록(기상·취침 시각, 컨디션, 식단 사진·글, 운동, 영양제 체크. 선포·셀프 체크는 아래 캠프 동의를 따로 받습니다)</li>
           <li><b>쓰는 곳</b>: 내 기록 보관, 우리 조와 함께 보기, 조장의 돌봄, 운영자의 가입 승인과 조 운영 살피기. 광고·판매에는 쓰지 않습니다.</li>
           <li><b>보는 사람</b>: 내가 속한 조의 사람. 기상·취침 시각과 컨디션은 조장만 봅니다. 운영자는 조 이름·조장·조원 이름과 기록 없는 날수를 봅니다.</li>
           <li><b>보관</b>: 탈퇴할 때까지 보관하고, 탈퇴하면 바로 지웁니다. 2027-01-02부터는 같은 구글 계정으로 운영자의 다른 앱도 쓰고 있으면, 구글에게서 받은 정보는 그 앱을 쓰는 동안 남습니다. 1년 동안 쓰지 않으면 지웁니다. 저장은 Supabase에 합니다(서버는 서울, 관리 중 싱가포르·미국에서 처리될 수 있음).</li>
@@ -1710,14 +1709,37 @@ function renderGoogleApply() {
           <li><a href="${PV}">개인정보처리방침 전체 보기</a></li>
         </ul></details>
         <label class="cs-ck"><input type="checkbox" id="cHealth"><span>[필수] 이름(실명)과 건강에 관한 기록 처리에 동의합니다</span></label>
-        <label class="cs-ck"><input type="checkbox" id="cAge"><span>[필수] 만 14세 이상입니다</span></label></div>
+        <label class="cs-ck"><input type="checkbox" id="cAge"><span>[필수] 만 14세 이상입니다</span></label></div>` : `<div class="consent"><b>시작하기 전에</b>
+        <ul class="csq">
+          <li><b>무엇을 적나요?</b>이름(실명)과 <strong>건강 기록(일어난 시각과 잠든 시각, 컨디션, 먹은 것과 운동의 글과 사진)</strong>이에요.</li>
+          <li><b>어디에 쓰나요?</b>내 기록을 남기고 조에서 서로 보고 챙겨 주는 데, 운영자가 가입을 승인하고 조를 살피는 데만 써요. 광고에 쓰거나 팔지 않아요.</li>
+          <li><b>누가 보나요?</b>같은 조 사람은 내 이름과 먹은 것, 운동한 것을 봐요. 일어난 시각과 잠든 시각, 컨디션은 조장과 조 관리자만 봐요. 숨기고 싶은 글과 사진은 「나만 보기」를 누르면 돼요.</li>
+          <li><b>카톡방에도 올라가나요?</b>가입한 뒤에 따로 물어보고, <strong>동의한 사람만</strong> 올라가요. 조장이 <strong>이름과 식사·운동을 기록했는지</strong> 적힌 표를 조 카톡방에 사진으로 올려요.</li>
+          <li><b>언제 지우나요?</b><strong>탈퇴하면 바로 지워요. 1년 동안 안 써도 지워요.</strong> 운동방에 이미 체크된 것과 카톡에 올라간 사진은 남아요.</li>
+          <li><b>동의하기 싫으면 어떻게 하나요?</b>안 해도 괜찮아요. 다만 이름을 밝히고 기록을 함께 보는 앱이라 가입은 할 수 없어요.</li>
+        </ul>
+        <details><summary>자세히 보기</summary><ul>
+          <li><b>구글에서 받는 것</b>: 메일 주소, 구글에 등록된 이름, 프로필 사진 주소, 구글 계정 번호예요. 로그인할 때만 써요.</li>
+          <li><b>금식과 「나만 보기」</b>: 금식했다고 적은 것도 먹은 것에 들어가요. 「나만 보기」로 숨겨도 올렸다는 표시는 조에 보여요.</li>
+          <li><b>「누구 소개로 오셨어요?」</b>: 안 적어도 돼요. 운영자가 가입을 승인할지 정할 때만 보고, 정하고 나면 지워요.</li>
+          <li><b>운영자가 보는 것</b>: 가입 신청, 조 이름, 조장과 조원 이름, 누가 며칠째 기록이 없는지를 봐요. 앱을 고쳐야 할 때만 기록을 필요한 만큼 봐요.</li>
+          <li><b>운동방에도 들어가 있으면</b>: 카톡 표에 동의한 뒤부터, 운동했는지가 이름과 함께 운동방과 운동방 카톡 표에도 나와요. 운동방 주소를 받은 사람은 가입하지 않아도 볼 수 있어요.</li>
+          <li><b>더 빨리 지우는 것</b>: 사진은 30일, 작게 보이는 사진은 90일이 지나면 지워요. 승인을 기다리는 신청은 30일, 거절된 신청은 7일이 지나면 지워요.</li>
+          <li><b>저장하는 곳</b>: Supabase라는 회사의 서울 서버예요. 그 회사가 서버를 관리하면서 싱가포르나 미국에서 내 정보를 다룰 수도 있어요.</li>
+          <li><b>운영자가 만든 다른 앱도 쓰면</b>: 이 앱에서 탈퇴해도 구글에서 받은 정보는 그 앱을 쓰는 동안 남아요. 같은 구글 계정으로 쓸 때만 그래요. 2027년 1월 2일부터 이렇게 해요.</li>
+          <li><a href="${PV}">개인정보처리방침 전체 보기</a></li>
+        </ul></details>
+        <label class="cs-ck"><input type="checkbox" id="cName"><span>[필수] 내 이름(실명)을 저장하고 조에서 함께 보는 데 동의해요</span></label>
+        <label class="cs-ck"><input type="checkbox" id="cHealth"><span>[필수] 내 건강 기록을 저장하고 조에서 함께 보는 데 동의해요</span></label>
+        <label class="cs-ck"><input type="checkbox" id="cAge"><span>[필수] 만 14세 이상이에요</span></label></div>`}
         ${CAMP_SITE ? campConsentBlock() : ''}
         <div class="err" id="gaErr"></div>
         <button class="main" id="go">동의하고 가입 신청</button>
       </form>
       <button class="switch" type="button" id="gaNo">그만두기</button>
     </div>`;
-  const go = byId('go'), sync = () => { go.disabled = !(byId('cHealth').checked && byId('cAge').checked && (!CAMP_SITE || byId('cCamp').checked)); };
+  const go = byId('go'), sync = () => { go.disabled = !(byId('cHealth').checked && byId('cAge').checked && (CAMP_SITE ? byId('cCamp').checked : byId('cName').checked)); };
+  if (!CAMP_SITE) byId('cName').onchange = sync;
   byId('cHealth').onchange = sync; byId('cAge').onchange = sync; if (CAMP_SITE) byId('cCamp').onchange = sync; sync();
   byId('gaNo').onclick = () => { gDone(); renderGoogleAuth(); };
   byId('gaF').onsubmit = async e => {
@@ -2291,18 +2313,18 @@ function paintAi() {
   if (aiInfo.on) { if (byId('chSay')) { b.innerHTML = ''; cheerPaint(); return; } b.innerHTML = aiInfo.line ? `<div class="card ai1"><p>${esc(aiInfo.line)}</p><span class="sub">AI가 만든 참고 글이에요. 틀릴 수 있어요. 나만 보여요.</span></div>` : ''; return; }
   if (!aiInfo.can || (!aiAsk && store.get('life_ai_no') === '1')) { b.innerHTML = ''; return; }
   if (!aiAsk) {
-    b.innerHTML = '<p class="sub" style="margin:12px 0 0">🤖 아침마다 AI가 한마디 해 드릴까요? <a href="#" id="aiOpen">자세히</a> · <a href="#" id="aiNo">괜찮아요</a></p>';
+    b.innerHTML = '<p class="sub" style="margin:12px 0 0">🤖 하루를 마칠 때 AI가 한마디 해 드릴까요? <a href="#" id="aiOpen">자세히</a> · <a href="#" id="aiNo">괜찮아요</a></p>';
     byId('aiOpen').onclick = e => { e.preventDefault(); aiAsk = true; paintAi(); };
     byId('aiNo').onclick = e => { e.preventDefault(); store.set('life_ai_no', '1'); paintAi(); };
     return;
   }
-  b.innerHTML = `<div class="card" style="margin-top:12px"><b>아침마다 AI가 한마디 해 드릴까요?</b>
-    <p class="sub" style="margin:6px 0">요 며칠과 비교해서 무엇이 달라졌는지 짧게 알려 줘요. 나만 봐요. AI라서 틀릴 수 있고, 병을 봐 주는 것은 아니에요.</p>
+  b.innerHTML = `<div class="card" style="margin-top:12px"><b>하루를 마칠 때 AI가 한마디 해 드릴까요?</b>
+    <p class="sub" style="margin:6px 0">최근 2주와 비교해서 오늘 무엇이 달라졌는지 짧게 알려 줘요. 나만 봐요. AI라서 틀릴 수 있고, 병을 봐 주는 것은 아니에요.</p>
     <p style="margin:12px 0 4px"><b>1. AI가 이것을 봐요 (건강 정보)</b></p>
-    <ul style="padding-left:20px;margin:0;line-height:1.6"><li><b>최근 사흘 동안 먹은 것과 운동한 것(쉰 날 포함), 어제 식단 사진, 최근 나흘 밤 잠든 시각과 일어난 시각</b></li><li>「나만 보기」로 둔 글과 사진은 안 봐요.</li><li><b>AI가 쓴 한마디는 30일 뒤에 지워요.</b> 끄거나 탈퇴하면 바로 지워요.</li></ul>
+    <ul style="padding-left:20px;margin:0;line-height:1.6"><li><b>최근 2주 동안 먹은 것과 운동한 것(쉰 날 포함), 잠든 시각과 일어난 시각, 오늘 식단 사진, 이것으로 앱이 셈한 횟수와 시간</b></li><li>「나만 보기」로 둔 글과 사진은 안 봐요.</li><li><b>AI가 쓴 한마디는 30일 뒤에 지워요.</b> 끄거나 탈퇴하면 바로 지워요.</li></ul>
     <label style="display:flex;gap:8px;align-items:flex-start;margin:10px 0"><input type="checkbox" id="aiC1" style="width:20px;height:20px;flex:none"><span>[선택] AI가 이 기록을 보고 한마디를 쓰는 데 동의해요</span></label>
     <p style="margin:12px 0 4px"><b>2. 그 기록이 미국 회사로 가요</b></p>
-    <ul style="padding-left:20px;margin:0;line-height:1.6"><li><b>받는 회사: 미국의 AI 회사 Anthropic, PBC (privacy@anthropic.com)</b></li><li><b>1번에 적은 기록이 가요. 이름은 안 보내요.</b> 사진에 얼굴·약봉지·이름이 안 나오게 찍어 주세요.</li><li>하루에 한 번, 일어난 시각을 적은 뒤에 인터넷으로 잠가서 보내요. 안 되면 두 번까지 더 보내요.</li><li><b>그 회사는 한마디를 만들고 안전 검사를 하는 데 쓰고, 30일 안에 지워요.</b> 다만 안전 검사에 걸린 것은 2년까지, 그 검사 점수는 7년까지, 법으로 남겨야 하는 것은 더 남을 수 있어요.</li></ul>
+    <ul style="padding-left:20px;margin:0;line-height:1.6"><li><b>받는 회사: 미국의 AI 회사 Anthropic, PBC (privacy@anthropic.com)</b></li><li><b>1번에 적은 기록이 가요. 이름은 안 보내요.</b> 글과 사진에 적힌 이름은 함께 갈 수 있어요. 이름·얼굴·약봉지가 안 나오게 해 주세요.</li><li>하루에 한 번, 「잘게요」를 누른 뒤에 인터넷으로 잠가서 보내요. 안 되면 두 번까지 더 보내요.</li><li><b>그 회사는 한마디를 만들고 안전 검사를 하는 데 쓰고, 30일 안에 지워요.</b> 다만 안전 검사에 걸린 것은 2년까지, 그 검사 점수는 7년까지, 법으로 남겨야 하는 것은 더 남을 수 있어요.</li></ul>
     <label style="display:flex;gap:8px;align-items:flex-start;margin:10px 0"><input type="checkbox" id="aiC2" style="width:20px;height:20px;flex:none"><span>[선택] 내 기록을 미국 Anthropic에 보내는 데 동의해요</span></label>
     <p class="sub">동의하지 않아도 앱은 똑같이 쓸 수 있어요. AI 한마디만 안 나와요. 메뉴(☰) → 설정에서 언제든 끌 수 있어요. <a href="privacy.html">자세한 안내 보기</a></p><div class="err" id="aiErr"></div>
     <button type="button" class="main" id="aiGo" disabled>한마디 받기</button><p class="sub" style="text-align:center;margin:10px 0 0"><a href="#" id="aiNo">괜찮아요</a></p></div>`;
@@ -2310,7 +2332,7 @@ function paintAi() {
   byId('aiNo').onclick = e => { e.preventDefault(); aiAsk = false; store.set('life_ai_no', '1'); paintAi(); };
   byId('aiGo').onclick = async () => {
     byId('aiGo').disabled = true;
-    try { await rpc('life_ai_set', { p_token: token, p_on: true, p_ver: '2026-12-30' }); aiAsk = false; toast('켰어요. 일어난 시각을 적으면 동그라미 아래에 나와요'); loadAi(true); }
+    try { await rpc('life_ai_set', { p_token: token, p_on: true, p_ver: '2026-12-31' }); aiAsk = false; toast('켰어요. 「잘게요」를 누르면 하루 보고에 나와요'); loadAi(true); }
     catch (x) { const e = byId('aiErr'); if (e) { e.textContent = x.message; byId('aiGo').disabled = false; } }
   };
 }
@@ -2352,10 +2374,10 @@ function openGoal(e) {
         .finally(() => { const g = byId('offGo'); if (g) g.disabled = false; });
     };
   }
-const pvNotes = () => `${fixTabs() && state.today < '2027-07-01' && (store.get('life_pv0106d') !== '1' || store.get('life_pv0102') !== '1') ? '<details class="got" id="pvAll"><summary>📄 1월부터 개인정보 안내가 바뀌어요 · <u>보기</u></summary>' : ''}
-    ${!CAMP_SITE && state.today < '2027-07-01' && store.get('life_pv0106d') !== '1' ? '<div class="got" id="pvChat">📄 1월 6일부터 개인정보처리방침에 조 채팅방, AI 한마디, 인바디 숫자, 바로 오는 알림, 운동방 잇기가 들어가요. AI 한마디와 운동방 잇기는 1월 7일부터예요. 모두 켜거나 동의한 분만 써요. AI 한마디는 지난번에 알린 것보다 보는 기록이 늘었어요. <a href="privacy.html#바뀐것">바뀐 내용 보기</a><br><a href="#" id="pvChatOk">닫기</a></div>' : ''}
+const pvNotes = () => `${fixTabs() && state.today < '2027-07-01' && (store.get('life_pv0106e') !== '1' || store.get('life_pv0102') !== '1') ? '<details class="got" id="pvAll"><summary>📄 1월부터 개인정보 안내가 바뀌어요 · <u>보기</u></summary>' : ''}
+    ${!CAMP_SITE && state.today < '2027-07-01' && store.get('life_pv0106e') !== '1' ? '<div class="got" id="pvChat">📄 1월 6일부터 개인정보처리방침에 조 채팅방, AI 한마디, 인바디 숫자, 바로 오는 알림, 운동방 잇기가 들어가요. AI 한마디와 운동방 잇기는 1월 8일부터예요. 모두 켜거나 동의한 분만 써요. AI 한마디는 지난번에 알린 것보다 보는 기록이 늘어, 최근 2주의 식사·운동·잠을 봐요. 하루를 마칠 때 미국 회사 Anthropic으로 보내 만들어요. <a href="privacy.html#바뀐것">바뀐 내용 보기</a><br><a href="#" id="pvChatOk">닫기</a></div>' : ''}
     ${!CAMP_SITE && state.today < '2027-07-01' && store.get('life_pv0102') !== '1' ? '<div class="got" id="pvNote">📄 개인정보처리방침이 바뀌어요.<br>1월 1일부터는 로그아웃해도 앱이나 사이트를 마지막으로 쓴 날을 남겨요. 날짜만 남기고, 1년 동안 쓰지 않은 계정을 찾아 지우는 데에만 써요.<br>1월 2일부터는 같은 구글 계정으로 운영자의 다른 앱(업무 기록·SNS 코치 등)도 쓰는 분이 탈퇴하면 「건강 기록」과 「셀체인지 캠프」에 남긴 기록만 지워요. 다른 앱에 로그인하는 데 필요한 정보는 남겨요. <a href="privacy.html#바뀐것">바뀐 내용 보기</a><br><a href="#" id="pvOk">닫기</a></div>' : ''}
-    ${fixTabs() && state.today < '2027-07-01' && (store.get('life_pv0106d') !== '1' || store.get('life_pv0102') !== '1') ? '</details>' : ''}`;
+    ${fixTabs() && state.today < '2027-07-01' && (store.get('life_pv0106e') !== '1' || store.get('life_pv0102') !== '1') ? '</details>' : ''}`;
 function renderToday() {
   const s = state, d = s.day;
   if (newUI()) $app.innerHTML = nuToday(s, d); else $app.innerHTML = `
@@ -2386,7 +2408,7 @@ function renderToday() {
   bindDayNav();
   const ml = byId('moLine'); if (ml) ml.onclick = openMoments;
   const pvEnd = () => { const a = byId('pvAll'); if (a && !byId('pvChat') && !byId('pvNote')) a.remove(); };
-  const pc = byId('pvChatOk'); if (pc) pc.onclick = e => { e.preventDefault(); store.set('life_pv0106d', '1'); byId('pvChat').remove(); pvEnd(); };
+  const pc = byId('pvChatOk'); if (pc) pc.onclick = e => { e.preventDefault(); store.set('life_pv0106e', '1'); byId('pvChat').remove(); pvEnd(); };
   const wg = byId('weekGo'); if (wg) wg.onclick = e => { e.preventDefault(); goTab('mine'); };
   const pv = byId('pvOk'); if (pv) pv.onclick = e => { e.preventDefault(); store.set('life_pv0102', '1'); byId('pvNote').remove(); pvEnd(); };
   const ng = byId('noGroupGo'); if (ng) ng.onclick = e => { e.preventDefault(); goTab('group'); };
@@ -3006,7 +3028,7 @@ async function renderMine(openDay) {
     $app.innerHTML = `${wkNav ? `<h1>내 한 주</h1><div style="display:flex;align-items:center;justify-content:space-between;margin:4px 0 10px"><button type="button" id="wkPrev" aria-label="지난 주" style="min-width:48px"${mineBack >= 52 ? ' disabled' : ''}>◀</button><b>${md(rows[6].day)} ~ ${md(rows[0].day)}${mineBack ? '' : ' · 최근 7일'}</b><button type="button" id="wkNext" aria-label="다음 주" style="min-width:48px"${mineBack ? '' : ' disabled'}>▶</button></div>${seg('mine', [['sum', '요약'], ['day', '날짜별']], openDay ? mineView = 'day' : mineView)}` : '<h1>내 기록</h1><p class="sub" style="margin-bottom:12px">최근 2주예요. 수면과 컨디션은 조장과 나만 봐요.<br>지난 7일은 날짜를 눌러 고칠 수 있어요.</p>'}
       ${wkNav ? `<div data-view="sum"${mineView === 'sum' ? '' : ' hidden'}><div id="ibTop"></div>` : ''}${wkNav && mineBack ? weekReport(rows).replace('이번 한 주 보고 <span class="sub" style="font-weight:400">최근 7일</span>', '이 주 보고') : weekReport(rows)}${wkNav ? `<div id="ibLow"></div></div><div data-view="day"${mineView === 'day' ? '' : ' hidden'}>` : ''}
       <div id="dayBox"></div>
-      <div class="card"${wkNav ? ' id="recCard"' : ''}>${wkNav ? '<p class="sub" style="margin:0 0 8px">날짜를 누르면 고칠 수 있어요(지난 7일). 수면과 컨디션은 조장과 나만 봐요.</p>' : ''}<div style="overflow-x:auto">${recordTable(wkNav ? rows.slice(0, 7) : rows, editFrom)}</div></div>${wkNav ? '</div>' : ''}`;
+      <div class="card"${wkNav ? ' id="recCard"' : ''}>${wkNav ? '<p class="sub" style="margin:0 0 8px">날짜를 누르면 고칠 수 있어요(지난 7일). 수면과 컨디션은 ' + (CAMP_SITE ? '조장과 나만' : '나와 조장, 조 관리자만') + ' 봐요.</p>' : ''}<div style="overflow-x:auto">${recordTable(wkNav ? rows.slice(0, 7) : rows, editFrom)}</div></div>${wkNav ? '</div>' : ''}`;
     bindSeg('mine', v => { mineView = v; });
     if (byId('goalBtn')) byId('goalBtn').onclick = openGoal;
     if (wkNav) { byId('wkPrev').onclick = () => { mineBack++; renderMine(); }; byId('wkNext').onclick = () => { mineBack--; renderMine(); }; }
@@ -4081,7 +4103,7 @@ function nuTopBind(key) {
 }
 const nuFoot = c => newUI() ? `${c.role === 'leader' ? '<button type="button" class="nu-cn" data-cl="card">오늘의 카드뉴스 보내기</button>' : ''}<div class="sub" style="font-size:13px">이 방 알림 <button type="button" class="nu-ln" id="chatMute">${bellTxt(c)}</button></div>` : '';
 const nuMarks = b => { const m = b.meals || [], on = { wake: b.wake, bed: b.bed, ex: b.ex }, L = ['wake', 'bed', 'breakfast', 'lunch', 'dinner', 'ex'].map(k => NU.find(x => x[0] === k)), ok = x => on[x[0]] || m.includes(x[0]); return `<span class="nu-mk" role="img" aria-label="적은 것: ${L.filter(ok).map(x => x[1] + ((b.fasts || []).includes(x[0]) ? ' 금식' : '')).join(', ') || '없음'}">${L.map(x => `<i class="${(b.fasts || []).includes(x[0]) ? 'on fast' : ok(x) ? 'on' : ''}" style="--c:${x[3]}">${nuI(x[2])}</i>`).join('')}</span>`; };
-const nuLegend = () => newUI() ? '<p class="sub" style="margin:8px 0;font-size:13px">왼쪽부터 기상, 취침, 아침, 점심, 저녁, 운동이에요. 테두리만 있으면 금식이에요. 잔 시각은 조장만 봐요.</p>' : '';
+const nuLegend = () => newUI() ? '<p class="sub" style="margin:8px 0;font-size:13px">왼쪽부터 기상, 취침, 아침, 점심, 저녁, 운동이에요. 테두리만 있으면 금식이에요. 잔 시각은 조장과 조 관리자만 봐요.</p>' : '';
 const nuXt = w => `<div class="card" style="padding:10px 12px"><div class="nu-xg h"><span></span>${w.days.map(x => `<span>${'일월화수목금토'[dowOf(x)]}</span>`).join('')}<span></span></div>${w.members.map(m => { const q = w.done[m.name] || {}, n = w.days.filter(x => q[x]).length; return `<div class="nu-xg"><b>${esc(m.name)}</b>${w.days.map(x => q[x] ? `<i class="on">${nuI('ok')}</i>` : `<i class="${x > w.today ? 'nx' : ''}"></i>`).join('')}<em class="${m.goal && n >= m.goal ? 'y' : ''}">${m.goal ? n + '/' + m.goal : '휴무'}</em></div>`; }).join('')}</div>`;
 /* 돌아보기(2026-12-30 룡 「한 주는 매주 쌓이고 그 쌓인 게 한 달이 되고」, 12-31 「오케이」). 한 주 = 일~토.
    한 달 = 그 달 첫 일요일부터 다음 달 첫 일요일 앞 토요일까지(운동방 기수와 같다). 셈은 이 폰에서 한다(AI 없음).
@@ -4162,7 +4184,7 @@ async function renderRv(openDay, stale) {
       if (now) L.push(`<details class="card rv-c rv-n"><summary><span><small>다음 주에 해 볼 것</small><b id="rvNote"></b></span><em id="rvNoteGo"></em></summary>
         <textarea class="fb" id="fbNote" maxlength="200" aria-label="다음 주에 해 볼 것" placeholder="예) 11시 전에 눕기"></textarea><div class="err" id="fbErr"></div><button class="main" id="fbGo" type="button">${FB_BTN}</button><p class="sub" style="margin:6px 0 0">나와 조장이 봐요.</p><div id="fbList" style="margin-top:12px"></div></details>`);
       const un = A.D.reduce((a, x) => a + (x.r.unlocks || []).length, 0);
-      L.push(`<details class="card rv-c nu-more" id="recCard"><summary>날짜별로 보기 · 고치기</summary><p class="sub" style="margin:0 0 8px">날짜를 누르면 고칠 수 있어요(지난 7일). 수면과 컨디션은 조장과 나만 봐요.<br>에너지 ⚡${A.D.reduce((a, x) => a + energyDay(x.r), 0)}${un ? ` · 긴급 해제 ${un}회` : ''}</p><div style="overflow-x:auto">${recordTable(A.D.map(x => ({ unlocks: [], ...x.r })).reverse(), dayAdd(t, -7))}</div></details>`, now ? '<div id="ibLow"></div>' : '');
+      L.push(`<details class="card rv-c nu-more" id="recCard"><summary>날짜별로 보기 · 고치기</summary><p class="sub" style="margin:0 0 8px">날짜를 누르면 고칠 수 있어요(지난 7일). 수면과 컨디션은 ${CAMP_SITE ? '조장과 나만' : '나와 조장, 조 관리자만'} 봐요.<br>에너지 ⚡${A.D.reduce((a, x) => a + energyDay(x.r), 0)}${un ? ` · 긴급 해제 ${un}회` : ''}</p><div style="overflow-x:auto">${recordTable(A.D.map(x => ({ unlocks: [], ...x.r })).reverse(), dayAdd(t, -7))}</div></details>`, now ? '<div id="ibLow"></div>' : '');
     } else {
       const W = []; for (let d = from; d <= end; d = dayAdd(d, 7)) { const e = dayAdd(d, 6); W.push({ d, e, i: W.length + 1, done: e < t, s: d > t ? null : rvStat(by, d, e < t ? e : t) }); }
       const all = rvStat(by, from, to), P = W.filter(x => x.s), mx = Math.max(480, ...P.map(x => x.s.sleep || 0)); /* 막대는 3시간부터 그려 주마다 달라진 것이 보이게(시안대로). 숫자는 막대 안에 그대로 적는다 */
@@ -4264,17 +4286,32 @@ function renderNameSet(pre) {
     <div class="card" style="margin-top:20px">
       <form id="nsF">
         <label class="f">이름 (실명)<input id="nsName" maxlength="12" autocomplete="name" required value="${esc(pre || '')}"></label>
-        <div class="consent"><b>바뀌는 것</b>
-        <p><b>내 이름(실명)이 조 화면·히스토리·응원${CAMP_SITE ? '' : '과, 조장이 조 카톡방에 올리는 체크표 사진'}에 나옵니다.</b> 내가 속한 조의 사람과 그 조 카톡방에 있는 사람이 봅니다. 카톡에 올라간 사진은 카카오에 남고 운영자가 지울 수 없습니다.</p>
-        <p>탈퇴하면 바로 지웁니다. 2027-01-02부터는 같은 구글 계정으로 운영자의 다른 앱도 쓰고 있으면, 구글에게서 받은 정보는 그 앱을 쓰는 동안 남습니다. 1년 동안 쓰지 않으면 지웁니다. 받는 것: 이름(실명), 구글 계정의 메일 주소·이름·프로필 사진 주소·구글 계정 번호(로그인에만 씁니다). ${CAMP_SITE ? '' : '동의하면 그날부터 새 개인정보처리방침을 따릅니다. '}동의하지 않을 수 있지만, 동의하지 않으면 계속 쓸 수 없습니다. <a href="${PV}">개인정보처리방침</a></p>
-        <label class="cs-ck"><input type="checkbox" id="nsOk"><span>[필수] 이름(실명)을 적고 위 내용에 동의합니다</span></label></div>
+        ${CAMP_SITE ? `<div class="consent"><b>바뀌는 것</b>
+        <p><b>내 이름(실명)이 조 화면·히스토리·응원에 나옵니다.</b> 내가 속한 조의 사람과 그 조 카톡방에 있는 사람이 봅니다. 카톡에 올라간 사진은 카카오에 남고 운영자가 지울 수 없습니다.</p>
+        <p>탈퇴하면 바로 지웁니다. 2027-01-02부터는 같은 구글 계정으로 운영자의 다른 앱도 쓰고 있으면, 구글에게서 받은 정보는 그 앱을 쓰는 동안 남습니다. 1년 동안 쓰지 않으면 지웁니다. 받는 것: 이름(실명), 구글 계정의 메일 주소·이름·프로필 사진 주소·구글 계정 번호(로그인에만 씁니다). 동의하지 않을 수 있지만, 동의하지 않으면 계속 쓸 수 없습니다. <a href="${PV}">개인정보처리방침</a></p>
+        <label class="cs-ck"><input type="checkbox" id="nsOk"><span>[필수] 이름(실명)을 적고 위 내용에 동의합니다</span></label></div>` : `<div class="consent"><b>동의하기 전에 읽어 주세요</b>
+        <ul class="csq">
+          <li><b>이름은 어디에 나오나요?</b><strong>조 화면과 히스토리, 응원에 실명이 나와요.</strong> 같은 조 사람과 운영자가 봐요. 조에서 누구 기록인지 알아보고 서로 챙겨 주는 데, 운영자가 조를 살피는 데만 써요.</li>
+          <li><b>내 기록도 이름과 함께 보이나요?</b>네. 같은 조 사람이 <strong>먹은 것과 운동</strong>을 내 이름과 함께 봐요. <strong>일어난 시각과 잠든 시각, 컨디션</strong>은 조장과 조 관리자만 봐요.</li>
+          <li><b>카톡방에도 올라가나요?</b>따로 물어보고, <strong>동의한 사람만</strong> 올라가요. 조장이 <strong>이름과 식사·운동을 기록했는지</strong> 적힌 표를 조 카톡방에 사진으로 올려요.</li>
+          <li><b>언제 지우나요?</b><strong>탈퇴하면 바로 지워요. 1년 동안 안 써도 지워요.</strong> 운동방에 이미 체크된 것과 카톡에 올라간 사진은 남아요.</li>
+          <li><b>동의하기 싫으면 어떻게 하나요?</b>안 해도 괜찮아요. 다만 계속 쓸 수는 없어요. 아래 「동의하지 않고 탈퇴하기」로 탈퇴하면 기록이 지워지고 되돌릴 수 없어요.</li>
+        </ul>
+        <details><summary>자세히 보기</summary><ul>
+          <li><b>구글에서 받는 것</b>: 메일 주소, 구글에 등록된 이름, 프로필 사진 주소, 구글 계정 번호예요. 로그인할 때만 써요.</li>
+          <li><b>운동방에도 들어가 있으면</b>: 카톡 표에 동의한 뒤부터, 운동했는지가 이름과 함께 운동방과 운동방 카톡 표에도 나와요. 운동방 주소를 받은 사람은 가입하지 않아도 볼 수 있어요.</li>
+          <li><b>운영자가 만든 다른 앱도 쓰면</b>: 이 앱에서 탈퇴해도 구글에서 받은 정보는 그 앱을 쓰는 동안 남아요. 같은 구글 계정으로 쓸 때만 그래요. 2027년 1월 2일부터 이렇게 해요.</li>
+          <li>동의한 날부터 새 <a href="${PV}">개인정보처리방침</a>이 적용돼요.</li>
+        </ul></details>
+        <label class="cs-ck"><input type="checkbox" id="nsOk"><span>[필수] 내 이름(실명)을 저장하고 조에서 함께 보는 데 동의해요</span></label>
+        <label class="cs-ck"><input type="checkbox" id="nsOk2"><span>[필수] 내 건강 기록이 이름과 함께 보이는 데 동의해요</span></label></div>`}
         <div class="err" id="nsErr"></div>
         <button class="main" id="nsGo">동의하고 시작</button>
       </form>
       <button class="switch" type="button" id="nsDel" style="color:var(--sub)">동의하지 않고 탈퇴하기</button>
     </div>`;
-  const go = byId('nsGo'), sync = () => { go.disabled = !byId('nsOk').checked; };
-  byId('nsOk').onchange = sync; sync();
+  const go = byId('nsGo'), sync = () => { go.disabled = !(byId('nsOk').checked && (CAMP_SITE || byId('nsOk2').checked)); };
+  byId('nsOk').onchange = sync; if (!CAMP_SITE) byId('nsOk2').onchange = sync; sync();
   byId('nsF').onsubmit = async e => {
     e.preventDefault(); byId('nsErr').textContent = ''; go.disabled = true;
     try { await rpc('life_set_name', { p_token: token, p_name: byId('nsName').value, p_consent: true }); nameKind = null; toast('이름을 적었어요'); await refresh(); }
@@ -4325,7 +4362,7 @@ let invCount = 0, invLastCheck = 0, invSeq = 0;
 const invLater = new Set();
 function invWhat(stage) {
   return stage === 3 ? '들어가면 이 조 사람들이 내 운동·식단·영양제 기록을 볼 수 있어요. 잠든 시각·일어난 시각과 컨디션은 조장과 나만 볼 수 있어요. 조장은 체크표 사진을 조 카톡방에 올려요. 체크표에는 내 이름(실명)이 나와요. 식단을 올렸는지와 운동했는지도 같이 나와요.'
-       : stage === 2 ? '들어가면 이 조 사람들이 내 운동·식단 기록을 볼 수 있어요. 잠든 시각·일어난 시각과 컨디션은 조장과 나만 볼 수 있어요. 조장은 체크표 사진을 조 카톡방에 올려요. 체크표에는 내 이름(실명)이 나와요. 식단을 올렸는지와 운동했는지도 같이 나와요.'
+       : stage === 2 ? '들어가면 이 조 사람들이 내 운동·식단 기록을 볼 수 있어요. 잠든 시각·일어난 시각과 컨디션은 나와 조장, 조 관리자만 볼 수 있어요. 조장은 체크표 사진을 조 카톡방에 올려요. 체크표에는 내 이름(실명)이 나와요. 식단을 올렸는지와 운동했는지도 같이 나와요.'
        : '들어가면 이 방 사람들이 내 운동 기록을 볼 수 있어요. 운동방 조장은 실명과 운동했는지가 적힌 운동표 사진을 카톡방에 올려요.';
 }
 function setInvCount(n) { if (n !== invCount) { invCount = n; if ($tabs.innerHTML) renderTabs(); } }
@@ -4355,7 +4392,7 @@ async function ctConsent() {
   if (r.on) { store.set('life_ct_ok', '1'); return; }
   if (!invCanShow()) return;
   ctAsking = true;
-  const ok = await ask('[필수] 조장이 조 카톡방에 올리는 체크표 사진에 내 줄(이름(실명), 식단을 올렸는지, 운동했는지)이 들어가요.\n1단계 운동방에도 들어가 있으면, 내 「운동했어요」가 그 운동방에 실명으로 올라가요. 이 기록은 운동표 사진에 담겨 카톡방에도 올라가요.\n카톡에 올라간 사진은 운영자가 지울 수 없어요.\n동의하기 전까지는 체크표 사진과 운동방에 내 기록을 넣지 않아요. 조에서는 언제든 나갈 수 있어요.', '동의', '나중에');
+  const ok = await ask((CAMP_SITE ? '[필수] 조장이' : '[선택] 조원끼리 서로 확인하고 응원하려고, 조장이') + ' 조 카톡방에 올리는 체크표 사진에 내 줄(이름(실명), 식단을 올렸는지, 운동했는지)이 들어가요.\n1단계 운동방에도 들어가 있으면, 내 「운동했어요」가 그 운동방에 실명으로 올라가요. 이 기록은 운동표 사진에 담겨 카톡방에도 올라가요.\n카톡에 올라간 사진은 운영자가 지울 수 없어요.\n동의하기 전까지는 체크표 사진과 운동방에 내 기록을 넣지 않아요. 조에서는 언제든 나갈 수 있어요.' + (CAMP_SITE ? '' : '\n동의하지 않아도 앱은 그대로 쓸 수 있어요. 그만 넣고 싶으면 그 조에서 나가거나 운영자에게 말해 주세요. 그다음 사진부터 빠져요.'), '동의', '나중에');
   ctAsking = false;
   if (!ok) { store.set('life_ct_later', state.today); return; }
   try { await rpc('life_ct_share', { p_token: token, p_on: true }); store.set('life_ct_ok', '1'); toast('동의했어요'); } catch (x) { toast(x.message); }
@@ -4695,7 +4732,7 @@ function ctHtml(d) {
   return h + '</tbody></table>';
 }
 async function ctShare(d0, btn) {
-  const d = Object.assign({}, d0, { members: (d0.members || []).filter(m => m.share).map(m => Object.assign({}, m, { days: Object.fromEntries(Object.entries(m.days || {}).map(([k, v]) => [k, Object.assign({}, v, { s: null })])) })) });
+  const d = Object.assign({}, d0, { members: (d0.members || []).filter(m => m.share).map(m => Object.assign({}, m, { days: Object.fromEntries(Object.entries(m.days || {}).map(([k, v]) => [k, Object.assign({}, v, { s: null }, CAMP_SITE ? {} : { f: [] })])) })) });
   if (!d.members.length) { toast('카톡방에 올리는 표에 동의한 조원이 아직 없어요.'); return; }
   const old = btn.textContent; btn.textContent = '만드는 중…'; btn.disabled = true;
   let m = null;
@@ -4788,7 +4825,7 @@ async function roomManage(rid, week, still) {
       <div class="exbox"><input id="mgNewName" maxlength="20" placeholder="이름" autocomplete="off"><button class="pick" id="mgNewGo" type="button">추가</button></div>
       <select id="mgNewGoal" style="margin-top:6px">${[3, 4, 5, 6, 7].map(n => `<option value="${n}">주 ${n}회</option>`).join('')}</select>
       <div class="err" id="mgMemErr"></div>
-      <p style="margin:14px 0 0"><b>💪 참가 중 ${on.length}명</b></p>${lk ? `<p class="sub" style="margin:4px 0 0;font-size:13px">「잇기」를 하면 건강 기록에 적은 운동이 여기에도 체크돼요.${state.today < '2027-01-07' ? ' 새로 잇는 분은 1월 7일부터예요.' : ''}</p>` : ''}${on.map(m => row(m, 'out', '빼기') + lkRow(m)).join('') || '<p class="sub" style="margin:6px 0 0">없음</p>'}
+      <p style="margin:14px 0 0"><b>💪 참가 중 ${on.length}명</b></p>${lk ? `<p class="sub" style="margin:4px 0 0;font-size:13px">「잇기」를 하면 건강 기록에 적은 운동이 여기에도 체크돼요.${state.today < '2027-01-08' ? ' 새로 잇는 분은 1월 8일부터예요.' : ''}</p>` : ''}${on.map(m => row(m, 'out', '빼기') + lkRow(m)).join('') || '<p class="sub" style="margin:6px 0 0">없음</p>'}
       <p style="margin:14px 0 0"><b>🌴 쉬는 중 ${off.length}명</b></p>${off.map(m => row(m, 'back', '재참가')).join('') || '<p class="sub" style="margin:6px 0 0">없음</p>'}
       <p class="sub" style="margin:10px 0 0;font-size:12px">빼도 기록은 남아요. 「재참가」로 다시 넣을 수 있어요.</p></div>
     ${next}${end}${sec('set')}
@@ -4819,7 +4856,7 @@ async function roomManage(rid, week, still) {
   };
   box().querySelectorAll('[data-lk]').forEach(b => b.onclick = async () => {
     const name = b.dataset.lk, x = lkOf(name), send = async id => {
-      try { lk = await rpc('life_room_link', { p_token: token, p_room: rid, p_name: name, p_member: id }); redo(id ? (state.today < '2027-01-07' ? '이었어요. 1월 7일부터 여기에도 체크돼요' : '이었어요. 오늘부터 여기에도 체크돼요') : '끊었어요. 오늘 체크만 지웠어요'); }
+      try { lk = await rpc('life_room_link', { p_token: token, p_room: rid, p_name: name, p_member: id }); redo(id ? (state.today < '2027-01-08' ? '이었어요. 1월 8일부터 여기에도 체크돼요' : '이었어요. 오늘부터 여기에도 체크돼요') : '끊었어요. 오늘 체크만 지웠어요'); }
       catch (e) { toast(e.message); }
     };
     if (x) { if (await ask(`${name}님과 건강 기록을 끊을까요?\n오늘 체크는 지우고, 지난 체크는 남아요.`, '끊기')) send(null); return; }
