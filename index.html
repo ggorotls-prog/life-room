@@ -310,6 +310,7 @@
   .am-x { background: none; color: var(--sub); font-size: 18px; width: 36px; min-height: 36px; padding: 0; }
   .am-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; text-align: left; margin-top: 8px; padding: 14px 16px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font-size: 15px; }
   .am-item small { color: var(--sub); font-size: 12px; font-weight: 400; }
+  .am-item .am-n { margin-left: auto; } .am-item .am-n.no { color: var(--main); font-weight: 700; }
   .am-item .am-go { color: var(--sub); font-size: 18px; font-weight: 400; }
   .am-item.danger { color: var(--err); }
   .am-back { background: none; color: var(--sub); font-size: 14px; min-height: 32px; padding: 4px 2px; }
@@ -560,11 +561,12 @@
     </div>
     <div id="amSetView" hidden>
       <button type="button" class="am-back" id="amBack">‹ 처음으로</button>
+      <button type="button" class="am-item" id="amSt" hidden><span>🌱 시작 설문</span><small class="am-n" id="amStN"></small><span class="am-go">›</span></button>
       <button type="button" class="am-item" id="amPw"><span>비밀번호 바꾸기</span><span class="am-go">›</span></button>
       <button type="button" class="am-item" id="amG" hidden><span>🔗 구글 계정 잇기</span><span class="am-go">›</span></button>
       <button type="button" class="am-item" id="amHero" hidden><span id="amHeroTxt">🏃 운동방에도 같이 넣기</span><span class="am-go">›</span></button>
       <button type="button" class="am-item" id="amCamp" hidden><span>💊 캠프 설정</span><span class="am-go">›</span></button>
-      <button type="button" class="am-item" id="amMo" hidden><span>🍚 식사 알림</span><span class="am-go">›</span></button>
+      <button type="button" class="am-item" id="amMo" hidden><span>🍚 식사 알림</span><small class="am-n" id="amMoN"></small><span class="am-go">›</span></button>
       <button type="button" class="am-item" id="amCt" hidden><span id="amCtTxt">📤 카톡 표에 내 이름 넣기</span><span class="am-go">›</span></button>
       <button type="button" class="am-item" id="amInst" hidden><span>📲 홈 화면에 설치</span><span class="am-go">›</span></button>
       <button type="button" class="am-item" id="amPush" hidden><span id="amPushTxt">🔔 알림 받기</span><span class="am-go">›</span></button>
@@ -1606,7 +1608,7 @@ function mtAsk() {
   const x = document.createElement('div'), esc1 = e => { if (e.key === 'Escape') mtEnd(); }; x.id = 'mtAsk'; x.setAttribute('role', 'dialog'); x.setAttribute('aria-modal', 'true'); x.setAttribute('aria-labelledby', 'mtH');
   x.innerHTML = `<div class="nb"><button type="button" class="x" aria-label="나중에 정하기">✕</button>${chBird('eat')}<h2 id="mtH" tabindex="-1">식사는 보통 몇 시에 하세요?</h2><p>그 시간에 맞춰 알려 드릴게요.</p>${mtBox(MT_DEF)}
     <p class="c">거르는 끼니는 「안 먹어요」를 고르세요.<br>설정에서 언제든 바꿀 수 있어요.</p><div class="err" role="alert"></div><button type="button" class="main">이대로 할게요</button><p class="c s">시간은 알림·안내에만 쓰고 본인만 봐요. 탈퇴하면 지워요.<br>건너뛰려면 ✕를 누르세요. <a href="privacy.html">자세히</a></p></div>`;
-  mtEnd = ok => { mtEnd = null; document.removeEventListener('keydown', esc1); x.remove(); if (ok === 'out') return; if (!ok && state) store.set('life_mt_later', state.today); paintSetup(); checkInvites(true); }; /* 이어서 알림 켜기를 묻는다 */
+  mtEnd = ok => { mtEnd = null; document.removeEventListener('keydown', esc1); x.remove(); if (ok === 'out') return; if (!ok && state) { store.set('life_mt_later', state.today); toast('나중에 ☰ 설정에서 정할 수 있어요', 3500); } paintSetup(); checkInvites(true); }; /* 이어서 알림 켜기를 묻는다 */
   x.querySelector('.x').onclick = () => mtEnd();
   x.querySelector('.main').onclick = async e => {
     const b = e.target, v = mtRead(x), er = x.querySelector('.err'), no = mtWrong(v); er.textContent = no; if (no) return;
@@ -4341,7 +4343,7 @@ function stOpen() {
     if ($('#stGt')) { $('#stGt').oninput = e => { A.goal_text = e.target.value; err(''); sum(); }; $('#stWhy').oninput = e => { A.why = e.target.value; }; }
     if ($('#siC')) $('#siC').onchange = () => err('');
     if ($('#stPrev')) $('#stPrev').onclick = () => stBack();
-    if ($('#stSkip')) $('#stSkip').onclick = async () => { if (busy || !await leave() || stEnd !== end) return; if (auto) { rpc('life_start_skip', { p_token: tk }, true).catch(() => {}); stD.show = false; toast('나중에 「돌아보기」에서 적을 수 있어요'); } end(); };
+    if ($('#stSkip')) $('#stSkip').onclick = async () => { if (busy || !await leave() || stEnd !== end) return; if (auto) { rpc('life_start_skip', { p_token: tk }, true).catch(() => {}); stD.show = false; toast('나중에 ☰ 설정에서 할 수 있어요', 3500); } end(); };
     if ($('#stNo')) $('#stNo').onclick = () => { if (!busy) { step = 6; paint(); } };
     if ($('#stGrp')) $('#stGrp').onclick = () => { end(); const b = $tabs.querySelector('[data-tab="group"]'); if (b) b.click(); else { tab = 'group'; toast('일어난 시각을 적으면 조 화면이 열려요', 3500); } }; /* 기상 화면에는 아래 탭이 없다 */
     $('#stGo').onclick = () => { if (busy) return; const m = miss(); if (m) { err(m[1]); const t = $(m[0]); t.focus({ preventScroll: true }); t.scrollIntoView({ block: 'center', behavior: moOn() ? 'smooth' : 'auto' }); return; } if (step === 6) return end(); if (step === 5) return saveIb(); if (step === 4) return save(); step++; paint(); };
@@ -5402,7 +5404,13 @@ function unforcePw() {
   byId('amClose').hidden = byId('pwBack').hidden = false; byId('pwMust').hidden = byId('pwConsent').hidden = true;
   byId('pwGo').textContent = '바꾸기';
 }
-function amView(v) { byId('amMain').hidden = v !== 'main'; byId('amSetView').hidden = v !== 'set'; byId('pwForm').hidden = v !== 'pw'; byId('delForm').hidden = v !== 'del'; byId('amMoView').hidden = v !== 'mo'; if (v === 'set') { paintPushItem(); paintCtItem(); byId('amMo').hidden = !(hasMoments() || state && newUI()); byId('amCamp').hidden = !(camp && camp.allowed); paintHeroItem(); if (!heroInfo && token) rpc('life_hero_info', { p_token: token }).then(r => { heroInfo = r; paintHeroItem(); }).catch(() => {}); } }
+function amView(v) { byId('amMain').hidden = v !== 'main'; byId('amSetView').hidden = v !== 'set'; byId('pwForm').hidden = v !== 'pw'; byId('delForm').hidden = v !== 'del'; byId('amMoView').hidden = v !== 'mo'; if (v === 'set') { paintStItem(); paintPushItem(); paintCtItem(); byId('amMo').hidden = !(hasMoments() || state && newUI()); byId('amCamp').hidden = !(camp && camp.allowed); paintHeroItem(); if (!heroInfo && token) rpc('life_hero_info', { p_token: token }).then(r => { heroInfo = r; paintHeroItem(); }).catch(() => {}); } }
+/* 처음 온 날 묻는 것을 건너뛰거나 끈 사람이 나중에 하는 곳(2026-12-31 룡 「처음온날 못하고꺼버리면 설정가서 할수있도록」). 식사 시간·설치·알림은 원래 칸이 있어 설문만 더했다 */
+function paintStItem() {
+  const b = byId('amSt'), tk = token, on = !CAMP_SITE && !!state && !state.wait && newUI(); b.hidden = !on; if (!on) return;
+  const put = () => { const r = stLast(), s = byId('amStN'), n = byId('amMoN'); s.textContent = !stD ? '' : r ? stMd(r.day) + '에 적음' : '아직 안 했어요'; s.className = 'am-n' + (stD && !r ? ' no' : ''); n.textContent = mt && !mt.set ? '아직 안 정했어요' : ''; n.className = 'am-n no'; };
+  put(); if (!stD) rpc('life_start_get', { p_token: tk }, true).then(d => { if (tk === token) { if (!stD) stD = d; put(); } }).catch(() => {});
+}
 function paintHeroItem() { const b = byId('amHero'); if (!CAMP_SITE && heroInfo && heroInfo.lk > 0) { b.hidden = false; byId('amHeroTxt').textContent = '🏃 운동방과 이어짐: 끊기'; return; } b.hidden = CAMP_SITE || pushOpen() || !(heroInfo && heroInfo.rooms > 0); /* 12-02부터는 늘 넣는다(2026-11-25 룡) */ byId('amHeroTxt').textContent = '🏃 운동방에도 같이 넣기: ' + (heroInfo && heroInfo.link ? '켬' : '끔'); }
 byId('menuBtn').onclick = () => { amView('main'); byId('amName').textContent = state.me.nickname + '님'; byId('amOp').hidden = !state.op; byId('amBg').hidden = false; };
 byId('amOp').onclick = () => { byId('amBg').hidden = true; goTab('op'); };
@@ -5464,6 +5472,11 @@ byId('amSet').onclick = () => {
   if (token) rpc('life_login_kind', { p_token: token }).then(r => { loginKind = r; paintLoginKind(); }).catch(() => {});
 };
 byId('amMo').onclick = openMoments;
+byId('amSt').onclick = async () => {
+  const tk = token; if (!stD) try { const d = await rpc('life_start_get', { p_token: tk }); if (tk !== token) return; stD = stD || d; } catch (e) { return toast(e.message); }
+  if (byId('amBg').hidden) return; /* 기다리는 사이 닫았으면 열지 않는다 */
+  byId('amBg').hidden = true; stOpen();
+};
 byId('amG').onclick = async () => {
   if (!await ask('구글 계정을 이을까요?\n\n구글 화면에서 계정을 고르면, 다음부터 「Google로 계속하기」로 들어와요. 구글 계정의 메일 주소·이름·프로필 사진 주소·구글 계정 번호를 로그인에 씁니다.' + (CAMP_SITE ? '' : '\n이으면 그날부터 새 개인정보처리방침을 따릅니다.'), '잇기')) return;
   googleStart('link').catch(x => toast(x.message || '다시 눌러 주세요.'));
