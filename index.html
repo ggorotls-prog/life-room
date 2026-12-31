@@ -5404,14 +5404,16 @@ function unforcePw() {
   byId('amClose').hidden = byId('pwBack').hidden = false; byId('pwMust').hidden = byId('pwConsent').hidden = true;
   byId('pwGo').textContent = '바꾸기';
 }
-function amView(v) { byId('amMain').hidden = v !== 'main'; byId('amSetView').hidden = v !== 'set'; byId('pwForm').hidden = v !== 'pw'; byId('delForm').hidden = v !== 'del'; byId('amMoView').hidden = v !== 'mo'; if (v === 'set') { paintStItem(); paintPushItem(); paintCtItem(); byId('amMo').hidden = !(hasMoments() || state && newUI()); byId('amCamp').hidden = !(camp && camp.allowed); paintHeroItem(); if (!heroInfo && token) rpc('life_hero_info', { p_token: token }).then(r => { heroInfo = r; paintHeroItem(); }).catch(() => {}); } }
+function amView(v) { byId('amMain').hidden = v !== 'main'; byId('amSetView').hidden = v !== 'set'; byId('pwForm').hidden = v !== 'pw'; byId('delForm').hidden = v !== 'del'; byId('amMoView').hidden = v !== 'mo'; if (v === 'set') { paintStItem(); paintPushItem(); paintCtItem(); byId('amMo').hidden = !(hasMoments() || state && newUI()); byId('amCamp').hidden = !(camp && camp.allowed); paintHeroItem(); const tk = token; if (tk) rpc('life_hero_info', { p_token: tk }).then(r => { if (tk === token) { heroInfo = r; paintHeroItem(); } }).catch(() => {}); /* 그사이 조장이 이었을 수 있어 열 때마다 새로 묻는다 */ } }
 /* 처음 온 날 묻는 것을 건너뛰거나 끈 사람이 나중에 하는 곳(2026-12-31 룡 「처음온날 못하고꺼버리면 설정가서 할수있도록」). 식사 시간·설치·알림은 원래 칸이 있어 설문만 더했다 */
 function paintStItem() {
   const b = byId('amSt'), tk = token, on = !CAMP_SITE && !!state && !state.wait && newUI(); b.hidden = !on; if (!on) return;
   const put = () => { const r = stLast(), s = byId('amStN'), n = byId('amMoN'); s.textContent = !stD ? '' : r ? stMd(r.day) + '에 적음' : '아직 안 했어요'; s.className = 'am-n' + (stD && !r ? ' no' : ''); n.textContent = mt && !mt.set ? '아직 안 정했어요' : ''; n.className = 'am-n no'; };
   put(); if (!stD) rpc('life_start_get', { p_token: tk }, true).then(d => { if (tk === token) { if (!stD) stD = d; put(); } }).catch(() => {});
 }
-function paintHeroItem() { const b = byId('amHero'); if (!CAMP_SITE && heroInfo && heroInfo.lk > 0) { b.hidden = false; byId('amHeroTxt').textContent = '🏃 운동방과 이어짐: 끊기'; return; } b.hidden = CAMP_SITE || pushOpen() || !(heroInfo && heroInfo.rooms > 0); /* 12-02부터는 늘 넣는다(2026-11-25 룡) */ byId('amHeroTxt').textContent = '🏃 운동방에도 같이 넣기: ' + (heroInfo && heroInfo.link ? '켬' : '끔'); }
+/* 운동방 칸은 새 화면 모두에게(2026-12-31 룡 「조원도 운동방 하고있을수있어 설정 동일하게」): 조장이 이은 사람 = 끊기, 업무 계정으로 이어진 사람 = 이어짐, 나머지 = 「운동방도 하세요?」. 앱은 안 이어진 사람이 운동방을 하는지 모르니 빠뜨렸다고 말하지 않는다 */
+const heroAsk = () => !CAMP_SITE && pushOpen() && !!heroInfo && !(heroInfo.lk > 0) && !!state && !state.wait && newUI();
+function paintHeroItem() { const b = byId('amHero'); if (!CAMP_SITE && heroInfo && heroInfo.lk > 0) { b.hidden = false; byId('amHeroTxt').textContent = '🏃 운동방과 이어짐: 끊기'; return; } if (heroAsk()) { b.hidden = false; byId('amHeroTxt').textContent = heroInfo.rooms > 0 ? '🏃 운동방과 이어짐' : '🏃 운동방도 하세요?'; return; } b.hidden = CAMP_SITE || pushOpen() || !(heroInfo && heroInfo.rooms > 0); /* 12-02부터는 늘 넣는다(2026-11-25 룡) */ byId('amHeroTxt').textContent = '🏃 운동방에도 같이 넣기: ' + (heroInfo && heroInfo.link ? '켬' : '끔'); }
 byId('menuBtn').onclick = () => { amView('main'); byId('amName').textContent = state.me.nickname + '님'; byId('amOp').hidden = !state.op; byId('amBg').hidden = false; };
 byId('amOp').onclick = () => { byId('amBg').hidden = true; goTab('op'); };
 byId('amClose').onclick = () => { byId('amBg').hidden = true; };
@@ -5486,6 +5488,15 @@ byId('amHero').onclick = async () => {
     if (!await ask('운동방과 끊을까요?\n앞으로 내 운동이 운동방에 체크되지 않아요. 지난 체크는 남아요.', '끊기')) return;
     try { heroInfo = await rpc('life_room_unlink_me', { p_token: token }); paintHeroItem(); toast('운동방과 끊었어요'); } catch (x) { toast(x.message); }
     return;
+  }
+  if (heroAsk()) {
+    const mine = heroInfo.rooms > 0, tk = token; let g = groupsView;
+    if (!mine && !g) try { g = await rpc('life_groups_view', { p_token: tk }, true); } catch (e) {}
+    if (tk !== token || byId('amBg').hidden) return;
+    const boss = !!g && (g.rooms || []).some(r => r.role === 'leader'); /* 내가 운동방 조장이면 직접 잇는 곳을 알려 준다 */
+    const q = ask(mine ? ctShareOn === false && !heroInfo.link ? '운동방과 이어져 있어요.\n「카톡 표에 내 이름 넣기」를 켜면 여기 적은 운동이 운동방에도 체크돼요.' : '운동방과 이어져 있어요.\n여기 적은 운동이 운동방에도 체크돼요.'
+      : (boss ? '「조」 탭의 운동방 → 「참가자」에서 이름 옆 「잇기」를 누르세요.' : '운동방 조장에게 말하면 이어 줘요.') + '\n이으면 여기 적은 운동이 운동방에도 체크돼요.', '알겠어요');
+    byId('askNo').hidden = true; await q; byId('askNo').hidden = false; return;
   }
   const on = !(heroInfo && heroInfo.link);
   if (on && !await ask('내가 누른 「운동했어요」를 내가 속한 1단계 운동방(실명 명단)에도 같이 넣을까요?\n\n켜면 운동방 조장이 이번 주 운동표를 사진으로 만들어 운동방 카톡방에 올릴 때 내 실명과 운동 여부가 들어가요. 카톡에 올라간 사진은 카카오에 남고 운영자가 지울 수 없어요.\n켜지 않아도 앱은 그대로 쓸 수 있어요.', '같이 넣기')) return;
