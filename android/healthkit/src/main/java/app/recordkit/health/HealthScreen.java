@@ -509,8 +509,8 @@ public abstract class HealthScreen extends Activity {
         new AlertDialog.Builder(this)
                 .setTitle("배터리 「제한 없음」으로 해 주세요")
                 .setMessage(direct
-                        ? "배터리 제한이 걸려 있으면 폰이 밤에 취침 잠금을 꺼 버려요.\n\n「켜기」를 누르고 다음 창에서 「허용」을 눌러 주세요.\n(창이 안 뜨면: 앱 정보 → 배터리 → 「제한 없음」)"
-                        : "배터리 제한이 걸려 있으면 폰이 밤에 취침 잠금을 꺼 버려요.\n\n「켜기」를 누르면 앱 정보 화면이 열려요. 「배터리」에서 「제한 없음」을 골라 주세요.")
+                        ? "배터리 제한이 걸리면 알림이 멈춰요.\n\n「켜기」를 누르고 다음 창에서 「허용」을 눌러 주세요.\n(창이 안 뜨면: 앱 정보 → 배터리 → 「제한 없음」)"
+                        : "배터리 제한이 걸리면 알림이 멈춰요.\n\n「켜기」를 누르면 앱 정보 화면이 열려요. 「배터리」에서 「제한 없음」을 골라 주세요.")
                 .setPositiveButton("켜기", (d, w) -> {
                     try {
                         if (!direct) throw new IllegalStateException();
