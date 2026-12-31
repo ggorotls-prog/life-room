@@ -312,6 +312,7 @@
   .am-head { display: flex; align-items: center; justify-content: space-between; margin: 2px 2px 12px; }
   .am-head strong { font-size: 17px; }
   .am-x { background: none; color: var(--sub); font-size: 18px; width: 36px; min-height: 36px; padding: 0; }
+  .fd-n { display: inline-block; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 10px; background: #d32f2f; color: #fff; font-size: 12px; font-weight: 700; line-height: 20px; text-align: center; } .fd-n[hidden] { display: none; } #menuN { position: absolute; top: -6px; right: -6px; } #amOpN { margin-left: auto; }
   .am-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; text-align: left; margin-top: 8px; padding: 14px 16px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font-size: 15px; }
   .am-item small { color: var(--sub); font-size: 12px; font-weight: 400; }
   .am-item .am-n { margin-left: auto; } .am-item .am-n.no { color: var(--main); font-weight: 700; }
@@ -526,7 +527,7 @@
 <div id="setupBar" hidden></div>
 <div id="app"><div class="loading">불러오는 중…</div></div>
 <div id="tabs"></div>
-<button id="menuBtn" aria-label="내 계정" hidden><span id="myName"></span> ☰</button>
+<button id="menuBtn" aria-label="내 계정" hidden><span id="myName"></span> ☰<span class="fd-n" id="menuN" hidden></span></button>
 <div class="am-bg" id="askBg" role="alertdialog" aria-modal="true" aria-labelledby="askMsg" style="z-index:35" hidden>
   <div class="am" style="max-width:320px;text-align:center;padding:22px 16px 16px">
     <div id="askArt" aria-hidden="true"></div>
@@ -573,7 +574,7 @@
     <div id="amMain">
       <button type="button" class="am-item" id="amSet"><span>⚙️ 설정</span><span class="am-go">›</span></button>
       <button type="button" class="am-item" id="amFd"><span>💬 피드백 보내기</span><span class="am-go">›</span></button>
-      <button type="button" class="am-item" id="amOp" hidden><span>🗂 운영자 화면</span><span class="am-go">›</span></button>
+      <button type="button" class="am-item" id="amOp" hidden><span>🗂 운영자 화면</span><span class="fd-n" id="amOpN" hidden></span><span class="am-go">›</span></button>
       <button type="button" class="am-item danger" id="amOut"><span>로그아웃</span><small>로그인해 둔 모든 기기에서 로그아웃돼요</small></button>
     </div>
     <div id="amSetView" hidden>
@@ -1476,7 +1477,7 @@ function dropKeys() {
   social = null; camp = null;
   try { if (phone && phone.setToken) phone.setToken(''); } catch (e) {}
 }
-function logout() { byId('fdTxt').value = ''; fdSent = null; store.del('life_fd'); if (nightEnd) nightEnd(false); if (mtEnd) mtEnd('out'); mt = mealWant = null; mtKey = ''; mtBusy = nightBack = false; ['life_mt', 'life_mt_later', 'life_last'].forEach(k => store.del(k)); if (stEnd) stEnd(true); if (byId('start')) byId('start').remove(); stD = null; stTk = ''; stBusy = false; if (askDone) askDone(false); document.documentElement.classList.remove('mo'); moSc = ''; chShot = {}; mlC = {}; mlSay = null; mlDirty = false; chEv = chJust = false; nuPrev = { day: '', set: null }; pastC = { key: '', m: {}, rest: null }; pastLate = pastTouched = false; rvC = {}; document.body.classList.remove('nu'); ['ios', 'inst', 'push', 'app'].forEach(k => store.del('life_su_' + k)); setupBusy = false; aiInfo = null; aiAsk = false; chRows = null; chKey = ''; store.del('life_ai_no'); chats = null; chatId = null; chatItems = []; chatDraft = ''; tabInfo = { boss: false, op: false, hero: false, all: [] }; store.del('life_chats'); store.del('life_tabs'); store.del('life_split'); setTimeout(paintSetup); pastDay = null; wakeForm = false; pushLogout(); store.del('life_token_op'); ctShareOn = null; store.del('life_ct_ok'); store.del('life_ct_off'); store.del('life_ct_later'); dropKeys(); lcTok = null; token = null; store.del('life_token'); store.del('life_unlocked'); exDraft = { photo: null, thumb: null, note: '' }; exShareData = null; exPrepping = null; state = null; tab = 'today'; camp = null; campEdit = false; campDraft = null; groupsView = null; groupOpen = null; manageKey = null; social = null; historyItems = []; historyDone = false; heroInfo = null; nameKind = null; loginKind = null; screenSeq++; byId('menuBtn').hidden = true; byId('amBg').hidden = true; closeCheer(); byId('invBg').hidden = true; invCount = 0; invLastCheck = 0; invLater.clear(); unforcePw(); renderAuth('login'); }
+function logout() { fdAt = 0; setFdN(0); byId('fdTxt').value = ''; fdSent = null; store.del('life_fd'); if (nightEnd) nightEnd(false); if (mtEnd) mtEnd('out'); mt = mealWant = null; mtKey = ''; mtBusy = nightBack = false; ['life_mt', 'life_mt_later', 'life_last'].forEach(k => store.del(k)); if (stEnd) stEnd(true); if (byId('start')) byId('start').remove(); stD = null; stTk = ''; stBusy = false; if (askDone) askDone(false); document.documentElement.classList.remove('mo'); moSc = ''; chShot = {}; mlC = {}; mlSay = null; mlDirty = false; chEv = chJust = false; nuPrev = { day: '', set: null }; pastC = { key: '', m: {}, rest: null }; pastLate = pastTouched = false; rvC = {}; document.body.classList.remove('nu'); ['ios', 'inst', 'push', 'app'].forEach(k => store.del('life_su_' + k)); setupBusy = false; aiInfo = null; aiAsk = false; chRows = null; chKey = ''; store.del('life_ai_no'); chats = null; chatId = null; chatItems = []; chatDraft = ''; tabInfo = { boss: false, op: false, hero: false, all: [] }; store.del('life_chats'); store.del('life_tabs'); store.del('life_split'); setTimeout(paintSetup); pastDay = null; wakeForm = false; pushLogout(); store.del('life_token_op'); ctShareOn = null; store.del('life_ct_ok'); store.del('life_ct_off'); store.del('life_ct_later'); dropKeys(); lcTok = null; token = null; store.del('life_token'); store.del('life_unlocked'); exDraft = { photo: null, thumb: null, note: '' }; exShareData = null; exPrepping = null; state = null; tab = 'today'; camp = null; campEdit = false; campDraft = null; groupsView = null; groupOpen = null; manageKey = null; social = null; historyItems = []; historyDone = false; heroInfo = null; nameKind = null; loginKind = null; screenSeq++; byId('menuBtn').hidden = true; byId('amBg').hidden = true; closeCheer(); byId('invBg').hidden = true; invCount = 0; invLastCheck = 0; invLater.clear(); unforcePw(); renderAuth('login'); }
 
 /* 시간 고르기: 30분 단위, 00:00부터 위에서 아래로(2026-11-24 룡) */
 function timeOptions(startHour, selected) {
@@ -4804,7 +4805,7 @@ function moDown(box, rs) {
 function render() {
   screenSeq++; testerBar(); moScreen(); document.body.classList.remove('nu');
   if (state.wait) return renderWait();
-  byId('myName').textContent = state.me.nickname; byId('menuBtn').hidden = false;
+  byId('myName').textContent = state.me.nickname; byId('menuBtn').hidden = false; checkFd();
   tellPhone();
   if (state.me.must_change_pw) forcePw();
   const off12 = CAMP_SITE && !state.camp3; /* 셀체인지 주소: 캠프 기간이 아닌 사람에게 1·2단계의 기상·취침 화면을 띄우지 않는다 */
@@ -4916,6 +4917,20 @@ async function refresh(soft) { /* soft = 창을 열어 두었으면 닫은 뒤�
 /* 조 초대 알림(2026-11-24 룡 「조에 초대받았다고 승인/거절 뜨도록」): 앱을 열면 초대가 있는지 보고 팝업을 띄운다.
    「나중에 정할게요」를 누른 초대는 앱을 다시 열 때까지 안 띄운다(조 탭 맨 위 카드와 「조」 버튼 빨간 점은 남음) */
 let invCount = 0, invLastCheck = 0, invSeq = 0;
+/* 아직 완료 안 한 피드백 수를 운영자에게만 ☰와 「운영자 화면」 줄에(2026-12-31 룡 「피드백있으면 관리자는 설정 세줄에 숫자뜨게」) */
+let fdAt = 0, fdSeq = 0;
+function setFdN(n) {
+  fdSeq++; ['menuN', 'amOpN'].forEach(k => { byId(k).textContent = n > 99 ? '99+' : n || ''; byId(k).hidden = !n; });
+  byId('menuBtn').setAttribute('aria-label', '내 계정' + (n ? `, 새 피드백 ${n}개` : ''));
+}
+async function checkFd(force) {
+  if (!token || !state || state.wait || !state.op) { fdAt = 0; return setFdN(0); }
+  if (document.hidden || !force && Date.now() - fdAt < 55000) return;
+  fdAt = Date.now(); const tk = token, q = ++fdSeq;
+  try { const l = await rpc('life_app_feedback_list', { p_token: tk }, true); if (tk === token && q === fdSeq) setFdN(l.filter(f => !f.done).length); } catch (e) {} /* 못 받으면 있던 수를 그대로 둔다 */
+}
+setInterval(() => { if (state && state.op) checkFd(); }, 60000);
+document.addEventListener('visibilitychange', () => { if (state && state.op) checkFd(true); });
 const invLater = new Set();
 function invWhat(stage) {
   return stage === 3 ? '들어가면 이 조 사람들이 내 운동·식단·영양제 기록을 볼 수 있어요. 잠든 시각·일어난 시각과 컨디션은 조장과 나만 볼 수 있어요. 조장은 체크표 사진을 조 카톡방에 올려요. 체크표에는 내 이름(실명)이 나와요. 식단을 올렸는지와 운동했는지도 같이 나와요.'
@@ -5636,7 +5651,7 @@ async function paintOpFd() {
   let l; try { l = await rpc('life_app_feedback_list', { p_token: tk }); } catch (x) { if (tk === token && box.isConnected) box.innerHTML = `<h2>받은 피드백</h2><p class="err">${esc(x.message)}</p>`; return; }
   if (tk !== token || !box.isConnected) return;
   const row = f => `<div class="mem"><p style="margin:0;white-space:pre-wrap;overflow-wrap:anywhere">${esc(f.note)}</p><div class="mem-h" style="margin-top:4px"><small class="sub">${esc(f.nick)} · ${esc(f.screen)} · ${esc(f.device)} · ${esc(f.at)}</small><button type="button" class="switch" data-fd="${esc(f.id)}" data-on="${f.done ? '' : '1'}">${f.done ? '되돌리기' : '완료'}</button><button type="button" class="switch" data-fdx="${esc(f.id)}" style="color:var(--err)">지우기</button></div></div>`;
-  const open = l.filter(f => !f.done), done = l.filter(f => f.done), wasOpen = !!box.querySelector('details[open]');
+  const open = l.filter(f => !f.done), done = l.filter(f => f.done), wasOpen = !!box.querySelector('details[open]'); setFdN(open.length);
   box.innerHTML = `<h2>받은 피드백 ${open.length}</h2><div class="card" style="padding:4px 16px">${open.map(row).join('') || '<p class="sub" style="margin:12px 0">새 피드백이 없어요.</p>'}</div>${done.length ? `<details class="got"${wasOpen ? ' open' : ''}><summary>완료한 피드백 ${done.length}</summary><div class="card" style="padding:4px 16px">${done.map(row).join('')}</div></details>` : ''}`;
   box.querySelectorAll('[data-fd]').forEach(b => { b.onclick = async () => { b.disabled = true; try { await rpc('life_app_feedback_done', { p_token: tk, p_id: +b.dataset.fd, p_done: !!b.dataset.on }); if (tk === token) paintOpFd(); } catch (x) { toast(x.message); b.disabled = false; } }; });
   box.querySelectorAll('[data-fdx]').forEach(b => { b.onclick = async () => { if (!await ask('이 피드백을 지울까요? 되돌릴 수 없어요.', '지우기')) return; b.disabled = true; try { await rpc('life_app_feedback_del', { p_token: tk, p_id: +b.dataset.fdx }); if (tk === token) paintOpFd(); } catch (x) { toast(x.message); b.disabled = false; } }; });
