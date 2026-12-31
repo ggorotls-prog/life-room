@@ -418,6 +418,13 @@
   .nu-say .chp { float: right; width: 60px; height: 60px; margin: 0 0 4px 10px; border-radius: 14px; object-fit: cover; } .nu-ch.nu-slp { min-height: 0; padding: 0; justify-content: center; } .nu-ch.nu-slp svg { width: 112px; height: 128px; } .nu-slp svg > ellipse { opacity: .15; }
   .nu-ch .zz { animation: nuzz 2.4s ease-in-out infinite; } .nu-ch .cf { animation: nuzz 1.2s ease-in-out infinite alternate; } @keyframes nuzz { 50% { transform: translateY(-5px); } }
   @media (max-height: 640px) { .chd { display: none; } .nu-ch { min-height: 124px; padding: 0; gap: 10px; } .nu .nu-ch > .chb { width: 88px; } .nu-say { padding: 8px 12px; } .nu-say b { font-size: 16px; } .nu-say p { font-size: 14px; line-height: 1.4; margin-top: 2px; } .nu-say .chp { width: 48px; height: 48px; } }
+  /* 다음 끼니 창(2026-12-31 룡 「좋은데 너무 단순하다」): 접시 시계의 숟가락(시침)·젓가락(분침)이 지금에서 다음 끼니 시간까지 돌아간다. 병아리가 뒤에서 고개를 내민다 */
+  .mn .am { position: relative; overflow: visible; margin-top: 96px; padding: 0 16px 16px !important; border-radius: 28px; } .mn .mnc { position: absolute; z-index: -1; left: 50%; top: -103px; width: 132px; margin-left: -66px; } .mn .mnc svg { display: block; width: 100%; overflow: visible; }
+  .mn .mnp { position: relative; margin: 0 -16px 16px; padding: 16px 0 14px; border-radius: 28px 28px 0 0; background: var(--dish); } .mn .mnp > svg { display: block; width: 172px; height: 172px; margin: 0 auto; overflow: visible; } .mn .mnp .h { transform-origin: 100px 100px; }
+  .mn #askMsg { margin-bottom: 16px !important; font-size: 25px !important; line-height: 1.35 !important; font-weight: 800 !important; letter-spacing: -.02em; color: #143a2c; } .mn #askArt:has(.h) ~ #askMsg::first-line { font-size: 17px; font-weight: 700; } .mn #askNote { font-size: 17px !important; color: #143a2c; } .mn #askYes { min-height: 56px; border-radius: 18px; font-size: 18px; }
+  .mn .mnd { display: flex; justify-content: center; gap: 6px; margin-top: 10px; } .mn .mnd span { min-width: 62px; padding: 5px 0; border-radius: 99px; font-size: 14px; line-height: 20px; font-weight: 700; color: #143a2c; background: rgba(255,255,255,.35); } .mn .mnd .ok { background: #143a2c; color: #fff; } .mn .mnd .nx { background: #fff; }
+  .mn .bd { animation: nubob 1.8s ease-in-out infinite; transform-origin: 70px 150px; } .mn .al { animation: nual .9s ease-in-out infinite alternate; transform-origin: 34px 92px; } .mn .ar { animation: nuar .9s ease-in-out infinite alternate; transform-origin: 106px 92px; } @media (prefers-reduced-motion: reduce) { .mn .bd, .mn .al, .mn .ar { animation: none; } }
+  @media (max-height: 600px) { .mn .mnp > svg { width: 136px; height: 136px; } .mn #askMsg { font-size: 22px !important; } }
   @keyframes nubob { 50% { transform: scale(1.02, .975); } } @keyframes nual { from { transform: rotate(-7deg); } to { transform: rotate(9deg); } } @keyframes nuar { from { transform: rotate(7deg); } to { transform: rotate(-9deg); } } @keyframes nuhop { 40% { transform: translateY(-16px); } } @media (prefers-reduced-motion: reduce) { .nu-ch * { animation: none !important; } }
   .nu:has(.nu-one) #app > p, .nu:has(.nu-one) #app > p a, .nu:has(.nu-one) #aiBox > p, .nu:has(.nu-one) #aiBox > p a { color: var(--mist); } .nu:has(.nu-one) #pvAll:not([open]) { background: none; border: 0; color: var(--mist); padding: 0 4px; margin: 0; font-size: 13px; min-height: 40px; line-height: 40px; text-align: center; } .nu:has(.nu-one) #pvAll > summary { list-style: none; } .nu:has(.nu-one) #pvAll > summary::-webkit-details-marker { display: none; }
   .nu #chatF { bottom: calc(67px + env(safe-area-inset-bottom)); } .nu.kb #chatF { bottom: var(--kb, 0px); }
@@ -514,6 +521,7 @@
 <button id="menuBtn" aria-label="내 계정" hidden><span id="myName"></span> ☰</button>
 <div class="am-bg" id="askBg" role="alertdialog" aria-modal="true" aria-labelledby="askMsg" style="z-index:35" hidden>
   <div class="am" style="max-width:320px;text-align:center;padding:22px 16px 16px">
+    <div id="askArt" aria-hidden="true"></div>
     <p id="askMsg" style="margin:0 0 18px;font-size:16px;font-weight:700;line-height:1.5;white-space:pre-line"></p>
     <p id="askNote" class="sub" style="margin:-10px 0 14px;font-size:14px;line-height:1.5" hidden></p>
     <details id="askMore" class="sub" style="margin:-8px 0 16px;font-size:13px;text-align:left" hidden><summary style="text-align:center;min-height:32px;line-height:32px;text-decoration:underline;list-style:none;cursor:pointer">자세히</summary><p style="margin:4px 0 0;line-height:1.55;white-space:pre-line"></p></details>
@@ -1399,10 +1407,10 @@ async function sendCheer() {
 }
 /* 앱 안 확인창(2026-11-24 룡): 폰 기본 확인창은 사이트 주소가 같이 떠서 쓰지 않는다. ask('글', '예 버튼', '아니오 버튼') → true/false */
 let askDone = null;
-function ask(msg, yes, no, note, more) { /* more = 「자세히」를 눌러야 펴지는 글 */
+function ask(msg, yes, no, note, more, art) { /* more = 「자세히」를 눌러야 펴지는 글 · art = 위에 붙는 그림(다음 끼니 창) */
   return new Promise(res => {
     if (askDone) askDone(false);
-    const bg = byId('askBg');
+    const bg = byId('askBg'); byId('askArt').innerHTML = art || ''; bg.classList.toggle('mn', !!art);
     byId('askMsg').textContent = msg; const am = byId('askMore'); am.hidden = !more; am.open = false; am.lastElementChild.textContent = more || ''; byId('askNote').hidden = !note; byId('askNote').textContent = note || ''; byId('askYes').textContent = yes || '확인'; byId('askNo').textContent = no || '취소'; byId('askNo').hidden = no === false; /* false = 단추 하나만 */
     askDone = v => { askDone = null; bg.hidden = true; res(v); };
     bg.hidden = false; byId('askYes').focus();
@@ -4039,6 +4047,24 @@ function chNext(d, rows, just) {
   if (o.ex && o.snack) return out('오늘도 잘하셨어요!', '주무실 때 「잘게요」를 눌러 주세요.', 'best');
   return out(i > -1 && !fast && M3.every((s, q) => o[s] || T[q] == null) ? '저녁까지 다 적으셨어요!' : h, [o.ex ? '' : '10분만 걸어 볼까요?', o.snack ? '' : '간식도 드셨으면 적어 주세요.'].filter(Boolean).join(' '), m);
 }
+const mealGap = (a, t) => ((t - a) / 2 % 360 + 360) % 360; /* 시침이 도는 각도 */
+/* 접시 시계. a·t = 지금과 다음 끼니(0시부터 분), t가 없으면 접시에 밥 */
+function mealArt(q, a, t, o, T) {
+  const P = (r, d) => [100 + r * Math.sin(d * Math.PI / 180), 100 - r * Math.cos(d * Math.PI / 180)].map(v => v.toFixed(1)).join(' '), c = NU.find(x => x[0] === M3[q])[3], d1 = t / 2, sp = mealGap(a, t), d0 = d1 - sp;
+  const face = t == null ? '<text x="100" y="124" font-size="70" text-anchor="middle">🍚</text>' : `${Array.from({ length: 12 }, (_, i) => i % 3 ? `<circle cx="${P(66, i * 30).split(' ')[0]}" cy="${P(66, i * 30).split(' ')[1]}" r="2.4" fill="#b9c8c0"/>` : `<text x="${P(63, i * 30).split(' ')[0]}" y="${+P(63, i * 30).split(' ')[1] + 6}" font-size="17" font-weight="800" text-anchor="middle" fill="#143a2c">${i || 12}</text>`).join('')}
+    <path class="arc" pathLength="1" stroke-dasharray="1" d="M${P(87, d0)}A87 87 0 ${sp > 180 ? 1 : 0} 1 ${P(87, d1)}" fill="none" stroke="#f6bd4a" stroke-width="9" stroke-linecap="round"/>
+    <g class="h hm" style="transform:rotate(${t % 60 * 6}deg)"><path d="M97.300 112L97.800 52M102.700 112L102.200 52" stroke="#c9713f" stroke-width="3.600" stroke-linecap="round"/></g>
+    <g class="h hh" style="transform:rotate(${d1}deg)"><path d="M100 112V76" stroke="#143a2c" stroke-width="5.500" stroke-linecap="round"/><ellipse cx="100" cy="69" rx="8.500" ry="12" fill="#143a2c"/></g><circle cx="100" cy="100" r="5" fill="#fff" stroke="#143a2c" stroke-width="3"/>`;
+  return `<div class="mnc">${chBird('eat')}</div><div class="mnp" style="--dish:${c}"><svg viewBox="0 0 200 200"><circle cx="100" cy="103" r="98" fill="#143a2c" opacity=".14"/><circle cx="100" cy="100" r="98" fill="#fff"/><circle cx="100" cy="100" r="78" fill="#f6f5f1"/>${face}</svg>
+    <div class="mnd">${M3.map((k, i) => T[i] == null ? '' : `<span class="${o[k] ? 'ok' : i === q ? 'nx' : ''}">${o[k] ? '✓ ' : ''}${M3N[i]}</span>`).join('')}</div></div>`;
+}
+/* 병아리가 쑥 올라오고, 숟가락·젓가락이 다음 끼니까지 빨리 감기로 돈다 */
+function mealMove(a, t) {
+  const g = q => byId('askArt').querySelector(q), r = d => ({ transform: `rotate(${d}deg)` });
+  moGo(g('.mnc'), [{ transform: 'translateY(96px)' }, { transform: 'translateY(-10px)', offset: .6 }, { transform: 'none' }], 760, 180);
+  if (t == null) return;
+  const sp = mealGap(a, t); moGo(g('.hh'), [r(t / 2 - sp), r(t / 2)], 1700, 260); moGo(g('.hm'), [r(t % 60 * 6 - sp * 12), r(t % 60 * 6)], 1700, 260); moGo(g('.arc'), [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], 1700, 260);
+}
 /* 끼니를 적으면 가운데 창으로 다음 끼니 시간을 한 번만 알린다(2026-12-31 룡 「아침 식사를 기록했을 때 점심시간 알려줘. 그때도 올려주세요, 이 정도만」).
    「안 먹어요」 끼니는 건너뛰고, 이미 적었거나 시간이 지났으면 안 띄운다. 식사 시간을 안 정했으면 시간 없이 말한다 */
 function mealNext(k) {
@@ -4046,7 +4072,7 @@ function mealNext(k) {
   const v = mtV(), T = v || MT_DEF, o = nuDone(state.day), t = new Date(), now = t.getHours() * 60 + t.getMinutes() + (t.getHours() < 4 ? 1440 : 0), i = M3.indexOf(k), q = [1, 2].find(q => i > -1 && q > i && T[q] != null);
   if (q == null || !o[k] || o[M3[q]] || now >= T[q] || store.get('life_np_' + k) === state.today) return;
   store.set('life_np_' + k, state.today);
-  ask(v ? `${M3N[q]}은 ${mtL(T[q])}${T[q] % 60 ? '이에요' : '예요'}` : `${M3N[q]}도 올려 주세요`, '네', false, !v ? '드신 뒤에 바로 올리시면 돼요' : o[k] === '금식' ? '드시면 그때 올려 주세요' : '그때도 올려 주세요');
+  ask(v ? `${M3N[q]}은\n${mtL(T[q])}${T[q] % 60 ? '이에요' : '예요'}` : `${M3N[q]}도 올려 주세요`, '네', false, !v ? '드신 뒤에 바로 올리시면 돼요' : o[k] === '금식' ? '드시면 그때 올려 주세요' : '그때도 올려 주세요', '', mealArt(q, now, v && T[q], o, T)); mealMove(now, v && T[q]);
 }
 /* 적을 때마다 병아리가 바로 대꾸한다(2026-12-31 룡 「하나하나 올릴 때마다 재밌는 방식으로」). 글은 낱말로 알아듣고, 사진은 아직 읽지 않으므로 무엇이 담겼는지 말하지 않는다.
    칼로리·그램·「덜 드세요」는 말하지 않는다. 사진은 이 화면에만 잠깐 보이고 남기지 않는다 */
