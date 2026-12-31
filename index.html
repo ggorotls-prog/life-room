@@ -265,11 +265,6 @@
   /* 서로 응원·연속 기록·에너지(2026-11-19) */
   .fire { font-size: 13px; font-weight: 700; color: var(--sun); margin-left: 4px; white-space: nowrap; }
   .en { font-size: 13px; font-weight: 700; color: var(--sun); margin-left: 6px; white-space: nowrap; }
-  .cheer { display: flex; align-items: center; gap: 10px; padding: 0 14px 12px; }
-  .cheer button { min-height: 40px; padding: 0 14px; background: var(--card); border: 1.5px solid var(--main); color: var(--main); } /* 누르기 전도 또렷하게(2026-11-24 아내 요청) */
-  .cheer button.on { background: var(--main); color: var(--main-ink); }
-  .chMsgs { padding: 0 14px; } .chMsgs:not(:empty) { padding-bottom: 12px; margin-top: -4px; }
-  .chMsgs p { margin: 4px 0 0; font-size: 15px; line-height: 1.45; } .chMsgs b { margin-right: 4px; }
   .got { background: var(--main-soft); border-radius: 12px; padding: 10px 14px; margin: 0 0 12px; font-size: 15px; }
   /* 「오늘 우리 조」 한눈에 아이콘(2026-11-20) */
   .dots.icons { display: flex; gap: 6px; letter-spacing: 0; }
@@ -293,7 +288,6 @@
   .post img.ex { max-height: 240px; object-fit: cover; } /* 운동 사진은 낮게 잘라서(2026-11-24 룡) */
   .ctodo-g { margin: 8px 0 4px; } .ctodo-g b { display: block; margin-bottom: 2px; } .ctodo { display: flex; gap: 8px; align-items: center; padding: 6px 0; font-size: 15px; } .ctodo label { flex: 1; display: flex; gap: 10px; align-items: center; margin: 0; } .ctodo input { margin: 0; width: 20px; height: 20px; flex: none; } .ctodo .ctodo-sh { flex: none; padding: 6px 12px; font-size: 14px; min-height: 0; } .ctodo.on span { color: var(--sub); text-decoration: line-through; } .ctodo-g.once { border-top: 1px dashed var(--line); padding-top: 8px; } .ctodo-g.warn { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 12px; }
   .lkc { position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,.5); display: flex; align-items: center; padding: 16px; overflow-y: auto; }
-  .post.flash { box-shadow: 0 0 0 3px #f5b400; transition: box-shadow .3s; }
   .post .phrow { display: flex; gap: 4px; padding: 0 14px; } .post .phrow img { width: calc((100% - 8px) / 3); aspect-ratio: 1; object-fit: cover; cursor: pointer; border-radius: 6px; background: #eee; }
   .phview { position: fixed; inset: 0; z-index: 99; background: rgba(0,0,0,.9); display: flex; flex-direction: column; align-items: center; justify-content: center; } .phview img { max-width: 100%; max-height: 85vh; } .phview p { color: #fff; margin-top: 10px; }
   .exthumb { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; flex: none; }
@@ -537,15 +531,6 @@
     <div style="display:flex;gap:8px"><button type="button" id="askNo" style="flex:1">취소</button><button type="button" id="askYes" class="main" style="flex:1;margin:0">확인</button></div>
   </div>
 </div>
-<!-- 응원 한마디(2026-11-24 룡 「꼭 멘트 적도록」): 응원은 한마디를 적어야 보낼 수 있다 -->
-<div class="am-bg" id="chBg" role="dialog" aria-modal="true" aria-labelledby="chTitle" style="z-index:25" hidden>
-  <div class="am" style="max-width:340px;padding:20px 16px 16px">
-    <p id="chTitle" style="margin:0 0 10px;font-size:16px;font-weight:700;text-align:center"></p>
-    <textarea class="fb" id="chMsg" maxlength="100" placeholder="예) 오늘도 운동하셨네요! 내일도 같이 해요"></textarea>
-    <p class="sub" id="chHint" style="margin:6px 0 12px">한마디를 적어야 보낼 수 있어요</p>
-    <div style="display:flex;gap:8px"><button type="button" id="chNo" style="flex:1">취소</button><button type="button" id="chYes" class="main" style="flex:1;margin:0" disabled>👏 보내기</button></div>
-  </div>
-</div>
 <div class="am-bg" id="invBg" role="dialog" aria-modal="true" aria-labelledby="invTitle" style="z-index:20" hidden>
   <div class="am" style="max-width:340px;text-align:center;padding:22px 16px 14px">
     <div style="font-size:34px">📩</div>
@@ -670,7 +655,7 @@ const byId = id => document.getElementById(id);
 const $app = document.getElementById('app');
 const $tabs = document.getElementById('tabs');
 const $file = document.getElementById('file');
-let state = null, tab = 'today', pendingKind = null, pendingSlot = null, pendingDay = null, pendingRedo = false, faceSel = null, historyItems = [], historyDone = false;
+let state = null, tab = 'today', pendingKind = null, pendingSlot = null, pendingDay = null, pendingRedo = false, faceSel = null;
 
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
@@ -701,7 +686,7 @@ function paintColor() {
 let token = store.get('life_token');
 /* 사이트 가르기(2026-11-26 룡 「셀체인지는 따로 떼자」): 이 파일 하나를 두 주소에 올린다.
    건강 기록 주소 = false, 셀체인지 주소 = true(셀체인지 사이트의 cf-build.js가 아래 한 줄만 바꿔 올린다).
-   true이면 1·2단계 화면(수면·운동·식단 카드, 히스토리, 조 탭)과 「n단계」라는 말을 보이지 않는다 */
+   true이면 1·2단계 화면(수면·운동·식단 카드, 조 탭)과 「n단계」라는 말을 보이지 않는다 */
 const CAMP_SITE = false;
 if (!CAMP_SITE) paintColor(); /* 셀체인지는 색을 바꾸지 않는다 */
 const APP_NAME = CAMP_SITE ? '셀체인지 캠프' : '건강 기록';
@@ -713,7 +698,7 @@ function hm(t) { return t ? t.slice(0, 5) : '-'; }
 function seoulHour() { return new Date(Date.now() + 9 * 3600000).getUTCHours(); }
 function seoulToday() { return new Date(Date.now() + 5 * 3600000).toISOString().slice(0, 10); }
 
-const READS = ['life_state', 'life_my_ex_photo', 'life_history', 'life_mine', 'life_group_manage', 'life_room_table', 'life_op_view', 'life_day', 'life_my_feedback', 'life_mine_week', 'life_chat_info', 'life_chat_list', 'life_ai_get', 'life_room_links', 'life_day_photos', 'life_report_days', 'life_meal_times_get', 'life_start_get', 'life_start_group', 'life_app_feedback_list'];
+const READS = ['life_state', 'life_my_ex_photo', 'life_mine', 'life_group_manage', 'life_room_table', 'life_op_view', 'life_day', 'life_my_feedback', 'life_mine_week', 'life_chat_info', 'life_chat_list', 'life_ai_get', 'life_room_links', 'life_day_photos', 'life_report_days', 'life_meal_times_get', 'life_start_get', 'life_start_group', 'life_app_feedback_list'];
 const APK_URL = 'https://ggorotls-prog.github.io/life-room/app/life-room.apk';
 /* 인터넷이 느리거나 끊겨도 끝없이 기다리지 않는다(2026-12-23 점검). 답을 끝까지 받은 뒤에 돌려준다 */
 async function netCall(url, opt, sec) {
@@ -742,12 +727,10 @@ async function rpc(fn, args, keepLogin) {
     if (d && d.message === 'auth') { if (keepLogin) throw new Error('auth'); logout(); throw new Error('다시 로그인해 주세요.'); }
     /* 새벽 4시를 넘겨 화면이 어제에 머문 경우: 새로 불러와 오늘 순서로 보낸다 */
     if (d && ['need_wake', 'need_bed', 'not_needed'].includes(d.message)) {
-      closeCheer(); tab = 'today'; await refresh(); throw new Error('날이 바뀌었어요. 오늘 기록을 시작해 주세요.');
+      tab = 'today'; await refresh(); throw new Error('날이 바뀌었어요. 오늘 기록을 시작해 주세요.');
     }
     /* 지난 기록 고치기 범위(지난 7일) 밖 */
     if (d && d.message === 'day') throw new Error('지난 7일만 고칠 수 있어요.');
-    if (d && d.message === 'cheer_msg') throw new Error('응원 한마디를 적어 주세요.');
-    if (d && d.message === 'cheer_long') throw new Error('응원 한마디는 100자까지 적을 수 있어요.');
     /* 서버에 아직 없는 함수(새 기능을 화면만 먼저 올린 경우) */
     if (r.status === 404 || (d && d.code === 'PGRST202')) throw new Error('아직 준비 중인 기능이에요. 운영자에게 말해 주세요.');
     /* 서버가 한국어로 알려 준 까닭은 그대로 보여 준다(예: 「마침일이 시작일보다 빨라요.」) */
@@ -756,7 +739,7 @@ async function rpc(fn, args, keepLogin) {
     throw new Error('저장이 안 됐어요. 다시 눌러 주세요. 계속 안 되면 운영자에게 말해 주세요.');
   }
   if (/^life_(fix_|post_day|delete_post)/.test(fn) || (fn === 'life_bed' && args.p_which !== 'today')) chRows = chP = null;
-  if (CAMP_SITE && d && d.me && d.today) d.only3 = true; /* 셀체인지 주소: 다른 조에 있어도 히스토리·조 탭을 보이지 않는다 */
+  if (CAMP_SITE && d && d.me && d.today) d.only3 = true; /* 셀체인지 주소: 다른 조에 있어도 조 탭을 보이지 않는다 */
   /* 건강 기록 주소: 3단계(셀체인지)는 숨긴다(2026-11-26 룡 「앱은 1·2단계만, 3단계는 없애지 말고 숨겨만」). 코드는 남겨 셀체인지 주소에서 쓴다 */
   if (!CAMP_SITE && d && d.me && d.today) { d.camp3 = false; d.only3 = false; d.lead3 = null; }
   return d;
@@ -772,17 +755,6 @@ function paintSocial() {
   if (!social) return;
   const fire = Object.fromEntries((social.streaks || []).map(x => [x.nickname, x.streak]));
   document.querySelectorAll('[data-fire]').forEach(el => { const n = fire[el.dataset.fire] || 0; el.textContent = n >= 2 ? '🔥 ' + n + '일째' : ''; });
-  const ch = Object.fromEntries((social.cheers || []).map(x => [x.post, x]));
-  document.querySelectorAll('[data-cheer]').forEach(b => {
-    const c = ch[b.dataset.cheer];
-    b.classList.toggle('on', !!(c && c.mine));
-    b.textContent = '👏 응원' + (c ? ' ' + c.n : '');
-    /* 한마디가 있으면 「이름: 한마디」 줄로, 한마디 없는 옛 응원은 이름만 */
-    const said = c && c.msgs ? c.msgs.filter(x => x.msg) : [];
-    const who = b.parentNode.querySelector('.sub'); if (who) who.textContent = c ? c.msgs ? c.msgs.filter(x => !x.msg).map(x => x.nickname).join(', ') : c.names : '';
-    const box = document.querySelector(`[data-msgs="${b.dataset.cheer}"]`);
-    if (box) box.innerHTML = said.map(x => `<p><b>${esc(x.nickname)}님:</b> ${esc(x.msg)}</p>`).join('');
-  });
   /* 조 보드를 아이콘으로 */
   const isCamp = social.stage === 3, bd = Object.fromEntries((social.board || []).map(x => [x.nickname, x]));
   document.querySelectorAll('[data-board]').forEach(el => { const b = bd[el.dataset.board]; if (b) { el.classList.add('icons'); el.innerHTML = boardIcons(b, isCamp); } });
@@ -1322,7 +1294,7 @@ function paintCamp(force) {
       <p class="sub" style="margin-top:6px;font-size:12px">${plan}안 · 이=이뮨 · 제=제놀 · 오=오메가3 · 데=데일리 · 숫자는 알 수 · ${md(camp.end)}까지 · ${setLink}</p>
     </div>
     ${q ? `<div class="got" style="margin-top:8px">🚩 ${camp.day_no}일 이정표 · ${q}</div>` : ''}
-    <p class="sub" style="margin-top:8px">📷 식단 사진은 나만 봐요. 히스토리에서 「조에 보이기」를 누른 사진만 조에 보여요.</p>`;
+    <p class="sub" style="margin-top:8px">📷 식단 사진은 나만 봐요.</p>`;
   }
   box.querySelectorAll('[data-campset]').forEach(b => b.onclick = e => { e.preventDefault(); campEdit = true; box.innerHTML = ''; campForm(box); });
   box.querySelectorAll('[data-supp]').forEach(b => b.onclick = async () => {
@@ -1395,61 +1367,6 @@ async function loadSocial() {
     if (byId('campBox')) loadCamp();
   } catch (e) {}
 }
-/* 내 글·사진마다 「나만 보기 / 조에 보이기」(모든 조, 2026-11-20 법무 검토: 건강 기록이 남에게 보이는 앱은 숨기는 방법을 준다).
-   숨겨도 기록은 인정된다(조 보드·연속 기록은 그대로). 캠프 조의 사진만 처음부터 나만 본다 */
-function paintShare() {
-  document.querySelectorAll('[data-share]').forEach(b => {
-    b.onclick = async () => {
-      b.disabled = true;
-      try { await rpc('life_share_post', { p_token: token, p_id: +b.dataset.share, p_on: b.dataset.on === '1' }); historyItems = []; historyDone = false; renderHistory(); }
-      catch (x) { toast(x.message); b.disabled = false; }
-    };
-  });
-}
-function bindCheers() {
-  document.querySelectorAll('[data-cheer]').forEach(b => b.onclick = () => {
-    if (b.disabled || b.classList.contains('on')) return;
-    openCheer(b);
-  });
-  /* 알림에서 왔으면 그 글로 간다 */
-  if (pendingCheer && tab === 'history') cheerFocus();
-}
-/* 알림으로 들어오면 히스토리에서 그 글을 찾아 옮기고 잠깐 밝게 표시한다. 첫 10개에 없으면 「더 보기」를 5번까지 불러 찾는다.
-   아직 응원 안 한 글이면 응원 한마디 창을 연다(2026-11-27 룡 「그 게시글로 맞춰지도록」) */
-let cheerTries = 0;
-async function cheerFocus() {
-  const id = pendingCheer, b = document.querySelector('[data-cheer="' + id + '"]');
-  if (!b && !historyDone && cheerTries < 5) {
-    cheerTries++;
-    try { await loadHistory(); } catch (x) { pendingCheer = null; cheerTries = 0; toast(x.message); return; }
-    if (tab === 'history' && pendingCheer === id) renderHistory();
-    return;
-  }
-  pendingCheer = null; cheerTries = 0;
-  if (!b) { toast('그 글을 찾지 못했어요. 히스토리에서 찾아 주세요.'); return; }
-  const card = b.closest('.post') || b;
-  card.scrollIntoView({ block: 'center' });
-  card.classList.add('flash'); setTimeout(() => card.classList.remove('flash'), 2000);
-  if (!b.disabled && !b.classList.contains('on')) openCheer(b);
-}
-/* 응원 한마디 창: 한마디를 적어야 「보내기」가 눌린다(서버도 빈 한마디는 받지 않는다) */
-let cheerBtn = null;
-function openCheer(b) {
-  cheerBtn = b;
-  byId('chTitle').textContent = (b.dataset.who || '') + '님께 응원 한마디';
-  byId('chMsg').value = ''; byId('chYes').disabled = true; byId('chHint').hidden = false;
-  byId('chBg').hidden = false; byId('chMsg').focus();
-}
-function closeCheer() { cheerBtn = null; byId('chBg').hidden = true; }
-async function sendCheer() {
-  const b = cheerBtn, msg = byId('chMsg').value.trim();
-  if (!b || !msg) return;
-  byId('chYes').disabled = true;
-  try {
-    await rpc('life_cheer', { p_token: token, p_post: +b.dataset.cheer, p_msg: msg });
-    closeCheer(); b.classList.add('on'); toast('응원을 보냈어요 👏'); loadSocial();
-  } catch (x) { byId('chYes').disabled = false; toast(x.message); }
-}
 /* 앱 안 확인창(2026-11-24 룡): 폰 기본 확인창은 사이트 주소가 같이 떠서 쓰지 않는다. ask('글', '예 버튼', '아니오 버튼') → true/false */
 let askDone = null;
 function ask(msg, yes, no, note, more, art) { /* more = 「자세히」를 눌러야 펴지는 글 · art = 위에 붙는 그림(다음 끼니 창) */
@@ -1477,7 +1394,7 @@ function dropKeys() {
   social = null; camp = null;
   try { if (phone && phone.setToken) phone.setToken(''); } catch (e) {}
 }
-function logout() { fdAt = 0; setFdN(0); byId('fdTxt').value = ''; fdSent = null; store.del('life_fd'); if (nightEnd) nightEnd(false); if (mtEnd) mtEnd('out'); mt = mealWant = null; mtKey = ''; mtBusy = nightBack = false; ['life_mt', 'life_mt_later', 'life_last'].forEach(k => store.del(k)); if (stEnd) stEnd(true); if (byId('start')) byId('start').remove(); stD = null; stTk = ''; stBusy = false; if (askDone) askDone(false); document.documentElement.classList.remove('mo'); moSc = ''; chShot = {}; mlC = {}; mlSay = null; mlDirty = false; chEv = chJust = false; nuPrev = { day: '', set: null }; pastC = { key: '', m: {}, rest: null }; pastLate = pastTouched = false; rvC = {}; document.body.classList.remove('nu'); ['ios', 'inst', 'push', 'app'].forEach(k => store.del('life_su_' + k)); setupBusy = false; aiInfo = null; aiAsk = false; chRows = null; chKey = ''; store.del('life_ai_no'); chats = null; chatId = null; chatItems = []; chatDraft = ''; tabInfo = { boss: false, op: false, hero: false, all: [] }; store.del('life_chats'); store.del('life_tabs'); store.del('life_split'); setTimeout(paintSetup); pastDay = null; wakeForm = false; pushLogout(); store.del('life_token_op'); ctShareOn = null; store.del('life_ct_ok'); store.del('life_ct_off'); store.del('life_ct_later'); dropKeys(); lcTok = null; token = null; store.del('life_token'); store.del('life_unlocked'); exDraft = { photo: null, thumb: null, note: '' }; exShareData = null; exPrepping = null; state = null; tab = 'today'; camp = null; campEdit = false; campDraft = null; groupsView = null; groupOpen = null; manageKey = null; social = null; historyItems = []; historyDone = false; heroInfo = null; nameKind = null; loginKind = null; screenSeq++; byId('menuBtn').hidden = true; byId('amBg').hidden = true; closeCheer(); byId('invBg').hidden = true; invCount = 0; invLastCheck = 0; invLater.clear(); unforcePw(); renderAuth('login'); }
+function logout() { fdAt = 0; setFdN(0); byId('fdTxt').value = ''; fdSent = null; store.del('life_fd'); if (nightEnd) nightEnd(false); if (mtEnd) mtEnd('out'); mt = mealWant = null; mtKey = ''; mtBusy = nightBack = false; ['life_mt', 'life_mt_later', 'life_last'].forEach(k => store.del(k)); if (stEnd) stEnd(true); if (byId('start')) byId('start').remove(); stD = null; stTk = ''; stBusy = false; if (askDone) askDone(false); document.documentElement.classList.remove('mo'); moSc = ''; chShot = {}; mlC = {}; mlSay = null; mlDirty = false; chEv = chJust = false; nuPrev = { day: '', set: null }; pastC = { key: '', m: {}, rest: null }; pastLate = pastTouched = false; rvC = {}; document.body.classList.remove('nu'); ['ios', 'inst', 'push', 'app'].forEach(k => store.del('life_su_' + k)); setupBusy = false; aiInfo = null; aiAsk = false; chRows = null; chKey = ''; store.del('life_ai_no'); chats = null; chatId = null; chatItems = []; chatDraft = ''; tabInfo = { boss: false, op: false, hero: false, all: [] }; store.del('life_chats'); store.del('life_tabs'); store.del('life_split'); setTimeout(paintSetup); pastDay = null; wakeForm = false; pushLogout(); store.del('life_token_op'); ctShareOn = null; store.del('life_ct_ok'); store.del('life_ct_off'); store.del('life_ct_later'); dropKeys(); lcTok = null; token = null; store.del('life_token'); store.del('life_unlocked'); exDraft = { photo: null, thumb: null, note: '' }; exShareData = null; exPrepping = null; state = null; tab = 'today'; camp = null; campEdit = false; campDraft = null; groupsView = null; groupOpen = null; manageKey = null; social = null; heroInfo = null; nameKind = null; loginKind = null; screenSeq++; byId('menuBtn').hidden = true; byId('amBg').hidden = true; byId('invBg').hidden = true; invCount = 0; invLastCheck = 0; invLater.clear(); unforcePw(); renderAuth('login'); }
 
 /* 시간 고르기: 30분 단위, 00:00부터 위에서 아래로(2026-11-24 룡) */
 function timeOptions(startHour, selected) {
@@ -2114,7 +2031,7 @@ async function act(fn, args, cheer) {
     const had = !!(state && state.day), was = had && allDone(state); /* 로그인처럼 앞 상태가 없을 때는 축하하지 않는다 */
     state = await rpc(fn, args);
     const dup = isDup(state); if (dup) exFresh = null; const bird = !dup && chHit(fn, args, had);
-    historyItems = []; historyDone = false;
+    
     if (dup) toast(DUP_MSG);
     else if (had && !was && allDone(state)) toast(newUI() ? '🎉 오늘 일곱 칸을 다 채웠어요' : '🎉 오늘 완성! 운동·식단·수면 3개를 다 채웠어요');
     else if (cheer && !bird) toast(cheer);
@@ -2143,7 +2060,7 @@ function snackSend(had, past) {
       if (no !== snackNo || snacksIn(past ? (s.posts || []).map(p => p.slot) : s.today === today && s.day && s.day.meals) <= had) return false;
       if (!past) state = s;
     } catch (e) { return false; } finally { end(); }
-    historyItems = []; historyDone = false; toast('간식은 저장돼 있어요');
+    toast('간식은 저장돼 있어요');
     return true;
   } };
 }
@@ -2244,7 +2161,7 @@ function thumbOf(dataUrl) {
   });
 }
 /* 사진 저장소(2026-11-27 룡 「무료 요금제 안에서」): 원본은 비공개 저장소에 올리고 글에는 path만 붙인다.
-   원본은 30일, 작은 사진은 90일 뒤 서버가 지운다. 원본은 볼 수 있는 사람에게만 5분짜리 주소로 준다 */
+   원본은 30일(생활개선방 조원은 3일, 2026-12-31 룡), 작은 사진은 90일 뒤 서버가 지운다. 채팅방에는 3일만 보인다. 원본은 볼 수 있는 사람에게만 5분짜리 주소로 준다 */
 const PH_FN = SB_URL + '/functions/v1/life-photo';
 async function phCall(body) {
   let r, d;
@@ -2542,10 +2459,10 @@ function openGoal(e) {
         .finally(() => { const g = byId('offGo'); if (g) g.disabled = false; });
     };
   }
-const pvNotes = () => `${fixTabs() && state.today < '2027-07-01' && (store.get('life_pv0106h') !== '1' || store.get('life_pv0102') !== '1') ? '<details class="got" id="pvAll"><summary>📄 1월부터 개인정보 안내가 바뀌어요 · <u>보기</u></summary>' : ''}
-    ${!CAMP_SITE && state.today < '2027-07-01' && store.get('life_pv0106h') !== '1' ? '<div class="got" id="pvChat">📄 개인정보처리방침에 새로 들어가요. 켜거나 동의한 분에게만, 그때부터 적용돼요.<br>조 채팅방, 체중, 바로 오는 알림, 운동방 잇기, 시작할 때 묻는 질문, 식사 시간, AI 한마디, 피드백 보내기예요.<br>식사 시간은 정하면 식사 알림과 안내에만 써요.<br>시작할 때 묻는 질문은 요즘 잠과 끼니에 관한 거예요. 따로 동의한 분의 답만 생활개선방 조장과 조 관리자도 봐요. 조에 안 들어가도 체중을 적을 수 있어요.<br>AI 한마디는 지난번에 알린 것보다 보는 기록이 늘어, 최근 2주의 식사·운동·잠을 봐요. 하루를 마칠 때 미국 회사 Anthropic으로 보내 만들어요. <a href="privacy.html#바뀐것">바뀐 내용 보기</a><br><a href="#" id="pvChatOk">닫기</a></div>' : ''}
+const pvNotes = () => `${fixTabs() && state.today < '2027-07-01' && (store.get('life_pv0106i') !== '1' || store.get('life_pv0102') !== '1') ? '<details class="got" id="pvAll"><summary>📄 1월부터 개인정보 안내가 바뀌어요 · <u>보기</u></summary>' : ''}
+    ${!CAMP_SITE && state.today < '2027-07-01' && store.get('life_pv0106i') !== '1' ? '<div class="got" id="pvChat">📄 생활개선방 조원의 사진은 이제 더 빨리 지워요. 큰 사진은 3일 뒤에 지워요. 채팅방에서는 큰 사진도 작은 사진도 3일만 보여요. 작은 사진은 전처럼 90일 동안 내 기록에 남아요.<br><br>개인정보처리방침에 새로 들어가는 내용도 있어요. 켜거나 동의한 분에게만, 그때부터 적용돼요.<br>조 채팅방, 체중, 바로 오는 알림, 운동방 잇기, 시작할 때 묻는 질문, 식사 시간, AI 한마디, 피드백 보내기예요.<br>식사 시간은 정하면 식사 알림과 안내에만 써요.<br>시작할 때 묻는 질문은 요즘 잠과 끼니에 관한 거예요. 따로 동의한 분의 답만 생활개선방 조장과 조 관리자도 봐요. 조에 안 들어가도 체중을 적을 수 있어요.<br>AI 한마디는 지난번에 알린 것보다 보는 기록이 늘어, 최근 2주의 식사·운동·잠을 봐요. 하루를 마칠 때 미국 회사 Anthropic으로 보내 만들어요. <a href="privacy.html#바뀐것">바뀐 내용 보기</a><br><a href="#" id="pvChatOk">닫기</a></div>' : ''}
     ${!CAMP_SITE && state.today < '2027-07-01' && store.get('life_pv0102') !== '1' ? '<div class="got" id="pvNote">📄 개인정보처리방침이 바뀌어요.<br>1월 1일부터는 로그아웃해도 앱이나 사이트를 마지막으로 쓴 날을 남겨요. 날짜만 남기고, 1년 동안 쓰지 않은 계정을 찾아 지우는 데에만 써요.<br>1월 2일부터는 같은 구글 계정으로 운영자의 다른 앱(업무 기록·SNS 코치 등)도 쓰는 분이 탈퇴하면 「건강 기록」과 「셀체인지 캠프」에 남긴 기록만 지워요. 다른 앱에 로그인하는 데 필요한 정보는 남겨요. <a href="privacy.html#바뀐것">바뀐 내용 보기</a><br><a href="#" id="pvOk">닫기</a></div>' : ''}
-    ${fixTabs() && state.today < '2027-07-01' && (store.get('life_pv0106h') !== '1' || store.get('life_pv0102') !== '1') ? '</details>' : ''}`;
+    ${fixTabs() && state.today < '2027-07-01' && (store.get('life_pv0106i') !== '1' || store.get('life_pv0102') !== '1') ? '</details>' : ''}`;
 function renderToday() {
   const s = state, d = s.day;
   if (newUI()) $app.innerHTML = nuToday(s, d); else $app.innerHTML = `
@@ -2576,7 +2493,7 @@ function renderToday() {
   bindDayNav();
   const ml = byId('moLine'); if (ml) ml.onclick = openMoments;
   const pvEnd = () => { const a = byId('pvAll'); if (a && !byId('pvChat') && !byId('pvNote')) a.remove(); };
-  const pc = byId('pvChatOk'); if (pc) pc.onclick = e => { e.preventDefault(); store.set('life_pv0106h', '1'); byId('pvChat').remove(); pvEnd(); };
+  const pc = byId('pvChatOk'); if (pc) pc.onclick = e => { e.preventDefault(); store.set('life_pv0106i', '1'); byId('pvChat').remove(); pvEnd(); };
   const wg = byId('weekGo'); if (wg) wg.onclick = e => { e.preventDefault(); goTab('mine'); };
   const pv = byId('pvOk'); if (pv) pv.onclick = e => { e.preventDefault(); store.set('life_pv0102', '1'); byId('pvNote').remove(); pvEnd(); };
   const ng = byId('noGroupGo'); if (ng) ng.onclick = e => { e.preventDefault(); goTab('group'); };
@@ -2740,7 +2657,7 @@ async function mlLoad(C, full) {
   const had = C.posts || [], ex = C.slot === 'ex', v = await mlRpc(C, 'life_day', { p_day: C.day }), need = [];
   const L = (v.posts || []).filter(p => ex ? p.kind === 'exercise' : p.kind === 'diet' && p.slot === C.slot).map(p => { const n = (p.note || '').trim(); return { id: p.id, fast: !ex && n === '금식', txt: mlCut(n), photo: p.photo, own: p.shared === false, pics: [] }; });
   L.forEach(p => { if (!p.photo) return; const o = had.find(h => h.id === p.id) || had.find(h => !h.id && h.pics.length && h.txt.join() === p.txt.join()); if (!full && o && o.pics.length) p.pics = o.pics; else need.push(p); });
-  if (need.length) { const H = await mlRpc(C, 'life_day_photos', { p_day: C.day }); need.forEach(p => { p.pics = H.filter(h => h.post === p.id).map(h => h.data ? { data: h.data, t: h.t || h.data } : { id: h.id, t: h.t || '' }); }); }
+  if (need.length) { const H = await mlRpc(C, 'life_day_photos', { p_day: C.day }); need.forEach(p => { p.pics = H.filter(h => h.post === p.id).map(h => h.data ? { data: h.data, t: h.t || h.data } : h.o === false && h.t ? { data: h.t, t: h.t } /* 큰 사진을 지운 뒤에는 작은 사진으로 고치고 저장한다 */ : { id: h.id, t: h.t || '' }); }); }
   const old = had.flatMap(h => h.pics); need.forEach(p => { if (!p.pics.length) p.pics = [{ t: '' }]; p.pics.forEach(g => { const o = g.t && old.find(x => x.t === g.t && x.data); if (o) g.data = o.data; }); });
   C.posts = L; mlShot(C); mlSharp(C);
 }
@@ -2801,7 +2718,7 @@ function mlRun(C, o) {
           if (!had) throw x; await mlState(C); ok = true;
         }
       }
-      if (o.fn) { if (mlNow(C)) mlDirty = true; else { C.touched = true; chRows = chP = null; } if (C.slot === 'ex' && mlNow(C)) mlShare(C); historyItems = []; historyDone = false; chatItems = []; mlShot(C); }
+      if (o.fn) { if (mlNow(C)) mlDirty = true; else { C.touched = true; chRows = chP = null; } if (C.slot === 'ex' && mlNow(C)) mlShare(C); chatItems = []; mlShot(C); }
     } catch (x) { err = x; if (!C.posts) C.bad = true; }
     mlN--; sending--; if (token !== C.tk) return false; /* 로그아웃했으면 화면을 건드리지 않는다 */
     C.dels = C.dels.filter(x => x !== o.del);
@@ -2980,7 +2897,7 @@ $file.onchange = async () => {
     sent = true;
     if (day) { /* 지난 날 채우기(내 기록) */
       const r = await rpc('life_post_day', { ...args, p_day: day, p_kind: kind });
-      historyItems = []; historyDone = false;
+      
       toast(isDup(r) ? DUP_MSG : pick(CHEERS[kind]) + tail); again();
       return;
     }
@@ -2990,22 +2907,14 @@ $file.onchange = async () => {
     const dup = isDup(state);
     const bird = !dup && chHit(redo && kind === 'diet' ? 'life_meal_replace' : 'life_post', { ...args, p_kind: kind }, true, datas[0]);
     if (kind === 'diet' && slot && !dup) mealShot[slot] = datas[0]; /* 3단계 일정표: 방금 올린 끼니 사진을 같은 줄에서 카톡에 올리게 */
-    historyItems = []; historyDone = false;
+    
     toast(dup ? DUP_MSG : bird ? '사진을 올렸어요' : (redo && kind === 'diet' ? '식단 사진을 바꿨어요 🥗' : pick(CHEERS[kind])) + tail);
     again();
   } catch (x) { if (sent && sn && await sn.saved()) again(); else toast(x.message); }
   finally { sending--; if (sn) sn.end(); }
 };
 
-/* 히스토리 */
-async function loadHistory() {
-  const off = historyItems.length;
-  const d = await rpc('life_history', { p_token: token, p_offset: off });
-  if (historyItems.length !== off) return; /* 그 사이 목록을 새로 받았으면 버린다(알림을 연달아 누를 때 섞이지 않게) */
-  historyItems = historyItems.concat(d);
-  if (d.length < 10) historyDone = true;
-}
-/* 히스토리 사진: 큰 칸 1장 + 작은 칸 2장, 누르면 원본을 크게(2026-11-27) */
+/* 채팅방 사진: 작은 칸으로 한 줄, 누르면 크게(2026-11-27) */
 function phHtml(p, alt) {
   if (p.photo) return `<img${p.kind === 'exercise' ? ' class="ex"' : ''} src="${esc(p.photo)}" alt="${alt}" loading="lazy">`;
   const ps = p.photos || [];
@@ -3023,56 +2932,12 @@ async function phOpen(im) {
   const big = document.createElement('img'); /* 글자를 HTML로 넣지 않는다(남이 심은 코드가 돌지 않게, 프로그래머 11-27) */
   big.src = im.src; big.alt = im.alt;
   bg.appendChild(big);
-  if (im.dataset.o !== '1') { const p = document.createElement('p'); p.textContent = '올린 지 30일이 지나서 원본은 지웠어요'; bg.appendChild(p); }
+  if (im.dataset.o !== '1') { const p = document.createElement('p'); p.textContent = '보관 기간이 지나 큰 사진은 지웠어요'; bg.appendChild(p); }
   bg.onclick = () => bg.remove();
   document.body.appendChild(bg);
   if (im.dataset.o === '1') {
     try { const [u] = await phView([+im.dataset.ph]); if (u) big.src = u; } catch (x) {}
   }
-}
-function historyHtml() {
-  const label = { exercise: '🏃 운동', diet: '🥗 식단' };
-  const slotName = Object.fromEntries(SLOTS);
-  const items = historyItems.map(p => `
-    <div class="card post">
-      <div class="head"><div class="nm">${esc(p.nickname)}${p.group ? `<span class="sub" style="font-weight:400"> · ${esc(p.group)}</span>` : ''}</div><span class="sub">${p.kind === 'diet' && p.slot ? '🥗 ' + slotName[p.slot] : label[p.kind]} · ${p.day.slice(5).replace('-', '/')}</span>
-      ${p.mine ? `<button class="del" data-share="${p.id}" data-on="${p.shared === false ? 1 : 0}">${p.shared === false ? '👀 조에 보이기' : '🔒 나만 보기'}</button>` : ''}
-      ${p.mine ? `<button class="del" data-del="${p.id}">지우기</button>` : ''}</div>
-      ${p.note ? `<p style="padding:0 14px 12px;font-size:15px">${esc(p.note)}</p>` : ''}
-      ${p.shared === false ? `<p class="sub" style="padding:0 14px 12px">${p.mine ? '🔒 나만 보는 기록이에요' : '🔒 올렸어요 (내용은 본인만 봐요)'}</p>` : ''}
-      ${phHtml(p, label[p.kind] + ' 사진')}
-      <div class="cheer"${p.photo || (p.photos && p.photos.length) ? ' style="padding-top:12px"' : ''}><button type="button" data-cheer="${p.id}" data-who="${esc(p.nickname)}"${p.mine ? ' disabled' : ''}>👏 응원</button><span class="sub"></span></div>
-      <div class="chMsgs" data-msgs="${p.id}"></div>
-    </div>`).join('');
-  return `${fixTabs() ? '<button type="button" class="backb" id="hsBack">‹ 채팅방</button>' : ''}<h1>히스토리</h1><p class="sub" style="margin-bottom:12px">우리 조 사람들이 올린 것을 한곳에서 봐요</p>
-    ${items || '<p class="sub">아직 올라온 것이 없어요. 첫 번째로 올려 보세요!</p>'}
-    ${historyDone ? '' : '<button id="more" style="width:100%">더 보기</button>'}`;
-}
-async function renderHistory() {
-  if (tab !== 'history') return;
-  $app.innerHTML = '<div class="loading">불러오는 중…</div>';
-  try {
-    if (!historyItems.length) await loadHistory();
-    if (tab !== 'history') return;
-    $app.innerHTML = historyHtml();
-    if (byId('hsBack')) byId('hsBack').onclick = () => goTab('chat');
-    bindCheers(); loadSocial();
-    paintShare();
-    phLoad();
-    const more = document.getElementById('more');
-    if (more) more.onclick = async () => {
-      more.disabled = true;
-      try { await loadHistory(); renderHistory(); } catch (x) { toast(x.message); more.disabled = false; }
-    };
-    $app.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => {
-      if (!await ask('이 기록을 지울까요?', '지우기')) return;
-      b.disabled = true;
-      try { state = await rpc('life_delete_post', { p_token: token, p_id: +b.dataset.del }); }
-      catch (x) { toast(x.message); b.disabled = false; return; }
-      historyItems = []; historyDone = false;
-      renderHistory();
-    });
-  } catch (x) { if (token && tab === 'history') $app.innerHTML = `<p class="err">${esc(x.message)}</p>`; }
 }
 
 /* 내 기록·리더 */
@@ -3346,7 +3211,7 @@ async function dayEditor(day) {
   const run = async (fn, args, msg) => {
     const sn = args.p_slot === 'snack' && snackSend(pastSnacks, day);
     err.textContent = ''; busy(true);
-    try { const r = await rpc(fn, args); historyItems = []; historyDone = false; toast(isDup(r) ? DUP_MSG : msg); again(); }
+    try { const r = await rpc(fn, args); toast(isDup(r) ? DUP_MSG : msg); again(); }
     catch (x) { if (sn && await sn.saved()) return again(); err.textContent = x.message; busy(false); }
     finally { if (sn) sn.end(); }
   };
@@ -3384,7 +3249,7 @@ async function dayEditor(day) {
   };
   byId('dayBox').querySelectorAll('[data-pshr]').forEach(b => b.onclick = async () => { /* 쓰던 칸이 지워지지 않게 이 버튼만 바꾼다 */
     const on = b.dataset.on === '1'; b.disabled = true;
-    try { await rpc('life_share_post', { p_token: token, p_id: +b.dataset.pshr, p_on: on }); historyItems = []; historyDone = false; chatItems = []; b.dataset.on = on ? 0 : 1; b.textContent = on ? '🔒 나만 보기' : '👀 조에 보이기'; toast(on ? '이제 조에 보여요 👀' : '이제 나만 봐요 🔒'); }
+    try { await rpc('life_share_post', { p_token: token, p_id: +b.dataset.pshr, p_on: on }); chatItems = []; b.dataset.on = on ? 0 : 1; b.textContent = on ? '🔒 나만 보기' : '👀 조에 보이기'; toast(on ? '이제 조에 보여요 👀' : '이제 나만 봐요 🔒'); }
     catch (x) { toast(x.message); }
     b.disabled = false;
   });
@@ -3823,7 +3688,7 @@ async function renderLeader() {
     b.disabled = true;
     try {
       await rpc('life_group_kick', { p_token: token, p_group: gid, p_nick: nick });
-      toast(nick + '님을 조에서 내보냈어요'); historyItems = []; historyDone = false;
+      toast(nick + '님을 조에서 내보냈어요'); 
       try { const v = await rpc('life_groups_view', { p_token: token }); if (tk === token) groupsView = v; } catch (e) {}
       if (still()) renderLeader();
     } catch (x) { toast(x.message); b.disabled = false; }
@@ -3986,7 +3851,7 @@ function paintGroups() {
     try {
       await rpc('life_invite_answer', { p_token: token, p_group: +b.dataset.inv, p_yes: b.dataset.yes === '1' });
       invSeq++; invLastCheck = 0;
-      if (b.dataset.yes === '1') { toast('조에 들어갔어요 🌱'); historyItems = []; historyDone = false; }
+      if (b.dataset.yes === '1') { toast('조에 들어갔어요 🌱'); }
       groupOpen = null; groupsView = null; loadChats(); refresh().catch(x => toast(x.message));
     } catch (x) { toast(x.message); b.disabled = false; }
   });
@@ -3997,7 +3862,7 @@ function paintGroups() {
     const code = byId('rjCode').value.trim();
     if (!code) { byId('rjErr').textContent = '조 코드를 넣어 주세요.'; return; }
     rj.disabled = true;
-    try { state = await rpc('life_rejoin', { p_token: token, p_code: code }); historyItems = []; historyDone = false; toast('조에 들어갔어요 🌱'); groupOpen = null; if (byId('rjBox')) { byId('rjCode').value = ''; byId('rjBox').hidden = true; } renderGroup(); loadChats(); }
+    try { state = await rpc('life_rejoin', { p_token: token, p_code: code }); toast('조에 들어갔어요 🌱'); groupOpen = null; if (byId('rjBox')) { byId('rjCode').value = ''; byId('rjBox').hidden = true; } renderGroup(); loadChats(); }
     catch (x) { byId('rjErr').textContent = x.message; rj.disabled = false; }
   };
 }
@@ -4015,7 +3880,7 @@ function openTeam() {
 }
 function goTab(k) {
   if (k === 'lead3') { (async () => { try { if (!groupsView) groupsView = await rpc('life_groups_view', { p_token: token }); } catch (e) {} manageKey = 'g' + state.lead3; if (tab !== 'leader') tabTrail.push(tab); tab = 'leader'; if (newUI()) pastDay = null; window.scrollTo(0, 0); render(); })(); return; }
-  if (state && state.only3 && (k === 'history' || (k === 'group' && !CAMP_SITE))) k = state.camp3 || !state.lead3 ? 'today' : 'lead3';
+  if (state && state.only3 && k === 'group' && !CAMP_SITE) k = state.camp3 || !state.lead3 ? 'today' : 'lead3';
   if (k === 'lead3') return goTab('lead3');
   if (k !== tab && tab !== 'leader') tabTrail.push(tab); /* 조 화면에서 나갈 때는 뒤로 가기 기록에 넣지 않는다(다시 들어가지 않게) */
   tab = k; mineBack = rvM = 0; rvC = {}; rvView = 'week'; window.scrollTo(0, 0);
@@ -4023,11 +3888,11 @@ function goTab(k) {
   if (state && !state.wait && newUI() && $tabs.innerHTML) renderTabs(); /* 누르자마자 탭 표시부터 옮긴다 */
   if (tab === 'today' || tab === 'group') refresh().catch(x => toast(x.message)); else render();
 }
-/* 아래 버튼 3개(2026-11-24 룡 「탭 5개는 많다」): 기록 · 히스토리 · 조. 「내 한 주」는 기록 안, 「조원 살피기」는 조 안 */
+/* 아래 버튼. 히스토리(지난 글 보기)와 응원 한마디는 없앴다(2026-12-31 룡 「지난글보기 자체를 없애주고 … 히스토리도 없어도돼」) */
 function renderTabs() {
   const lead3 = state && state.lead3, only3 = state && state.only3;
-  let items = [['today', '기록'], ['history', '히스토리'], ['group', '조' + (invCount ? '<span class="dot" aria-label="초대 있음"></span>' : '')]];
-  /* 셀체인지만 하는 사람은 히스토리·조가 필요 없다. 3단계 조장은 「조장」 탭으로 바로(2026-11-25 룡) */
+  let items = [['today', '기록'], ['group', '조' + (invCount ? '<span class="dot" aria-label="초대 있음"></span>' : '')]];
+  /* 셀체인지만 하는 사람은 조가 필요 없다. 3단계 조장은 「조장」 탭으로 바로(2026-11-25 룡) */
   if (only3) items = (state.camp3 || !lead3) ? [['today', '기록']] : [];
   if (lead3) items.push(['lead3', '조장']);
   /* 셀체인지 주소는 늘 「기록」·「조」 두 칸(2026-11-27 룡 「무조건 들어가면 기록 / 조 이 두 개가 보여야 해. 쓰는 사람 아내 혼자뿐」) */
@@ -4038,7 +3903,7 @@ function renderTabs() {
     items = [['today', '기록'], ['mine', newUI() ? '돌아보기' : '내 한 주'], ['group', '조' + (n ? `<span class="num">${n > 99 ? '99+' : n}</span>` : invCount ? '<span class="dot" aria-label="초대 있음"></span>' : '')]];
     if (lead3) items.push(['lead3', '조장']);
   }
-  const on = tab === 'mine' ? (fixTabs() ? 'mine' : 'today') : tab === 'leader' ? (lead3 && manageKey === 'g' + lead3 ? 'lead3' : 'group') : (tab === 'history' || tab === 'chat') && fixTabs() ? 'group' : tab;
+  const on = tab === 'mine' ? (fixTabs() ? 'mine' : 'today') : tab === 'leader' ? (lead3 && manageKey === 'g' + lead3 ? 'lead3' : 'group') : tab === 'chat' && fixTabs() ? 'group' : tab;
   if (items.length < 2 && !lead3 && !CAMP_SITE) { $tabs.innerHTML = ''; return; }
   const nu = newUI(), at = items.findIndex(x => x[0] === on), H = nu ? items.map(x => x.join()).join('|') : '';
   if (nu && $tabs.dataset.h === H && $tabs.querySelector('.pill') && at >= 0) {
@@ -4118,7 +3983,7 @@ function pastShut() { if (!pastDay || !newUI()) return; Object.values(mlC).forEa
 const pastLive = b => b.isConnected && !b.closest('[inert]');
 /* 저장한 답으로 바로 그린다. b = 누른 단추: 그 창을 닫고 다른 창을 열어 두었으면(적던 글이 있을 수 있다) 그 창을 닫은 뒤에 그린다 */
 function pastPut(day, v, b) {
-  if (pastDay === day) pastSeq++; const m = pastMap(), old = m[day]; m[day] = pastD(v, old && old.ex_rest); pastTouched = true; historyItems = []; historyDone = false; chatItems = []; chRows = chP = null;
+  if (pastDay === day) pastSeq++; const m = pastMap(), old = m[day]; m[day] = pastD(v, old && old.ex_rest); pastTouched = true; chatItems = []; chRows = chP = null;
   if (day === dayAdd(state.today, -1)) state.yesterday_bed = v.bed || null;
   if (!pastOn(day)) return; if (sheetOpen() && !pastLive(b)) pastLate = true; else nuPastPaint(day, m[day], '', old);
 }
@@ -4443,7 +4308,7 @@ async function stAsk() {
   try { d = await rpc('life_start_get', { p_token: tk }, true); } catch (e) { if (tk === token) { stTk = ''; stBusy = false; paintSetup(); } return; }
   if (tk !== token) return;
   stBusy = false; stD = d; if (!d.show) return paintSetup();
-  const free = tab === 'today' && !pastDay && !openSleep() && !sheetOpen() && !nightEnd && !stEnd && !mtEnd && !askDone && !chatWant && !document.hidden && ['invBg', 'amBg', 'cnBg', 'chBg'].every(k => byId(k).hidden);
+  const free = tab === 'today' && !pastDay && !openSleep() && !sheetOpen() && !nightEnd && !stEnd && !mtEnd && !askDone && !chatWant && !document.hidden && ['invBg', 'amBg', 'cnBg'].every(k => byId(k).hidden);
   if (free) stOpen(); else { stTk = ''; paintSetup(); }
 }
 function stOpen() {
@@ -4510,7 +4375,7 @@ function stOpen() {
   const joinCode = async () => {
     const c = x.querySelector('#stCode').value.trim(); if (!c) { err('조 코드를 넣어 주세요.'); x.querySelector('#stCode').focus(); return; }
     busy = true; err(''); sum();
-    try { const v = await rpc('life_rejoin', { p_token: tk, p_code: c }); if (token !== tk) return; state = v; historyItems = []; historyDone = false; groupsView = null; busy = false; render(); loadChats(); end(); toast('조에 들어갔어요 🌱'); }
+    try { const v = await rpc('life_rejoin', { p_token: tk, p_code: c }); if (token !== tk) return; state = v; groupsView = null; busy = false; render(); loadChats(); end(); toast('조에 들어갔어요 🌱'); }
     catch (e) { busy = false; if (x.isConnected) { err(e.message); sum(); } }
   };
   const paint = () => {
@@ -4825,7 +4690,6 @@ function render() {
   renderTabs();
   paintSetup();
   if (tab === 'chat') return renderChat();
-  if (tab === 'history') return renderHistory();
   if (tab === 'mine') return renderMine();
   if (tab === 'leader') return renderLeader();
   if (tab === 'op') return renderOp();
@@ -4847,7 +4711,7 @@ function renderNameSet(pre, again) {
       <form id="nsF">
         ${again ? '' : `<label class="f">이름 (실명)<input id="nsName" maxlength="12" autocomplete="name" required value="${esc(pre || '')}"></label>`}
         ${CAMP_SITE ? `<div class="consent"><b>바뀌는 것</b>
-        <p><b>내 이름(실명)이 조 화면·히스토리·응원에 나옵니다.</b> 내가 속한 조의 사람과 그 조 카톡방에 있는 사람이 봅니다. 카톡에 올라간 사진은 카카오에 남고 운영자가 지울 수 없습니다.</p>
+        <p><b>내 이름(실명)이 조 화면에 나옵니다.</b> 내가 속한 조의 사람과 그 조 카톡방에 있는 사람이 봅니다. 카톡에 올라간 사진은 카카오에 남고 운영자가 지울 수 없습니다.</p>
         <p>탈퇴하면 바로 지웁니다. 2027-01-02부터는 같은 구글 계정으로 운영자의 다른 앱도 쓰고 있으면, 구글에게서 받은 정보는 그 앱을 쓰는 동안 남습니다. 1년 동안 쓰지 않으면 지웁니다. 받는 것: 이름(실명), 구글 계정의 메일 주소·이름·프로필 사진 주소·구글 계정 번호(로그인에만 씁니다). 동의하지 않을 수 있지만, 동의하지 않으면 계속 쓸 수 없습니다. <a href="${PV}">개인정보처리방침</a></p>
         <label class="cs-ck"><input type="checkbox" id="nsOk"><span>[필수] 이름(실명)을 적고 위 내용에 동의합니다</span></label></div>` : `<div class="consent"><b>동의하기 전에</b>
         ${tmRows([['저장', '이름(실명), <b>건강 기록</b>(잠·컨디션·식사·운동, 사진)'], ['쓰는 곳', '내 기록 남기기, 조에서 서로 챙기기, 운영자가 조 살피기'], ['보는 사람', '<b>조원: 이름·식사·운동<br>조장·조 관리자: 잠·컨디션까지</b><br>글·사진은 「나만 보기」로 숨김<br>잠·컨디션은 조에 안 들어가면 안 보임'], ['지우기', '<b>탈퇴하면 바로, 1년 안 쓰면 자동</b><br>운동방 체크·카톡에 올라간 사진은 남음'], ['동의', '안 할 수 있음. 대신 앱을 더 쓸 수 없음']])}
@@ -4909,7 +4773,7 @@ async function refresh(soft) { /* soft = 창을 열어 두었으면 닫은 뒤�
   if (!token || (was && state !== was)) return; /* 불러오는 사이 저장했거나 나갔으면 늦게 온 옛 답은 버린다 */
   state = s;
   if (restHere()) return restShow();
-  historyItems = []; historyDone = false;
+  
   if (await needName(asked, split)) return;
   if ((mlLive() || soft && sheetOpen()) && was && was.today === s.today) { if (!mlLive()) mlWas = allDone(s); mlDirty = true; } else render();
   stAsk().then(() => checkInvites()); loadChats(); /* 시작 설문이 먼저, 초대 팝업은 그다음 */
@@ -4941,7 +4805,7 @@ function setInvCount(n) { if (n !== invCount) { invCount = n; if ($tabs.innerHTM
 /* 팝업을 띄워도 되는 때: 아래 버튼이 있는 보통 화면이고, 다른 창·입력 중인 것이 없을 때 */
 function invCanShow() {
   return byId('invBg').hidden && tab !== 'group' && $tabs.innerHTML && !pwForced && !(state.me && state.me.need_consent)
-    && byId('amBg').hidden && byId('cnBg').hidden && byId('chBg').hidden && !askDone && !nightEnd && !stEnd && !mtEnd && !byId('go') && !byId('exGo');
+    && byId('amBg').hidden && byId('cnBg').hidden && !askDone && !nightEnd && !stEnd && !mtEnd && !byId('go') && !byId('exGo');
 }
 function invClose() { byId('invBg').hidden = true; }
 async function checkInvites(force) {
@@ -5017,7 +4881,6 @@ function writing() {
       : e.tagName === 'SELECT' ? e.selectedIndex !== Math.max(0, Array.from(e.options).findIndex(o => o.defaultSelected)) : e.value !== e.defaultValue);
 }
 async function checkNewSite() {
-  if (!byId('chBg').hidden) return false; /* 응원 한마디를 적는 중에는 다시 불러오지 않는다(적던 글이 지워진다) */
   const h = await siteHead(), t = h.tag;
   if (t && siteTag && t !== siteTag && !writing()) { store.set('life_fresh', t); location.replace(location.pathname + '?v=' + Date.now()); return true; }
   if (!writing() && freshCheck(h)) return true;
@@ -5626,7 +5489,7 @@ byId('amClose').onclick = () => { byId('amBg').hidden = true; };
    적던 글과 열쇠를 이 기기에 두어, 창을 닫거나 앱을 껐다 켜도 글이 남고 다시 눌러도 두 번 저장되지 않는다 */
 let fdSent = null, fdBusy = false;
 const fdKeep = () => { const t = byId('fdTxt').value; if (t.trim()) store.set('life_fd', JSON.stringify({ t, s: fdSent })); else store.del('life_fd'); };
-const fdScreen = () => ({ today: '기록', mine: '돌아보기', group: '조', chat: '채팅', leader: '조 관리', history: '지난 기록', op: '운영자 화면' })[tab] || '그 밖의 화면';
+const fdScreen = () => ({ today: '기록', mine: '돌아보기', group: '조', chat: '채팅', leader: '조 관리', op: '운영자 화면' })[tab] || '그 밖의 화면';
 const fdDevice = () => { const u = navigator.userAgent; return (/iPhone|iPod/.test(u) ? '아이폰' : /iPad/.test(u) || /Macintosh/.test(u) && navigator.maxTouchPoints > 1 ? '아이패드' : /Android/i.test(u) ? '안드로이드' : 'PC') + (phone ? ', 앱' : ', 사이트'); };
 byId('amFd').onclick = () => { byId('fdWith').textContent = `이름과 보던 화면(${fdScreen()}), 쓰는 기기(${fdDevice()})도 함께 보내져요.`; byId('fdErr').textContent = ''; if (!byId('fdTxt').value) try { const d = JSON.parse(store.get('life_fd') || 'null'); if (d) { byId('fdTxt').value = d.t; fdSent = d.s; } } catch (e) {} amView('fd'); byId('fdTxt').focus(); };
 byId('fdBack').onclick = () => amView('main');
@@ -5660,17 +5523,12 @@ byId('cnNo').onclick = () => { byId('cnBg').hidden = true; };
 byId('cnBg').onclick = e => { if (e.target === byId('cnBg')) byId('cnBg').hidden = true; };
 byId('askYes').onclick = () => { if (askDone) askDone(true); };
 byId('askNo').onclick = () => { if (askDone) askDone(false); };
-byId('chMsg').oninput = () => { const ok = !!byId('chMsg').value.trim(); byId('chYes').disabled = !ok; byId('chHint').hidden = ok; };
-byId('chYes').onclick = sendCheer;
-byId('chNo').onclick = closeCheer;
-byId('chBg').onclick = e => { if (e.target === byId('chBg')) closeCheer(); };
-document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (askDone) askDone(false); else if (!byId('chBg').hidden) closeCheer(); else if (!byId('cnBg').hidden) byId('cnBg').hidden = true; else if (!byId('invBg').hidden) byId('invLater').click(); });
+document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (askDone) askDone(false); else if (!byId('cnBg').hidden) byId('cnBg').hidden = true; else if (!byId('invBg').hidden) byId('invLater').click(); });
 byId('askBg').onclick = e => { if (e.target === byId('askBg') && askDone) askDone(false); };
 byId('amBg').onclick = e => { if (e.target === byId('amBg') && !pwForced) byId('amBg').hidden = true; };
 // 앱의 뒤로 가기(2026-11-11 룡: 꺼지지 말고 전 단계로): 열린 계정 창 → 직전 탭 → 「오늘」 → 맨 위. 더 갈 데가 없을 때만 앱이 닫힌다.
 const tabTrail = [];
 window.appBack = () => {
-  if (!byId('chBg').hidden) { closeCheer(); return true; } /* 응원 한마디 창부터 닫는다 */
   if (!byId('cnBg').hidden) { byId('cnBg').hidden = true; return true; } /* 카드뉴스 팝업이 떠 있으면 그것부터 닫는다 */
   if (askDone) { askDone(false); return true; } /* 확인창이 떠 있으면 「아니오」로 닫는다 */
   if (tmEnd) { tmEnd(); return true; } /* 약관 창 */
@@ -5782,7 +5640,7 @@ byId('delForm').onsubmit = async e => {
     const d = await rpc('life_delete_me', { p_token: token, p_pw: byId('delPw').value });
     if (d.error) { byId('delErr').textContent = d.error; return; }
     if (d.kept) {
-      byId('amBg').hidden = true; tab = 'today'; historyItems = []; historyDone = false;
+      byId('amBg').hidden = true; tab = 'today'; 
       pushLogout(); paintPushItem(); /* 알림 주소도 지웠으니 화면도 「끔」으로 */
       alert('건강 기록을 모두 지웠어요. 이 계정은 다른 앱과 같이 써서 계정은 남겨 두었어요.');
       await refresh();
@@ -5800,7 +5658,7 @@ const standalone = matchMedia('(display-mode: standalone), (display-mode: minima
 const pushOk = () => !phone && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
 /* 처리방침의 알림 줄이 시행되는 날부터 연다(2026-11-25 법무사: 방침 공개가 먼저, 시행 7일 전 알림) */
 const PUSH_FROM = CAMP_SITE ? '2026-11-29' : '2026-12-02', /* 셀체인지 사이트는 11-29부터 알림(2026-11-26 룡) */ pushOpen = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10) >= PUSH_FROM;
-let pushSub = null, pendingCheer = null;
+let pushSub = null;
 /* 마이 라이프 앱의 바로 오는 알림(2026-12-29 룡). 구글에는 「새 소식 있음」 신호만 가고, 이름·종류는 앱이 우리 서버에서 직접 읽는다 */
 const appPush = !CAMP_SITE && phone && window.LifePush ? window.LifePush : null;
 const appPushOn = () => { try { return !!appPush && appPush.on(); } catch (e) { return false; } };
@@ -5822,7 +5680,7 @@ async function appPushToggle() {
     if (a) await rpc('life_push_off', { p_token: token, p_endpoint: 'app:' + a }).catch(() => {});
     store.del('life_app_push'); toast('바로 오는 알림을 껐어요'); return;
   }
-  if (!await ask('조원 소식 알림을 켤까요?', '켜기', '나중에', '켜면 이 폰의 알림 주소를 저장하고, 구글 같은 해외 회사를 거쳐 보내요. 안 켜도 돼요.', '조원이 기록을 올리거나, 채팅을 쓰거나, 응원하면 폰으로 알려 드려요.\n\n알림을 보내려면 이 폰이 어디인지 알아야 해서 「알림 주소」를 저장해요. 집 주소가 아니라 이 폰에 붙는 긴 번호예요.\n\n알림은 미국 등 해외에 있는 구글(Google)과 클라우드플레어(Cloudflare)를 거쳐서 와요. 두 회사에는 알림 주소와 「새 소식이 왔다」는 것만 가고, 이름과 글은 안 가요.\n\n끄거나 로그아웃하면 알림 주소를 지워요. 안 켜도 앱은 똑같이 쓸 수 있어요.')) return;
+  if (!await ask('조원 소식 알림을 켤까요?', '켜기', '나중에', '켜면 이 폰의 알림 주소를 저장하고, 구글 같은 해외 회사를 거쳐 보내요. 안 켜도 돼요.', '조원이 기록을 올리거나 채팅을 쓰면 폰으로 알려 드려요.\n\n알림을 보내려면 이 폰이 어디인지 알아야 해서 「알림 주소」를 저장해요. 집 주소가 아니라 이 폰에 붙는 긴 번호예요.\n\n알림은 미국 등 해외에 있는 구글(Google)과 클라우드플레어(Cloudflare)를 거쳐서 와요. 두 회사에는 알림 주소와 「새 소식이 왔다」는 것만 가고, 이름과 글은 안 가요.\n\n끄거나 로그아웃하면 알림 주소를 지워요. 안 켜도 앱은 똑같이 쓸 수 있어요.')) return;
   const tk = token, a = await appPushGet();
   if (!a) { toast('알림을 켜지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.'); return; }
   if (tk !== token) return;
@@ -5862,7 +5720,7 @@ byId('amPush').onclick = async () => {
     if (!off) { toast('알림을 끄지 못했어요. 다시 눌러 주세요.'); return; }
     pushSub = null; paintPushItem(); toast('알림을 껐어요'); return;
   }
-  if (!await (CAMP_SITE ? ask('[선택] 조원이 올린 기록, 조 채팅, 내가 받은 응원, 아침 8시·밤 10시 안내를 알림으로 받아요.\n알림은 Apple·Google 알림 서버(미국 등)를 거쳐 가요. 내용은 암호화돼요.\n켜지 않아도 앱은 그대로 쓸 수 있어요.', '알림 켜기') : ask('식사와 조원 소식 알림을 켤까요?', '켜기', '나중에', '켜면 이 기기의 알림 주소를 저장하고, 애플·구글 같은 해외 회사를 거쳐 보내요. 안 켜도 돼요.', '조원이 기록을 올리거나, 채팅을 쓰거나, 응원하면 알려 드려요. 아침 8시와 밤 10시, 그리고 정하신 식사 시간 1시간 전과 1시간 뒤에 적으시라고 알려 드려요.\n\n알림을 보내려면 이 기기가 어디인지 알아야 해서 「알림 주소」를 저장해요. 집 주소가 아니라 이 기기에 붙는 긴 번호예요.\n\n알림은 미국 등 해외에 있는 애플(Apple)이나 구글(Google)을 거쳐서 와요. 알림 글은 잠가서 보내기 때문에 두 회사는 읽을 수 없어요.\n\n끄거나 로그아웃하면 알림이 안 와요. 안 켜도 앱은 똑같이 쓸 수 있어요.'))) return;
+  if (!await (CAMP_SITE ? ask('[선택] 조원이 올린 기록, 조 채팅, 내가 받은 응원, 아침 8시·밤 10시 안내를 알림으로 받아요.\n알림은 Apple·Google 알림 서버(미국 등)를 거쳐 가요. 내용은 암호화돼요.\n켜지 않아도 앱은 그대로 쓸 수 있어요.', '알림 켜기') : ask('식사와 조원 소식 알림을 켤까요?', '켜기', '나중에', '켜면 이 기기의 알림 주소를 저장하고, 애플·구글 같은 해외 회사를 거쳐 보내요. 안 켜도 돼요.', '조원이 기록을 올리거나 채팅을 쓰면 알려 드려요. 아침 8시와 밤 10시, 그리고 정하신 식사 시간 1시간 전과 1시간 뒤에 적으시라고 알려 드려요.\n\n알림을 보내려면 이 기기가 어디인지 알아야 해서 「알림 주소」를 저장해요. 집 주소가 아니라 이 기기에 붙는 긴 번호예요.\n\n알림은 미국 등 해외에 있는 애플(Apple)이나 구글(Google)을 거쳐서 와요. 알림 글은 잠가서 보내기 때문에 두 회사는 읽을 수 없어요.\n\n끄거나 로그아웃하면 알림이 안 와요. 안 켜도 앱은 똑같이 쓸 수 있어요.'))) return;
   if (await Notification.requestPermission() !== 'granted') { alert('알림이 꺼져 있어요.\n' + (isIOS || CAMP_SITE ? '아이폰 설정 → 알림 → ' + APP_NAME + '에서 「알림 허용」을 켜 주세요.' : '폰 설정 → 애플리케이션 → ' + (standalone ? APP_NAME : '지금 쓰는 브라우저') + ' → 알림에서 켜 주세요.')); return; }
   try {
     const reg = await navigator.serviceWorker.ready, key = await rpc('life_push_key', {});
@@ -5917,12 +5775,12 @@ let chatFail = false;
 async function loadChats() {
   if (CAMP_SITE || !token) return;
   const tk = token, look = () => JSON.stringify([(chats || []).map(c => [c.id, c.on, c.name, c.agreed]), tabInfo.boss, tabInfo.op, tabInfo.hero]), had = look(), first = !chats;
-  let l; try { l = await rpc('life_tabs', { p_token: tk }, true); } catch (e) { if (tab === 'chat' && !chats && tk === token) { chatFail = true; render(); } return; }
+  let l; try { l = await rpc('life_tabs', { p_token: tk }, true); } catch (e) { chatWant = false; if (tab === 'chat' && !chats && tk === token) { chatFail = true; render(); } return; }
   chatFail = false;
   if (tk !== token || !l || !Array.isArray(l.groups)) return;
   setTabs(l); store.set('life_tabs', JSON.stringify(l));
   if (!state || state.wait) return;
-  if (chatWant) { chatWant = false; if (chatOn()) { goTab('chat'); return; } }
+  if (chatWant) { chatWant = false; if (chatOn() && !writing() && !sheetOpen()) { goTab('chat'); return; } }
   if (tab === 'chat' && (first || had !== look()) && !writing()) { chatItems = []; render(); }
   else { if ($tabs.innerHTML) renderTabs(); if (tab === 'group') { if (had !== look()) chatSwitch(); paintUnread(); } }
   paintSetup();
@@ -6000,7 +5858,6 @@ const bellTxt = c => c.muted ? '🔕 꺼짐' : '🔔 켜짐';
 /* 새 화면은 방 오른쪽 위 종 하나. 꺼지면 빗금(2026-12-31 룡) */
 const bellIcon = c => nuI(c.muted ? 'belloff' : 'bell'), bellLabel = c => c.muted ? '이 방 알림 꺼짐, 누르면 켜기' : '이 방 알림 켜짐, 누르면 끄기';
 const chatHead = c => newUI() ? nuTop('g' + c.id, c.name, c.role, 'chat') : `<h1 style="margin:0 76px 0 0;overflow-wrap:anywhere">${esc(c.name)} <small class="sub" style="font-size:13px;font-weight:700;white-space:nowrap">${c.role === 'leader' ? '관리 중' : '참가 중'}</small></h1>`;
-const chatLinks = `<a href="#" style="color:var(--sub);white-space:nowrap" data-cl="old">📖 지난 글 보기</a>`;
 const chatInv = () => invCount ? `<button type="button" class="pick" data-cl="inv" style="width:100%;margin-top:12px">📩 조 초대 ${invCount}개 보기</button>` : '';
 /* 조장은 방 안에서 바로 그 방 설정(채팅방 켜기·초대·이름·내보내기·없애기)으로 간다(2026-12-29 룡) */
 async function openSet() {
@@ -6013,7 +5870,6 @@ function bindChatFoot() {
   $app.querySelectorAll('[data-cset]').forEach(b => b.onclick = openSet);
   $app.querySelectorAll('[data-cl]:not(#chatOut)').forEach(b => b.onclick = e => {
     e.preventDefault(); const k = b.dataset.cl;
-    if (k === 'old') return goTab('history');
     if (k === 'inv' || k === 'list') return goTab('group');
     if (k === 'team') { const g = chatNow(); if (!g) return; (async () => { try { groupsView = await rpc('life_groups_view', { p_token: token }); } catch (x) { return toast(x.message); } if (tab !== 'chat') return; manageKey = leadKey = 'g' + g.id; leadView = 'mem'; goTab('leader'); })(); return; }
   });
@@ -6026,7 +5882,7 @@ function renderChat() {
     $app.innerHTML = `${c ? chatHead(c) + chatBar(c) : '<h1>조</h1>'}
       <div class="card" style="margin-top:12px"><b>${!chats ? (chatFail ? '채팅방을 불러오지 못했어요' : '불러오는 중…') : '채팅방이 아직 안 열렸어요'}</b>
       ${!chats ? (chatFail ? '<button type="button" class="pick" id="clAgain" style="margin-top:10px">다시 불러오기</button>' : '') : `<p class="sub" style="margin:6px 0 0">${c.role === 'leader' ? (newUI() ? '「설정」에서 켤 수 있어요.' : '위의 「⚙ 방 설정」에서 켤 수 있어요.') : '조장이 열면 여기에서 조원이 올린 운동·식단을 보고 이야기해요.'}</p>`}</div>
-      ${chatInv()}${c ? `<p style="margin:16px 0 0;line-height:2.2">${chatLinks}</p>` : ''}`;
+      ${chatInv()}`;
     bindChatFoot(); if (byId('clAgain')) byId('clAgain').onclick = () => { chatFail = false; renderChat(); loadChats(); }; return;
   }
   if (chatId !== c.id) { chatId = c.id; chatItems = []; }
@@ -6035,7 +5891,7 @@ function renderChat() {
     $app.innerHTML = `${chatHead(c)}${chatBar(c)}<div class="card" style="margin-top:12px"><b>우리 조 채팅방에 들어갈까요?</b>
       ${tmRows([['보이는 것', '<b>들어간 뒤 올린 내 운동·식사(건강 정보: 글, 작은 사진, 시각)과 이름</b><br>잠든·일어난 시각과 「나만 보기」로 둔 것은 안 보임'], ['보는 사람', '<b>우리 조 조원·조장만</b><br>운영자: 앱을 고칠 때만'], ['쓰는 곳', '<b>서로 응원하기</b>'], ['지우기', '<b>채팅 글은 90일 뒤, 탈퇴하면 바로</b><br>내가 바로 지울 수도 있음'], ['동의', '안 해도 기록은 그대로 할 수 있음']])}
       ${tmLink('chat')}<div class="err" id="caErr"></div><button type="button" class="main" id="caGo">[선택] 동의하고 들어가기</button></div>
-      ${chatInv()}<p style="margin:16px 0 0;line-height:2.2">${chatLinks}</p>`;
+      ${chatInv()}`;
     bindChatFoot();
     byId('caGo').onclick = async () => {
       byId('caGo').disabled = true;
@@ -6045,7 +5901,7 @@ function renderChat() {
   }
   $app.innerHTML = `${chatHead(c)}${chatBar(c, true)}
     <div id="chatList"><div class="loading">불러오는 중…</div></div>
-    <div id="chatFoot"><p class="sub" style="margin:20px 0 0;line-height:2.2;font-size:13px">${chatLinks} · <a href="#" style="color:var(--sub);white-space:nowrap" data-cl="out" id="chatOut">채팅방 나가기</a></p>${chatInv()}</div>
+    <div id="chatFoot"><p class="sub" style="margin:20px 0 0;line-height:2.2;font-size:13px"><a href="#" style="color:var(--sub);white-space:nowrap" data-cl="out" id="chatOut">채팅방 나가기</a></p>${chatInv()}</div>
     <form id="chatF"><textarea id="chatT" rows="1" maxlength="500" placeholder="메시지 쓰기" aria-label="메시지 쓰기"></textarea><button type="submit" class="pick" id="chatGo">보내기</button></form>`;
   bindChatFoot();
   byId('chatOut').onclick = async e => {
@@ -6140,21 +5996,18 @@ function bindGm(d) {
     if (!await ask(nm + ' 조를 없앨까요?\n조와 채팅이 모두 지워져요. 조원들의 운동·식단·수면 기록은 각자에게 남아요.', '없애기')) return;
     if (!await ask('정말 없앨까요?\n' + nm + ' 조는 되돌릴 수 없어요.', '정말 없애기')) return;
     b.disabled = true;
-    try { await rpc('life_group_delete', { p_token: token, p_group: +b.dataset.gdel }); toast(nm + ' 조를 없앴어요'); groupsView = null; historyItems = []; historyDone = false; chatId = null; chatItems = []; chatDraft = ''; await loadChats(); if (tab === 'leader') { tab = 'group'; manageKey = null; } await refresh(); }
+    try { await rpc('life_group_delete', { p_token: token, p_group: +b.dataset.gdel }); toast(nm + ' 조를 없앴어요'); groupsView = null; chatId = null; chatItems = []; chatDraft = ''; await loadChats(); if (tab === 'leader') { tab = 'group'; manageKey = null; } await refresh(); }
     catch (x) { toast(x.message); b.disabled = false; }
   });
 }
-/* 알림을 누르면: 조원 글 → 히스토리에서 그 글의 응원 한마디 창 · 받은 응원 → 히스토리 */
+/* 알림을 누르면 그 화면으로. 조원 글(?cheer=)과 옛 히스토리 주소(?tab=history)는 채팅방으로 간다. 채팅방이 없으면 기록 화면 그대로 */
 let mealWant = null; /* 식사 알림을 누르고 들어온 끼니. 아직 「일어났어요」 전이면 오늘 화면이 나올 때까지 기다린다(30분) */
 function openFromPush(u) {
   try {
     const q = new URL(u, location.href).searchParams;
     if (M3.includes(q.get('meal'))) { mealWant = { k: q.get('meal'), at: Date.now() }; if (token && state) goTab('today'); return; }
     if (q.get('chat')) { const g = +q.get('chat') || null; if (g !== chatId) { chatId = g; chatItems = []; chatDraft = ''; } chatWant = true; if (token && state && chatOn()) { chatWant = false; goTab('chat'); } return; }
-    if (q.get('cheer')) { pendingCheer = q.get('cheer'); cheerTries = 0; }
-    if (!q.get('cheer') && q.get('tab') !== 'history') return;
-    historyItems = []; historyDone = false;
-    if (token && state) goTab('history'); else tab = 'history';
+    if (q.get('cheer') || q.get('tab') === 'history') { chatWant = !chats || chatOn(); if (token && state && chatOn()) { chatWant = false; goTab('chat'); } }
   } catch (e) {}
 }
 /* 구글 화면에서 돌아온 주소(?code=…)는 알림 주소와 가려서 본다 */
