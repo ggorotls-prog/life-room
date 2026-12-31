@@ -47,7 +47,7 @@ public abstract class DayReminder extends BroadcastReceiver {
         if (skip(c)) return;
         boolean morning = intent.getIntExtra("hour", MORNING) == MORNING;
         // 이미 취침을 눌렀으면 밤 알림은 울리지 않는다(2026-11-25 룡)
-        if (!morning && (SleepLock.isLocked(c) || Moments.today().equals(Moments.p(c).getString("m_bed_day", "")))) return;
+        if (!morning && (Moments.asleep(c) || Moments.today().equals(Moments.p(c).getString("m_bed_day", "")))) return;
         NotificationManager nm = c.getSystemService(NotificationManager.class);
         nm.createNotificationChannel(new NotificationChannel(channel(), "아침·밤 기록 알림", NotificationManager.IMPORTANCE_DEFAULT));
         PendingIntent open = PendingIntent.getActivity(c, 0, new Intent(c, screen()).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_IMMUTABLE);
