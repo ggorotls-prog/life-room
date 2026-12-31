@@ -4254,11 +4254,11 @@ function nightSay(R, d, today) {
 /* 시작할 때 묻는 설문(2026-12-31 룡 「시작할 때 상태를 지금 진단하는 걸 조금 했으면」 「혼자라도 쓸 수 있고 같이 하면 더 좋고」 「풍성하게, 대신에 기록은 간단해야 된다」).
    처음 열 때 한 번(건너뛸 수 있음), 그 뒤 한 달마다 한 번 다시 물어 나란히 보여 준다. 매일 적는 화면은 그대로다.
    나이대와 이유는 본인만. 잠·끼니·바꿀 것은 「조장에게 보여 주기」에 따로 동의한 사람만 생활개선방 조장과 조 관리자도 본다(법무팀 12-31). 셀체인지 주소에는 띄우지 않는다(룡). stD = 서버가 준 내 답, stEnd = 떠 있는 창을 닫는 일 */
-const ST_VER = '2026-12-31', ST_AGE = ['20대 이하', '30대', '40대', '50대', '60대 이상'], ST_FEEL = ['많이 피곤', '피곤', '보통', '개운', '아주 개운'], ST_EAT = ['거의 매일', '가끔', '거의 안 먹음'], ST_NIGHT = ['없어요', '1~2일', '3~4일', '더 자주'], ST_GOAL = ['일찍 자기', '같은 시간에 일어나기', '아침 챙겨 먹기', '밤에 덜 먹기'];
+const ST_VER = '2026-12-31', ST_AGE = ['20대 이하', '30대', '40대', '50대', '60대 이상'], ST_FEEL = ['많이 피곤', '피곤', '보통', '개운', '아주 개운'], ST_EAT = ['거의 매일', '가끔', '거의 안 먹음'], ST_NIGHT = ['없어요', '1~2일', '3~4일', '더 자주'], ST_GOAL = ['일찍 자기', '같은 시간에 일어나기', '아침 챙겨 먹기', '밤에 덜 먹기', '직접 적기', '점심 챙겨 먹기', '저녁 챙겨 먹기'], ST_GORD = [1, 2, 3, 6, 7, 4, 5]; /* 번호는 저장되므로 바꾸지 않고 뒤에만 더한다. ST_GORD = 보이는 순서 */
 /* 미국수면재단 권고(2015년 발표, 2026년 재확인. 팩트체커 12-31). 나이대 버튼이 여러 나이를 품으므로 갈리는 나이를 그대로 적는다 */
 const ST_REC = ['18세부터는 하루 7~9시간, 14~17세는 8~10시간 자라고 권해요.', ...[30, 40, 50].map(n => n + '대는 하루 7~9시간 자라고 권해요.'), '64세까지는 하루 7~9시간, 65세부터는 7~8시간 자라고 권해요.'];
-/* 이미 하고 있다고 답한 것은 보기에서 뺀다(2026-12-31 룡 「난 아침 다 먹는다고 했는데 아침 챙겨 먹기가 나왔어」). 일찍 자기 = 밤 11시 전에 잠들고 7시간 이상. 「같은 시간에 일어나기」는 이미 하는지 묻지 않으므로 늘 둔다 */
-const stDid = (g, A) => g === 1 ? toMin(A.sleep) >= 1200 && toMin(A.sleep) < 1380 && stLen(A) >= 420 : g === 3 ? A.b === 1 : g === 4 && A.night === 1;
+/* 이미 하고 있다고 답한 것은 보기에서 뺀다(2026-12-31 룡 「난 아침 다 먹는다고 했는데 아침 챙겨 먹기가 나왔어」). 일찍 자기 = 밤 11시 전에 잠들고 7시간 이상(룡 확인). 점심·저녁도 거르는 사람에게만(룡). 「같은 시간에 일어나기」는 이미 하는지 묻지 않으므로 늘 둔다 */
+const stDid = (g, A) => g === 1 ? toMin(A.sleep) >= 1200 && toMin(A.sleep) < 1380 && stLen(A) >= 420 : g === 3 ? A.b === 1 : g === 6 ? A.l === 1 : g === 7 ? A.d === 1 : g === 4 && A.night === 1;
 let stD = null, stEnd = null, stBack = null, stTk = '' /* 물어본 사람과 날 */, stBusy = false; /* stBusy = 물을지 서버에 묻는 중(설치·알림 물음이 먼저 뜨지 않게) */
 const stLast = () => stD && stD.rows.length ? stD.rows[stD.rows.length - 1] : null, stGoal = r => r.goal === 5 ? r.goal_text : ST_GOAL[r.goal - 1], stLen = r => (toMin(r.wake) + 1440 - toMin(r.sleep)) % 1440, stNt = r => ['없음', '주 1~2일', '주 3~4일', '더 자주'][r.night - 1], stMd = d => +d.slice(5, 7) + '월 ' + +d.slice(8) + '일';
 const stT = v => { const m = toMin(v), h = Math.floor(m / 60); return `${h < 1 || h > 20 ? '밤' : h < 5 ? '새벽' : h < 11 ? '아침' : h < 12 ? '오전' : h < 13 ? '낮' : h < 18 ? '오후' : '저녁'} ${h % 12 || 12}:${String(m % 60).padStart(2, '0')}`; };
@@ -4274,7 +4274,7 @@ const ST_AGREE = `<details><summary>자세히 보기</summary><ul><li><b>저장�
 /* 하루 보고의 「내일 하나」: 이틀에 한 번은 바꾸고 싶다고 한 것을 응원한다 */
 function stHint(today) {
   const r = stLast(); if (!r || CAMP_SITE || dayAdd(r.day, 38) < today) return '';
-  return r.goal === 5 ? `「${r.goal_text}」 오늘은 어떠셨어요?` /* 직접 적은 것은 무엇인지 모르니 하라고 권하지 않는다 */ : `「${stGoal(r)}」 어때요? ` + ['내일은 오늘보다 10분만 일찍 누워 보세요.', '내일도 오늘과 같은 시간에 일어나 보세요.', '내일 아침엔 뭐라도 드셔 보세요.', '내일 저녁은 9시 전에 다 드셔 보세요.'][r.goal - 1];
+  return r.goal === 5 ? `「${r.goal_text}」 오늘은 어떠셨어요?` /* 직접 적은 것은 무엇인지 모르니 하라고 권하지 않는다 */ : `「${stGoal(r)}」 어때요? ` + ['내일은 오늘보다 10분만 일찍 누워 보세요.', '내일도 오늘과 같은 시간에 일어나 보세요.', '내일 아침엔 뭐라도 드셔 보세요.', '내일 저녁은 9시 전에 다 드셔 보세요.', '', '내일 점심엔 뭐라도 드셔 보세요.', '내일 저녁엔 뭐라도 드셔 보세요.'][r.goal - 1];
 }
 /* 앱을 열었을 때 한 번: 물을 때가 됐는지 서버에 묻는다. 다른 창이 떠 있으면 다음에 열 때로 미룬다 */
 async function stAsk() {
@@ -4315,7 +4315,7 @@ function stOpen() {
       <div class="st-c"><h3>자고 나면 어떠세요?</h3><div class="st-f">${ST_FEEL.map((t, i) => opt('feel', i + 1, `<b>${CF5[i]}</b>${t}`)).join('')}</div></div>`;
     if (step === 3) return say('eat', '끼니는 챙겨 드세요?', '최근 한 달을 떠올려 주세요.') + `<div class="st-c">${[['b', '아침'], ['l', '점심'], ['d', '저녁']].map(([k, t]) => `<div class="st-m" role="group" aria-label="${t}"><span>${t}</span>${ST_EAT.map((v, i) => opt(k, i + 1, v)).join('')}</div>`).join('')}<p class="st-r" id="stSum" aria-live="polite"></p></div>
       <div class="st-c"><h3>일주일에 밤 9시 넘어 먹는 날은요?</h3><div class="st-n">${ST_NIGHT.map((t, i) => opt('night', i + 1, t)).join('')}</div></div>`;
-    if (step === 4) return say('run', mon ? '이번에는 무엇을 바꿔 볼까요?' : '하나만 바꿔 볼까요?', '한 달 동안 제가 옆에서 응원할게요.') + `<div class="st-c"><div class="st-l">${[...ST_GOAL, '직접 적기'].map((t, i) => stDid(i + 1, A) ? '' : opt('goal', i + 1, t)).join('')}</div><input id="stGt" maxlength="30" autocomplete="off" aria-label="바꾸고 싶은 것" placeholder="바꾸고 싶은 것 예) 물 자주 마시기" value="${esc(A.goal_text)}"${A.goal === 5 ? '' : ' hidden'}><p class="st-u" id="stGn"${A.goal === 5 ? '' : ' hidden'}>${share ? '조장도 봐요. ' : ''}병이나 약 이름은 적지 말아 주세요.</p>
+    if (step === 4) return say('run', mon ? '이번에는 무엇을 바꿔 볼까요?' : '하나만 바꿔 볼까요?', '한 달 동안 제가 옆에서 응원할게요.') + `<div class="st-c"><div class="st-l">${ST_GORD.map(g => stDid(g, A) ? '' : opt('goal', g, ST_GOAL[g - 1])).join('')}</div><input id="stGt" maxlength="30" autocomplete="off" aria-label="바꾸고 싶은 것" placeholder="바꾸고 싶은 것 예) 물 자주 마시기" value="${esc(A.goal_text)}"${A.goal === 5 ? '' : ' hidden'}><p class="st-u" id="stGn"${A.goal === 5 ? '' : ' hidden'}>${share ? '조장도 봐요. ' : ''}병이나 약 이름은 적지 말아 주세요.</p>
       <h3 style="margin-top:14px">왜 바꾸고 싶으세요?</h3><input id="stWhy" maxlength="60" autocomplete="off" aria-label="바꾸고 싶은 이유" placeholder="안 적어도 돼요" value="${esc(A.why)}"><p class="st-u">🔒 이유는 조장도 못 봐요.</p></div>`;
     if (step === 5) return say('go', '인바디를 재 보셨어요?', '몸무게가 같아도 근육과 지방은 다를 수 있어요.') + `<div class="st-c"><h3>숫자 세 개만 적어 주세요</h3>${IB.map(([k, t]) => `<div class="st-t"><label for="si_${k}">${t}</label><input id="si_${k}" type="text" inputmode="decimal" autocomplete="off" maxlength="5"><span>kg</span></div>`).join('')}${ibNk('si_', ib.today)}<p class="st-u">결과지 「골격근·지방분석」에 있는 숫자예요.<br>🔒 숫자는 조장도 못 봐요. 사진은 필요 없어요.</p>${ib.rows.length ? '' : `<p class="st-u">체중·골격근량·체지방량은 ${ST_KEEP}</p>` + stFrom(ib.today) + IB_AGREE.replace(/<ul[^>]*>/, '<details><summary>자세히 보기</summary><ul>').replace('</ul>', `<li><a href="${PV}">개인정보처리방침 보기</a></li></ul></details>`).replace('id="ibC"', 'id="siC"').replace(/<p class="sub"[^>]*>.*<\/p>$/, '')}</div>`;
     const r = stLast(), f = stD.rows.length > 1 ? stD.rows[0] : null;
