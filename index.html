@@ -1614,16 +1614,22 @@ function bindFix() {
    「다시 여기서 쓰기」를 누르면 바로 전처럼 돌아온다. 다 써 보면 REST_USE를 false로 바꾼다 */
 const REST_USE = true;
 const restHere = () => REST_USE && !!(phone && window.LifePush) && !!state && !!(state.op || store.get('life_token_op')) && store.get('life_rest') !== '0';
+/* 서버에 둔 이 앱의 알림 주소를 뺀다. 남아 있으면 서버가 사이트 쪽 식사 알림을 건너뛴다(life_push_meal). 「다시 쓰기」를 누르면 appPushSync가 다시 넣는다 */
+async function restPush() {
+  if (!appPushOn()) return;
+  try { const tk = token, a = store.get('life_app_push') || await appPushGet(); if (a && tk) await rpc('life_push_off', { p_token: tk, p_endpoint: 'app:' + a }, true); } catch (e) {}
+}
 function restShow() {
   let x = byId('rest'); if (x) return;
   try { phone.setToken(''); } catch (e) {}
+  restPush();
   x = document.createElement('div'); x.id = 'rest'; x.setAttribute('role', 'dialog'); x.setAttribute('aria-modal', 'true'); x.setAttribute('aria-labelledby', 'restT');
   x.style.cssText = 'position:fixed;inset:0;z-index:33;background:var(--bg);overflow-y:auto;padding:24px 16px';
   x.innerHTML = `<div class="ask" style="max-width:480px;margin:0 auto"><div class="big">🐥</div><h1 id="restT">여기서는 잠시 쉬어요</h1>
     <p class="sub">지금은 health.mpyo.kr로 써 보는 중이에요.<br>기록은 그대로 있고, 이 앱의 건강 알림은 쉬어요.</p>
     <button type="button" class="switch" id="restOff" style="margin-top:24px">다시 여기서 쓰기</button></div>`;
   document.body.appendChild(x);
-  byId('restOff').onclick = async () => { if (!await ask('마이 라이프에서 다시 쓸까요?\n이 앱의 건강 알림도 다시 와요.', '다시 쓰기', '아니요')) return; store.set('life_rest', '0'); x.remove(); refresh().catch(e => toast(e.message)); };
+  byId('restOff').onclick = async () => { if (!await ask('마이 라이프에서 다시 쓸까요?\n이 앱의 건강 알림도 다시 와요.', '다시 쓰기', '아니요')) return; store.set('life_rest', '0'); appPushSynced = false; x.remove(); refresh().catch(e => toast(e.message)); };
 }
 function tellPhone() {
   if (!hasMoments() || !token || !state || restHere()) return;
