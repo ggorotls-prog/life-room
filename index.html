@@ -121,6 +121,7 @@
   .faces { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
   .faces button { background: var(--fill); font-size: 26px; padding: 0; min-height: 64px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
   .faces button small { font-size: 12px; font-weight: 700; }
+  .faces.five { grid-template-columns: repeat(5, 1fr); } .faces.five button { font-size: 30px; min-height: 76px; } .faces.five button small { font-size: 11.5px; white-space: nowrap; letter-spacing: -.03em; }
   .faces button.on { background: var(--main-soft); outline: 2px solid var(--main); }
   .week { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
   .week b { font-size: 22px; font-weight: 900; white-space: nowrap; }
@@ -370,13 +371,46 @@
   .nu #aiBox > .ai1 { margin: 0 0 12px !important; padding: 14px 16px; } .ai1 p { margin: 0 0 6px; font-size: 17px; line-height: 1.55; font-weight: 600; word-break: keep-all; } .ai1 .sub { font-size: 12px; }
   .nu #aiBox > div:not(.card), .nu #aiBox > p { margin: 0 4px 12px !important; border: 0 !important; padding: 0 !important; }
   .nu .tabs { padding: 4px 8px calc(4px + env(safe-area-inset-bottom)); } .nu .tabs button { position: relative; min-height: 58px; padding: 0; border-radius: 14px; font-size: 14px; line-height: 1.3; border: 0; background: none; color: var(--sub); } .nu .tabs button.on { background: var(--main-soft); color: var(--main); } .nu .tabs svg.i { display: block; margin: 0 auto 2px; width: 24px; height: 24px; } .nu .tabs .num, .nu .tabs .dot { position: absolute; top: 5px; left: calc(50% + 8px); margin: 0; }
+  /* 기록 화면은 한 면(2026-12-31 룡): 바탕·아래 탭까지 같은 초록 + 응원 캐릭터가 말풍선으로 */
+  .nu .nu-one .o path:not(.on) { fill: #173f30; stroke: #5f8f7b; stroke-width: 1.6; stroke-dasharray: 5 4; } .nu .nu-one .nu-sg:not(.ok) { color: #a9c9ba; font-weight: 600; } .nu .nu-one .nu-sg:not(.ok) em { color: #a9c9ba; }
+  .nu .nu-one .nu-sg.ok { font-weight: 800; } .nu .nu-one .nu-sg .vk { display: grid; place-items: center; width: 22px; height: 22px; margin-bottom: 2px; border-radius: 50%; background: #143a2c; color: #fff; } .nu .nu-one .nu-sg .vk svg.i { width: 14px; height: 14px; stroke-width: 3.5; } .nu .nu-one .nu-sg.ok em { font-weight: 700; min-height: 0; line-height: 16px; }
+  @media (max-height: 640px), (max-width: 340px) { .nu .nu-one .nu-sg .vk { width: 15px; height: 15px; margin-bottom: 0; } .nu .nu-one .nu-sg .vk svg.i { width: 10px; height: 10px; } .nu .nu-one .nu-sg.ok { line-height: 1.12; } .nu .nu-one .nu-sg.ok em { line-height: 13px; } }
+  .nu:has(.nu-one), html:has(.nu-one) { background: #143a2c; } .nu:has(.nu-one) #app { min-height: calc(100vh - 67px - env(safe-area-inset-bottom)); min-height: calc(100dvh - 67px - env(safe-area-inset-bottom)); padding-bottom: 8px; display: flex; flex-direction: column; } .nu .nu-one { margin-bottom: 0; padding-bottom: 0; }
+  .nu:has(.nu-one) .tabs { background: #143a2c; border-top-color: #28503f; } .nu:has(.nu-one) .tabs button { color: var(--mist); } .nu:has(.nu-one) .tabs button.on { background: var(--deep2); color: #fff; }
+  .nu-ch { flex: 1; display: flex; align-items: center; gap: 14px; min-height: 148px; padding: 8px 0; } .nu .nu-ch > button { flex: none; width: clamp(100px, calc((100vh - 470px) * .36 + 20px), 150px); aspect-ratio: 7 / 8; padding: 0; margin: 0; background: none; border: 0; } .nu-ch svg { width: 100%; height: 100%; overflow: visible; display: block; }
+  .nu-say { position: relative; flex: 1; min-width: 0; background: #fff; color: #1f1f1d; border-radius: 20px; padding: 14px 16px; } .nu-say::before { content: ''; position: absolute; left: -9px; top: 50%; margin-top: -9px; border: 9px solid transparent; border-left: 0; border-right-color: #fff; } .nu-say b { display: block; font-size: 19px; line-height: 1.35; color: #1f6a4a; } .nu-say p { margin: 4px 0 0; font-size: 16px; line-height: 1.5; } .nu-say small { display: block; margin-top: 4px; font-size: 12px; color: #6b6a64; }
+  .nu-ch .bd { animation: nubob 1.8s ease-in-out infinite; transform-origin: 70px 150px; } .nu-ch .al { animation: nual .9s ease-in-out infinite alternate; transform-origin: 34px 92px; } .nu-ch .ar { animation: nuar .9s ease-in-out infinite alternate; transform-origin: 106px 92px; } .nu-ch .tl { animation: nual 1.2s ease-in-out infinite alternate; transform-origin: 112px 52px; } .nu-ch .hop { animation: nuhop .5s ease-out 2; }
+  .chg, .chd { display: flex; gap: 6px; margin-top: 8px; align-items: flex-end; } .chg span { flex: 1; max-width: 40px; text-align: center; font-size: 12px; line-height: 16px; color: #6b6a64; } .chg i { display: block; border-radius: 5px; background: #cfe0d7; } .chg .on { color: #1f6a4a; font-weight: 700; } .chg .on i { background: #2f7d5b; }
+  .chd { gap: 3px; } .chd span { flex: 1; max-width: 26px; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; font-size: 12px; background: #eceae4; color: #6b6a64; } .chd .on { background: #2f7d5b; color: #fff; font-weight: 700; }
+  #night { position: fixed; inset: 0; z-index: 30; background: #143a2c; color: #fff; overflow-y: auto; } #night .nb { max-width: 480px; min-height: 100%; box-sizing: border-box; margin: 0 auto; padding: 10px 16px calc(16px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; }
+  #night .nt { display: flex; align-items: baseline; gap: 10px; } #night h2 { font-size: 22px; margin: 0; color: #fff; border: 0; padding: 0; } #night .nt span { color: var(--mist); font-size: 14px; flex: 1; } #night #ntX { background: none; border: 0; color: #fff; width: 48px; min-height: 48px; margin: 0 -12px 0 0; padding: 0; font-size: 18px; }
+  #night .nu-ch { flex: none; min-height: 0; margin: 2px 0; padding: 4px 0; } #night .nu-ch > button { width: 88px; } #night .nu-say { padding: 11px 16px; } #night .n4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 8px 0 0; } #night .n4 > div { text-align: center; font-size: 13px; line-height: 18px; color: var(--mist); min-width: 0; } #night .n4 i { position: relative; display: grid; place-items: center; aspect-ratio: 1.12; border-radius: 16px; font-size: 36px; font-style: normal; margin-bottom: 6px; } #night .n4 b { display: block; color: #fff; font-size: 14px; letter-spacing: -.03em; white-space: nowrap; } #night .n4 .no i { filter: grayscale(1); opacity: .35; } #night .n4 u { position: absolute; right: -4px; top: -4px; width: 22px; height: 22px; border-radius: 50%; background: #f6bd4a; color: #143a2c; font-size: 11px; line-height: 21px; text-decoration: none; }
+  #night .n4 img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; } #night .n4 span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+  #night .nm { display: contents; } #night #ntGo:disabled { opacity: .7; }
+  #night .n3 { background: #1f4a39; border-radius: 20px; padding: 2px 16px; } #night .n3 > div { display: flex; gap: 12px; padding: 8px 0; } #night .n3 > div > div { min-width: 0; flex: 1; } #night .np { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; } #night .np em, #night .ns em { font-style: normal; } #night .np em { font-size: 13px; line-height: 24px; border-radius: 9px; padding: 0 8px; background: #2b5f4a; color: #fff; white-space: nowrap; } #night .np .up { background: #f6bd4a; color: #143a2c; font-weight: 700; } #night .n3 > div + div { border-top: 1px solid #2f5f4b; } #night .n3 span { font-size: 20px; line-height: 24px; } #night .n3 p { margin: 1px 0 0; font-size: 16px; line-height: 1.42; color: #fff; word-break: keep-all; } #night .n3 b { display: block; font-size: 14px; color: #f6bd4a; }
+  #night .ns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; } #night .ns > div { display: flex; align-items: center; justify-content: center; gap: 7px; min-width: 0; padding: 7px 4px; border-radius: 14px; background: #1f4a39; } #night .ns span { font-size: 20px; } #night .ns p { margin: 0; min-width: 0; } #night .ns b, #night .ns em { display: block; font-size: 13px; line-height: 17px; white-space: nowrap; letter-spacing: -.03em; } #night .ns em { font-size: 12px; color: var(--mist); } #night .ns .up { color: #f6bd4a; font-weight: 700; }
+  #night .ng { margin-top: auto; padding-top: 10px; position: sticky; bottom: 0; background: #143a2c; } #night #ntLeft { display: block; width: 100%; margin: 0; padding: 0; min-height: 44px; line-height: 44px; background: none; border: 0; color: var(--mist); font-size: 14px; font-weight: 500; text-align: center; } #night #ntGo { width: 100%; min-height: 58px; border: 0; border-radius: 16px; background: #b9a0f2; color: #143a2c; font-size: 18px; font-weight: 700; margin: 0; }
+  @media (max-width: 360px) { #night .n4 b { font-size: 12.5px; } }
+  @media (max-height: 640px) { #night .nb { padding-top: 0; padding-bottom: 8px; } #night .n4 { margin-top: 0; } #night .n4 i { font-size: 26px; aspect-ratio: 1.35; margin-bottom: 3px; } #night .n4 > div { line-height: 16px; font-size: 12px; } #night .nu-ch { margin: 0; } #night .nu-ch > button { width: 76px; } #night .n3 > div { padding: 6px 0; } #night .n3 p { font-size: 15px; line-height: 1.35; } #night .ns { margin-top: 6px; } #night .ns > div { padding: 4px 2px; gap: 4px; } #night .ns span { font-size: 16px; } #night .ns b { font-size: 12px; } #night .ns em { font-size: 11px; } #night .n3 b { font-size: 13px; } #night .ng { padding-top: 0; } #night #ntGo { min-height: 50px; } }
+  .nu .nu-ch > button { position: relative; } .nu-ch .chf { position: absolute; left: 50%; top: 54%; font-size: 34px; line-height: 1; opacity: 0; pointer-events: none; animation: chfly 1.3s ease-in both; } @keyframes chfly { 0% { opacity: 0; transform: translate(60px, -190px) scale(1.5) rotate(40deg); } 15% { opacity: 1; } 75% { opacity: 1; transform: translate(-50%, 0) scale(1); } 100% { opacity: 0; transform: translate(-50%, 6px) scale(.1); } }
+  .nu-say .chp { float: right; width: 60px; height: 60px; margin: 0 0 4px 10px; border-radius: 14px; object-fit: cover; } .nu-ch.nu-slp { min-height: 0; padding: 0; justify-content: center; } .nu-ch.nu-slp svg { width: 112px; height: 128px; } .nu-slp svg > ellipse { opacity: .15; }
+  .nu-ch .zz { animation: nuzz 2.4s ease-in-out infinite; } .nu-ch .cf { animation: nuzz 1.2s ease-in-out infinite alternate; } @keyframes nuzz { 50% { transform: translateY(-5px); } }
+  @media (max-height: 640px) { .chg, .chd { display: none; } .nu-ch { min-height: 124px; padding: 0; gap: 10px; } .nu .nu-ch > button { width: 88px; } .nu-say { padding: 8px 12px; } .nu-say b { font-size: 16px; } .nu-say p { font-size: 14px; line-height: 1.4; margin-top: 2px; } .nu-say .chp { width: 48px; height: 48px; } }
+  @keyframes nubob { 50% { transform: scale(1.02, .975); } } @keyframes nual { from { transform: rotate(-7deg); } to { transform: rotate(9deg); } } @keyframes nuar { from { transform: rotate(7deg); } to { transform: rotate(-9deg); } } @keyframes nuhop { 40% { transform: translateY(-16px); } } @media (prefers-reduced-motion: reduce) { .nu-ch * { animation: none !important; } }
+  .nu:has(.nu-one) #app > p, .nu:has(.nu-one) #app > p a, .nu:has(.nu-one) #aiBox > p, .nu:has(.nu-one) #aiBox > p a { color: var(--mist); } .nu:has(.nu-one) #pvAll:not([open]) { background: none; border: 0; color: var(--mist); padding: 0 4px; margin: 0; font-size: 13px; min-height: 40px; line-height: 40px; text-align: center; } .nu:has(.nu-one) #pvAll > summary { list-style: none; } .nu:has(.nu-one) #pvAll > summary::-webkit-details-marker { display: none; }
   .nu #chatF { bottom: calc(67px + env(safe-area-inset-bottom)); } .nu.kb #chatF { bottom: var(--kb, 0px); }
   .nu-top { position: sticky; top: 0; z-index: 4; background: var(--deep); color: #fff; margin: 0 -16px 12px; padding: 4px 16px 10px; border-radius: 0 0 22px 22px; } .nu .nu-top ~ h1 { display: none; }
   .nu-nm { display: flex; align-items: center; gap: 8px; min-height: 50px; padding-right: 92px; } .nu .nu-nm h1 { font-size: 19px; margin: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .nu .nu-bk { background: none; color: #fff; padding: 0; margin: 0 -6px 0 -12px; width: 44px; min-height: 44px; display: grid; place-items: center; flex: none; }
   .nu-tg { flex: none; font-size: 12px; font-weight: 700; border-radius: 8px; padding: 2px 7px; background: var(--deep2); color: var(--mist); white-space: nowrap; } .nu-tg.b { background: #f6bd4a; color: #143a2c; }
   .nu-st { display: flex; } .nu-st button { flex: 1; min-height: 46px; padding: 0; background: none; color: var(--mist); font-weight: 600; border-radius: 0; border-bottom: 3px solid transparent; } .nu-st button.on { color: #fff; border-color: #f6bd4a; } .nu-num { display: inline-block; min-width: 20px; border-radius: 10px; background: #c0311f; color: #fff; font: 700 12px/20px inherit; font-size: 12px; line-height: 20px; padding: 0 5px; margin-left: 4px; font-style: normal; }
   .nu-big { font-size: 40px; font-weight: 700; line-height: 1.1; letter-spacing: -.03em; } .nu-big small { font-size: 22px; margin: 0 6px 0 1px; } .nu-dim { color: var(--mist); font-size: 15px; }
-  .nu-three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; color: var(--mist); font-size: 14px; } .nu-three b { display: block; color: #fff; font-size: 19px; }
+  .rv-g { flex: 1; max-width: 168px; margin-left: auto; display: grid; grid-template-columns: 1fr 1fr; padding: 3px; border-radius: 13px; background: #215441; } .nu .rv .nu-bar { padding-right: 104px; } .nu .rv .nu-wk { margin-top: 2px; } .nu .rv .nu-wk b { color: var(--mist); font-weight: 500; font-size: 15px; } .nu .rv .nu-wk button { background: none; } .nu .rv-g button { min-height: 38px; padding: 0; border-radius: 10px; background: none; color: var(--mist); font-size: 16px; font-weight: 600; } .nu .rv-g .on { background: #fff; color: var(--deep); font-weight: 700; }
+  .rv-h { font-size: clamp(20px, 6.4vw, 27px); line-height: 1.3; font-weight: 700; letter-spacing: -.03em; padding: 2px 0 6px; } .rv-h em { font-style: normal; color: #f6bd4a; }
+  .nu .rv-c { margin-bottom: 10px; padding: 10px 16px; } .rv-c p.sub { margin: 6px 0 0; font-size: 13px; } .rv-r { display: grid; grid-template-columns: 58px 1fr auto; align-items: center; min-height: 38px; border-top: 1px solid var(--line); } .rv-r:first-child { border: 0; } .rv-r span { color: var(--sub); font-size: 15px; } .rv-r b { font-size: 18px; letter-spacing: -.02em; } .rv-r em { font-style: normal; font-size: 14px; color: var(--sub); } .rv-r .up { color: var(--main); font-weight: 700; }
+  .rv-b { display: grid; grid-template-columns: repeat(7, 1fr); gap: 7px; } .nu .rv-b button { display: block; min-height: 0; padding: 0; background: none; color: var(--sub); font-size: 14px; font-weight: 500; line-height: 22px; } .nu .rv-b button:disabled { opacity: 1; } .rv-b span { display: flex; align-items: flex-end; height: 76px; } .rv-b i { display: block; width: 100%; border-radius: 6px; } .rv-b i, .rv-l i { background: #8fd0a9; } .rv-b .ex, .rv-l .ex { background: #2e7d5b; } .rv-b .no:not(.ex) { background: var(--line); }
+  .rv-l { display: flex; align-items: center; gap: 6px; margin: 6px 0 0; font-size: 13px; color: var(--sub); } .rv-l i { width: 12px; height: 12px; border-radius: 4px; } .rv-l i + i, .rv-l i:last-of-type { margin-left: 10px; } .nu .rv-o { margin: 8px 0 -6px; border-top: 1px solid var(--line); }
+  .rv-n summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; list-style: none; cursor: pointer; } .rv-n summary::-webkit-details-marker { display: none; } .rv-n summary span { min-width: 0; } .rv-n small { display: block; color: var(--sub); font-size: 13px; } .rv-n summary b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 17px; } .rv-n summary em { flex: none; font-style: normal; font-weight: 700; color: var(--main); font-size: 15px; } .rv-n textarea { margin-top: 8px; }
+  .nu .rv-w { display: grid; grid-template-columns: 74px 1fr 40px; align-items: center; gap: 6px; width: 100%; min-height: 56px; padding: 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; color: inherit; text-align: left; font-weight: 400; } .nu .rv-w.h { min-height: 24px; border: 0; color: var(--sub); font-size: 13px; } .nu .rv-w:disabled { opacity: .55; } .rv-w b, .rv-w small { display: block; font-size: 16px; } .rv-w small { font-size: 12.5px; color: var(--sub); white-space: nowrap; letter-spacing: -.02em; } .rv-w > span:nth-child(2) { display: flex; align-items: center; gap: 6px; min-width: 0; } .rv-w q { flex: 1; min-width: 0; quotes: none; } .rv-w i { box-sizing: border-box; min-width: min-content; display: block; font-style: normal; font-size: 13.5px; line-height: 26px; padding: 0 8px; border-radius: 7px; background: #8fd0a9; color: #143a2c; white-space: nowrap; } .rv-w u { text-decoration: none; font-size: 17px; } .rv-w > :last-child { text-align: right; } .rv-s { display: block; font-size: 17px; }
   .nu-wk { display: flex; align-items: center; justify-content: space-between; } .nu .nu-wk button { background: var(--deep2); color: #fff; min-width: 48px; min-height: 44px; } .nu .nu-wk button:disabled { opacity: .35; }
   .nu-sh { display: flex; align-items: center; justify-content: space-between; min-height: 44px; margin: 4px 4px 2px; } .nu .nu-sh h2 { margin: 0; font-size: 18px; } .nu .nu-sh button { background: none; padding: 0; min-height: 44px; }
   .nu-rl { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 8px; } .nu .nu-rc { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; min-height: 118px; padding: 12px; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 18px; text-align: left; } .nu-rc .rt { display: flex; align-items: center; justify-content: space-between; width: 100%; } .nu-rc .pc { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 14px; background: var(--main-soft); color: var(--main); } .nu-rc.ex .pc { background: #d9f2f2; color: #14696a; } .nu-rc b { display: block; line-height: 1.3; overflow-wrap: anywhere; } .nu-rc small { font-size: 14px; font-weight: 500; color: var(--sub); } .nu-rc small.gsh { display: block; font-size: 13px; font-weight: 700; color: var(--main); } .nu-rc small.gsh.no { color: var(--err); } .nu-rc .nu-tg { background: var(--bg); color: var(--sub); font-size: 13px; padding: 4px 8px; } .nu-rc .nu-tg.b { background: #fdf0d2; color: #6b4a00; }
@@ -384,7 +418,6 @@
   .nu .gwarn { border-radius: 16px; font-size: 15px; } .nu .card { border-radius: 18px; } .nu .row .icons { margin-left: auto; }
   .nu-mk { display: flex; gap: 4px; } .nu-mk i { display: grid; place-items: center; width: 27px; height: 27px; border-radius: 50%; background: var(--bg); color: #a5a39b; } .nu .nu-mk svg.i { width: 15px; height: 15px; } .nu-mk i.on { background: var(--c); color: #143a2c; }
   .nu-xg { display: grid; grid-template-columns: minmax(50px, 1fr) repeat(7, 28px) 36px; gap: 4px; align-items: center; font-size: 14px; min-height: 38px; } .nu-xg b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .nu-xg i { height: 28px; border-radius: 9px; background: var(--bg); display: grid; place-items: center; } .nu-xg i.on { background: var(--main); color: var(--main-ink); } .nu-xg i.nx { background: none; border: 1px dashed var(--line); } .nu .nu-xg svg.i { width: 16px; height: 16px; } .nu-xg em { font-style: normal; text-align: right; font-weight: 700; color: var(--sub); } .nu-xg em.y { color: var(--main); } .nu-xg.h { color: var(--sub); text-align: center; font-size: 13px; min-height: 26px; }
-  .nu-d { display: grid; grid-template-columns: 24px 1fr 42px 22px; gap: 10px; align-items: center; min-height: 34px; font-size: 14px; } .nu-d.h { color: var(--sub); font-size: 13px; min-height: 26px; } .nu-d.h span { display: flex; justify-content: space-between; white-space: nowrap; } .nu-sl { position: relative; height: 20px; border-radius: 7px; background: var(--bg); overflow: hidden; } .nu-sl i { position: absolute; top: 0; bottom: 0; border-radius: 7px; background: #2f7d5b; color: #fff; font-size: 12px; font-style: normal; text-align: center; line-height: 20px; white-space: nowrap; overflow: hidden; } .nu-do { display: flex; gap: 4px; } .nu-do i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); } .nu-do i.on { background: var(--main); } .nu .nu-d svg.i { width: 18px; height: 18px; color: var(--main); }
   .nu-more > summary { min-height: 44px; line-height: 44px; font-weight: 700; } .nu-more .card { border: 0; padding: 0; margin: 0 !important; }
   .nu .nu-cn { width: 100%; background: #fff8e6; color: #1f1f1d; border: 1px solid #f0dca8; border-radius: 16px; min-height: 52px; text-align: left; } .nu .nu-ln { background: none; color: var(--sub); padding: 0; min-height: 44px; font-size: 13px; font-weight: 500; text-decoration: underline; }
   @media (max-width: 375px) { .nu-xg { grid-template-columns: minmax(42px, 1fr) repeat(7, 24px) 32px; gap: 3px; } .nu-xg i { height: 26px; } }
@@ -513,7 +546,15 @@ const SB_URL = 'https://trlnatdkebjvgiqneulv.supabase.co';
 const SB_KEY = 'sb_publishable_BqE1VCDg50oi9zCflCjMuw_wYF55CTj';
 const FACES = ['😫','😐','😄'], FACE_NAMES = ['나쁨', '보통', '좋음'];
 /* 컨디션 이유 칸: 좋음·나쁨을 고르면 열린다. 보통은 이유 없이 저장(2026-11-22 룡) */
+/* 컨디션 다섯 단계(2026-12-31 룡 「사유 적는 걸 빼고 5단계로」). 새 화면만. 서버는 전처럼 1~3과 한 줄을 받으므로 단계 이름을 그 한 줄에 넣는다.
+   옛 기록(1~3 + 이유)은 양 끝과 가운데로 읽어 얼굴이 그대로다. 셀체인지 주소는 전과 같다 */
+const CF5 = ['😫','😕','😐','🙂','😄'], CN5 = ['많이 지침','지침','보통','좋음','아주 좋음'];
+const cLv = x => { if (!x || !x.condition) return null; const i = CN5.indexOf(x.condition_note || ''); return i >= 0 && i !== 2 ? i + 1 : [1, 3, 5][x.condition - 1]; };
+const c5 = (lv, old) => old && cLv(old) === lv ? { c: old.condition, n: old.condition_note || '' } : { c: lv < 3 ? 1 : lv === 3 ? 2 : 3, n: lv === 3 ? '' : CN5[lv - 1] };
+const cFace = x => newUI() ? CF5[cLv(x) - 1] : FACES[x.condition - 1];
+const facesHtml = on => newUI() ? `<div class="faces five">${CF5.map((f, i) => `<button type="button" data-v="${i + 1}" class="${on === i + 1 ? 'on' : ''}" aria-label="컨디션 ${CN5[i]}">${f}<small>${CN5[i]}</small></button>`).join('')}</div><p class="sub" style="margin:6px 0 0;font-size:12px">컨디션은 조장·관리자와 나만 봐요</p>` : `<div class="faces">${FACES.map((f, i) => `<button type="button" data-v="${i + 1}" class="${on === i + 1 ? 'on' : ''}" aria-label="컨디션 ${FACE_NAMES[i]}">${f}<small>${FACE_NAMES[i]}</small></button>`).join('')}</div>`;
 function whyBox(v, open) {
+  if (newUI()) return '';
   return `<div class="whyBox"${open ? '' : ' hidden'} style="margin-top:8px">
     <input id="why" maxlength="60" placeholder="예) 야식 먹고 늦게 잠" autocomplete="off" value="${esc(v)}">
     <p class="sub" style="margin-top:4px;font-size:12px">왜 그런지 가볍게 한 줄 · 조장·관리자와 나만 봐요</p></div>`;
@@ -596,6 +637,7 @@ async function rpc(fn, args, keepLogin) {
     if (READS.includes(fn)) throw new Error('불러오지 못했어요. 다시 열어 주세요. 계속 안 되면 운영자에게 말해 주세요.');
     throw new Error('저장이 안 됐어요. 다시 눌러 주세요. 계속 안 되면 운영자에게 말해 주세요.');
   }
+  if (/^life_(fix_|post_day|delete_post)/.test(fn) || (fn === 'life_bed' && args.p_which !== 'today')) chRows = chP = null;
   if (CAMP_SITE && d && d.me && d.today) d.only3 = true; /* 셀체인지 주소: 다른 조에 있어도 히스토리·조 탭을 보이지 않는다 */
   /* 건강 기록 주소: 3단계(셀체인지)는 숨긴다(2026-11-26 룡 「앱은 1·2단계만, 3단계는 없애지 말고 숨겨만」). 코드는 남겨 셀체인지 주소에서 쓴다 */
   if (!CAMP_SITE && d && d.me && d.today) { d.camp3 = false; d.only3 = false; d.lead3 = null; }
@@ -1317,7 +1359,7 @@ function dropKeys() {
   social = null; camp = null;
   try { if (phone && phone.setToken) phone.setToken(''); } catch (e) {}
 }
-function logout() { document.body.classList.remove('nu'); ['ios', 'inst', 'push', 'app'].forEach(k => store.del('life_su_' + k)); setupBusy = false; aiInfo = null; aiAsk = false; store.del('life_ai_no'); chats = null; chatId = null; chatItems = []; chatDraft = ''; tabInfo = { boss: false, op: false, hero: false, all: [] }; store.del('life_chats'); store.del('life_tabs'); setTimeout(paintSetup); pastDay = null; wakeForm = false; pushLogout(); store.del('life_token_op'); ctShareOn = null; store.del('life_ct_ok'); store.del('life_ct_later'); dropKeys(); lcTok = null; token = null; store.del('life_token'); store.del('life_unlocked'); exDraft = { photo: null, thumb: null, note: '' }; exShareData = null; exPrepping = null; state = null; tab = 'today'; camp = null; campEdit = false; campDraft = null; groupsView = null; groupOpen = null; manageKey = null; social = null; historyItems = []; historyDone = false; heroInfo = null; nameKind = null; loginKind = null; screenSeq++; byId('menuBtn').hidden = true; byId('amBg').hidden = true; closeCheer(); byId('invBg').hidden = true; invCount = 0; invLastCheck = 0; invLater.clear(); unforcePw(); renderAuth('login'); }
+function logout() { if (nightEnd) nightEnd(false); chShot = {}; chEv = chJust = false; nuPrev = { day: '', set: null }; rvC = {}; document.body.classList.remove('nu'); ['ios', 'inst', 'push', 'app'].forEach(k => store.del('life_su_' + k)); setupBusy = false; aiInfo = null; aiAsk = false; chRows = null; chKey = ''; store.del('life_ai_no'); chats = null; chatId = null; chatItems = []; chatDraft = ''; tabInfo = { boss: false, op: false, hero: false, all: [] }; store.del('life_chats'); store.del('life_tabs'); setTimeout(paintSetup); pastDay = null; wakeForm = false; pushLogout(); store.del('life_token_op'); ctShareOn = null; store.del('life_ct_ok'); store.del('life_ct_later'); dropKeys(); lcTok = null; token = null; store.del('life_token'); store.del('life_unlocked'); exDraft = { photo: null, thumb: null, note: '' }; exShareData = null; exPrepping = null; state = null; tab = 'today'; camp = null; campEdit = false; campDraft = null; groupsView = null; groupOpen = null; manageKey = null; social = null; historyItems = []; historyDone = false; heroInfo = null; nameKind = null; loginKind = null; screenSeq++; byId('menuBtn').hidden = true; byId('amBg').hidden = true; closeCheer(); byId('invBg').hidden = true; invCount = 0; invLastCheck = 0; invLater.clear(); unforcePw(); renderAuth('login'); }
 
 /* 시간 고르기: 30분 단위, 00:00부터 위에서 아래로(2026-11-24 룡) */
 function timeOptions(startHour, selected) {
@@ -1734,11 +1776,11 @@ function renderWake() {
     <div class="card">
       <div id="tBox"${must ? '' : ' hidden'}><label class="f" style="margin-top:0">몇 시에 일어나셨어요?</label>
       <select id="t" style="margin-top:6px">${must ? '<option value="">고르기</option>' + timeOptions(0, '') : timeOptions(0, nowRounded())}</select></div>
-      <label class="f" style="margin-top:0">오늘 컨디션은요?</label>
-      <div class="faces">${FACES.map((f, i) => `<button type="button" data-v="${i + 1}" aria-label="컨디션 ${FACE_NAMES[i]}">${f}<small>${FACE_NAMES[i]}</small></button>`).join('')}</div>
+      <label class="f" style="margin-top:0">${newUI() ? '오늘 몸은 어때요? <span class="sub" style="font-weight:400">누르면 바로 시작해요</span>' : '오늘 컨디션은요?'}</label>
+      ${facesHtml(null)}
       ${whyBox('', false)}
       <div class="err" id="err"></div>
-      <button class="main" id="go">일어났어요 ☀️</button>
+      <button class="main" id="go"${newUI() ? ' hidden' : ''}>일어났어요 ☀️</button>
       ${locked ? emergencyBtn() : `<button class="switch" type="button" id="reBed">🌙 다시 잘게요</button>`}
       ${sl && wakeForm ? '<p class="sub" style="margin:8px 0 0;text-align:center"><a href="#" id="backSleep">← 아직 자는 중이에요</a></p>' : ''}
     </div></div>`;
@@ -1748,20 +1790,21 @@ function renderWake() {
   document.querySelectorAll('.faces button').forEach(b => b.onclick = () => {
     faceSel = +b.dataset.v;
     document.querySelectorAll('.faces button').forEach(x => x.classList.toggle('on', x === b));
+    if (newUI()) { const g = byId('go'); if (!g.disabled) g.onclick(); return; }
     showWhy(document, faceSel);
   });
   document.getElementById('go').onclick = async () => {
     const wt = fixed ? document.getElementById('t').value : byId('nowT').textContent; /* 화면에 보이는 시각 = 저장하는 시각 */
-    if (!wt) { document.getElementById('err').textContent = '일어난 시각을 골라 주세요.'; return; }
+    if (!wt) { document.getElementById('err').textContent = '일어난 시각을 골라 주세요.'; byId('go').hidden = false; return; }
     if (!faceSel) { document.getElementById('err').textContent = '컨디션을 골라 주세요.'; return; }
     /* 이유는 좋음·나쁨일 때만 필수, 보통은 없이 저장(2026-11-22 룡. 이전: 셋 다 필수 11-20) */
-    const why = faceSel === 2 ? '' : byId('why').value.trim();
-    if (faceSel !== 2 && !why) { document.getElementById('err').textContent = `왜 ${FACE_NAMES[faceSel - 1]}인지 한 줄 적어 주세요.`; byId('why').focus(); return; }
-    if (!await sleepOk(bedRef, wt)) { fixed = true; byId('tBox').hidden = false; return; }
+    const v5 = newUI() && c5(faceSel), why = v5 ? v5.n : faceSel === 2 ? '' : byId('why').value.trim();
+    if (!v5 && faceSel !== 2 && !why) { document.getElementById('err').textContent = `왜 ${FACE_NAMES[faceSel - 1]}인지 한 줄 적어 주세요.`; byId('why').focus(); return; }
+    if (!await sleepOk(bedRef, wt)) { fixed = true; byId('tBox').hidden = byId('go').hidden = false; return; }
     const wf = wakeForm;
     unlockPhone(); wakeForm = false;
     /* p_after_sleep: 새벽 4시 전에 일어났으면 서버가 그 밤 다음 아침의 기상으로 적는다 */
-    act('life_wake', { p_token: token, p_time: wt, p_condition: faceSel, p_note: why, p_after_sleep: !!sl }).then(ok => { if (!ok) wakeForm = wf; });
+    act('life_wake', { p_token: token, p_time: wt, p_condition: v5 ? v5.c : faceSel, p_note: why, p_after_sleep: !!sl }).then(ok => { if (!ok) wakeForm = wf; });
   };
   const rb = document.getElementById('reBed');
   if (rb) rb.onclick = reLock;
@@ -1793,7 +1836,7 @@ function renderSleeping() {
     return;
   }
   /* 잘게요 뒤 폰을 쓴 날(2026-11-27 룡, 양심에 맡김): 「지금 잘게요」 한 번이면 취침이 지금 시각, 「시간 고치기」는 30분 간격으로 고른다. 자는 중 화면은 그대로 */
-  $app.innerHTML = `<div class="ask"><div class="big">🌙</div><h1>자는 중 · 취침 ${hm(d.bed)}</h1>
+  $app.innerHTML = `<div class="ask">${newUI() ? `<div class="nu-ch nu-slp">${chBird('nap')}</div>` : '<div class="big">🌙</div>'}<h1>자는 중 · 취침 ${hm(d.bed)}</h1>
     <p class="sub">잘 자요. 일어나면 눌러 주세요</p>${lockLine()}${pinGuide()}
     <div class="card">${store.get('life_unlocked') === '1' && store.get('life_lock') !== '1'
       /* 긴급 해제한 뒤(2026-11-24 룡: 큰 「일어났어요」를 눌러 다시 못 잠그는 일이 있었음): 다시 자는 쪽이 큰 버튼 */
@@ -1840,11 +1883,11 @@ async function act(fn, args, cheer) {
   try {
     const had = !!(state && state.day), was = had && allDone(state); /* 로그인처럼 앞 상태가 없을 때는 축하하지 않는다 */
     state = await rpc(fn, args);
-    const dup = isDup(state); if (dup) exFresh = null;
+    const dup = isDup(state); if (dup) exFresh = null; const bird = !dup && chHit(fn, args, had);
     historyItems = []; historyDone = false;
     if (dup) toast(DUP_MSG);
     else if (had && !was && allDone(state)) toast(newUI() ? '🎉 오늘 일곱 칸을 다 채웠어요' : '🎉 오늘 완성! 운동·식단·수면 3개를 다 채웠어요');
-    else if (cheer) toast(cheer);
+    else if (cheer && !bird) toast(cheer);
     if (newUI() && tab === 'mine' && /^life_set_(goal|off)$/.test(fn)) nuGoalDone(); else redraw(at);
     return true;
   } catch (x) {
@@ -1878,7 +1921,8 @@ function snackSend(had, past) {
 /* 「다시 잘게요」(2026-11-16 룡): 긴급 해제 → 용무 → 앱에 들어와 누르면 다시 잠기고 자는 중 화면이 뜬다.
    처음 취침 시각은 그대로 두고, 해제한 것은 「해제」 칸에 횟수·사유로 남는다 */
 function reLock() { unlockAsked = false; wakeForm = false; store.del('life_awake'); lockPhone(); toast('잘 자요 🌙'); render(); }
-function bedAndLock(args, cheer) { lockPhone(); act('life_bed', args, cheer).then(ok => { if (!ok) unlockPhone(); }); }
+let bedBusy = false; /* 새 화면: 취침을 저장하는 중. 이때 다시 그려져도 방금 건 잠금을 풀지 않는다(2026-12-31 점검: 「잘게요」를 두 번 누르면 풀렸다) */
+function bedAndLock(args, cheer) { bedBusy = true; lockPhone(); act('life_bed', args, cheer).then(ok => { bedBusy = false; if (!ok) unlockPhone(); if (nightEnd) nightEnd(false); }); }
 
 /* 오늘 */
 const SLOTS = [['breakfast', '아침'], ['lunch', '점심'], ['dinner', '저녁'], ['snack', '간식']];
@@ -2201,7 +2245,7 @@ async function loadAi(force) {
 }
 function paintAi() {
   const b = byId('aiBox'); if (!b || !aiInfo) return;
-  if (aiInfo.on) { b.innerHTML = aiInfo.line ? `<div class="card ai1"><p>${esc(aiInfo.line)}</p><span class="sub">AI가 만든 참고 글이에요. 틀릴 수 있어요. 나만 보여요.</span></div>` : ''; return; }
+  if (aiInfo.on) { if (byId('chSay')) { b.innerHTML = ''; cheerPaint(); return; } b.innerHTML = aiInfo.line ? `<div class="card ai1"><p>${esc(aiInfo.line)}</p><span class="sub">AI가 만든 참고 글이에요. 틀릴 수 있어요. 나만 보여요.</span></div>` : ''; return; }
   if (!aiInfo.can || (!aiAsk && store.get('life_ai_no') === '1')) { b.innerHTML = ''; return; }
   if (!aiAsk) {
     b.innerHTML = '<p class="sub" style="margin:12px 0 0">🤖 아침마다 AI가 한마디 해 드릴까요? <a href="#" id="aiOpen">자세히</a> · <a href="#" id="aiNo">괜찮아요</a></p>';
@@ -2366,12 +2410,12 @@ function renderToday() {
     const box = byId('bedBox');
     if (box.dataset.k === 'wake' && box.innerHTML) { box.innerHTML = ''; return; }
     box.dataset.k = 'wake';
-    let face = d.condition || null;
+    let face = newUI() ? cLv(d) : d.condition || null;
     box.innerHTML = `<div class="card" style="margin-top:8px">
       <label class="f" style="margin-top:0">몇 시에 일어나셨어요?</label>
       <select id="t" style="margin-top:6px">${timeOptions(0, d.wake ? hm(d.wake) : nowRounded())}</select>
       <label class="f">오늘 컨디션은요?</label>
-      <div class="faces">${FACES.map((f, i) => `<button type="button" data-v="${i + 1}" class="${face === i + 1 ? 'on' : ''}" aria-label="컨디션 ${FACE_NAMES[i]}">${f}<small>${FACE_NAMES[i]}</small></button>`).join('')}</div>
+      ${facesHtml(face)}
       ${whyBox(d.condition_note || '', face === 1 || face === 3)}
       <div class="err" id="err"></div><button class="main" id="go">고치기</button></div>`;
     box.querySelectorAll('.faces button').forEach(b => b.onclick = () => {
@@ -2380,10 +2424,10 @@ function renderToday() {
     });
     byId('go').onclick = async () => {
       if (!face) { byId('err').textContent = '컨디션을 골라 주세요.'; return; }
-      const why = face === 2 ? '' : byId('why').value.trim();
-      if (face !== 2 && !why) { box.querySelector('.err').textContent = `왜 ${FACE_NAMES[face - 1]}인지 한 줄 적어 주세요.`; byId('why').focus(); return; }
+      const v5 = newUI() && c5(face, d), why = v5 ? v5.n : face === 2 ? '' : byId('why').value.trim();
+      if (!v5 && face !== 2 && !why) { box.querySelector('.err').textContent = `왜 ${FACE_NAMES[face - 1]}인지 한 줄 적어 주세요.`; byId('why').focus(); return; }
       if (!await sleepOk(state.yesterday_bed, byId('t').value)) return;
-      act('life_wake', { p_token: token, p_time: byId('t').value, p_condition: face, p_note: why }, '고쳤어요');
+      act('life_wake', { p_token: token, p_time: byId('t').value, p_condition: v5 ? v5.c : face, p_note: why }, '고쳤어요');
     };
     box.scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
@@ -2391,7 +2435,8 @@ function renderToday() {
   const rs = byId('reSleep');
   if (rs) rs.onclick = async () => { if (!await ask('다시 잘게요?\n취침 시각은 ' + hm(d.bed) + ' 그대로예요.', '다시 잘게요')) return; unlockAsked = false; wakeForm = false; store.del('life_awake'); bedAndLock({ p_token: token, p_which: 'today', p_time: hm(d.bed), p_resleep: true }, '잘 자요 🌙'); }; /* 서버가 미리 적힌 다음 아침 기상을 지워 자는 중으로 돌아간다(2026-11-29) */
   document.getElementById('bedBtn').onclick = async () => {
-    if (!d.bed && !await ask('지금 잘게요?', '잘게요')) return; /* 실수로 누르는 것 막기(2026-11-24 룡) */
+    if (nightEnd) return;
+    if (!d.bed && !await (newUI() ? nightAsk(d) : ask('지금 잘게요?', '잘게요'))) return; /* 실수로 누르는 것 막기(2026-11-24 룡). 새 화면은 그 물음 자리에 하루 보고(2026-12-31 룡) */
     if (byId('bedBox').dataset.k === 'wake') byId('bedBox').innerHTML = '';
     byId('bedBox').dataset.k = 'bed';
     if (!d.bed) { /* 버튼 하나: 지금 시각으로 취침, 앱이면 폰 고정 */
@@ -2463,9 +2508,10 @@ $file.onchange = async () => {
       ? await rpc('life_meal_replace', args)
       : await rpc('life_post', { ...args, p_kind: kind });
     const dup = isDup(state);
+    const bird = !dup && chHit(redo && kind === 'diet' ? 'life_meal_replace' : 'life_post', { ...args, p_kind: kind }, true, datas[0]);
     if (kind === 'diet' && slot && !dup) mealShot[slot] = datas[0]; /* 3단계 일정표: 방금 올린 끼니 사진을 같은 줄에서 카톡에 올리게 */
     historyItems = []; historyDone = false;
-    toast(dup ? DUP_MSG : (redo && kind === 'diet' ? '식단 사진을 바꿨어요 🥗' : pick(CHEERS[kind])) + tail);
+    toast(dup ? DUP_MSG : bird ? '사진을 올렸어요' : (redo && kind === 'diet' ? '식단 사진을 바꿨어요 🥗' : pick(CHEERS[kind])) + tail);
     again();
   } catch (x) { if (sent && sn && await sn.saved()) again(); else toast(x.message); }
   finally { sending--; if (sn) sn.end(); }
@@ -2578,7 +2624,7 @@ function weekLines(w, k) {
   if (k.cond[2] >= 4) good.push(`컨디션 😄가 ${k.cond[2]}번이에요`);
   if (!good.length) good.push(`7일 중 ${n}일 기록했어요`);
   if (bedAvg != null && bedAvg > 1440) { low.push(`평균 취침이 ${fromMin(bedAvg)}로 자정을 넘겨요`); tryit.push(`${fromMin(Math.max(1380, bedAvg - 30))} 전에 눕기`); }
-  if (bad.length >= 2) { const rs = bad.map(r => r.condition_note).filter(Boolean).slice(0, 3); low.push(`컨디션 😫가 ${bad.length}번${rs.length ? ' (' + rs.join(', ') + ')' : ''}`); }
+  if (bad.length >= 2) { const rs = bad.map(r => r.condition_note).filter(n => n && !CN5.includes(n)).slice(0, 3); low.push(`컨디션 😫가 ${bad.length}번${rs.length ? ' (' + rs.join(', ') + ')' : ''}`); }
   if (goal && k.ex < goal) { low.push(`운동이 목표보다 ${goal - k.ex}일 모자라요`); tryit.push(`운동 ${goal}일 채우기`); }
   if (!low.length) low.push('크게 아쉬운 곳이 없어요');
   if (!tryit.length) tryit.push('지금처럼 이어 가기');
@@ -2605,7 +2651,7 @@ function weekReport(rows) {
   const cond = [0, 0, 0]; w.forEach(r => { if (r.condition) cond[r.condition - 1]++; });
   const unlocks = w.reduce((a, r) => a + (r.unlocks || []).length, 0);
   const energy = w.reduce((a, r) => a + energyDay(r), 0);
-  const why = w.filter(r => r.condition).map(r => `<li>${r.day.slice(5).replace('-', '/')} ${FACES[r.condition - 1]} ${esc(r.condition_note || '')}</li>`).join('');
+  const why = w.filter(r => r.condition).map(r => `<li>${r.day.slice(5).replace('-', '/')} ${cFace(r)} ${esc(r.condition_note || '')}</li>`).join('');
   return `<div class="card" style="margin-bottom:12px"><h2 style="margin:0 0 10px">📊 이번 한 주 보고 <span class="sub" style="font-weight:400">최근 7일</span></h2>
     <div class="wk">
       <div><small>평균 기상</small><b>${wake.length ? fromMin(avg(wake)) : '-'}</b></div>
@@ -2626,7 +2672,7 @@ function weekReport(rows) {
 }
 /* 인바디(2026-12-29 룡): 한 달에 한 번 숫자 세 개만. 본인만 본다(조장도 못 봄). 1~7일에 안 적었으면 맨 위, 적은 뒤에는 한 주 보고 아래 */
 const IB = [['weight', '체중'], ['muscle', '골격근량'], ['fat', '체지방량']];
-let ibEdit = false;
+let ibEdit = false, ibSeq = 0;
 function ibCard(d) {
   const mon = d.today.slice(0, 7), m = k => +k.slice(5) + '월', rows = d.rows || [], cur = rows.find(r => r.month === mon), day = +d.today.slice(8), n = x => (+x).toFixed(1), last = rows.slice(-6), over = last.length && last[0].month.slice(0, 4) !== last[last.length - 1].month.slice(0, 4);
   const form = d.can && (!cur || ibEdit), name = k => over ? k.slice(2, 4) + '.' + +k.slice(5) : m(k);
@@ -2648,8 +2694,8 @@ const IB_AGREE = `<ul style="padding-left:20px;margin:12px 0 8px;line-height:1.6
       <label style="display:flex;gap:8px;align-items:flex-start;margin:10px 0"><input type="checkbox" id="ibC" style="width:20px;height:20px;min-height:0;flex:none"><span>[선택] 내 인바디 숫자를 저장하고 비교해 보여 주는 것과, 들어가 있는 조 채팅방에 적었다고 알리는 것에 동의합니다</span></label><p class="sub" style="margin:0"><a href="privacy.html">개인정보처리방침 보기</a></p>`;
 async function loadIb() {
   if (!fixTabs() || !byId('ibTop')) return;
-  const tk = token; let d; try { d = await rpc('life_inbody_get', { p_token: tk }, true); } catch (e) { return; }
-  if (tk === token && tab === 'mine' && !mineBack) { ibEdit = false; paintIb(d); }
+  const tk = token, q = ++ibSeq; let d; try { d = await rpc('life_inbody_get', { p_token: tk }, true); } catch (e) { return; }
+  if (tk === token && tab === 'mine' && (newUI() || !mineBack) && q === ibSeq) { ibEdit = false; paintIb(d); }
 }
 function paintIb(d) {
   const top = byId('ibTop'), low = byId('ibLow'); if (!top || !low) return;
@@ -2677,6 +2723,7 @@ function bindFeedback(list) {
   let sent = null; /* 답을 못 받은 글과 그 표 */
   let editId = null;
   const paint = l => {
+    const nx = byId('rvNote'); if (nx) { nx.textContent = l[0] ? l[0].note : '아직 안 정했어요'; byId('rvNoteGo').textContent = l[0] ? '고치기' : '정하기'; }
     byId('fbList').innerHTML = l.length ? `<div class="sub" style="margin-bottom:4px">내가 쓴 적용점</div>` + l.map(f => `<div style="display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-top:1px solid var(--line)">
       <div style="flex:1;min-width:0;white-space:pre-wrap;word-break:break-word"><span class="sub">${esc(f.at)}</span> ${esc(f.note)}</div>
       <a href="#" data-fbedit="${f.id}" style="flex:none;font-size:13px">고치기</a></div>`).join('') : '';
@@ -2694,9 +2741,10 @@ function bindFeedback(list) {
     try {
       if (!sent || sent.v !== v) sent = { v, k: sentKey() };
       const l = await rpc('life_feedback_save', { p_token: token, p_note: v, p_id: editId, p_key: sent.k }); sent = null;
+      if (!byId('fbNote')) { state.feedback = l; toast('저장했어요'); return; } /* 저장하는 동안 다른 화면으로 갔다 */
       state.feedback = l; editId = null; byId('fbNote').value = ''; byId('fbGo').textContent = FB_BTN;
       paint(l); toast(wasEdit ? '고쳤어요' : '저장했어요. 오늘 화면에 보여요 📌');
-    } catch (x) { byId('fbErr').textContent = x.message; }
+    } catch (x) { if (!byId('fbErr')) { toast(x.message); return; } byId('fbErr').textContent = x.message; }
     byId('fbGo').disabled = false;
   };
 }
@@ -2704,7 +2752,7 @@ function recordTable(rows, mine, c3) {
   const ev = r => { const e = r.evening; return e ? `<b>${(+e.meal || 0) + (+e.move || 0) + (+e.supp || 0)}</b><br><small>식${+e.meal} 운${+e.move} 영${+e.supp}${e.thanks ? '<br>' + esc(e.thanks) : ''}</small>` : 'x'; };
   return `<table class="tbl"><tr><th>날짜</th><th>기상</th><th>취침</th><th>컨디션</th><th>운동</th><th>식단</th>${c3 ? '<th>셀프 체크</th>' : ''}${mine ? '<th>해제</th>' : ''}</tr>
     ${rows.map(r => `<tr${mine && r.day >= mine ? ` data-day="${r.day}"` : ''}><td>${r.day.slice(5).replace('-', '/')}</td><td>${hm(r.wake)}</td><td>${hm(r.bed)}</td>
-      <td>${r.condition ? FACES[r.condition - 1] : '-'}${r.condition_note ? `<br><small>${esc(r.condition_note)}</small>` : ''}</td><td>${r.exercise ? '✅' : '-'}</td><td>${mealCell(r)}</td>${c3 ? `<td>${ev(r)}</td>` : ''}
+      <td>${r.condition ? cFace(r) : '-'}${r.condition_note ? `<br><small>${esc(r.condition_note)}</small>` : ''}</td><td>${r.exercise ? '✅' : '-'}</td><td>${mealCell(r)}</td>${c3 ? `<td>${ev(r)}</td>` : ''}
       ${mine ? `<td class="why-td">${unlockCell(r.unlocks)}</td>` : ''}</tr>`).join('')}</table>`;
 }
 /* 해제 칸: 횟수만 보이고, 누르면 사유가 펼쳐진다(2026-11-16 룡) */
@@ -2727,6 +2775,7 @@ let mineSeq = 0;
 async function renderMine(openDay) {
   if (tab !== 'mine') return; /* 저장이 끝나기 전에 다른 탭으로 갔으면 그 화면을 지우지 않는다(2026-12-29) */
   const seq = ++mineSeq, stale = () => tab !== 'mine' || seq !== mineSeq;
+  if (newUI()) return renderRv(openDay, stale);
   $app.innerHTML = '<div class="loading">불러오는 중…</div>';
   try {
     const [rows, fb] = await Promise.all([fixTabs() ? rpc('life_mine_week', { p_token: token, p_back: mineBack }) : rpc('life_mine', { p_token: token }), rpc('life_my_feedback', { p_token: token })]);
@@ -2735,8 +2784,8 @@ async function renderMine(openDay) {
     const t = new Date((state.today || seoulToday()) + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() - 7);
     const editFrom = t.toISOString().slice(0, 10);
     const wkNav = fixTabs(), md = d => +d.slice(5, 7) + '/' + +d.slice(8, 10);
-    $app.innerHTML = `${newUI() ? nuWeekHead(rows) + seg('mine', [['sum', '요약'], ['day', '날짜별']], openDay ? mineView = 'day' : mineView) : wkNav ? `<h1>내 한 주</h1><div style="display:flex;align-items:center;justify-content:space-between;margin:4px 0 10px"><button type="button" id="wkPrev" aria-label="지난 주" style="min-width:48px"${mineBack >= 52 ? ' disabled' : ''}>◀</button><b>${md(rows[6].day)} ~ ${md(rows[0].day)}${mineBack ? '' : ' · 최근 7일'}</b><button type="button" id="wkNext" aria-label="다음 주" style="min-width:48px"${mineBack ? '' : ' disabled'}>▶</button></div>${seg('mine', [['sum', '요약'], ['day', '날짜별']], openDay ? mineView = 'day' : mineView)}` : '<h1>내 기록</h1><p class="sub" style="margin-bottom:12px">최근 2주예요. 수면과 컨디션은 조장과 나만 봐요.<br>지난 7일은 날짜를 눌러 고칠 수 있어요.</p>'}
-      ${wkNav ? `<div data-view="sum"${mineView === 'sum' ? '' : ' hidden'}><div id="ibTop"></div>${nuDays(rows)}` : ''}${nuRep(wkNav && mineBack ? weekReport(rows).replace('이번 한 주 보고 <span class="sub" style="font-weight:400">최근 7일</span>', '이 주 보고') : weekReport(rows))}${wkNav ? `<div id="ibLow"></div></div><div data-view="day"${mineView === 'day' ? '' : ' hidden'}>` : ''}
+    $app.innerHTML = `${wkNav ? `<h1>내 한 주</h1><div style="display:flex;align-items:center;justify-content:space-between;margin:4px 0 10px"><button type="button" id="wkPrev" aria-label="지난 주" style="min-width:48px"${mineBack >= 52 ? ' disabled' : ''}>◀</button><b>${md(rows[6].day)} ~ ${md(rows[0].day)}${mineBack ? '' : ' · 최근 7일'}</b><button type="button" id="wkNext" aria-label="다음 주" style="min-width:48px"${mineBack ? '' : ' disabled'}>▶</button></div>${seg('mine', [['sum', '요약'], ['day', '날짜별']], openDay ? mineView = 'day' : mineView)}` : '<h1>내 기록</h1><p class="sub" style="margin-bottom:12px">최근 2주예요. 수면과 컨디션은 조장과 나만 봐요.<br>지난 7일은 날짜를 눌러 고칠 수 있어요.</p>'}
+      ${wkNav ? `<div data-view="sum"${mineView === 'sum' ? '' : ' hidden'}><div id="ibTop"></div>` : ''}${wkNav && mineBack ? weekReport(rows).replace('이번 한 주 보고 <span class="sub" style="font-weight:400">최근 7일</span>', '이 주 보고') : weekReport(rows)}${wkNav ? `<div id="ibLow"></div></div><div data-view="day"${mineView === 'day' ? '' : ' hidden'}>` : ''}
       <div id="dayBox"></div>
       <div class="card"${wkNav ? ' id="recCard"' : ''}>${wkNav ? '<p class="sub" style="margin:0 0 8px">날짜를 누르면 고칠 수 있어요(지난 7일). 수면과 컨디션은 조장과 나만 봐요.</p>' : ''}<div style="overflow-x:auto">${recordTable(wkNav ? rows.slice(0, 7) : rows, editFrom)}</div></div>${wkNav ? '</div>' : ''}`;
     bindSeg('mine', v => { mineView = v; });
@@ -2790,13 +2839,13 @@ async function dayEditor(day) {
   const had = sl => diet.some(p => p.slot === sl);
   pastSnacks = snacksIn(diet.map(p => p.slot));
   const del = p => `${fixTabs() ? `<button type="button" class="del" data-pshr="${p.id}" data-on="${p.shared === false ? 1 : 0}" style="background:none;color:var(--sub);min-height:32px;padding:0 4px;font-size:13px">${p.shared === false ? '👀 조에 보이기' : '🔒 나만 보기'}</button> ` : ''}<button type="button" class="del" data-pdel="${p.id}" style="background:none;color:var(--sub);min-height:32px;padding:0 4px;font-size:13px">지우기</button>`;
-  let face = d.condition || null, slotSel = null;
+  let face = newUI() ? cLv(d) : d.condition || null, slotSel = null;
   byId('dayBox').innerHTML = `<div class="card" style="margin-bottom:12px">
     <b>${dayName(day)} 기록</b>
     <label class="f">기상</label><select id="dWake" style="margin-top:4px"><option value="">비워 두기</option>${timeOptions(0, d.wake ? hm(d.wake) : '')}</select>
     <label class="f">취침 (그날 밤)</label><select id="dBed" style="margin-top:4px"><option value="">비워 두기</option>${timeOptions(0, d.bed ? hm(d.bed) : '')}</select>
     <label class="f">컨디션</label>
-    <div class="faces">${FACES.map((f, i) => `<button type="button" data-v="${i + 1}" class="${face === i + 1 ? 'on' : ''}" aria-label="컨디션 ${FACE_NAMES[i]}">${f}<small>${FACE_NAMES[i]}</small></button>`).join('')}</div>
+    ${facesHtml(face)}
     ${whyBox(d.condition_note || '', face === 1 || face === 3)}
     <div class="err" id="dErr"></div>
     <button class="main" id="dSave" type="button">기상·취침·컨디션 저장</button>
@@ -2825,15 +2874,15 @@ async function dayEditor(day) {
   });
   byId('dSave').onclick = async () => {
     /* 좋음·나쁨은 이유 필수, 보통·빈 컨디션은 이유 없이(2026-11-22 룡) */
-    const why = face === 1 || face === 3 ? byId('why').value.trim() : '';
-    if ((face === 1 || face === 3) && !why) { err.textContent = `왜 ${FACE_NAMES[face - 1]}인지 한 줄 적어 주세요.`; byId('why').focus(); return; }
+    const v5 = newUI() && face && c5(face, d), why = v5 ? v5.n : !newUI() && (face === 1 || face === 3) ? byId('why').value.trim() : '';
+    if (!newUI() && (face === 1 || face === 3) && !why) { err.textContent = `왜 ${FACE_NAMES[face - 1]}인지 한 줄 적어 주세요.`; byId('why').focus(); return; }
     /* 14시간 거름망: 이날 기상은 전날 밤 취침과, 이날 밤 취침은 다음 날 기상과 비교한다(7일 밖은 비교하지 않음) */
     const wv = byId('dWake').value, bv = byId('dBed').value;
     try {
       if (wv && dayAdd(day, -1) >= dayAdd(state.today, -7)) { const pv = await rpc('life_day', { p_token: token, p_day: dayAdd(day, -1) }); if (pv.bed && !await sleepOk(pv.bed, wv)) return; }
       if (bv) { const nx = dayAdd(day, 1) === state.today ? state.day : await rpc('life_day', { p_token: token, p_day: dayAdd(day, 1) }); if (nx && nx.wake && !await sleepOk(bv + ':00', hm(nx.wake))) return; }
     } catch (x) { toast('수면 시간 확인을 못 했어요. 그대로 저장해요'); }
-    run('life_fix_day', { p_token: token, p_day: day, p_wake: byId('dWake').value || null, p_bed: byId('dBed').value || null, p_condition: face, p_note: why || null }, '고쳤어요');
+    run('life_fix_day', { p_token: token, p_day: day, p_wake: byId('dWake').value || null, p_bed: byId('dBed').value || null, p_condition: v5 ? v5.c : face, p_note: why || null }, '고쳤어요');
   };
   if (byId('dExGo')) byId('dExGo').onclick = () => {
     run('life_post_day', { p_token: token, p_day: day, p_kind: 'exercise', p_photo: null, p_slot: null, p_note: null }, pick(CHEERS.exercise));
@@ -3135,7 +3184,7 @@ function memberCard(m, admin, c3, gname) {
   const ex = w.filter(r => r.exercise).length;
   const condBtn = v => {
     const rows = w.filter(r => r.condition === v);
-    const list = rows.map(r => `<div>${r.day.slice(5).replace('-', '/')} ${FACES[v - 1]} ${r.condition_note ? esc(r.condition_note) : '<span class="sub">이유 없음</span>'}</div>`).join('');
+    const list = rows.map(r => `<div>${r.day.slice(5).replace('-', '/')} ${cFace(r)} ${r.condition_note ? esc(r.condition_note) : '<span class="sub">이유 없음</span>'}</div>`).join('');
     return `<button type="button" class="cbtn" data-v="${v}" data-list="${encodeURIComponent(list)}">${FACES[v - 1]}${rows.length}</button>`;
   };
   const canKick = !m.me && (!m.leader || admin);
@@ -3474,7 +3523,7 @@ function goTab(k) {
   if (state && state.only3 && (k === 'history' || (k === 'group' && !CAMP_SITE))) k = state.camp3 || !state.lead3 ? 'today' : 'lead3';
   if (k === 'lead3') return goTab('lead3');
   if (k !== tab && tab !== 'leader') tabTrail.push(tab); /* 조 화면에서 나갈 때는 뒤로 가기 기록에 넣지 않는다(다시 들어가지 않게) */
-  tab = k; mineBack = 0; window.scrollTo(0, 0);
+  tab = k; mineBack = rvM = 0; rvC = {}; rvView = 'week'; window.scrollTo(0, 0);
   if (tab === 'today') pastDay = null;
   if (tab === 'today' || tab === 'group') refresh().catch(x => toast(x.message)); else render();
 }
@@ -3490,7 +3539,7 @@ function renderTabs() {
   /* 탭은 모두 같게 기록 · 내 한 주 · 조(2026-12-29 룡 「채팅방 탭이랑 조관리탭을 하나로 … 관리중인 조인지 참가중인조인지만 표시」). 3단계 조장의 「조장」 탭은 그대로 */
   if (fixTabs()) {
     const n = (chats || []).reduce((a, c) => a + c.n, 0);
-    items = [['today', '기록'], ['mine', '내 한 주'], ['group', '조' + (n ? `<span class="num">${n > 99 ? '99+' : n}</span>` : invCount ? '<span class="dot" aria-label="초대 있음"></span>' : '')]];
+    items = [['today', '기록'], ['mine', newUI() ? '돌아보기' : '내 한 주'], ['group', '조' + (n ? `<span class="num">${n > 99 ? '99+' : n}</span>` : invCount ? '<span class="dot" aria-label="초대 있음"></span>' : '')]];
     if (lead3) items.push(['lead3', '조장']);
   }
   const on = tab === 'mine' ? (fixTabs() ? 'mine' : 'today') : tab === 'leader' ? (lead3 && manageKey === 'g' + lead3 ? 'lead3' : 'group') : (tab === 'history' || tab === 'chat') && fixTabs() ? 'group' : tab;
@@ -3522,13 +3571,14 @@ function nuDone(d) {
 }
 function nuToday(s, d) {
   const o = nuDone(d), n = snacksIn(d.meals), k = NU.filter(x => o[x[0]]).length, old = nuPrev.day === s.today ? nuPrev.set : null;
-  nuPrev = { day: s.today, set: o };
-  const say = q => !o[q] ? (q === 'bed' ? '잘게요' : '적기') : q === 'snack' && n > 1 ? n + '번' : ['금식', '쉬었어요'].includes(o[q]) ? o[q] : o[q] === '안 먹었어요' ? '안 먹음' : q === 'bed' || q === 'wake' ? o[q] : nuI('ok');
+  chJust = chEv && o[chEv.k] && chEv.day === s.today && Date.now() - chEv.at < 180000 ? chEv : !!old && Object.keys(o).some(q => !old[q]) ? { k: Object.keys(o).find(q => !old[q]) } : false; nuPrev = { day: s.today, set: o };
+  const say = q => !o[q] ? (q === 'bed' ? '잘게요' : '＋ 적기') : q === 'snack' && n > 1 ? n + '번' : ['금식', '쉬었어요'].includes(o[q]) ? o[q] : o[q] === '안 먹었어요' ? '안 먹음' : q === 'bed' || q === 'wake' ? o[q] : '';
   const at = q => q === 'wake' ? 'id="wakeFix"' : q === 'bed' ? 'id="bedBtn"' : q === 'ex' ? 'id="exBtn"' : `data-slot="${q}"${o[q] && q !== 'snack' ? ' data-done="1"' : ''}`;
-  return `<div class="nu-head"><div class="nu-bar"><h1>오늘</h1><span>${dayName(s.today)}</span></div>
+  return `<div class="nu-head nu-one"><div class="nu-bar"><h1>오늘</h1><span>${dayName(s.today)}</span></div>
     <div class="nu-res"><svg class="o" viewBox="0 0 232 232" aria-hidden="true">${NU.map((x, i) => `<path data-seg="${i}" class="${o[x[0]] ? 'on' + (old && !old[x[0]] ? ' new' : '') : ''}" d="${nuSeg(i).d}"${o[x[0]] ? ` style="fill:${x[3]};stroke:${x[3]}"` : ''}/>`).join('')}</svg>
-    ${NU.map((x, i) => `<button type="button" ${at(x[0])} class="nu-sg${o[x[0]] ? ' ok' : ''}" style="left:${(nuSeg(i).c[0] / 2.32).toFixed(2)}%;top:${(nuSeg(i).c[1] / 2.32).toFixed(2)}%" aria-label="${x[1]} ${o[x[0]] ? esc(o[x[0]]) : '적기'}">${x[1]}<em>${say(x[0])}</em></button>`).join('')}
-    <div class="nu-cen">${k === 7 ? '<b class="all">오늘 다<br>채웠어요</b>' : `<b>${k}<small>/7</small></b><span>오늘 채운 칸</span>`}</div></div></div>
+    ${NU.map((x, i) => `<button type="button" ${at(x[0])} class="nu-sg${o[x[0]] ? ' ok' : ''}" style="left:${(nuSeg(i).c[0] / 2.32).toFixed(2)}%;top:${(nuSeg(i).c[1] / 2.32).toFixed(2)}%" aria-label="${x[1]} ${o[x[0]] ? esc(o[x[0]]) : '적기'}">${o[x[0]] ? `<span class="vk">${nuI('ok')}</span>` : ''}${x[1]}${say(x[0]) ? `<em>${say(x[0])}</em>` : ''}</button>`).join('')}
+    <div class="nu-cen">${k === 7 ? '<b class="all">오늘 다<br>채웠어요</b>' : `<b>${k}<small>/7</small></b><span>${k ? `${7 - k}칸 남았어요` : '오늘 채운 칸'}</span>`}</div></div></div>
+    <div class="nu-ch"><button type="button" id="chBtn" aria-label="응원 한마디 더 듣기">${chBird('go')}</button><div class="nu-say" id="chSay" aria-live="polite"></div></div>
     <div id="bedBox"></div><div id="mealBox"></div><div id="exBox"></div>
     <div hidden>${d.bed ? '<button type="button" id="reSleep"></button>' : ''}${d.exercise ? '<button type="button" id="exShare"></button><a href="#" id="exOff"></a>' : ''}</div>
     ${s.in_group === false ? '<p style="margin:0 4px 12px"><a href="#" id="noGroupGo">조가 없어요. 조 탭에서 들어가기 ›</a></p>' : ''}
@@ -3541,7 +3591,221 @@ const nuMark = (box, what, on, t) => {
   b.onclick = () => { b.disabled = true; act('life_mark', { p_token: token, p_what: what, p_on: !on }, on ? '취소했어요' : '적었어요').then(ok => { if (!ok) b.disabled = false; }); };
   box.appendChild(b);
 };
+/* 응원 캐릭터(2026-12-31 룡 「머리에 끈을 매고 힘내라는 귀여운 캐릭터 · 매일 말풍선으로」). 말은 이 폰이 내 최근 기록으로 만든다(AI 없이). AI 한마디가 있으면 그것을 먼저 말한다 */
+const CH_POM = '<path d="M136.5 50.0L139.0 55.8L133.3 58.7L131.5 64.7L125.3 63.3L120.0 66.7L116.2 61.7L110.0 60.9L110.3 54.6L106.0 50.0L110.3 45.4L110.0 39.1L116.2 38.3L120.0 33.3L125.3 36.7L131.5 35.3L133.3 41.3L139.0 44.2Z" fill="#ff7d6b" stroke="#ff7d6b" stroke-width="3" stroke-linejoin="round"/><path d="M125.9 50.6L134.8 52.4M124.9 52.3L130.5 59.4M122.9 53.0L122.7 62.0M121.0 52.2L115.1 59.0M120.0 50.4L111.1 51.8M120.4 48.4L112.8 43.7M122.0 47.2L119.2 38.6M124.1 47.2L127.4 38.8M125.6 48.6L133.5 44.3" stroke="#ffd0c7" stroke-width="2.200" stroke-linecap="round"/>', CH_EYE = '<circle cx="54" cy="85" r="5.500" fill="#2b2118"/><circle cx="86" cy="85" r="5.500" fill="#2b2118"/><circle cx="56" cy="83" r="1.900" fill="#fff"/><circle cx="88" cy="83" r="1.900" fill="#fff"/>', CH_HAP = '<path d="M47 86Q54 78 61 86M79 86Q86 78 93 86" stroke="#2b2118" stroke-width="3.500" stroke-linecap="round" fill="none"/>';
+const CH_MOOD = {
+  go: { t: '힘내!' }, best: { t: '최고!', eye: CH_HAP }, hug: { t: '토닥!', eye: CH_HAP },
+  nap: { t: '꿀잠!', eye: '<path d="M47 83Q54 90 61 83M79 83Q86 90 93 83" stroke="#2b2118" stroke-width="3.500" stroke-linecap="round" fill="none"/>', prop: '<path d="M128 30A19 19 0 1 0 140 58A15 15 0 0 1 128 30Z" fill="#ffe39a"/>', sky: '<g class="zz" fill="#cfe5da" font-weight="900" font-family="system-ui,sans-serif"><text x="92" y="22" font-size="15">z</text><text x="103" y="10" font-size="20">Z</text></g>' },
+  run: { t: '아자!', prop: '<g><path d="M106 50H140" stroke="#cfd8d3" stroke-width="5"/><rect x="101" y="37" width="9" height="26" rx="4" fill="#5ccaca"/><rect x="136" y="37" width="9" height="26" rx="4" fill="#5ccaca"/></g>', sky: '<path d="M22 100Q17 108 22 111Q27 108 22 100Z" fill="#8fd0f5"/>' },
+  sun: { t: '굿모닝', prop: '<g><path d="M123 26V20M123 74V80M99 50H93M147 50H153M106 33L102 29M140 33L144 29M106 67L102 71M140 67L144 71" stroke="#ffd766" stroke-width="4" stroke-linecap="round"/><circle cx="123" cy="50" r="16" fill="#ffd766"/></g>' },
+  eat: { t: '냠냠!', eye: CH_HAP, prop: '<g><path d="M123 72V46" stroke="#dfe6e2" stroke-width="5" stroke-linecap="round"/><ellipse cx="123" cy="38" rx="10" ry="14" fill="#dfe6e2"/><ellipse cx="121" cy="36" rx="5" ry="8" fill="#f4f7f5"/></g>' },
+  party: { t: '만세!', eye: CH_HAP, sky: '<g class="cf"><rect x="6" y="14" width="7" height="7" fill="#83d3a4" transform="rotate(20 9 17)"/><rect x="38" y="4" width="7" height="7" fill="#86b4f5" transform="rotate(-15 41 7)"/><circle cx="100" cy="8" r="4" fill="#f3a3b8"/><rect x="126" y="12" width="7" height="7" fill="#f6bd4a" transform="rotate(35 129 15)"/><circle cx="4" cy="108" r="4" fill="#5ccaca"/><circle cx="136" cy="112" r="4" fill="#b9a0f2"/></g>' } };
+const chBird = m => { const M = CH_MOOD[m] || CH_MOOD.go; return `<svg viewBox="0 0 140 160" aria-hidden="true"><ellipse cx="70" cy="153" rx="34" ry="5" fill="#0d2a1f"/><g class="hopg"><g class="bd">
+  <path d="M56 144v7M50 152h12M84 144v7M78 152h12" stroke="#e8862e" stroke-width="5" stroke-linecap="round"/>
+  <g class="al"><path d="M36 96Q20 84 18 66" stroke="#f0ac2f" stroke-width="13" stroke-linecap="round" fill="none"/><path d="M30.5 50.0L33.0 55.8L27.3 58.7L25.5 64.7L19.3 63.3L14.0 66.7L10.3 61.7L4.0 60.9L4.3 54.6L0.0 50.0L4.3 45.4L4.0 39.1L10.2 38.3L14.0 33.3L19.3 36.7L25.5 35.3L27.3 41.3L33.0 44.2Z" fill="#ff7d6b" stroke="#ff7d6b" stroke-width="3" stroke-linejoin="round"/><path d="M19.9 50.6L28.8 52.4M18.9 52.3L24.5 59.4M16.9 53.0L16.7 62.0M15.0 52.2L9.1 59.0M14.0 50.4L5.1 51.8M14.4 48.4L6.8 43.7M16.0 47.2L13.2 38.6M18.1 47.2L21.4 38.8M19.6 48.6L27.5 44.3" stroke="#ffd0c7" stroke-width="2.200" stroke-linecap="round"/></g>
+  <g class="ar"><path d="M104 96Q120 84 122 66" stroke="#f0ac2f" stroke-width="13" stroke-linecap="round" fill="none"/>${M.prop || CH_POM}</g>
+  <path d="M70 26C99 26 112 56 112 92C112 126 95 147 70 147C45 147 28 126 28 92C28 56 41 26 70 26Z" fill="#f9c74f"/><ellipse cx="70" cy="120" rx="26" ry="22" fill="#fdeab4"/>
+  <path d="M66 27Q60 14 67 9M71 26Q72 12 80 11" stroke="#f0ac2f" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <g class="tl"><path d="M106 54L127 74L118 79L104 60Z" fill="#c93b2c"/><path d="M106 52L134 60L130 69L105 59Z" fill="#e14b3a"/></g>
+  <path d="M38 47Q70 59 102 47Q107 54 108.500 62Q70 75 31.500 62Q33 54 38 47Z" fill="#e14b3a"/><circle cx="106" cy="55" r="5" fill="#c93b2c"/><text x="70" y="67" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" font-family="system-ui,sans-serif">${M.t}</text>
+  ${M.eye || CH_EYE}<circle cx="43" cy="96" r="6" fill="#ff9f7a" opacity=".75"/><circle cx="97" cy="96" r="6" fill="#ff9f7a" opacity=".75"/>
+  <path d="M60 93Q70 90 80 93Q78 107 70 107Q62 107 60 93Z" fill="#e8862e"/><path d="M64 97.500Q70 95.500 76 97.500Q74.500 104 70 104Q65.500 104 64 97.500Z" fill="#8c2f1c"/></g></g>${M.sky || ""}</svg>`; };
+let chP = null;
+/* 최근 두 주(p_back 0·1). 병아리와 보고 창이 같은 요청을 같이 쓴다 */
+function chGet(key) {
+  if (chP && chP.key === key) return chP;
+  const p = Promise.all([0, 1].map(n => rpc('life_mine_week', { p_token: token, p_back: n }, true))).then(r => { if (!r.every(Array.isArray)) throw 0; if (chP === p && state && token + state.today === key) { chRows = r[1].concat(r[0]); chKey = key; chAt = 0; } return r[1].concat(r[0]); }).finally(() => { if (chP === p) chP = null; });
+  p.key = key; return chP = p;
+}
+let chRows = null, chKey = '', chAt = 0, chJust = false, chL = null;
+/* 말 하나 = { k 주제, w 눈에 띄는 정도, m 병아리 모습, v [[큰 말, 이어지는 말] …] 날마다 돌아가며, c 작은 그림 }. 사흘 안에 먼저 한 주제는 뒤로 보낸다.
+   셈은 모두 이 폰에서 한다. 안 적은 날은 안 했다고 말하지 않는다. 간식을 「안 먹었어요」로 적은 것은 지난 기록에 안 오므로 「몇 칸 채웠다」는 말하지 않는다 */
+const chT = m => { m = Math.round(m / 5) * 5; const h = Math.floor(m / 60), k = m % 60; return [h ? h + '시간' : '', k ? k + '분' : ''].filter(Boolean).join(' '); };
+const chBars = L => { const mx = Math.max(...L.map(x => x.len)); return `<div class="chg">${L.map((x, i) => `<span class="${i === L.length - 1 ? 'on' : ''}"><i style="height:${Math.max(6, Math.round(x.len / mx * 26))}px"></i>${x.t}</span>`).join('')}</div>`; };
+const chDots = (L, f) => `<div class="chd">${L.map(r => `<span class="${f(r) ? 'on' : ''}">${'일월화수목금토'[dowOf(r.day)]}</span>`).join('')}</div>`;
+/* 이틀·3일·2주 */
+const chN = n => n >= 14 ? '2주' : n === 2 ? '이틀' : n + '일';
+function cheerSay(rows, d, today) {
+  const L = [], add = (k, w, m, v, c) => L.push({ k, w, m, v, c }), by = Object.fromEntries(rows.map(r => [r.day, r])), at = n => by[dayAdd(today, -n)] || {};
+  const len = n => { const b = toMin(at(n + 1).bed), w = toMin(n ? at(n).wake : d.wake); if (b == null || w == null) return null; const x = (w + 1440 - b) % 1440; return x >= 60 && x <= 960 ? x : null; };
+  const N = [0, 1, 2, 3, 4, 5, 6].map(n => ({ n, len: len(n) })), a = N[0].len, P = N.slice(1, 4).filter(x => x.len);
+  if (a && P.length) {
+    const df = a - avg(P.map(x => x.len)), w = P.length > 1 ? `지난 ${P.length > 2 ? '사흘' : '이틀'} 평균보다` : '전날보다', c = chBars(N.slice(0, 4).filter(x => x.len).reverse().map(x => ({ len: x.len, t: x.n ? '일월화수목금토'[dowOf(dayAdd(today, -x.n - 1))] : '어제' })));
+    const all = N.filter(x => x.len), bn = ['다섯', '여섯', '일곱'][all.length - 5];
+    if (all.length >= 5 && df >= 20 && all.every(x => x.n === 0 || x.len < a)) add('sleep', 2.4, 'nap', [['요즘 가장 푹 잔 밤!', `잠은 ${chT(a)}. 최근 ${bn} 밤 중 1등이에요.`], ['꿀잠 신기록!', `${chT(a)} 주무셨어요. 최근 ${bn} 밤 중 가장 길어요.`]], c);
+    else if (df >= 20) add('sleep', 2, 'nap', [['나아지고 있어요!', `잠이 ${w} ${chT(df)} 늘었어요.`], ['잠이 늘었어요!', `잠은 ${chT(a)}. ${w} ${chT(df)} 길어요.`], ['푹 주무셨네요!', `${w} ${chT(df)} 더 주무셨어요.`]], c);
+    else if (df <= -20) add('sleep', 1.5, 'hug', [['오늘은 제가 더 응원할게요!', `${w} ${chT(-df)} 덜 주무셨어요.`], ['어젯밤 잠이 짧았네요', `${w} ${chT(-df)} 덜 주무셨어요. 오늘은 쉬엄쉬엄 가요.`], ['오늘은 살살 가요!', `잠은 ${chT(a)}. ${w} ${chT(-df)} 짧았어요.`]], c);
+    else add('sleep', 1, 'nap', [['잠이 일정해요!', `잠은 ${chT(a)}. 요 며칠과 비슷해요.`], ['한결같으시네요!', '며칠째 비슷하게 주무셨어요.']], c);
+  }
+  const bm = n => { const x = toMin(at(n).bed); return x == null ? null : x < 720 ? x + 1440 : x; }, B = [2, 3, 4].map(bm).filter(x => x != null), b1 = bm(1);
+  if (b1 != null && B.length > 1 && avg(B) - b1 >= 20) add('bed', 1.9, 'nap', [['일찍 누우셨네요!', `지난 ${B.length > 2 ? '사흘' : '이틀'}보다 ${chT(avg(B) - b1)} 일찍 잠자리에 드셨어요.`], ['일찍 주무셨네요!', `평소보다 ${chT(avg(B) - b1)} 일찍 누우셨어요.`]]);
+  const W = [toMin(d.wake), toMin(at(1).wake), toMin(at(2).wake)];
+  if (W.every(x => x != null)) {
+    if (Math.max(...W) - Math.min(...W) <= 20) add('wake', 1.3, 'sun', [['아침이 한결같아요!', '사흘째 비슷한 때에 일어나셨어요.'], ['몸속 시계가 정확해요!', Math.max(...W) - Math.min(...W) < 5 ? '사흘째 거의 같은 때 일어나셨어요.' : `사흘 동안 일어난 시각 차이가 ${chT(Math.max(...W) - Math.min(...W))} 안이에요.`]]);
+    else if ((W[1] + W[2]) / 2 - W[0] >= 20) add('wake', 1.6, 'sun', [['오늘은 일찍 시작!', `지난 이틀보다 ${chT((W[1] + W[2]) / 2 - W[0])} 일찍 일어나셨어요.`], ['시간을 벌었어요!', `${chT((W[1] + W[2]) / 2 - W[0])}이나 일찍 일어나셨네요.`]]);
+  }
+  const wk = [7, 6, 5, 4, 3, 2, 1].map(n => ({ day: dayAdd(today, -n), ...at(n) })), dots = chDots(wk, r => r.exercise), c1 = wk.filter(r => r.exercise).length, W2 = [8, 9, 10, 11, 12, 13, 14].map(at), c2 = W2.filter(r => r.exercise).length;
+  let n = 0; while (at(n + 1).exercise) n++;
+  if (n >= 2) add('ex', 1.8 + Math.min(n, 7) / 10, 'run', [[`운동 ${chN(n)}째 이어 가는 중!`, '어제까지 하루도 안 빠졌어요.'], [`${chN(n)} 연속 운동!`, '이 기세는 아무도 못 말려요.']], dots);
+  else if (c1 > c2 && W2.filter(r => r.wake).length >= 4) add('ex', 1.9, 'run', [['운동이 늘었어요!', `지난 일주일 ${c1}번. 그 전보다 ${c1 - c2}번 많아요.`], [`운동 ${c1 - c2}번 늘었어요!`, `지난 일주일 ${c1}번, 그 전 일주일 ${c2}번이에요.`]], dots);
+  else if (n === 1) add('ex', 1.2, 'run', ['어제 운동 잘하셨어요!', '어제 운동 최고였어요!'].map(h => [h, c1 > 1 ? `일주일 새 ${c1}번째 운동이었어요.` : '일주일 새 첫 운동이었어요!']), dots);
+  else if (c1 >= 2) add('ex', 1, 'run', [[`일주일 새 운동 ${c1}번!`, '저도 같이 뛸게요. 하나, 둘!'], ['저 몸 다 풀었어요!', `일주일 새 운동 ${c1}번! 오늘도 가 볼까요?`]], dots);
+  const m3 = x => ['breakfast', 'lunch', 'dinner'].every(k => (x.meals || []).includes(k)); let q = 0; while (m3(at(q + 1))) q++;
+  if (q) add('meal', 1.1 + Math.min(q, 5) / 8, 'eat', q > 1 ? [[`세 끼 기록 ${chN(q)}째!`, '아침, 점심, 저녁을 빠짐없이 적으셨어요.'], ['기록이 차곡차곡!', `${chN(q)} 연속 세 끼를 다 적으셨어요.`]] : [['어제 세 끼를 다 적으셨어요!', '참 꼼꼼하시네요.'], ['세 끼 기록 완성!', '어제 하루가 한눈에 보여요.']]);
+  if (cLv(d) > cLv(at(1)) && cLv(at(1))) add('cond', 1.7, 'best', [['얼굴이 폈어요!', `컨디션이 어제 ${cFace(at(1))}에서 오늘 ${cFace(d)}로 좋아졌어요.`], ['컨디션이 나아졌네요!', `어제 ${cFace(at(1))} → 오늘 ${cFace(d)}`]]);
+  let g = 1; while (at(g).wake) g++;
+  if (g >= 3) add('days', [7, 14].includes(g) ? 2.6 : 1.1, [7, 14].includes(g) ? 'party' : 'best', g >= 15 ? [['보름 넘게 함께했어요!', '날마다 적는 거 아무나 못 해요.']] : [[`${g}일째 함께하고 있어요!`, '날마다 적는 거 아무나 못 해요.'], [`기록 ${g}일 연속!`, '작은 기록이 쌓이고 있어요.']]);
+  if (today.slice(5) === '01-01') add('new', 9, 'party', [['새해 첫날이에요!', '올해도 제가 날마다 응원할게요.']]);
+  const D = Math.round(Date.parse(today + 'T00:00:00Z') / 864e5), w = dowOf(today);
+  let o = {}; try { o = JSON.parse(store.get('life_ch') || '{}') || {}; } catch (e) {}
+  /* H = 지난 며칠 먼저 한 주제 [날, 주제]. 사흘 안에 한 것은 뒤로 */
+  const H = (Array.isArray(o.h) ? o.h : []).filter(x => x[0] < today && x[0] >= dayAdd(today, -3)), pen = k => Math.max(0, ...H.filter(x => x[1] === k).map(x => 4 - (Date.parse(today) - Date.parse(x[0])) / 864e5));
+  L.sort((x, y) => (y.w - pen(y.k)) - (x.w - pen(x.k)));
+  /* 늘 있는 말: 요일 말. 보여 줄 숫자가 없는 날에도 새 말이 나온다 */
+  L.push({ k: 'dow', m: ['hug', 'go', 'run', 'go', 'best', 'party', 'sun'][w], v: [[['쉬어 가는 일요일!', '이번 주도 수고 많으셨어요.'], ['월요일, 출발!', '첫 칸은 벌써 채웠어요.'], ['화요일엔 화이팅!', '제가 머리띠 꽉 묶었어요.'], ['벌써 수요일이에요!', '반만 더 가면 돼요.'], ['목요일도 거뜬히!', '조금만 더 가면 주말이에요.'], ['금요일이에요!', '한 주 잘 버티셨어요. 박수!'], ['느긋한 토요일!', '오늘은 천천히 한 칸씩 채워요.']][w]] });
+  if (L.length === 1) L.unshift({ k: 'hi', m: 'go', v: [['오늘도 같이 힘내요!', '이틀만 적어도 무엇이 달라졌는지 알려 드릴게요.']] });
+  store.set('life_ch', JSON.stringify({ h: [...H, [today, L[0].k]] }));
+  return L.map(x => { const v = x.v[D % x.v.length]; return { k: x.k, m: x.m, h: v[0], t: v[1], c: x.c }; });
+}
+/* 적을 때마다 병아리가 바로 대꾸한다(2026-12-31 룡 「하나하나 올릴 때마다 재밌는 방식으로」). 글은 낱말로 알아듣고, 사진은 아직 읽지 않으므로 무엇이 담겼는지 말하지 않는다.
+   칼로리·그램·「덜 드세요」는 말하지 않는다. 사진은 이 화면에만 잠깐 보이고 남기지 않는다 */
+let chEv = false, chShot = {}; /* chShot = 오늘 올린 끼니 사진(이 폰에만, 화면을 닫으면 사라짐) */
+function chHit(fn, a, had, photo) {
+  if (!newUI() || tab !== 'today' || !state || !state.day) return false;
+  const k = fn === 'life_wake' ? (had ? '' : 'wake') : fn === 'life_meal_replace' ? a.p_slot : fn === 'life_post' ? (a.p_kind === 'exercise' ? 'ex' : a.p_slot) : fn === 'life_mark' && a.p_on ? (a.p_what === 'snack' ? 'snack' : 'ex') : '';
+  if (!k) return false;
+  chEv = { k, note: a.p_note || '', photo: photo || '', none: fn === 'life_mark', day: state.today, at: Date.now() }; if (photo) chShot[k] = { d: state.today, u: photo }; return true;
+}
+const CH_FOOD = [
+  [/치킨|통닭|닭/, '🍗', ['치, 치킨이요…?', '제 친구는 아니겠죠?!']], [/달걀|계란/, '🥚', ['앗, 달걀이다!', '저랑은 조금 어색한 사이예요.']], [/비빔밥/, '🍚', ['쓱쓱 비벼 비벼!', '알록달록 비빔밥이네요.']], [/라면|짬뽕|우동|국수|냉면|파스타|스파게티|짜장/, '🍜', ['후루룩후루룩!', '소리까지 들리는 것 같아요.']],
+  [/김밥|초밥/, '🍙', ['돌돌 말아 한입에!', '소풍 온 기분이에요.']], [/떡볶이/, '🌶️', ['매콤달콤!', '제 볼이 더 빨개졌어요.']], [/피자|햄버거|버거/, '🍕', ['와, 한입만요!', '오늘은 신나는 메뉴네요.']], [/샐러드|쌈/, '🥗', ['아삭아삭!', '초록빛이 반가워요.']],
+  [/생선|고등어|연어|참치|갈치|회덮밥/, '🐟', ['바다 냄새가 솔솔!', '생선 한 토막 좋네요.']], [/고기|삼겹살|불고기|갈비|돈가스|스테이크|제육/, '🥩', ['지글지글!', '냄새가 여기까지 와요.']], [/찌개|찌게|국밥|탕|미역국|된장/, '🍲', ['보글보글!', '속까지 따뜻해지겠어요.']], [/죽|수프|스프/, '🥣', ['호호 불어서!', '속이 편안했으면 좋겠어요.']],
+  [/사과|바나나|딸기|포도|수박|오렌지|키위|과일|감자|고구마/, '🍎', ['상큼 달콤!', '저도 침이 고여요.']], [/커피|라떼|아메리카노/, '☕', ['향긋한 한 잔!', '잠깐 숨 돌리셨군요.']], [/빵|토스트|샌드위치|케이크/, '🥪', ['빵 굽는 냄새!', '부스러기는 제 거예요.']], [/요거트|요구르트|우유|치즈/, '🥛', ['부드럽다, 부드러워!', '하얀 수염 생기셨어요?']],
+  [/밥|백반|도시락|덮밥/, '🍚', ['밥심이 최고!', '한 숟갈 크게, 아!']] ];
+const CH_MOVE = [ [/달리|러닝|조깅|뛰/, '🏃', '다다다다, 바람 같아요!'], [/걷|산책|걸음|걸었/, '👟', '뚜벅뚜벅, 멋진 걸음!'], [/수영/, '🏊', '첨벙첨벙! 저는 물이 무서워요.'], [/자전거|사이클/, '🚴', '따르릉! 비켜나세요!'], [/등산|산행/, '⛰️', '야호! 메아리 들리시죠?'], [/축구|농구|배드민턴|탁구|테니스|야구|볼링/, '⚽', '나이스 플레이!'], [/스트레칭|요가|필라테스/, '🧘', '쭉쭉, 저도 목이 길어졌어요!'], [/줄넘기/, '🪢', '폴짝폴짝, 저도 자신 있어요!'], [/계단/, '🪜', '한 계단, 또 한 계단!'], [/헬스|근력|스쿼트|푸시업|팔굽혀|플랭크|웨이트|데드|벤치/, '🏋️', '영차! 힘이 불끈!'] ];
+/* rows가 아직 없으면(null) 숫자 없는 말만 */
+function chReact(e, rows, d, today) {
+  const D = Math.round(Date.parse(today + 'T00:00:00Z') / 864e5) + NU.findIndex(x => x[0] === e.k), pk = L => L[((D % L.length) + L.length) % L.length], by = Object.fromEntries((rows || []).map(r => [r.day, r])), at = n => by[dayAdd(today, -n)] || {}, n = e.note.trim();
+  if (e.k === 'wake') {
+    if (d.condition === 1) return { m: 'hug', e: '🫂', h: '제가 토닥토닥할게요', t: '몸이 무거운 날도 있죠. 오늘은 천천히 한 칸씩 가요.' };
+    const f = rows && cheerSay(rows, d, today).find(x => ['sleep', 'wake', 'bed', 'cond'].includes(x.k)), h = toMin(d.wake) / 60;
+    return { m: f && f.m === 'hug' ? 'hug' : 'sun', e: '☀️', h: h < 6 ? pk(['해보다 먼저 일어나셨네요!', '새벽 공기가 상쾌하죠?']) : h < 11 ? pk(['좋은 아침이에요!', '짹짹! 아침이에요!', '굿모닝! 저도 막 깼어요']) : pk(['푹 주무셨나요?', '하루를 시작해 볼까요?']), t: f ? f.t : '오늘 첫 칸을 채우셨어요.', c: f && f.c };
+  }
+  if (e.k === 'ex') {
+    if (e.none) return { m: 'hug', e: '🛋️', h: '오늘은 쉬는 날!', t: '푹 쉬고 내일 또 같이 뛰어요.' };
+    const m = CH_MOVE.find(x => x[0].test(n)); let q = 1; while (at(q).exercise) q++; const c = [1, 2, 3, 4, 5, 6].filter(i => at(i).exercise).length + 1;
+    return { m: 'run', e: m ? m[1] : '💪', h: m ? m[2] : pk(['해냈어요!', '오늘 운동 완료!', '땀방울이 반짝!']), t: q >= 2 ? `오늘까지 운동 ${chN(q)} 연속!` : c >= 2 ? `일주일 새 ${c}번째 운동이에요.` : '운동하시는 거 다 봤어요!', c: rows ? chDots([6, 5, 4, 3, 2, 1, 0].map(i => ({ day: dayAdd(today, -i), x: !i || at(i).exercise })), r => r.x) : '' };
+  }
+  const nm = Object.fromEntries(SLOTS)[e.k];
+  if (e.none) return { m: 'best', e: '👌', h: '간식 칸도 채웠어요!', t: '오늘 하루가 한 칸 더 찼네요.' };
+  if (n === '금식') return { m: 'hug', e: '🤍', h: e.k === 'snack' ? '간식은 안 드셨군요' : `${nm} 금식, 적어 두었어요`, t: '제가 옆에서 조용히 응원할게요.' };
+  let q = 1; while (e.k !== 'snack' && (at(q).meals || []).includes(e.k)) q++;
+  const st = q >= 2 ? `${nm} 기록 ${chN(q)}째 이어 가는 중!` : '';
+  if (e.photo) return { m: 'eat', e: '📸', h: pk([`찰칵! ${nm} 도착!`, `${nm} 사진 잘 받았어요!`, '우와, 저도 한입만요!']), t: st || pk(['한 장이면 충분해요. 잘하셨어요!', '찍고 먹는 습관 멋져요.', '오늘의 한 끼가 남았어요.']), p: e.photo };
+  const no = /없|안 ?먹|못 ?먹|빼고|말고/.test(n), f = !no && CH_FOOD.find(x => x[0].test(n)), veg = /샐러드|나물|쌈|채소|야채|상추|브로콜리|시금치|오이|당근|양배추|버섯|비빔밥|토마토|호박|가지/.test(n), pro = /달걀|계란|두부|닭|치킨|생선|고등어|연어|참치|갈치|고기|삼겹살|갈비|스테이크|제육|새우|콩/.test(n);
+  const say = no || e.k === 'snack' ? '' : veg && pro ? '채소에 단백질까지, 골고루 드셨네요!' : veg ? '채소도 드셨네요. 좋아요!' : pro ? '단백질 든든! 채소도 곁들이셨나요?' : '';
+  return { m: 'eat', e: f ? f[1] : '🍽️', h: f ? f[2][0] : pk([`${nm} 냠냠!`, `${nm}도 잘 챙기셨네요!`, '맛있게 드셨나요?']), t: say || (f ? f[2][1] : st || '한 줄 적어 두시길 잘하셨어요.') };
+}
+function chFly() { const b = byId('chBtn'), s = byId('chSay'); if (!b || !s || !s.dataset.e) return; const x = document.createElement('span'); x.className = 'chf'; x.textContent = s.dataset.e; b.appendChild(x); setTimeout(() => x.remove(), 1500); }
+async function cheerPaint() {
+  const b = byId('chSay'), d = state && state.day; if (!b || !d) return;
+  const k = Object.keys(nuDone(d)).length, put = x => { const e = byId('chSay'), g = byId('chBtn'); if (!e || !g) return; e.dataset.e = x.e || ''; e.innerHTML = `${x.p ? `<img class="chp" src="${esc(x.p)}" alt="">` : ''}<b>${esc(x.h)}</b><p>${esc(x.t)}</p>${x.c || ''}${x.f ? `<small>${esc(x.f)}</small>` : ''}`; if (g.dataset.m !== x.m) { g.dataset.m = x.m; g.innerHTML = chBird(x.m); } };
+  const react = () => { const e = { note: '', ...chJust }; put(e.k === 'bed' ? { m: 'nap', e: '🌙', h: '푹 주무세요!', t: '내일 아침에 만나요.' } : k === 7 ? { m: 'party', e: '🎉', h: '일곱 칸 다 채웠어요!', t: '오늘 정말 잘하셨어요. 만세!', p: e.photo } : chReact(e, chKey === token + state.today ? chRows : null, state.day, state.today)); };
+  if (chJust) react();
+  const today = state.today, key = token + today;
+  if (!chRows || chKey !== key) {
+    if (!chJust) put({ m: 'go', h: '오늘도 같이 힘내요!', t: '제가 옆에서 응원할게요.' });
+    try { await chGet(key); } catch (e) { return; }
+    if (!state || !state.day || token + state.today !== key || !chRows) return;
+    if (chJust) react();
+  }
+  if (chJust) return;
+  chL = cheerSay(chRows, state.day, today); if (aiInfo && aiInfo.on && aiInfo.line) chL.unshift({ m: 'best', h: '오늘의 한마디', t: aiInfo.line, f: 'AI가 만든 참고 글이에요. 틀릴 수 있어요.' });
+  put(chL[chAt % chL.length]);
+}
+/* 하루 보고(2026-12-31 룡 「잘게요 누르면 어제와 비교 종합보고처럼」 · 운동·수면도 다). 「지금 잘게요?」 물음을 대신하므로 누르는 횟수는 그대로다.
+   셈은 이 폰에서 한다. 나아진 것만 노랗게, 나머지는 담담하게. 안 적은 것은 안 했다고 말하지 않는다 */
+/* 식단이 가장 크게, 잠·운동은 한 줄로(2026-12-31 룡 「식단에 대해 제일 크게 피드백주고 수면 운동은 간단하게」).
+   글로 적은 음식 이름만 알아듣는다. 사진만 올린 끼니는 「모름」이라 셈에서 빼고, 섞인 음식(찌개·김밥 등)에는 채소가 없다고 말하지 않는다 */
+const DW = { veg: ['샐러드','시금치','콩나물','숙주','고사리','도라지','취나물','나물','상추','깻잎','쌈 채소','쌈','양배추','배추','브로콜리','오이','당근','방울토마토','토마토','버섯','애호박','호박','파프리카','피망','양파','부추','미나리','열무','케일','청경채','아스파라거스','미역','비빔밥','야채','채소','김치'],
+  pro: ['달걀','계란','순두부','두부','닭가슴살','닭갈비','닭','치킨','오리','소고기','돼지고기','삼겹살','불고기','제육','갈비','스테이크','고기','고등어','연어','참치','갈치','조기','생선','오징어','새우','조개','낙지','문어','콩','요거트','요구르트','우유','치즈'],
+  fru: ['사과','바나나','딸기','귤','포도','수박','참외','오렌지','키위','복숭아','단감','홍시','블루베리','망고','자두','체리','과일'] };
+const DW_ANY = /밥|빵|면|국수|떡|죽|감자|고구마|시리얼|토스트|커피|과자|라떼/, DW_MIX = /김밥|샌드위치|피자|버거|찌개|찌게|국(?!수)|탕|볶음|덮밥|카레|짜장|짬뽕|비빔|전골|샤브|만두|도시락|백반|정식|뷔페|한식|파스타|냉면|쌀국수/;
+function foodsOf(note) {
+  let t = ' ' + note.replace(/오리엔탈/g, '').replace(/김치(찌개|찌게|볶음밥|전|국)/g, '$1') + ' '; const o = { veg: [], pro: [], fru: [] };
+  if (/없|안 ?먹|못 ?먹|빼고|말고/.test(note)) return null;
+  for (const k of ['veg', 'pro', 'fru']) for (const w of DW[k]) if (t.includes(w)) { o[k].push(w); t = t.split(w).join(' '); }
+  const own = o.veg.filter(w => !['나물', '쌈', '쌈 채소', '야채', '채소'].includes(w)); if (own.length) o.veg = own; /* 「시금치나물」은 시금치 하나로 */
+  return o.veg.length + o.pro.length + o.fru.length || DW_ANY.test(note) || DW_MIX.test(note) ? { ...o, mix: DW_MIX.test(note) } : null;
+}
+/* 하루 식단: 끼니마다 { note, photo, fast, f: 알아들은 음식 또는 null } */
+function dietOf(posts) {
+  const o = {}; (posts || []).filter(p => p.kind === 'diet' && p.slot).forEach(p => { const n = (p.note || '').trim(), x = o[p.slot] = o[p.slot] || { note: '', photo: false, fast: false }; if (n === '금식') x.fast = true; else if (n) x.note += (x.note ? ', ' : '') + n; else x.photo = true; if (p.photo) x.photo = true; });
+  Object.values(o).forEach(x => { x.f = x.note ? foodsOf(x.note) : null; }); return o;
+}
+/* 으로·로 (ㄹ 받침은 로) */
+const joRo = w => { const c = w.charCodeAt(w.length - 1) - 44032, k = c >= 0 && c < 11172 ? c % 28 : 0; return w + (k && k !== 8 ? '으로' : '로'); };
+const jo = (w, a, b) => { const c = w.charCodeAt(w.length - 1) - 44032; return w + (c >= 0 && c < 11172 && c % 28 ? a : b); };
+function dietSay(T, Y, D) {
+  const nm = Object.fromEntries(SLOTS), K = SLOTS.map(x => x[0]), on = (o, g) => K.slice(0, 3).filter(k => o[k] && o[k].f && o[k].f[g].length), KN = ['', '한 끼', '두 끼', '세 끼'], list = a => a.slice(0, used ? 2 : 3).join(', ');
+  const all = o => ['veg', 'pro', 'fru'].flatMap(g => K.flatMap(k => o[k] && o[k].f ? o[k].f[g] : [])), uniq = a => [...new Set(a)], clear = o => { const L = K.filter(k => o[k]); return L.length && L.every(k => o[k].f && !o[k].fast); }; /* 금식이나 못 읽은 사진이 있는 날은 견주지 않는다 */
+  let used = '';
+  const main = K.slice(0, 3), rec = main.filter(k => T[k]), known = K.filter(k => T[k] && T[k].f), blind = K.some(k => T[k] && !T[k].f && !T[k].fast), miss = main.filter(k => !T[k]).map(k => nm[k]);
+  const vt = on(T, 'veg'), pt = on(T, 'pro'), say = (L, g) => L.map(k => `${nm[k]} ${T[k].f[g].slice(0, 2).join('·')}`).join(', '), w = L => KN[L.length];
+  /* 병아리: 가장 골고루였던 끼니 */
+  const sc = k => ['veg', 'pro', 'fru'].filter(g => T[k].f[g].length).length * 3 + all({ [k]: T[k] }).length, best = known.slice().sort((a, b) => sc(b) - sc(a))[0], star = best && sc(best) >= 8 ? { h: `오늘은 ${jo(nm[best], '이', '가')} 주인공!`, t: `${uniq(all({ [best]: T[best] })).slice(0, 3).join(', ')}까지 골고루 드셨어요.` } : null;
+  const fast = main.filter(k => T[k] && T[k].fast).length;
+  const both = clear(T) && clear(Y), vy = on(Y, 'veg'), py = on(Y, 'pro'), C = [], W = L => L.length > 2 ? '세 끼 모두' : L.length ? jo(L.map(k => nm[k])[0], '과', '와').slice(0, L.length > 1 ? undefined : -1) + (L.length > 1 ? ' ' + nm[L[1]] : '') + '에' : '';
+  /* 끼니에는 없어도 간식에 있으면 「없다」고 말하지 않으려고 그 종류는 견주지 않는다 */
+  const sn = (o, g) => !!(o.snack && o.snack.f && o.snack.f[g].length), okv = both && (vt.length || !sn(T, 'veg')) && (vy.length || !sn(Y, 'veg')), okp = both && (pt.length || !sn(T, 'pro')) && (py.length || !sn(Y, 'pro'));
+  if (okv && vt.length !== vy.length) { used = 'veg'; C.push(!vy.length ? `어제는 없던 채소를 오늘은 ${W(vt)} 드셨어요.` : !vt.length ? `어제 ${W(vy)} 드신 채소가 오늘은 안 보여요.` : vt.length > vy.length ? `채소를 어제는 ${W(vy)}만, 오늘은 ${W(vt)} 드셨어요.` : `채소를 어제는 ${W(vy)}, 오늘은 ${W(vt)}만 드셨어요.`); }
+  else if (okp && pt.length !== py.length) { used = 'pro'; C.push(!py.length ? `어제는 없던 단백질 음식을 오늘은 ${W(pt)} 드셨어요.` : !pt.length ? `어제 ${W(py)} 드신 단백질 음식이 오늘은 안 보여요.` : `단백질 음식을 어제는 ${w(py)}, 오늘은 ${w(pt)} 드셨어요.`); }
+  const fresh = both ? uniq(all(T)).filter(x => !all(Y).includes(x)) : []; if (fresh.length) C.push(used ? `${jo(list(fresh), '을', '를')} 새로 드셨어요.` : `어제 없던 ${jo(list(fresh), '을', '를')} 드셨어요.`);
+  const good = vt.length >= 2 && used !== 'veg' ? `${say(vt, 'veg')}. ${vt.length > 2 ? '세 끼 모두' : '두 끼나'} 채소를 드셨어요.` : pt.length >= 2 ? `${say(pt, 'pro')}. ${pt.length > 2 ? '끼니마다' : '두 끼나'} 단백질을 챙기셨어요.` : vt.length ? `${joRo(say(vt, 'veg'))} 채소를 챙기셨네요.` : pt.length ? `${joRo(say(pt, 'pro'))} 단백질을 챙기셨네요.` : fast ? '금식한 끼니까지 잘 적어 두셨어요.' : rec.length === 3 ? '아침, 점심, 저녁을 빠짐없이 적으셨어요.' : K.some(k => T[k]) ? `${jo(K.filter(k => T[k]).map(k => nm[k]).join(', '), '을', '를')} 잘 적으셨어요.` : '오늘은 적은 끼니가 없어요.';
+  const diff = !K.some(k => T[k]) ? '내일 한 끼만 적어도 이야기해 드릴게요.' : fast ? '금식한 날은 비교를 쉬어 갈게요.' : blind && !known.length ? '사진 속 음식은 아직 제가 못 읽어요. 글로 적으시면 어제와 비교해 드려요.' : !Object.keys(Y).length ? '내일 밤부터 어제 드신 것과 비교해 드릴게요.' : main.some(k => Y[k] && Y[k].fast) ? '어제는 금식하셔서 비교를 쉬어 갈게요.' : C.length ? C.join(' ') : both ? '어제와 비슷하게 드셨어요.' : '끼니를 글로 적으시면 더 자세히 비교해 드려요.';
+  const nv = main.filter(k => T[k] && T[k].f && !T[k].f.veg.length && !T[k].f.mix), np = main.filter(k => T[k] && T[k].f && !T[k].f.pro.length && !T[k].f.mix), v = nv[D % (nv.length || 1)], q = np[D % (np.length || 1)];
+  const next = fast ? '내일도 제가 응원할게요.' : nv.length ? `${nm[v]} 기록엔 채소가 안 보여요. 내일 ${nm[v]}엔 ${['나물 한 접시', '쌈 채소 몇 장', '오이나 토마토 하나'][D % 3]} 어때요?` : np.length ? `내일 ${nm[q]}엔 달걀이나 두부를 곁들이면 든든하겠어요.` : miss.length ? `내일은 ${miss.join(', ')}도 적어 볼까요?` : known.length ? '내일도 오늘처럼 골고루 드세요!' : '내일은 한 끼만 글로도 적어 볼까요?';
+  const pill = [okv && ['🥬 채소', vy.length, vt.length], okp && ['🥚 단백질', py.length, pt.length]].filter(x => x && x[1] !== x[2]);
+  return { star, L: [['👍', '잘한 점', good], ['🔎', '어제와 달라진 점', diff, pill], ['🌱', '내일 하나', next]] };
+}
+/* rows: 배열 = 지난 기록, undefined = 불러오는 중, null = 못 불러옴. T·Y = 오늘·어제 식단(dietOf) */
+function nightRows(rows, d, today, T, Y) {
+  const by = Object.fromEntries((rows || []).map(r => [r.day, r])), at = n => by[dayAdd(today, -n)] || {}, y = at(1), D = Math.round(Date.parse(today + 'T00:00:00Z') / 864e5), len = (b, w) => { b = toMin(b); w = toMin(w); if (b == null || w == null) return null; const x = (w + 1440 - b) % 1440; return x >= 60 && x <= 960 ? x : null; };
+  const s0 = len(y.bed, d.wake), s1 = len(at(2).bed, y.wake), sd = s0 && s1 ? s0 - s1 : 0, c0 = cLv(d); let q = 0; while (at(q + 1).exercise) q++;
+  const S = [['😴', s0 ? chT(s0) : '-', Math.abs(sd) >= 20 ? `${chT(Math.abs(sd))} ${sd > 0 ? '더' : '덜'}` : s0 && s1 ? '어제와 비슷' : '잠', sd >= 20 && s0 <= 600], [d.ex_rest && !d.exercise ? '🛋️' : '👟', d.exercise ? '운동했어요' : d.ex_rest ? '쉬었어요' : '-', d.exercise && q ? chN(q + 1) + '째' : '운동', d.exercise], [c0 ? CF5[c0 - 1] : '🙂', c0 ? CN5[c0 - 1] : '-', '컨디션', false]];
+  const left = NU.filter(x => x[0] !== 'bed' && !nuDone(d)[x[0]]), Q = rows === undefined ? null : dietSay(T || {}, Y || {}, D), st = Q && Q.star;
+  return { S, left, L: Q ? (rows ? Q.L : Q.L.map((l, i) => i === 1 ? [l[0], l[1], '어제 기록을 못 불러왔어요.'] : l)) : [['🥗', '오늘 먹은 것', '살펴보는 중이에요…']], h: st ? st.h : ['오늘도 수고하셨어요!', '하루를 잘 마치셨네요!'][D % 2], t: st ? st.t : '푹 주무시고 내일 또 만나요!' };
+}
+let nightEnd = null; /* 보고 창이 떠 있으면 닫는 함수. 「잘게요」 뒤에는 저장이 끝날 때까지 떠 있다 */
+function nightAsk(d) {
+  return new Promise(done => {
+    const x = document.createElement('div'), today = state.today, key = token + today; x.id = 'night'; x.setAttribute('role', 'dialog'); x.setAttribute('aria-modal', 'true'); x.setAttribute('aria-label', '오늘 하루');
+    const end = nightEnd = () => { document.removeEventListener('keydown', esc1); x.remove(); if (nightEnd === end) nightEnd = null; done(false); }, esc1 = e => { if (e.key === 'Escape' && !bedBusy) end(); }; end.day = today;
+    let T = null, Y = null, shot = {};
+    const paint = rows => {
+      const R = nightRows(rows, d, today, T, Y), meals = d.meals || [];
+      x.querySelector('.nm').innerHTML = `<div class="n4">${SLOTS.map(([k, n], i) => { const x = T && T[k], has = meals.includes(k), p = has && x && x.photo && (shot[k] || chShot[k] && chShot[k].d === today && chShot[k].u), f = x && x.f && [...x.f.pro, ...x.f.veg, ...x.f.fru], e = x && x.note && (CH_FOOD.find(c => c[0].test(x.note)) || [])[1]; return `<div class="${has ? '' : 'no'}"><i style="background:${['#fdf0d2', '#fde7dc', '#dff3e7', '#fce6ec'][i]}">${p ? `<img src="${esc(p)}" alt="">` : x && x.fast ? '🤍' : e || (has ? (x && x.photo ? '📷' : '🍽️') : ['🍳', '🍲', '🥗', '🍎'][i])}</i><b>${n}</b><span>${esc(!has ? (k === 'snack' && d.snack_none ? '안 먹음' : '-') : x && x.fast ? '금식' : f && f.length ? f.slice(0, 2).join('·') : x && x.note ? x.note : '적었어요')}</span></div>`; }).join('')}</div>
+        <div class="nu-ch"><button type="button" tabindex="-1" aria-hidden="true">${chBird('nap')}</button><div class="nu-say"><b>${esc(R.h)}</b><p>${esc(R.t)}</p></div></div>
+        <div class="n3">${R.L.map(l => `<div><span aria-hidden="true">${l[0]}</span><div><b>${l[1]}</b><p>${esc(l[2])}</p>${l[3] && l[3].length ? `<div class="np">${l[3].map(v => `<em class="${v[2] > v[1] ? 'up' : ''}">${v[0]} ${v[1]}끼 → ${v[2]}끼</em>`).join('')}</div>` : ''}</div></div>`).join('')}</div>
+        <div class="ns">${R.S.map(v => `<div><span aria-hidden="true">${v[0]}</span><p><b>${esc(v[1])}</b><em class="${v[3] ? 'up' : ''}">${esc(v[2])}</em></p></div>`).join('')}</div>`;
+    };
+    const left = nightRows(null, d, today).left;
+    x.innerHTML = `<div class="nb"><div class="nt"><h2>오늘 하루</h2><span>${dayName(today)}</span><button type="button" id="ntX" aria-label="닫기">✕</button></div><div class="nm"></div>
+      <div class="ng">${left.length ? `<button type="button" id="ntLeft">아직 빈 칸: ${left.map(l => l[1]).join(', ')} · <u>적고 잘게요</u></button>` : ''}<button type="button" id="ntGo">🌙 잘게요</button></div></div>`;
+    x.querySelectorAll('#ntX, #ntLeft').forEach(b => b.onclick = () => { if (!bedBusy) end(); });
+    x.querySelector('#ntGo').onclick = e => { e.target.disabled = true; e.target.textContent = '저장 중…'; done(true); };
+    document.body.appendChild(x); document.addEventListener('keydown', esc1); const has = chRows && chKey === key, meals0 = d.meals || []; paint(undefined); x.querySelector('#ntGo').focus({ preventScroll: true });
+    const day = n => rpc('life_day', { p_token: token, p_day: dayAdd(today, -n) }, true).then(v => dietOf(v.posts));
+    /* 작은 사진은 있으면 보이고 없으면 그림으로. 이것이 늦거나 안 와도 보고는 나온다 */
+    rpc('life_history', { p_token: token, p_offset: 0 }, true).then(L => { L.filter(p => p.mine && p.kind === 'diet' && p.day === today && p.photos && p.photos[0] && p.photos[0].t).forEach(p => { shot[p.slot] = p.photos[0].t; }); if (x.isConnected && T) paint(chRows && chKey === key ? chRows : null); }).catch(() => {});
+    Promise.all([has ? chRows : chGet(key), day(0), day(1)]).then(([w, a, b]) => { T = a; Y = b; if (x.isConnected) paint(w); })
+      .catch(() => { T = T || Object.fromEntries(meals0.map(k => [k, { note: '', f: null }])); if (x.isConnected) paint(null); });
+  });
+}
+function cheerHop() { const g = $app.querySelector('.hopg'); if (!g) return; g.classList.remove('hop'); void g.getBoundingClientRect(); g.classList.add('hop'); }
 function nuBind(d) {
+  byId('chBtn').onclick = () => { if (chJust) chJust = chEv = false; else chAt++; cheerHop(); cheerPaint(); };
+  cheerPaint(); if (chJust) { cheerHop(); chFly(); }
   const sg = $app.querySelectorAll('.nu-sg'); $app.querySelectorAll('[data-seg]').forEach(p => p.onclick = () => sg[+p.dataset.seg].click());
   const sn = $app.querySelector('[data-slot="snack"]'), open = sn.onclick;
   sn.onclick = () => { open(); if (!snacksIn(d.meals)) nuMark(byId('mealBox'), 'snack', d.snack_none, '안 먹었어요'); };
@@ -3594,23 +3858,106 @@ const nuFoot = c => newUI() ? `${c.role === 'leader' ? '<button type="button" cl
 const nuMarks = b => { const m = b.meals || [], on = { wake: b.wake, bed: b.bed, ex: b.ex }, L = ['wake', 'bed', 'breakfast', 'lunch', 'dinner', 'ex'].map(k => NU.find(x => x[0] === k)), ok = x => on[x[0]] || m.includes(x[0]); return `<span class="nu-mk" role="img" aria-label="적은 것: ${L.filter(ok).map(x => x[1] + ((b.fasts || []).includes(x[0]) ? ' 금식' : '')).join(', ') || '없음'}">${L.map(x => `<i class="${(b.fasts || []).includes(x[0]) ? 'on fast' : ok(x) ? 'on' : ''}" style="--c:${x[3]}">${nuI(x[2])}</i>`).join('')}</span>`; };
 const nuLegend = () => newUI() ? '<p class="sub" style="margin:8px 0;font-size:13px">왼쪽부터 기상, 취침, 아침, 점심, 저녁, 운동이에요. 테두리만 있으면 금식이에요. 잔 시각은 조장만 봐요.</p>' : '';
 const nuXt = w => `<div class="card" style="padding:10px 12px"><div class="nu-xg h"><span></span>${w.days.map(x => `<span>${'일월화수목금토'[dowOf(x)]}</span>`).join('')}<span></span></div>${w.members.map(m => { const q = w.done[m.name] || {}, n = w.days.filter(x => q[x]).length; return `<div class="nu-xg"><b>${esc(m.name)}</b>${w.days.map(x => q[x] ? `<i class="on">${nuI('ok')}</i>` : `<i class="${x > w.today ? 'nx' : ''}"></i>`).join('')}<em class="${m.goal && n >= m.goal ? 'y' : ''}">${m.goal ? n + '/' + m.goal : '휴무'}</em></div>`; }).join('')}</div>`;
-/* 내 한 주 */
-const nuSleep = rows => { const by = Object.fromEntries(rows.map(r => [r.day, r])); return rows.slice(0, 7).map(r => { const p = by[dayAdd(r.day, -1)], b = p ? toMin(p.bed) : null, w = toMin(r.wake), len = b == null || w == null ? 0 : (w + 1440 - b) % 1440; return { r, b, w, len }; }); };
-function nuWeekHead(rows) {
-  const S = nuSleep(rows), a = S.filter(x => x.len), sl = Math.round(avg(a.map(x => x.len)) || 0), wk = S.map(x => x.w).filter(x => x != null), bd = rows.slice(0, 7).map(r => toMin(r.bed)).filter(x => x != null).map(x => x < 720 ? x + 1440 : x), md = d => +d.slice(5, 7) + '/' + +d.slice(8);
-  return `<div class="nu-head"><div class="nu-bar"><h1>내 한 주</h1></div><div class="nu-wk"><button type="button" id="wkPrev" aria-label="지난 주"${mineBack >= 52 ? ' disabled' : ''}>◀</button><b>${md(rows[6].day)} ~ ${md(rows[0].day)}</b><button type="button" id="wkNext" aria-label="다음 주"${mineBack ? '' : ' disabled'}>▶</button></div>
-    <div class="nu-dim" style="margin-top:8px">평균 잠</div><div class="nu-big">${sl ? `${Math.floor(sl / 60)}<small>시간</small>${sl % 60}<small>분</small>` : '-'}</div>
-    <div class="nu-three"><div>취침<b>${bd.length ? fromMin(avg(bd)) : '-'}</b></div><div>기상<b>${wk.length ? fromMin(avg(wk)) : '-'}</b></div><div>운동<b>${rows.slice(0, 7).filter(r => r.exercise).length}일</b></div></div></div>`;
+/* 돌아보기(2026-12-30 룡 「한 주는 매주 쌓이고 그 쌓인 게 한 달이 되고」, 12-31 「오케이」). 한 주 = 일~토.
+   한 달 = 그 달 첫 일요일부터 다음 달 첫 일요일 앞 토요일까지(운동방 기수와 같다). 셈은 이 폰에서 한다(AI 없음).
+   끼니 수는 올린 것만 세서 안 먹은 것처럼 보이므로 말하지 않는다(2026-11-22 룡) */
+let rvM = 0, rvView = 'week', rvC = {};
+const rvDiff = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+const rvSun = (ym, n) => { let [y, m] = ym.split('-').map(Number); m += n; y += Math.floor((m - 1) / 12); m = ((m - 1) % 12 + 12) % 12 + 1; const d = `${y}-${String(m).padStart(2, '0')}-01`; return dayAdd(d, (7 - dowOf(d)) % 7); };
+/* 서버는 8일씩 준다(p_back). 필요한 만큼만 부르고, 두 주보다 앞은 이 탭에 있는 동안 다시 안 부른다 */
+async function rvRows(from, to) {
+  const t = state.today, a = Math.max(0, Math.floor(rvDiff(to, t) / 7)), b = Math.min(52, Math.max(a, Math.ceil(rvDiff(from, t) / 7) - 1)), P = Array.from({ length: b - a + 1 }, (_, i) => a + i), C = rvC;
+  const L = await Promise.all(P.map(p => p > 1 && C[t + p] ? C[t + p] : rpc('life_mine_week', { p_token: token, p_back: p }).then(v => C[t + p] = v || [])));
+  return Object.fromEntries(L.flat().map(x => [x.day, x]));
 }
-function nuDays(rows) {
-  if (!newUI()) return '';
-  const pos = m => { const x = (m - 1260 + 1440) % 1440; return x > 1080 ? 0 : Math.min(x, 720); };
-  return `<div class="card" style="margin-bottom:12px"><div class="nu-d h"><span></span><span><span>밤 9시</span><span>아침 9시</span></span><span>끼니</span><span>운동</span></div>${nuSleep(rows).reverse().map(({ r, b, w, len }) => { const l = len ? pos(b) : 0, z = len ? pos(w) - l : 0, n = MEAL3.filter(([k]) => (r.meals || []).includes(k)).length; return `<div class="nu-d"><b>${'일월화수목금토'[dowOf(r.day)]}</b><span class="nu-sl">${z > 0 ? `<i style="left:${(l / 7.2).toFixed(1)}%;width:${(z / 7.2).toFixed(1)}%">${z > 200 ? `${Math.floor(len / 60)}시간 ${len % 60}분` : ''}</i>` : ''}</span><span class="nu-do" role="img" aria-label="끼니 ${n}번">${[1, 2, 3].map(q => `<i class="${q <= n ? 'on' : ''}"></i>`).join('')}</span><span>${r.exercise ? nuI('ok') : ''}</span></div>`; }).join('')}
-    ${mineBack ? '' : `<div class="nu-sh" style="margin:8px 0 -6px;border-top:1px solid var(--line)"><span>이번 주 운동 <b id="nuGoal">${state.me.off ? '휴무' : `${state.week}/${state.me.goal}일`}</b></span><button type="button" id="goalBtn">목표 · 휴무 바꾸기</button></div><div id="goalBox"></div>`}</div>`;
+/* 한 주 셈: 잠 = 전날 밤 취침 → 그날 기상. 취침은 낮 12시 전이면 다음 날로 친다 */
+function rvStat(by, from, to) {
+  const D = []; for (let d = from; d <= to; d = dayAdd(d, 1)) { const x = by[d] || { day: d }, p = by[dayAdd(d, -1)] || {}, b = toMin(p.bed), w = toMin(x.wake), len = b == null || w == null ? 0 : (w + 1440 - b) % 1440; D.push({ day: d, r: x, w, bed: toMin(x.bed), len: len >= 60 && len <= 960 ? len : 0, ex: !!x.exercise, c: cLv(x), on: !!(x.wake || x.bed || x.exercise || x.diet) }); }
+  const f = (k, z) => D.map(k).filter(z || (x => x != null)), S = f(x => x.len, x => x), C = f(x => x.c, x => x);
+  return { D, n: f(x => x.on, x => x).length, nights: S.length, sleep: avg(S), bed: avg(f(x => x.bed).map(x => x < 720 ? x + 1440 : x)), wake: avg(f(x => x.w)), ex: f(x => x.ex, x => x).length, cond: avg(C) };
+}
+const rvT = m => { m = Math.round(m / 5) * 5 % 1440; const h = Math.floor(m / 60), k = m % 60; return `${!h ? '밤' : h < 5 ? '새벽' : h < 11 ? '아침' : h < 18 ? '낮' : h < 20 ? '저녁' : '밤'} ${h % 12 || 12}시${k ? ' ' + k + '분' : ''}`; };
+const rvN = n => n === 1 ? '하루' : n === 2 ? '이틀' : n + '일', rvMd = d => +d.slice(5, 7) + '/' + +d.slice(8), rvY = t => `<em>${t}</em>`;
+/* 견줌 한 줄: 나아진 것만 초록, 나머지는 담담하게 */
+function rvCmp(A, B, k) {
+  if (k === 'ex') { if (!B.n) return ['']; const d = A.ex - B.ex; return d ? [`${rvN(Math.abs(d))} ${d > 0 ? '늘었어요' : '줄었어요'}`, d > 0] : ['같아요']; }
+  if (k === 'cond') { if (!A.cond || !B.cond) return ['']; const d = A.cond - B.cond; return Math.abs(d) < .5 ? ['비슷해요'] : d > 0 ? ['좋아졌어요', 1] : ['조금 내려갔어요']; }
+  if (A[k] == null || B[k] == null || (k === 'sleep' && (A.nights < 2 || B.nights < 2))) return [''];
+  const d = A[k] - B[k], t = chT(Math.abs(d)); if (Math.abs(d) < 10) return ['비슷해요'];
+  return k === 'sleep' ? [`${t} ${d > 0 ? '늘었어요' : '줄었어요'}`, d > 0 && A.sleep <= 600] : [`${t} ${d < 0 ? '빨라졌어요' : '늦어졌어요'}`, k === 'bed' && d < 0];
+}
+function rvWeekHead(A, B, now) {
+  const wk = now ? '이번 주' : '그 주', be = now ? '지난주보다' : '전주보다', s = rvCmp(A, B, 'sleep')[1] ? chT(A.sleep - B.sleep) : '', e = B.n ? A.ex - B.ex : 0, b = rvCmp(A, B, 'bed')[1] ? chT(B.bed - A.bed) : '';
+  if (!A.n) return now ? '이번 주 첫 기록을<br>기다리고 있어요' : '그 주에는<br>적은 기록이 없어요';
+  if (s && e > 0) return `${be} 하루 ${rvY(s + ' 더')} 자고<br>운동도 ${rvY(rvN(e) + ' 더')} 했어요`;
+  if (s) return `${be} 하루에<br>${rvY(s + ' 더')} 잤어요`;
+  if (e > 0) return `${be} 운동을<br>${rvY(rvN(e) + ' 더')} 했어요`;
+  if (b) return `${be} ${rvY(b + ' 일찍')}<br>잠자리에 들었어요`;
+  return A.ex ? `${wk}에 ${rvY(rvN(A.n))} 기록하고<br>${rvY(rvN(A.ex))} 운동했어요` : `${wk}에 ${rvY(rvN(A.n))}<br>기록했어요`;
+}
+function rvMonthHead(W, all, now, mon) {
+  /* 첫 주와 가장 최근의 다 지난 주를 견준다. 지나는 중인 주는 운동 날수가 덜 차서 견주지 않는다 */
+  const L = W.filter(x => x.done && x.s.n >= 3), a = L[0], z = L[L.length - 1], m = now ? '이번 달' : mon + '월';
+  if (!all.n) return now ? '이번 달 첫 기록을<br>기다리고 있어요' : m + '에는<br>적은 기록이 없어요';
+  if (a && z !== a) {
+    const s = rvCmp(z.s, a.s, 'sleep')[1] ? chT(z.s.sleep - a.s.sleep) : '', e = z.s.ex - a.s.ex, x = `${a.s.ex}일에서 ${z.s.ex}일로`;
+    if (s && e > 0) return `첫 주보다 ${rvY(s + ' 더')} 자고<br>운동은 ${rvY(x)} 늘었어요`;
+    if (s) return `첫 주보다 하루에<br>${rvY(s + ' 더')} 자고 있어요`;
+    if (e > 0) return `첫 주보다 운동이<br>${rvY(x)} 늘었어요`;
+  }
+  return all.ex ? `${m}에 ${rvY(rvN(all.n))} 기록하고<br>${rvY(rvN(all.ex))} 운동했어요` : `${m}에 ${rvY(rvN(all.n))}<br>기록했어요`;
+}
+async function renderRv(openDay, stale) {
+  const t = state.today, ws = dayAdd(t, -dowOf(t)); if (openDay) { rvView = 'week'; rvC = {}; }
+  const wk = rvView === 'week', mo = ws.slice(0, 7), from = wk ? dayAdd(ws, -7 * mineBack) : rvSun(mo, -rvM), end = wk ? dayAdd(from, 6) : dayAdd(rvSun(mo, 1 - rvM), -1), to = end < t ? end : t, now = end >= t;
+  const lab = d => { const f = rvSun(d.slice(0, 7), 0); return `${+d.slice(5, 7)}월 ${rvDiff(f, d) / 7 + 1}주`; };
+  const head = h => `<div class="nu-head rv"><div class="nu-bar"><h1>돌아보기</h1><div class="rv-g">${[['week', '한 주'], ['month', '한 달']].map(([k, n]) => `<button type="button" data-rv="${k}" class="${rvView === k ? 'on' : ''}" aria-pressed="${rvView === k}">${n}</button>`).join('')}</div></div>
+    <div class="nu-wk"><button type="button" id="wkPrev" aria-label="${wk ? '지난주' : '지난달'}"${(wk ? mineBack >= 50 : rvM >= 10) ? ' disabled' : ''}>◀</button><b>${wk ? lab(from) : +from.slice(5, 7) + '월 한 달'} · ${rvMd(from)}~${rvMd(end)}</b><button type="button" id="wkNext" aria-label="${wk ? '다음 주' : '다음 달'}"${now ? ' disabled' : ''}>▶</button></div><div class="rv-h">${h}</div></div>`;
+  const nav = () => {
+    $app.querySelectorAll('[data-rv]').forEach(b => b.onclick = () => { if (rvView === b.dataset.rv) return; rvView = b.dataset.rv; window.scrollTo(0, 0); renderMine(); });
+    const go = n => { if (wk) mineBack = Math.max(0, mineBack + n); else rvM = Math.max(0, rvM + n); renderMine(); };
+    byId('wkPrev').onclick = () => go(1); byId('wkNext').onclick = () => go(-1);
+  };
+  $app.innerHTML = head('&nbsp;<br>&nbsp;') + '<div class="loading">불러오는 중…</div>'; nav();
+  try {
+    const [by, fb] = await Promise.all([rvRows(dayAdd(from, wk ? -8 : -1), to), wk ? rpc('life_my_feedback', { p_token: token }) : null]);
+    if (stale()) return;
+    const box = x => `<div class="card rv-c">${x}</div>`, L = [];
+    if (wk) {
+      /* 지나는 중인 주는 지난주의 같은 요일까지와 견준다 */
+      const A = rvStat(by, from, to), B = rvStat(by, dayAdd(from, -7), dayAdd(to, -7)), last = L => L.D[L.D.length - 1], row = (n, v, k) => { const c = rvCmp(A, B, k); return `<div class="rv-r"><span>${n}</span><b>${v}</b><em class="${c[1] ? 'up' : ''}">${c[0]}</em></div>`; }, cl = A.cond ? Math.round(A.cond) : 0;
+      if (to === t && !last(A).ex && last(B).ex) B.ex--; /* 오늘 운동을 아직 안 적었으면 운동은 어제까지로 견준다 */
+      L.push(head(rvWeekHead(A, B, now)), now ? '<div id="ibTop"></div>' : '');
+      L.push(box(row('잠', A.sleep ? chT(A.sleep) : '-', 'sleep') + row('취침', A.bed == null ? '-' : rvT(A.bed), 'bed') + row('기상', A.wake == null ? '-' : rvT(A.wake), 'wake') + row('운동', A.ex + '일', 'ex') + row('컨디션', cl ? `${CF5[cl - 1]} ${CN5[cl - 1]}` : '-', 'cond') + `<p class="sub">하루 평균이에요.${!B.n ? '' : now && to !== end ? ' 지난주 같은 요일까지와 비교했어요.' : ' 바로 전주와 비교했어요.'}</p>`));
+      const all = [0, 1, 2, 3, 4, 5, 6].map(i => dayAdd(from, i)), can = d => d <= t && d >= dayAdd(t, -7);
+      L.push(box(`<div class="rv-b">${all.map(d => { const x = A.D.find(q => q.day === d), w = '일월화수목금토'[dowOf(d)], i = `<i class="${x && x.ex ? 'ex' : ''}${x && x.len ? '' : ' no'}" style="height:${x && x.len ? Math.max(14, Math.min(100, x.len / 6)).toFixed(0) : 8}%"></i>`; return `<button type="button"${can(d) ? ` data-rd="${d}"` : ' disabled'} aria-label="${w}요일 ${x && x.len ? chT(x.len) + ' 잠' : '잠 기록 없음'}${x && x.ex ? ', 운동함' : ''}${can(d) ? '. 고치기' : ''}"><span>${i}</span>${w}</button>`; }).join('')}</div>
+        <p class="rv-l"><i class="ex"></i>운동한 날<i></i>막대 높이 = 잔 시간</p>
+        ${now ? `<div class="nu-sh rv-o"><span>이번 주 운동 <b id="nuGoal">${state.me.off ? '휴무' : `${state.week}/${state.me.goal}일`}</b></span><button type="button" id="goalBtn">목표 · 휴무 바꾸기</button></div><div id="goalBox"></div>` : ''}`), '<div id="dayBox"></div>');
+      if (now) L.push(`<details class="card rv-c rv-n"><summary><span><small>다음 주에 해 볼 것</small><b id="rvNote"></b></span><em id="rvNoteGo"></em></summary>
+        <textarea class="fb" id="fbNote" maxlength="200" aria-label="다음 주에 해 볼 것" placeholder="예) 11시 전에 눕기"></textarea><div class="err" id="fbErr"></div><button class="main" id="fbGo" type="button">${FB_BTN}</button><p class="sub" style="margin:6px 0 0">나와 조장이 봐요.</p><div id="fbList" style="margin-top:12px"></div></details>`);
+      const un = A.D.reduce((a, x) => a + (x.r.unlocks || []).length, 0);
+      L.push(`<details class="card rv-c nu-more" id="recCard"><summary>날짜별로 보기 · 고치기</summary><p class="sub" style="margin:0 0 8px">날짜를 누르면 고칠 수 있어요(지난 7일). 수면과 컨디션은 조장과 나만 봐요.<br>에너지 ⚡${A.D.reduce((a, x) => a + energyDay(x.r), 0)}${un ? ` · 긴급 해제 ${un}회` : ''}</p><div style="overflow-x:auto">${recordTable(A.D.map(x => ({ unlocks: [], ...x.r })).reverse(), dayAdd(t, -7))}</div></details>`, now ? '<div id="ibLow"></div>' : '');
+    } else {
+      const W = []; for (let d = from; d <= end; d = dayAdd(d, 7)) { const e = dayAdd(d, 6); W.push({ d, e, i: W.length + 1, done: e < t, s: d > t ? null : rvStat(by, d, e < t ? e : t) }); }
+      const all = rvStat(by, from, to), P = W.filter(x => x.s), mx = Math.max(480, ...P.map(x => x.s.sleep || 0)); /* 막대는 3시간부터 그려 주마다 달라진 것이 보이게(시안대로). 숫자는 막대 안에 그대로 적는다 */
+      L.push(head(rvMonthHead(P, all, now, +from.slice(5, 7))), now ? '<div id="ibTop"></div>' : '');
+      L.push(box(`<div class="rv-w h"><span></span><span>하루 평균 잠</span><span>운동</span></div>${W.map(x => { const s = x.s, c = s && s.cond ? Math.round(s.cond) : 0; return `<button type="button" class="rv-w"${s ? ` data-rw="${x.d}"` : ' disabled'}><span><b>${x.i}주</b><small>${rvMd(x.d)}~${rvMd(x.e)}</small></span><span>${!s ? '<small>아직이에요</small>' : s.sleep ? `<q><i style="width:${Math.max(0, (s.sleep - 180) / (mx - 180) * 100).toFixed(0)}%">${chT(s.sleep)}</i></q>` : `<small>${s.n ? '잠 기록 없음' : '기록 없음'}</small>`}${c ? `<u role="img" aria-label="컨디션 ${CN5[c - 1]}">${CF5[c - 1]}</u>` : ''}</span><b>${s ? s.ex + '일' : ''}</b></button>`; }).join('')}`));
+      L.push(box(`<small class="sub">한 달 모두</small><b class="rv-s">${all.sleep ? `평균 잠 ${chT(all.sleep)} · ` : ''}운동 ${all.ex}일</b><p class="sub">주를 누르면 그 주가 열려요.</p>`), now ? '<div id="ibLow"></div>' : '');
+    }
+    $app.innerHTML = L.join(''); nav();
+    if (wk) {
+      if (now) bindFeedback(fb || []); if (byId('goalBtn')) byId('goalBtn').onclick = openGoal;
+      /* 오늘은 「기록」 화면에서 고친다 */
+      const open = d => { if (d === state.today) { tabTrail.push(tab); tab = 'today'; window.scrollTo(0, 0); refresh().catch(x => toast(x.message)); } else dayEditor(d); };
+      $app.querySelectorAll('[data-rd]').forEach(b => b.onclick = () => open(b.dataset.rd));
+      $app.querySelectorAll('tr[data-day]').forEach(tr => tr.onclick = e => { if (!e.target.closest('details:not(#recCard)')) open(tr.dataset.day); });
+      if (openDay) dayEditor(openDay);
+    } else $app.querySelectorAll('[data-rw]').forEach(b => b.onclick = () => { mineBack = rvDiff(b.dataset.rw, ws) / 7; rvView = 'week'; window.scrollTo(0, 0); renderMine(); });
+    if (now) loadIb();
+  } catch (x) { if (token && !stale()) { $app.innerHTML = head('&nbsp;') + `<p class="err">${esc(x.message)}</p>`; nav(); } }
 }
 /* 목표·휴무를 바꿔도 적던 적용점·인바디 숫자가 지워지지 않게 그 줄만 고친다 */
 function nuGoalDone() { const b = byId('nuGoal'), g = byId('goalBox'); if (b) b.textContent = state.me.off ? '휴무' : `${state.week}/${state.me.goal}일`; if (g) g.innerHTML = ''; }
-const nuRep = h => newUI() ? `<details class="card nu-more" style="margin-bottom:12px"><summary>한 주 보고 · 다음 주 적용점</summary>${h}</details>` : h;
 let screenSeq = 0;
 /* 테스트 계정으로 들어와 있으면 맨 위에 띠 하나: 누르면 운영자 계정으로 돌아간다 */
 function testerBar() {
@@ -3629,6 +3976,7 @@ function render() {
   const off12 = CAMP_SITE && !state.camp3; /* 셀체인지 주소: 캠프 기간이 아닌 사람에게 1·2단계의 기상·취침 화면을 띄우지 않는다 */
   if (!state.sleep) wakeForm = false;
   if (restarting() && store.get('life_lock') === '1') { unlockAsked = false; unlockPhone(); }
+  if (nightEnd && (openSleep() || !bedBusy && nightEnd.day !== state.today)) nightEnd(false);
   const sl = openSleep(), campWoke = CAMP_SITE && sl && store.get('life_awake') === sl.at;
   if (!off12 && sl && !wakeForm && !campWoke) return renderSleeping();
   if (!off12 && sl && wakeForm && !CAMP_SITE) return renderWake();
@@ -3636,7 +3984,7 @@ function render() {
   if (!off12 && state.need === 'wake') return renderWake();
   if (!CAMP_SITE && state.only3 && !state.camp3 && state.lead3 && (tab === 'today' || tab === 'mine')) return goTab('lead3');
   /* 자는 중이 아닌데 잠금이 남아 있으면 푼다(취침 기록을 지웠거나 날이 바뀐 경우) */
-  if (store.get('life_lock') === '1') { unlockAsked = false; unlockPhone(); }
+  if (store.get('life_lock') === '1' && !(newUI() && bedBusy)) { unlockAsked = false; unlockPhone(); }
   document.body.classList.toggle('nu', newUI());
   renderTabs();
   paintSetup();
@@ -3729,7 +4077,7 @@ function setInvCount(n) { if (n !== invCount) { invCount = n; if ($tabs.innerHTM
 /* 팝업을 띄워도 되는 때: 아래 버튼이 있는 보통 화면이고, 다른 창·입력 중인 것이 없을 때 */
 function invCanShow() {
   return byId('invBg').hidden && tab !== 'group' && $tabs.innerHTML && !pwForced && !(state.me && state.me.need_consent)
-    && byId('amBg').hidden && byId('cnBg').hidden && byId('chBg').hidden && !askDone && !byId('go') && !byId('exGo');
+    && byId('amBg').hidden && byId('cnBg').hidden && byId('chBg').hidden && !askDone && !nightEnd && !byId('go') && !byId('exGo');
 }
 function invClose() { byId('invBg').hidden = true; }
 async function checkInvites(force) {
@@ -3817,7 +4165,7 @@ document.addEventListener('visibilitychange', async () => {
   const nt = byId('nowT'); if (nt) nt.textContent = nowHM(); /* 기상 화면을 켜 두고 다녀왔으면 「지금」도 지금으로 */
   if (await checkNewSite()) return;
   if (state.today !== seoulToday()) { tab = 'today'; pastDay = null; refresh().catch(() => {}); return; }
-  if ((tab === 'today' || tab === 'group') && !writing() && !askDone) refresh().catch(() => {}); /* 확인창이 떠 있으면 다시 그리지 않는다 */
+  if ((tab === 'today' || tab === 'group') && !writing() && !askDone && !nightEnd) refresh().catch(() => {}); /* 확인창이 떠 있으면 다시 그리지 않는다 */
 });
 /* 처음 열 때 못 불러왔으면 갇히지 않게: 버튼을 두고, 앱으로 돌아오거나 인터넷이 이어지면 저절로 다시 한다 */
 function firstFail(msg) {
@@ -4396,6 +4744,7 @@ window.appBack = () => {
   if (!byId('chBg').hidden) { closeCheer(); return true; } /* 응원 한마디 창부터 닫는다 */
   if (!byId('cnBg').hidden) { byId('cnBg').hidden = true; return true; } /* 카드뉴스 팝업이 떠 있으면 그것부터 닫는다 */
   if (askDone) { askDone(false); return true; } /* 확인창이 떠 있으면 「아니오」로 닫는다 */
+  if (nightEnd) { if (!bedBusy) nightEnd(false); return true; } /* 하루 보고 창 */
   if (!byId('invBg').hidden) { byId('invLater').click(); return true; } /* 초대 팝업은 「나중에 정할게요」로 닫는다 */
   if (!byId('amBg').hidden) {
     if (pwForced) return true; // 비밀번호를 꼭 바꿔야 할 때는 안 닫힌다
@@ -4774,7 +5123,7 @@ addEventListener('appinstalled', () => { bip = null; paintSetup(); });
 let setupBusy = false;
 async function setupAsk(kind) {
   const key = 'life_su_' + kind;
-  if (setupBusy || store.get(key) === '1' || !token || !state || tab !== 'today' || pastDay || !byId('wakeFix') || sheetOpen() || document.hidden || byId('askYes') && byId('askYes').offsetParent) return;
+  if (setupBusy || store.get(key) === '1' || !token || !state || tab !== 'today' || pastDay || !byId('wakeFix') || sheetOpen() || nightEnd || document.hidden || byId('askYes') && byId('askYes').offsetParent) return;
   setupBusy = true;
   if (kind === 'push') { /* 이미 켠 사람에게 끄기 창이 뜨지 않게, 켜져 있는지 먼저 읽는다 */
     try { const r = await navigator.serviceWorker.getRegistration(); if (r && !pushSub) pushSub = await r.pushManager.getSubscription(); } catch (e) {}
