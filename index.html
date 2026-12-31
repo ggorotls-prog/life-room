@@ -314,6 +314,13 @@
   #sheetBg { position: fixed; inset: 0; z-index: 13; background: rgba(0,0,0,.35); }
   .sheetX { display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 17px; margin-bottom: 4px; } .sheetX button { min-height: 44px !important; min-width: 44px; background: none; color: var(--sub); font-size: 18px; padding: 0; margin: 0; }
   body.sheets #mealBox #mPhoto { min-height: 60px; font-size: 17px; flex: 2 !important; } body.sheets #mealBox #mFast { min-height: 60px; }
+  .nu-ml > * + * { margin-top: 10px; } .nu-ml .ml-g:empty, .nu-ml .ml-l:empty { display: none; } .nu-ml .ml-h { margin: 6px 2px 0; } .nu-ml .main { margin-top: 14px; } .nu-ml #mFast { width: 100%; }
+  .ml-g { display: flex; gap: 8px; } .ml-p, .ml-g #mPhoto.sm { position: relative; flex: 0 0 calc((100% - 24px) / 4); aspect-ratio: 1; min-height: 0; border-radius: 16px; overflow: hidden; } .ml-g:has(.ml-p:nth-child(4)) { flex-wrap: wrap; }
+  .ml-p { background: var(--fill); } .ml-p img { width: 100%; height: 100%; object-fit: cover; display: block; } .ml-p > i { display: grid; place-items: center; height: 100%; font-size: 26px; font-style: normal; }
+  .ml-p button { position: absolute; top: 0; right: 0; width: 44px; height: 44px; min-height: 0; padding: 5px; background: none; display: flex; justify-content: flex-end; align-items: flex-start; } .ml-p button span { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: rgba(0, 0, 0, .62); color: #fff; font-size: 13px; }
+  .ml-p.w img { opacity: .45; } .ml-p.w em { position: absolute; inset: 0; display: grid; place-items: center; font-style: normal; font-size: 13px; font-weight: 800; color: var(--ink); }
+  body.sheets #mealBox .ml-g #mPhoto { flex: 1 1 auto !important; } body.sheets #mealBox .ml-g #mPhoto.sm { flex: 0 0 calc((100% - 24px) / 4) !important; min-height: 0; padding: 0; font-size: 14px; line-height: 1.2; } .ml-g #mPhoto.sm b { display: block; font-size: 22px; }
+  .ml-l { display: flex; flex-wrap: wrap; gap: 8px; } .ml-t { display: flex; align-items: center; max-width: 100%; border-radius: 14px; background: var(--main-soft); color: var(--main); font-weight: 700; } .ml-t button { background: none; color: inherit; min-height: 44px; padding: 7px 2px 7px 14px; line-height: 1.35; text-align: left; overflow-wrap: anywhere; } .ml-t span { padding: 10px 14px; overflow-wrap: anywhere; } .ml-t button:last-child { flex: none; min-width: 40px; padding: 0; text-align: center; color: var(--sub); font-size: 15px; } .ml-t.on { box-shadow: inset 0 0 0 2px var(--main); } .ml-t.w { opacity: .5; } .ml-t.w, .ml-p.w:not(.bad) { pointer-events: none; } .ml-t.bad { background: none; box-shadow: inset 0 0 0 1.5px var(--err); color: var(--err); } .ml-p.bad { box-shadow: inset 0 0 0 2px var(--err); } .ml-p.bad em { color: var(--err); text-align: center; line-height: 1.2; } .nu-ml #mRe { width: 100%; }
   .seg { display: flex; gap: 4px; background: var(--fill); border-radius: 12px; padding: 4px; margin: 4px 0 12px; } .seg button { flex: 1; min-height: 44px; margin: 0; padding: 0 4px; background: none; color: var(--sub); font-size: 15px; } .seg button.on { background: var(--card); color: var(--main); font-weight: 800; }
   .lst { padding: 0 16px; } .lst > * { border-top: 1px solid var(--line); } .lst > *:first-child { border-top: 0; } .lst > details > summary, .lst > .li { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 50px; cursor: pointer; list-style: none; } .lst > details > summary::-webkit-details-marker { display: none; } .lst > details > summary::after { content: '›'; color: var(--sub); } .lst > details[open] > summary::after { content: '⌄'; } .lst > details > summary > span:first-child { flex: 1; min-width: 0; overflow-wrap: anywhere; } .lst > details[open] { padding-bottom: 12px; } .lst .li button { margin: 0; min-height: 40px; font-size: 14px; } .lst .mem { border: 0; padding: 0; } .lst .mem-h { display: none; }
   #dayBox:not(:empty) + #recCard { display: none; }
@@ -439,6 +446,7 @@
     .mo .nu-res .o path.new { animation: mofill .6s var(--mo); } @keyframes mofill { from { fill: #173f30; stroke: #5f8f7b; stroke-width: 1.6; scale: .8; } }
     .mo .nu-sg.new .vk { animation: mopop .5s .1s var(--mo) both; } .mo .nu-res:has(.new) .nu-cen > * { animation: mofade .5s var(--mo); } @keyframes mopop { from { opacity: 0; scale: .3; } } @keyframes mofade { from { opacity: 0; } }
     .mo .tabs .pill { transition: transform .45s var(--mo); }
+    .mo .nu-ml .new { animation: mlin .36s var(--mo); } @keyframes mlin { from { opacity: 0; transform: scale(.86); } }
     .mo body.sheets :is(#exBox, #mealBox, #bedBox, #goalBox):not(:empty) { animation: moup .48s var(--mo); } @keyframes moup { from { transform: translateY(100%); } }
     .mo #sheetBg { animation: mofade .3s var(--mo); transition: opacity .3s var(--mo), display .3s allow-discrete; } .mo #sheetBg[hidden] { opacity: 0; pointer-events: none; }
     .mo #night { animation: moup .52s var(--mo); box-shadow: 0 -8px 40px rgba(0, 0, 0, .45); }
@@ -1381,7 +1389,7 @@ function dropKeys() {
   social = null; camp = null;
   try { if (phone && phone.setToken) phone.setToken(''); } catch (e) {}
 }
-function logout() { if (nightEnd) nightEnd(false); document.documentElement.classList.remove('mo'); moSc = ''; chShot = {}; chEv = chJust = false; nuPrev = { day: '', set: null }; rvC = {}; document.body.classList.remove('nu'); ['ios', 'inst', 'push', 'app'].forEach(k => store.del('life_su_' + k)); setupBusy = false; aiInfo = null; aiAsk = false; chRows = null; chKey = ''; store.del('life_ai_no'); chats = null; chatId = null; chatItems = []; chatDraft = ''; tabInfo = { boss: false, op: false, hero: false, all: [] }; store.del('life_chats'); store.del('life_tabs'); setTimeout(paintSetup); pastDay = null; wakeForm = false; pushLogout(); store.del('life_token_op'); ctShareOn = null; store.del('life_ct_ok'); store.del('life_ct_later'); dropKeys(); lcTok = null; token = null; store.del('life_token'); store.del('life_unlocked'); exDraft = { photo: null, thumb: null, note: '' }; exShareData = null; exPrepping = null; state = null; tab = 'today'; camp = null; campEdit = false; campDraft = null; groupsView = null; groupOpen = null; manageKey = null; social = null; historyItems = []; historyDone = false; heroInfo = null; nameKind = null; loginKind = null; screenSeq++; byId('menuBtn').hidden = true; byId('amBg').hidden = true; closeCheer(); byId('invBg').hidden = true; invCount = 0; invLastCheck = 0; invLater.clear(); unforcePw(); renderAuth('login'); }
+function logout() { if (nightEnd) nightEnd(false); document.documentElement.classList.remove('mo'); moSc = ''; chShot = {}; mlC = {}; mlSay = null; mlDirty = false; chEv = chJust = false; nuPrev = { day: '', set: null }; rvC = {}; document.body.classList.remove('nu'); ['ios', 'inst', 'push', 'app'].forEach(k => store.del('life_su_' + k)); setupBusy = false; aiInfo = null; aiAsk = false; chRows = null; chKey = ''; store.del('life_ai_no'); chats = null; chatId = null; chatItems = []; chatDraft = ''; tabInfo = { boss: false, op: false, hero: false, all: [] }; store.del('life_chats'); store.del('life_tabs'); setTimeout(paintSetup); pastDay = null; wakeForm = false; pushLogout(); store.del('life_token_op'); ctShareOn = null; store.del('life_ct_ok'); store.del('life_ct_later'); dropKeys(); lcTok = null; token = null; store.del('life_token'); store.del('life_unlocked'); exDraft = { photo: null, thumb: null, note: '' }; exShareData = null; exPrepping = null; state = null; tab = 'today'; camp = null; campEdit = false; campDraft = null; groupsView = null; groupOpen = null; manageKey = null; social = null; historyItems = []; historyDone = false; heroInfo = null; nameKind = null; loginKind = null; screenSeq++; byId('menuBtn').hidden = true; byId('amBg').hidden = true; closeCheer(); byId('invBg').hidden = true; invCount = 0; invLastCheck = 0; invLater.clear(); unforcePw(); renderAuth('login'); }
 
 /* 시간 고르기: 30분 단위, 00:00부터 위에서 아래로(2026-11-24 룡) */
 function timeOptions(startHour, selected) {
@@ -2056,7 +2064,7 @@ async function phCall(body) {
   if (r.status === 401) throw new Error('로그인이 필요해요.');
   return j;
 }
-/* 사진 올리기(끼니·운동 모두 1장). 서버는 저장 공간 90%가 차면 2번째부터 받지 않는다(cut) */
+/* 사진 올리기(운동 1장. 끼니 여러 장은 mlUp). 서버는 저장 공간 90%가 차면 2번째부터 받지 않는다(cut) */
 async function upPhotos(datas) {
   const paths = [], thumbs = []; let cut = false;
   for (let i = 0; i < datas.length && i < 3; i++) {
@@ -2087,7 +2095,7 @@ let shWas = null;
 new MutationObserver(rs => {
   moBar();
   document.body.classList.toggle('sheets', fixTabs() && (tab === 'today' && !pastDay || tab === 'mine' && newUI()));
-  const x = sheetOpen(); $sheetBg.hidden = !x; if (shWas && !x) moDown(shWas, rs); if (x && !shWas && $app.getAnimations) $app.getAnimations({ subtree: true }).forEach(a => { if (a.constructor === Animation) a.finish(); }); /* 화면이 나타나는 중에 창을 열면 창이 뒤에 깔리지 않게 */ shWas = x; if (!x || x.querySelector('.sheetX')) return;
+  const x = sheetOpen(); $sheetBg.hidden = !x; if (shWas && !x) { moDown(shWas, rs); mlEnd(); } if (x && !shWas && $app.getAnimations) $app.getAnimations({ subtree: true }).forEach(a => { if (a.constructor === Animation) a.finish(); }); /* 화면이 나타나는 중에 창을 열면 창이 뒤에 깔리지 않게 */ shWas = x; if (!x || x.querySelector('.sheetX')) return;
   const h = document.createElement('div'); h.className = 'sheetX';
   const m = x.id === 'mealBox' && SLOTS.find(s => s[0] === x.dataset.k);
   h.innerHTML = `<span>${m ? SLOT_ICON[m[0]] + ' ' + m[1] : SHEET_NAME[x.id]}</span><button type="button" aria-label="닫기">✕</button>`;
@@ -2391,6 +2399,7 @@ function renderToday() {
     const slot = b.dataset.slot, box = byId('mealBox'), name = Object.fromEntries(SLOTS)[slot];
     if (box.dataset.k === slot && box.innerHTML) { box.innerHTML = ''; return; }
     box.dataset.k = slot;
+    if (newUI()) { mlOpen(box, slot, name); return; }
     const redo = b.dataset.done === '1'; /* 이미 올린 끼니 = 바꾸기 */
     box.innerHTML = `${redo ? `<p class="sub" style="margin:10px 0 0">${name}은 올렸어요. 새로 올리면 먼저 올린 것은 없어져요.</p>` : ''}
       <div class="exbox" style="margin-top:10px"><button type="button" class="pick" id="mPhoto" style="flex:1">📷 ${name} 사진${redo ? ' 바꾸기' : ''}</button>${slot === 'snack' ? '' : `<button type="button" id="mFast" style="flex:1;background:#3d6fb5;color:#fff">금식</button>`}</div>
@@ -2490,6 +2499,181 @@ function renderToday() {
     document.getElementById('bedBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
   if (newUI()) nuBind(d);
+}
+
+/* 끼니 하나에 여러 개(2026-12-31 룡 「쓰고 추가, 쓰고 추가 … 내가 올린 것들이 보이고, 잘못 올렸다면 수정」).
+   서버는 아침·점심·저녁을 한 끼에 기록 하나(글 60자)로 받는다. 그래서 하나를 더하거나 빼면 그 끼니 전체를 새로 보낸다(올려 둔 사진은 다시 받아 같이 보내고, 못 받으면 저장하지 않는다). 간식은 추가할 때마다 기록 하나.
+   저장은 한 줄로 서서 차례로: ① 서버에서 지금 적힌 것을 읽고 ② 거기에 더하거나 빼서 보내고 ③ 답이 끊기면 다시 읽어 들어갔는지 본다. 못 넣은 것은 「다시」로 남긴다(프로그래머 점검).
+   ML_MAX = 한 끼 사진 수. 서버 함수 life_photo_claim이 붙여 주는 수와 같아야 한다(다르면 사진이 말없이 빠진다) */
+const ML_MAX = 3, ML_LOST = '올린 사진을 못 불러와서 저장하지 못했어요. 잠시 뒤에 다시 해 주세요.';
+let mlQ = Promise.resolve(), mlN = 0, mlC = {}, mlDirty = false, mlSay = null, mlWas = false; /* mlC = 끼니마다 하나. 창을 닫았다 열어도 저장 중인 것과 못 넣은 것이 그대로 있다 */
+const $mlFile = Object.assign(document.createElement('input'), { type: 'file', accept: 'image/*', hidden: true }); $mlFile.id = 'mlFile'; document.body.appendChild($mlFile);
+const mlLive = () => !!$app.querySelector('#mealBox .nu-ml'), mlCut = t => (t || '').split(/[,\n]/).map(x => x.trim()).filter(Boolean), mlFin = (m, more) => Object.assign(new Error(m), { fin: true, ...more });
+const mlSame = (a, b) => a === b || !!(a.id && a.id === b.id) || !!(a.t && a.t === b.t), mlPics = C => (C.posts || []).flatMap(p => p.pics), mlNum = (C, v) => C.posts.reduce((n, p) => n + (p.fast ? 0 : p.txt.filter(x => x === v).length), 0);
+async function mlUp(pics) {
+  const ids = pics.filter(p => !p.data && p.id).map(p => p.id), url = ids.length ? await phView(ids) : [];
+  await Promise.all(pics.map(async p => {
+    if (p.data) return;
+    const u = p.id && url[ids.indexOf(p.id)]; if (!u) throw new Error(ML_LOST);
+    try {
+      const r = await fetch(u, AbortSignal.timeout ? { signal: AbortSignal.timeout(30000) } : {}); if (!r.ok) throw 0;
+      const b = new Blob([await r.arrayBuffer()], { type: 'image/jpeg' });
+      p.data = await new Promise((ok, no) => { const f = new FileReader(); f.onload = () => ok(f.result); f.onerror = no; f.readAsDataURL(b); });
+    } catch (e) { throw new Error(ML_LOST); }
+  }));
+  const L = await Promise.all(pics.map((p, i) => phCall({ action: 'upload', data: p.data, extra: !!p.fresh && i > 0 })));
+  L.forEach(j => { if (j.error === 'full_extra') throw mlFin('앱 저장 공간이 거의 차서 사진은 한 끼에 한 장만 돼요.'); if (j.error || !j.path) throw new Error(j.error || '사진을 올리지 못했어요.'); });
+  await Promise.all(pics.map(async p => { if (!p.t || p.fresh) p.t = await thumbOf(p.data); }));
+  return { p_paths: L.map(j => j.path), p_thumbs: pics.map(p => p.t) };
+}
+/* 서버에서 이 끼니를 읽는다. full = 사진 목록까지 새로(창을 열 때, 답이 끊겼을 때) */
+async function mlLoad(C, full) {
+  const had = C.posts || [], v = await rpc('life_day', { p_token: token, p_day: C.day }), need = [];
+  const L = (v.posts || []).filter(p => p.kind === 'diet' && p.slot === C.slot).map(p => { const n = (p.note || '').trim(); return { id: p.id, fast: n === '금식', txt: mlCut(n), photo: p.photo, own: p.shared === false, pics: [] }; });
+  L.forEach(p => { if (!p.photo) return; const o = had.find(h => h.id === p.id) || had.find(h => !h.id && h.pics.length && h.txt.join() === p.txt.join()); if (!full && o && o.pics.length) p.pics = o.pics; else need.push(p); });
+  for (let off = 0, n = 0; need.some(p => !p.got) && n < 8; n++) { /* 조 전체의 새 글이 10개씩 온다 */
+    const H = await rpc('life_history', { p_token: token, p_offset: off });
+    H.forEach(h => { const p = need.find(x => x.id === h.id); if (!p) return; p.got = true; p.pics = h.photo ? [{ data: h.photo, t: h.photo }] : (h.photos || []).map(x => ({ id: x.id, t: x.t || '' })); });
+    off += H.length; if (H.length < 10) break;
+  }
+  const old = had.flatMap(h => h.pics); need.forEach(p => { if (!p.pics.length) p.pics = [{ t: '' }]; p.pics.forEach(g => { const o = g.t && old.find(x => x.t === g.t && x.data); if (o) g.data = o.data; }); });
+  C.posts = L; mlShot(C);
+}
+const mlShot = C => { const g = mlPics(C)[0]; if (g && g.data) chShot[C.slot] = { d: C.day, u: g.data }; else delete chShot[C.slot]; };
+/* p = 고칠 기록(없으면 새로). 남는 것이 없으면 기록을 지운다 */
+async function mlPut(C, p, txt, pics) {
+  const snack = C.slot === 'snack', note = txt.join(', '), gone = x => { C.posts = C.posts.filter(y => y !== x && !(x.id && y.id === x.id)); }, del = () => rpc('life_delete_post', { p_token: token, p_id: p.id });
+  if (note.length > 60) throw mlFin(snack ? '한 번에 60자까지 적을 수 있어요. 나눠서 추가해 주세요.' : '글은 한 끼에 모두 60자까지예요. 조금 줄여 주세요.');
+  if (!note && !pics.length) { if (p) { state = await del(); gone(p); if (p.own) C.hint = '새로 적으면 조에 보여요.'; } return; }
+  if (p && snack && p.own) throw mlFin('「나만 보기」 간식은 고칠 수 없어요. 지우고 새로 적으면 조에 보여요.');
+  const a = { p_token: token, p_photo: null, p_slot: C.slot, p_note: note || null, ...(pics.length ? await mlUp(pics) : { p_paths: null, p_thumbs: null }) }, N = { id: null, fast: false, txt, pics, photo: !!pics.length, own: false };
+  if (p && !snack) { state = await rpc('life_meal_replace', a); C.posts = [{ ...N, id: p.id, own: p.own }]; return; }
+  const ids = new Set(C.posts.map(x => x.id)); let r;
+  try { r = await rpc('life_post', { ...a, p_kind: 'diet' }); }
+  catch (x) { if (!p) throw x; await mlLoad(C, true); if (!C.posts.some(y => !ids.has(y.id) && y.txt.join() === txt.join() && y.photo === N.photo)) throw x; r = null; } /* 간식 고치기: 새것이 들어간 것을 본 뒤에만 옛것을 지운다 */
+  if (r) { const dup = isDup(r); state = r; if (dup) throw Object.assign(new Error('이미 적혀 있어요.'), { dup: true }); C.posts = [...C.posts, N]; }
+  if (p) { try { state = await del().catch(del); gone(p); } catch (e) { throw mlFin('고친 것은 저장했는데 옛것이 남아 있어요. 옛것을 ✕로 지워 주세요.'); } }
+}
+/* 답이 끊겼지만 들어간 것을 확인했을 때: 화면이 쓰는 오늘 기록도 맞춘다 */
+async function mlState(C) {
+  try { const s = await rpc('life_state', { p_token: token }); if (s.today === C.day) state = s; }
+  catch (e) { const m = (state.day.meals || []).filter(x => x !== C.slot); state = { ...state, day: { ...state.day, meals: [...m, ...C.posts.map(() => C.slot)] } }; }
+}
+const mlPaint = C => { if (C.view) C.view(); };
+/* o = { fn 할 일, done 이미 들어갔나, txt·urls 보여 줄 것, note·pic 병아리에게, back 칸에 돌려줄 글 } */
+function mlRun(C, o) {
+  if ((o.txt || o.urls) && !C.wait.includes(o)) C.wait.push(o); if (o.del) C.dels.push(o.del); o.bad = false; C.err = ''; mlN++; sending++; mlPaint(C);
+  return mlQ = mlQ.catch(() => {}).then(async () => {
+    let ok = false, err = null;
+    try {
+      if (!state || token + state.today !== C.key) throw mlFin('날이 바뀌었어요. 창을 닫고 다시 열어 주세요.');
+      for (let t = 0; !ok; t++) {
+        await mlLoad(C, C.old); C.old = C.bad = false; if (!o.fn) { ok = true; break; }
+        if (o.tried && o.done()) { await mlState(C); ok = true; break; }
+        if (!o.tried && o.keep) o.keep(); o.tried = true;
+        try { await o.fn(); ok = true; }
+        catch (x) {
+          if (x.dup && !t) { o.tried = false; continue; } if (x.fin) throw x;
+          let had = false; try { await mlLoad(C, true); had = o.done(); } catch (e) { C.old = true; }
+          if (!had) throw x; await mlState(C); ok = true;
+        }
+      }
+      if (o.fn) { mlDirty = true; historyItems = []; historyDone = false; chatItems = []; mlShot(C); }
+    } catch (x) { err = x; if (!C.posts) C.bad = true; }
+    mlN--; sending--; C.dels = C.dels.filter(x => x !== o.del);
+    if (ok || err.fin || !o.txt && !o.urls) { C.wait = C.wait.filter(x => x !== o); if (o.urls) o.urls.forEach(u => URL.revokeObjectURL(u)); } else o.bad = true;
+    if (ok && (o.note || o.pic)) { if (!mlSay || mlSay.slot !== C.slot || mlSay.day !== C.day) mlSay = { slot: C.slot, day: C.day, note: [], photo: '' }; mlSay.note.push(...(o.note || [])); if (o.pic) mlSay.photo = o.pic() || mlSay.photo; }
+    if (err && (o.fn || !C.posts)) { C.err = err.message; if (!mlOn(C)) toast((o.txt ? `「${o.txt.join(', ')}」 저장을 못 했어요. ` : '') + err.message, 6000); else if (err.fin && o.back) C.back = o.back; }
+    mlPaint(C); mlEnd(); return ok;
+  });
+}
+const mlOn = C => mlLive() && byId('mealBox').dataset.k === C.slot;
+/* 창을 닫았을 때(또는 닫은 뒤 저장이 끝났을 때) 한 번: 병아리가 대꾸하고 칸이 채워진다 */
+function mlEnd() {
+  if (mlN || !mlDirty || sheetOpen()) return;
+  mlDirty = false; const e = mlSay; mlSay = null;
+  if (!state || state.wait || tab !== 'today' || pastDay) return;
+  if (e) { const P = (mlC[e.slot] || {}).posts || [], T = P.flatMap(p => p.txt); e.note = e.note.filter(v => T.includes(v)); if (!P.some(p => p.pics.length)) e.photo = ''; } /* 적었다가 지우거나 고친 것에는 대꾸하지 않는다 */
+  if (e && e.day === state.today && (e.note.length || e.photo)) chHit('life_post', { p_kind: 'diet', p_slot: e.slot, p_note: e.note.join(', ') }, true, e.photo);
+  if (!mlWas && allDone(state)) toast('🎉 오늘 일곱 칸을 다 채웠어요');
+  render();
+}
+function mlOpen(box, slot, name) {
+  const day = state.today, key = token + day, snack = slot === 'snack', has = (state.day.meals || []).includes(slot);
+  const C = mlC[slot] && mlC[slot].key === key ? mlC[slot] : mlC[slot] = { key, day, slot, posts: has ? null : [], wait: [], dels: [] }; /* dels = 지우는 중인 것(흐리게) */
+  C.old = true; C.err = C.hint = C.back = ''; if (!mlN && !mlDirty) mlWas = allDone(state);
+  box.innerHTML = `<div class="nu-ml"><div class="ml-g"></div><div class="ml-l"></div>
+    <form class="exbox"><input id="mNote" maxlength="60" autocomplete="off" aria-label="${name}에 드신 것"><button type="submit" id="mGo">추가</button></form>
+    <p class="sub ml-h"></p><div class="err" id="err"></div><button type="button" id="mRe" hidden>못 넣은 것 다시 저장하기</button><button type="button" id="mFast" hidden>금식했어요</button><button type="button" class="main" id="mDone" hidden>다 적었어요</button></div>`;
+  const root = box.firstElementChild, $ = q => root.querySelector(q), inp = $('#mNote'), live = () => root.isConnected && !root.closest('[inert]');
+  let ed = null, seen = null;
+  const say = m => { C.err = m; $('#err').textContent = m; };
+  const paint = C.view = () => {
+    if (!live()) return;
+    const P = C.posts || [], fast = P.some(p => p.fast), G = P.flatMap(p => p.pics.map(g => ({ p, g }))), T = P.flatMap(p => p.fast ? [] : p.txt.map(v => ({ p, v })));
+    const W = C.wait.map((w, i) => ({ w, i })), wp = W.filter(x => x.w.urls), wt = W.filter(x => x.w.txt), n = G.length + wp.reduce((a, x) => a + x.w.urls.length, 0), any = P.length || W.length, more = snack || n < ML_MAX, now = new Set(), nw = k => { while (now.has(k)) k += '+'; now.add(k); return seen && !seen.has(k) ? ' new' : ''; }; let gi = 0;
+    if (C.back) { if (!inp.value) inp.value = C.back; C.back = ''; }
+    $('.ml-g').innerHTML = G.map((x, i) => `<div class="ml-p${nw('g' + ++gi)}${C.dels.includes(x.g) ? ' w' : ''}">${x.g.t || x.g.data ? `<img src="${esc(x.g.t || x.g.data)}" alt="${name} 사진 ${i + 1}">` : '<i>📷</i>'}<button type="button" data-gx="${i}" aria-label="${name} 사진 ${i + 1} 지우기"><span>✕</span></button></div>`).join('')
+      + wp.map(({ w, i }) => w.urls.map(u => `<div class="ml-p w${w.bad ? ' bad' : ''}${nw('g' + ++gi)}"><img src="${esc(u)}" alt=""><em>${w.bad ? '저장<br>안 됨' : '올리는 중'}</em>${w.bad ? `<button type="button" data-wx="${i}" aria-label="못 넣은 사진 지우기"><span>✕</span></button>` : ''}</div>`).join('')).join('')
+      + (more ? `<button type="button" id="mPhoto" class="${n ? 'sm' : ''}">${n ? '<b>＋</b>사진' : '📷 사진 올리기'}</button>` : '');
+    $('.ml-l').innerHTML = (C.posts ? '' : C.bad ? '<button type="button" id="mlRe">다시 불러오기</button>' : '<p class="sub">불러오는 중…</p>') + (fast ? `<div class="ml-t"><span>🤍 금식으로 적었어요</span><button type="button" data-fx="1" aria-label="금식 지우기">✕</button></div>` : '')
+      + T.map((x, i) => `<div class="ml-t${nw('t' + x.v)}${ed === x.v ? ' on' : ''}${C.dels.includes(x.v) ? ' w' : ''}"><button type="button" data-te="${i}" aria-label="${esc(x.v)} 고치기">${esc(x.v)}</button><button type="button" data-tx="${i}" aria-label="${esc(x.v)} 지우기">✕</button></div>`).join('')
+      + wt.map(({ w, i }) => w.bad ? `<div class="ml-t bad"><span>${esc(w.txt.join(', '))} · 저장 안 됨</span><button type="button" data-wx="${i}" aria-label="못 넣은 글 지우기">✕</button></div>` : w.txt.map(v => `<div class="ml-t w${nw('t' + v)}"><span>${esc(v)}</span></div>`).join('')).join('');
+    seen = now; $('#err').textContent = C.err || '';
+    const h = ed ? '바꾼 뒤 「고치기」를 누르세요.' : C.hint && !any ? C.hint : T.length ? '적은 것을 누르면 고칠 수 있어요.' : ''; $('.ml-h').textContent = h; $('.ml-h').hidden = !h;
+    inp.placeholder = T.length || wt.length ? '더 드신 것' : '드신 것 예) 계란'; $('#mGo').textContent = ed ? '고치기' : '추가';
+    $('#mFast').hidden = !!(snack || any || !C.posts); $('#mDone').hidden = !any; $('#mRe').hidden = !W.some(x => x.w.bad); if (any) box.querySelectorAll('.nu-sub').forEach(b => b.remove());
+    const at = q => root.querySelectorAll(q);
+    if ($('#mPhoto')) $('#mPhoto').onclick = pickPic;
+    if ($('#mlRe')) $('#mlRe').onclick = () => { C.bad = false; mlRun(C, {}); };
+    at('[data-wx]').forEach(b => b.onclick = () => { const w = C.wait[+b.dataset.wx]; C.wait = C.wait.filter(x => x !== w); C.err = ''; paint(); });
+    at('[data-gx]').forEach(b => b.onclick = async () => { const { g } = G[+b.dataset.gx], of = () => C.posts.find(p => p.pics.some(y => mlSame(y, g))); if (await ask('이 사진을 지울까요?', '지우기')) mlRun(C, { del: g, done: () => !of(), fn: () => { const q = of(); return q && mlPut(C, q, q.txt, q.pics.filter(y => !mlSame(y, g))); } }); });
+    at('[data-tx]').forEach(b => b.onclick = () => { const v = T[+b.dataset.tx].v; let n0 = 0; edit(null); mlRun(C, { del: v, keep: () => { n0 = mlNum(C, v); }, done: () => mlNum(C, v) < n0, fn: () => { const q = C.posts.find(p => p.txt.includes(v)), i = q && q.txt.indexOf(v); return q && mlPut(C, q, q.txt.filter((_, j) => j !== i), q.pics); } }); });
+    at('[data-te]').forEach(b => b.onclick = () => { const v = T[+b.dataset.te].v; edit(ed === v ? null : v); });
+    at('[data-fx]').forEach(b => b.onclick = () => mlRun(C, { done: () => !C.posts.some(p => p.fast), fn: () => { const q = C.posts.find(p => p.fast); return q && mlPut(C, q, [], q.pics); } }));
+  };
+  const edit = v => { const was = ed; ed = v; C.err = ''; if (v) { inp.value = inp.defaultValue = v; inp.focus(); } else if (was) inp.value = inp.defaultValue = ''; paint(); };
+  const send = () => {
+    const v = inp.value.trim(), L = mlCut(v), e = ed, n0 = {}, up = () => L.every(x => x === e || mlNum(C, x) > (n0[x] || 0)); if (!L.length) { say(e ? '글을 새로 적어 주세요. 지우려면 ✕를 누르세요.' : '무엇을 드셨는지 적어 주세요.'); return; }
+    ed = null; inp.value = inp.defaultValue = ''; if (e && L.join() === e) return paint();
+    const keep = () => [...L, e].forEach(x => { if (x) n0[x] = mlNum(C, x); });
+    if (!e) return mlRun(C, { txt: L, note: L, back: v, keep, done: up, fn: () => { const q = snack ? null : C.posts[0]; return mlPut(C, q, [...(q && !q.fast ? q.txt : []), ...L], q ? q.pics : []); } });
+    mlRun(C, { txt: L, note: L, back: v, keep, done: () => up() && (L.includes(e) || mlNum(C, e) < n0[e]), fn: () => {
+      const q = C.posts.find(p => p.txt.includes(e)), i = q && q.txt.indexOf(e); if (!q) throw mlFin(`「${e}」 글이 벌써 지워졌어요. 새로 추가해 주세요.`);
+      if (snack && !L.includes(e) && up()) return mlPut(C, q, [], []); /* 새것은 들어갔고 옛것만 남은 때 */
+      return mlPut(C, q, q.txt.flatMap((x, j) => j === i ? L : [x]), q.pics);
+    } });
+  };
+  const pickPic = () => {
+    $mlFile.multiple = snack || ML_MAX > 1;
+    $mlFile.onchange = () => {
+      const fs = [...$mlFile.files]; $mlFile.value = '';
+      const n = mlPics(C).length + C.wait.reduce((a, w) => a + (w.urls || []).length, 0), take = fs.slice(0, snack ? 6 : Math.max(0, ML_MAX - n));
+      if (fs.length > take.length) toast(snack ? '사진은 한 번에 6장까지 올릴 수 있어요.' : `사진은 한 끼에 ${ML_MAX}장까지 올릴 수 있어요.`);
+      for (let i = 0; i < take.length; i += ML_MAX) {
+        const F = take.slice(i, i + ML_MAX); let D = null;
+        mlRun(C, { urls: F.map(f => URL.createObjectURL(f)), pic: () => D && D[0].data, done: () => !!D && D.every(d => d.t && mlPics(C).some(g => g.t === d.t)), fn: async () => {
+          if (!D) { const X = []; for (const f of F) X.push({ data: await shrink(f, chatOn()), fresh: true, t: '' }); D = X; }
+          const q = snack ? null : C.posts[0], old = q ? q.pics : []; if (old.length + D.length > ML_MAX) throw mlFin(`사진은 한 끼에 ${ML_MAX}장까지예요. 방금 고른 사진은 올리지 않았어요.`);
+          await mlPut(C, q, q && !q.fast ? q.txt : [], [...old, ...D]); D.forEach(d => { d.fresh = false; });
+        } });
+      }
+    };
+    $mlFile.click();
+  };
+  $('form').onsubmit = e => { e.preventDefault(); send(); };
+  $('#mRe').onclick = () => C.wait.filter(w => w.bad).forEach(w => mlRun(C, w));
+  $('#mFast').onclick = async () => {
+    if (!await ask(`${name}을 금식으로 적을까요?`, '금식으로 적기')) return;
+    const b = $('#mFast'); b.disabled = true; delete mlC[slot];
+    act('life_post', { p_token: token, p_kind: 'diet', p_photo: null, p_slot: slot, p_note: '금식' }, name + ' 금식으로 적었어요').finally(() => { b.disabled = false; });
+  };
+  $('#mDone').onclick = async () => {
+    const b = $('#mDone'); C.err = ''; if (inp.value.trim()) send();
+    b.disabled = true; b.textContent = '저장 중…'; while (mlN) await mlQ; b.disabled = false; b.textContent = '다 적었어요';
+    if (live() && !C.err && !C.wait.length) sheetClose();
+  };
+  paint(); mlRun(C, {});
 }
 
 /* 사진: 줄이면서 위치 정보가 함께 사라진다 */
@@ -3742,7 +3926,7 @@ function chReact(e, rows, d, today) {
   if (n === '금식') return { m: 'hug', e: '🤍', h: e.k === 'snack' ? '간식은 안 드셨군요' : `${nm} 금식, 적어 두었어요`, t: '제가 옆에서 조용히 응원할게요.' };
   let q = 1; while (e.k !== 'snack' && (at(q).meals || []).includes(e.k)) q++;
   const st = q >= 2 ? `${nm} 기록 ${chN(q)}째 이어 가는 중!` : '';
-  if (e.photo) return { m: 'eat', e: '📸', h: pk([`찰칵! ${nm} 도착!`, `${nm} 사진 잘 받았어요!`, '우와, 저도 한입만요!']), t: st || pk(['한 장이면 충분해요. 잘하셨어요!', '찍고 먹는 습관 멋져요.', '오늘의 한 끼가 남았어요.']), p: e.photo };
+  if (e.photo) return { m: 'eat', e: '📸', h: pk([`찰칵! ${nm} 도착!`, `${nm} 사진 잘 받았어요!`, '우와, 저도 한입만요!']), t: st || pk(['사진만 올려도 충분해요. 잘하셨어요!', '찍고 먹는 습관 멋져요.', '오늘의 한 끼가 남았어요.']), p: e.photo };
   const no = /없|안 ?먹|못 ?먹|빼고|말고/.test(n), f = !no && CH_FOOD.find(x => x[0].test(n)), veg = /샐러드|나물|쌈|채소|야채|상추|브로콜리|시금치|오이|당근|양배추|버섯|비빔밥|토마토|호박|가지/.test(n), pro = /달걀|계란|두부|닭|치킨|생선|고등어|연어|참치|갈치|고기|삼겹살|갈비|스테이크|제육|새우|콩/.test(n);
   const say = no || e.k === 'snack' ? '' : veg && pro ? '채소에 단백질까지, 골고루 드셨네요!' : veg ? '채소도 드셨네요. 좋아요!' : pro ? '단백질 든든! 채소도 곁들이셨나요?' : '';
   return { m: 'eat', e: f ? f[1] : '🍽️', h: f ? f[2][0] : pk([`${nm} 냠냠!`, `${nm}도 잘 챙기셨네요!`, '맛있게 드셨나요?']), t: say || (f ? f[2][1] : st || '한 줄 적어 두시길 잘하셨어요.') };
@@ -3782,14 +3966,14 @@ function foodsOf(note) {
 /* 하루 식단: 끼니마다 { note, photo, fast, f: 알아들은 음식 또는 null } */
 function dietOf(posts) {
   const o = {}; (posts || []).filter(p => p.kind === 'diet' && p.slot).forEach(p => { const n = (p.note || '').trim(), x = o[p.slot] = o[p.slot] || { note: '', photo: false, fast: false }; if (n === '금식') x.fast = true; else if (n) x.note += (x.note ? ', ' : '') + n; else x.photo = true; if (p.photo) x.photo = true; });
-  Object.values(o).forEach(x => { x.f = x.note ? foodsOf(x.note) : null; }); return o;
+  Object.values(o).forEach(x => { x.f = x.note ? foodsOf(x.note) : null; if (x.f && x.photo) x.f.mix = true; }); return o;
 }
 /* 으로·로 (ㄹ 받침은 로) */
 const joRo = w => { const c = w.charCodeAt(w.length - 1) - 44032, k = c >= 0 && c < 11172 ? c % 28 : 0; return w + (k && k !== 8 ? '으로' : '로'); };
 const jo = (w, a, b) => { const c = w.charCodeAt(w.length - 1) - 44032; return w + (c >= 0 && c < 11172 && c % 28 ? a : b); };
 function dietSay(T, Y, D) {
   const nm = Object.fromEntries(SLOTS), K = SLOTS.map(x => x[0]), on = (o, g) => K.slice(0, 3).filter(k => o[k] && o[k].f && o[k].f[g].length), KN = ['', '한 끼', '두 끼', '세 끼'], list = a => a.slice(0, used ? 2 : 3).join(', ');
-  const all = o => ['veg', 'pro', 'fru'].flatMap(g => K.flatMap(k => o[k] && o[k].f ? o[k].f[g] : [])), uniq = a => [...new Set(a)], clear = o => { const L = K.filter(k => o[k]); return L.length && L.every(k => o[k].f && !o[k].fast); }; /* 금식이나 못 읽은 사진이 있는 날은 견주지 않는다 */
+  const all = o => ['veg', 'pro', 'fru'].flatMap(g => K.flatMap(k => o[k] && o[k].f ? o[k].f[g] : [])), uniq = a => [...new Set(a)], clear = o => { const L = K.filter(k => o[k]); return L.length && L.every(k => o[k].f && !o[k].fast && !o[k].photo); }, half = K.some(k => [T, Y].some(o => o[k] && o[k].f && o[k].photo)); /* 금식이나 못 읽은 사진이 있는 날은 견주지 않는다 */
   let used = '';
   const main = K.slice(0, 3), rec = main.filter(k => T[k]), known = K.filter(k => T[k] && T[k].f), blind = K.some(k => T[k] && !T[k].f && !T[k].fast), miss = main.filter(k => !T[k]).map(k => nm[k]);
   const vt = on(T, 'veg'), pt = on(T, 'pro'), say = (L, g) => L.map(k => `${nm[k]} ${T[k].f[g].slice(0, 2).join('·')}`).join(', '), w = L => KN[L.length];
@@ -3803,7 +3987,7 @@ function dietSay(T, Y, D) {
   else if (okp && pt.length !== py.length) { used = 'pro'; C.push(!py.length ? `어제는 없던 단백질 음식을 오늘은 ${W(pt)} 드셨어요.` : !pt.length ? `어제 ${W(py)} 드신 단백질 음식이 오늘은 안 보여요.` : `단백질 음식을 어제는 ${w(py)}, 오늘은 ${w(pt)} 드셨어요.`); }
   const fresh = both ? uniq(all(T)).filter(x => !all(Y).includes(x)) : []; if (fresh.length) C.push(used ? `${jo(list(fresh), '을', '를')} 새로 드셨어요.` : `어제 없던 ${jo(list(fresh), '을', '를')} 드셨어요.`);
   const good = vt.length >= 2 && used !== 'veg' ? `${say(vt, 'veg')}. ${vt.length > 2 ? '세 끼 모두' : '두 끼나'} 채소를 드셨어요.` : pt.length >= 2 ? `${say(pt, 'pro')}. ${pt.length > 2 ? '끼니마다' : '두 끼나'} 단백질을 챙기셨어요.` : vt.length ? `${joRo(say(vt, 'veg'))} 채소를 챙기셨네요.` : pt.length ? `${joRo(say(pt, 'pro'))} 단백질을 챙기셨네요.` : fast ? '금식한 끼니까지 잘 적어 두셨어요.' : rec.length === 3 ? '아침, 점심, 저녁을 빠짐없이 적으셨어요.' : K.some(k => T[k]) ? `${jo(K.filter(k => T[k]).map(k => nm[k]).join(', '), '을', '를')} 잘 적으셨어요.` : '오늘은 적은 끼니가 없어요.';
-  const diff = !K.some(k => T[k]) ? '내일 한 끼만 적어도 이야기해 드릴게요.' : fast ? '금식한 날은 비교를 쉬어 갈게요.' : blind && !known.length ? '사진 속 음식은 아직 제가 못 읽어요. 글로 적으시면 어제와 비교해 드려요.' : !Object.keys(Y).length ? '내일 밤부터 어제 드신 것과 비교해 드릴게요.' : main.some(k => Y[k] && Y[k].fast) ? '어제는 금식하셔서 비교를 쉬어 갈게요.' : C.length ? C.join(' ') : both ? '어제와 비슷하게 드셨어요.' : '끼니를 글로 적으시면 더 자세히 비교해 드려요.';
+  const diff = !K.some(k => T[k]) ? '내일 한 끼만 적어도 이야기해 드릴게요.' : fast ? '금식한 날은 비교를 쉬어 갈게요.' : blind && !known.length ? '사진 속 음식은 아직 제가 못 읽어요. 글로 적으시면 어제와 비교해 드려요.' : !Object.keys(Y).length ? '내일 밤부터 어제 드신 것과 비교해 드릴게요.' : main.some(k => Y[k] && Y[k].fast) ? '어제는 금식하셔서 비교를 쉬어 갈게요.' : half ? '사진 속 음식은 제가 아직 몰라서 어제와 비교 못 했어요.' : C.length ? C.join(' ') : both ? '어제와 비슷하게 드셨어요.' : '끼니를 글로 적으시면 더 자세히 비교해 드려요.';
   const nv = main.filter(k => T[k] && T[k].f && !T[k].f.veg.length && !T[k].f.mix), np = main.filter(k => T[k] && T[k].f && !T[k].f.pro.length && !T[k].f.mix), v = nv[D % (nv.length || 1)], q = np[D % (np.length || 1)];
   const next = fast ? '내일도 제가 응원할게요.' : nv.length ? `${nm[v]} 기록엔 채소가 안 보여요. 내일 ${nm[v]}엔 ${['나물 한 접시', '쌈 채소 몇 장', '오이나 토마토 하나'][D % 3]} 어때요?` : np.length ? `내일 ${nm[q]}엔 달걀이나 두부를 곁들이면 든든하겠어요.` : miss.length ? `내일은 ${miss.join(', ')}도 적어 볼까요?` : known.length ? '내일도 오늘처럼 골고루 드세요!' : '내일은 한 끼만 글로도 적어 볼까요?';
   const pill = [okv && ['🥬 채소', vy.length, vt.length], okp && ['🥚 단백질', py.length, pt.length]].filter(x => x && x[1] !== x[2]);
@@ -4132,7 +4316,7 @@ async function refresh() {
   state = s;
   historyItems = []; historyDone = false;
   if (await needName(asked)) return;
-  render();
+  if (mlLive() && was && was.today === s.today) mlDirty = true; else render();
   checkInvites(); loadChats();
 }
 /* 조 초대 알림(2026-11-24 룡 「조에 초대받았다고 승인/거절 뜨도록」): 앱을 열면 초대가 있는지 보고 팝업을 띄운다.
@@ -4218,7 +4402,7 @@ function freshCheck({ tag, lm }) {
 siteHead().then(h => { siteTag = h.tag; freshCheck(h); });
 /* 적던 글이 있나: 있으면 화면을 다시 그리거나 새로 열지 않는다. ☰ 창은 열려 있을 때만 본다(2026-12-24: 비밀번호 칸에 글을 남기고 닫으면 새 소식이 멈추던 것) */
 function writing() {
-  return !!(sending || byId('go') || byId('exGo') || byId('dSave')) || Array.from(document.querySelectorAll('#app input, #app textarea, #app select, #amBg:not([hidden]) input, #amBg:not([hidden]) textarea')).some(e =>
+  return !!(sending || mlLive() || byId('go') || byId('exGo') || byId('dSave')) || Array.from(document.querySelectorAll('#app input, #app textarea, #app select, #amBg:not([hidden]) input, #amBg:not([hidden]) textarea')).some(e =>
     e.type === 'file' ? false : e.type === 'checkbox' || e.type === 'radio' ? e.checked !== e.defaultChecked
       : e.tagName === 'SELECT' ? e.selectedIndex !== Math.max(0, Array.from(e.options).findIndex(o => o.defaultSelected)) : e.value !== e.defaultValue);
 }
