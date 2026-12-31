@@ -570,6 +570,7 @@
     <div class="am-head"><strong id="amName"></strong><button type="button" class="am-x" id="amClose" aria-label="닫기">✕</button></div>
     <div id="amMain">
       <button type="button" class="am-item" id="amSet"><span>⚙️ 설정</span><span class="am-go">›</span></button>
+      <button type="button" class="am-item" id="amFd"><span>💬 피드백 보내기</span><span class="am-go">›</span></button>
       <button type="button" class="am-item" id="amOp" hidden><span>🗂 운영자 화면</span><span class="am-go">›</span></button>
       <button type="button" class="am-item danger" id="amOut"><span>로그아웃</span><small>로그인해 둔 모든 기기에서 로그아웃돼요</small></button>
     </div>
@@ -595,6 +596,13 @@
       <label class="f">비밀번호를 한 번 더 적어 주세요<input id="delPw" type="password" autocomplete="current-password" required></label>
       <div class="err" id="delErr"></div>
       <button class="main" id="delGo" style="background:var(--err);color:#fff">탈퇴하고 지우기</button>
+    </form>
+    <form id="fdForm" hidden>
+      <button type="button" class="am-back" id="fdBack">‹ 처음으로</button>
+      <textarea class="fb" id="fdTxt" maxlength="500" rows="5" style="min-height:120px;font-size:16px" aria-label="피드백" aria-describedby="fdInfo fdErr" placeholder="불편한 점이나 바라는 점을 적어 주세요"></textarea>
+      <p class="sub" id="fdInfo" style="margin:8px 2px 0"><b>병 이름이나 먹는 약, 몸 상태, 다른 사람의 사정은 적지 말아 주세요.</b><br>운영자만 보고 앱을 고치는 데에만 써요. <span id="fdWith"></span> <a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">개인정보 안내</a></p>
+      <div class="err" id="fdErr" aria-live="polite"></div>
+      <button class="main" id="fdGo">보내기</button>
     </form>
     <div id="amColorView" hidden>
       <button type="button" class="am-back" id="colorBack">‹ 설정으로</button>
@@ -702,7 +710,7 @@ function hm(t) { return t ? t.slice(0, 5) : '-'; }
 function seoulHour() { return new Date(Date.now() + 9 * 3600000).getUTCHours(); }
 function seoulToday() { return new Date(Date.now() + 5 * 3600000).toISOString().slice(0, 10); }
 
-const READS = ['life_state', 'life_my_ex_photo', 'life_history', 'life_mine', 'life_group_manage', 'life_room_table', 'life_op_view', 'life_day', 'life_my_feedback', 'life_mine_week', 'life_chat_info', 'life_chat_list', 'life_ai_get', 'life_room_links', 'life_day_photos', 'life_report_days', 'life_meal_times_get', 'life_start_get', 'life_start_group'];
+const READS = ['life_state', 'life_my_ex_photo', 'life_history', 'life_mine', 'life_group_manage', 'life_room_table', 'life_op_view', 'life_day', 'life_my_feedback', 'life_mine_week', 'life_chat_info', 'life_chat_list', 'life_ai_get', 'life_room_links', 'life_day_photos', 'life_report_days', 'life_meal_times_get', 'life_start_get', 'life_start_group', 'life_app_feedback_list'];
 const APK_URL = 'https://ggorotls-prog.github.io/life-room/app/life-room.apk';
 /* 인터넷이 느리거나 끊겨도 끝없이 기다리지 않는다(2026-12-23 점검). 답을 끝까지 받은 뒤에 돌려준다 */
 async function netCall(url, opt, sec) {
@@ -1466,7 +1474,7 @@ function dropKeys() {
   social = null; camp = null;
   try { if (phone && phone.setToken) phone.setToken(''); } catch (e) {}
 }
-function logout() { if (nightEnd) nightEnd(false); if (mtEnd) mtEnd('out'); mt = mealWant = null; mtKey = ''; mtBusy = nightBack = false; ['life_mt', 'life_mt_later', 'life_last'].forEach(k => store.del(k)); if (stEnd) stEnd(true); if (byId('start')) byId('start').remove(); stD = null; stTk = ''; stBusy = false; if (askDone) askDone(false); document.documentElement.classList.remove('mo'); moSc = ''; chShot = {}; mlC = {}; mlSay = null; mlDirty = false; chEv = chJust = false; nuPrev = { day: '', set: null }; pastC = { key: '', m: {}, rest: null }; pastLate = pastTouched = false; rvC = {}; document.body.classList.remove('nu'); ['ios', 'inst', 'push', 'app'].forEach(k => store.del('life_su_' + k)); setupBusy = false; aiInfo = null; aiAsk = false; chRows = null; chKey = ''; store.del('life_ai_no'); chats = null; chatId = null; chatItems = []; chatDraft = ''; tabInfo = { boss: false, op: false, hero: false, all: [] }; store.del('life_chats'); store.del('life_tabs'); store.del('life_split'); setTimeout(paintSetup); pastDay = null; wakeForm = false; pushLogout(); store.del('life_token_op'); ctShareOn = null; store.del('life_ct_ok'); store.del('life_ct_off'); store.del('life_ct_later'); dropKeys(); lcTok = null; token = null; store.del('life_token'); store.del('life_unlocked'); exDraft = { photo: null, thumb: null, note: '' }; exShareData = null; exPrepping = null; state = null; tab = 'today'; camp = null; campEdit = false; campDraft = null; groupsView = null; groupOpen = null; manageKey = null; social = null; historyItems = []; historyDone = false; heroInfo = null; nameKind = null; loginKind = null; screenSeq++; byId('menuBtn').hidden = true; byId('amBg').hidden = true; closeCheer(); byId('invBg').hidden = true; invCount = 0; invLastCheck = 0; invLater.clear(); unforcePw(); renderAuth('login'); }
+function logout() { byId('fdTxt').value = ''; fdSent = null; store.del('life_fd'); if (nightEnd) nightEnd(false); if (mtEnd) mtEnd('out'); mt = mealWant = null; mtKey = ''; mtBusy = nightBack = false; ['life_mt', 'life_mt_later', 'life_last'].forEach(k => store.del(k)); if (stEnd) stEnd(true); if (byId('start')) byId('start').remove(); stD = null; stTk = ''; stBusy = false; if (askDone) askDone(false); document.documentElement.classList.remove('mo'); moSc = ''; chShot = {}; mlC = {}; mlSay = null; mlDirty = false; chEv = chJust = false; nuPrev = { day: '', set: null }; pastC = { key: '', m: {}, rest: null }; pastLate = pastTouched = false; rvC = {}; document.body.classList.remove('nu'); ['ios', 'inst', 'push', 'app'].forEach(k => store.del('life_su_' + k)); setupBusy = false; aiInfo = null; aiAsk = false; chRows = null; chKey = ''; store.del('life_ai_no'); chats = null; chatId = null; chatItems = []; chatDraft = ''; tabInfo = { boss: false, op: false, hero: false, all: [] }; store.del('life_chats'); store.del('life_tabs'); store.del('life_split'); setTimeout(paintSetup); pastDay = null; wakeForm = false; pushLogout(); store.del('life_token_op'); ctShareOn = null; store.del('life_ct_ok'); store.del('life_ct_off'); store.del('life_ct_later'); dropKeys(); lcTok = null; token = null; store.del('life_token'); store.del('life_unlocked'); exDraft = { photo: null, thumb: null, note: '' }; exShareData = null; exPrepping = null; state = null; tab = 'today'; camp = null; campEdit = false; campDraft = null; groupsView = null; groupOpen = null; manageKey = null; social = null; historyItems = []; historyDone = false; heroInfo = null; nameKind = null; loginKind = null; screenSeq++; byId('menuBtn').hidden = true; byId('amBg').hidden = true; closeCheer(); byId('invBg').hidden = true; invCount = 0; invLastCheck = 0; invLater.clear(); unforcePw(); renderAuth('login'); }
 
 /* 시간 고르기: 30분 단위, 00:00부터 위에서 아래로(2026-11-24 룡) */
 function timeOptions(startHour, selected) {
@@ -2519,10 +2527,10 @@ function openGoal(e) {
         .finally(() => { const g = byId('offGo'); if (g) g.disabled = false; });
     };
   }
-const pvNotes = () => `${fixTabs() && state.today < '2027-07-01' && (store.get('life_pv0106g') !== '1' || store.get('life_pv0102') !== '1') ? '<details class="got" id="pvAll"><summary>📄 1월부터 개인정보 안내가 바뀌어요 · <u>보기</u></summary>' : ''}
-    ${!CAMP_SITE && state.today < '2027-07-01' && store.get('life_pv0106g') !== '1' ? '<div class="got" id="pvChat">📄 개인정보처리방침에 새로 들어가요. 켜거나 동의한 분에게만, 그때부터 적용돼요.<br>조 채팅방, 인바디 숫자, 바로 오는 알림, 운동방 잇기, 시작할 때 묻는 질문, 식사 시간, AI 한마디예요.<br>식사 시간은 정하면 식사 알림과 안내에만 써요.<br>시작할 때 묻는 질문은 요즘 잠과 끼니에 관한 거예요. 따로 동의한 분의 답만 생활개선방 조장과 조 관리자도 봐요. 조에 안 들어가도 인바디를 적을 수 있어요.<br>AI 한마디는 지난번에 알린 것보다 보는 기록이 늘어, 최근 2주의 식사·운동·잠을 봐요. 하루를 마칠 때 미국 회사 Anthropic으로 보내 만들어요. <a href="privacy.html#바뀐것">바뀐 내용 보기</a><br><a href="#" id="pvChatOk">닫기</a></div>' : ''}
+const pvNotes = () => `${fixTabs() && state.today < '2027-07-01' && (store.get('life_pv0106h') !== '1' || store.get('life_pv0102') !== '1') ? '<details class="got" id="pvAll"><summary>📄 1월부터 개인정보 안내가 바뀌어요 · <u>보기</u></summary>' : ''}
+    ${!CAMP_SITE && state.today < '2027-07-01' && store.get('life_pv0106h') !== '1' ? '<div class="got" id="pvChat">📄 개인정보처리방침에 새로 들어가요. 켜거나 동의한 분에게만, 그때부터 적용돼요.<br>조 채팅방, 인바디 숫자, 바로 오는 알림, 운동방 잇기, 시작할 때 묻는 질문, 식사 시간, AI 한마디, 피드백 보내기예요.<br>식사 시간은 정하면 식사 알림과 안내에만 써요.<br>시작할 때 묻는 질문은 요즘 잠과 끼니에 관한 거예요. 따로 동의한 분의 답만 생활개선방 조장과 조 관리자도 봐요. 조에 안 들어가도 인바디를 적을 수 있어요.<br>AI 한마디는 지난번에 알린 것보다 보는 기록이 늘어, 최근 2주의 식사·운동·잠을 봐요. 하루를 마칠 때 미국 회사 Anthropic으로 보내 만들어요. <a href="privacy.html#바뀐것">바뀐 내용 보기</a><br><a href="#" id="pvChatOk">닫기</a></div>' : ''}
     ${!CAMP_SITE && state.today < '2027-07-01' && store.get('life_pv0102') !== '1' ? '<div class="got" id="pvNote">📄 개인정보처리방침이 바뀌어요.<br>1월 1일부터는 로그아웃해도 앱이나 사이트를 마지막으로 쓴 날을 남겨요. 날짜만 남기고, 1년 동안 쓰지 않은 계정을 찾아 지우는 데에만 써요.<br>1월 2일부터는 같은 구글 계정으로 운영자의 다른 앱(업무 기록·SNS 코치 등)도 쓰는 분이 탈퇴하면 「건강 기록」과 「셀체인지 캠프」에 남긴 기록만 지워요. 다른 앱에 로그인하는 데 필요한 정보는 남겨요. <a href="privacy.html#바뀐것">바뀐 내용 보기</a><br><a href="#" id="pvOk">닫기</a></div>' : ''}
-    ${fixTabs() && state.today < '2027-07-01' && (store.get('life_pv0106g') !== '1' || store.get('life_pv0102') !== '1') ? '</details>' : ''}`;
+    ${fixTabs() && state.today < '2027-07-01' && (store.get('life_pv0106h') !== '1' || store.get('life_pv0102') !== '1') ? '</details>' : ''}`;
 function renderToday() {
   const s = state, d = s.day;
   if (newUI()) $app.innerHTML = nuToday(s, d); else $app.innerHTML = `
@@ -2553,7 +2561,7 @@ function renderToday() {
   bindDayNav();
   const ml = byId('moLine'); if (ml) ml.onclick = openMoments;
   const pvEnd = () => { const a = byId('pvAll'); if (a && !byId('pvChat') && !byId('pvNote')) a.remove(); };
-  const pc = byId('pvChatOk'); if (pc) pc.onclick = e => { e.preventDefault(); store.set('life_pv0106g', '1'); byId('pvChat').remove(); pvEnd(); };
+  const pc = byId('pvChatOk'); if (pc) pc.onclick = e => { e.preventDefault(); store.set('life_pv0106h', '1'); byId('pvChat').remove(); pvEnd(); };
   const wg = byId('weekGo'); if (wg) wg.onclick = e => { e.preventDefault(); goTab('mine'); };
   const pv = byId('pvOk'); if (pv) pv.onclick = e => { e.preventDefault(); store.set('life_pv0102', '1'); byId('pvNote').remove(); pvEnd(); };
   const ng = byId('noGroupGo'); if (ng) ng.onclick = e => { e.preventDefault(); goTab('group'); };
@@ -5529,6 +5537,7 @@ async function renderOp() {
       ${byLeader[name].map(g => `<p class="sub" style="margin:4px 0 0"><b style="color:var(--ink)">${esc(g.name)}</b> · ${SN[g.stage] || g.stage + '단계'} · ${g.members.length}명${g.members.filter(x => x.days >= 3).length ? ` · <span style="color:var(--warn-ink, #b3261e)">${g.members.filter(x => x.days >= 3).map(x => esc(x.nickname) + ' ' + x.days + '일째').join(', ')}</span>` : ''}</p>`).join('')}</div>`).join('');
   const roomsHtml = (v.rooms || []).map(r => `<p class="sub" style="margin:4px 0"><b style="color:var(--ink)">${esc(r.name)}</b> · 조장 ${esc(r.leader || '-')} · ${r.n}명</p>`).join('');
   $app.innerHTML = `${back}<h1>운영자 화면</h1><p class="sub" id="opSpace"></p><button type="button" class="switch" id="opTester">🧪 테스트 계정으로 들어가기</button>
+    <div id="opFd"></div>
     ${v.apps.length ? `<h2>가입 신청 ${v.apps.length}</h2>
     <div class="card" style="padding:4px 16px">${v.apps.map(app).join('')}</div>` : ''}
     ${v.rejected.length ? `<h2>반려한 신청 ${v.rejected.length}</h2><p class="sub" style="margin:-4px 0 8px">본인이 고쳐 다시 신청하면 위로 올라와요.</p>
@@ -5538,7 +5547,7 @@ async function renderOp() {
     <h2>조장별 조 ${(v.groups || []).length}</h2><p class="sub" style="margin:-4px 0 8px">빨간 글씨 = 3일 넘게 기록이 없는 사람</p>
     <div class="card" style="padding:4px 16px">${leadersHtml || '<p class="sub" style="margin:12px 0">아직 조가 없어요.</p>'}</div>
     ${roomsHtml ? `<h2>1단계 운동방 ${(v.rooms || []).length}</h2><div class="card" style="padding:8px 16px">${roomsHtml}</div>` : ''}`;
-  bindBack();
+  bindBack(); paintOpFd();
   /* 테스트 계정(2026-11-28 룡 「룡 계정 말고 테스터 계정. 로그인 빼고」): 운영자 열쇠는 따로 두고 시험 계정 열쇠로 바꾼다 */
   byId('opTester').onclick = async () => { try { const d = await rpc('life_op_tester', { p_token: token }); store.set('life_token_op', token); store.set('life_token', d.token); try { Object.keys(localStorage).forEach(k => { if (/^life_(cprep|ctodo)_테스터/.test(k)) localStorage.removeItem(k); }); } catch (x) {} location.reload(); } catch (x) { toast(x.message); } };
   /* 저장 공간(무료 요금제 한도): 80%가 넘으면 빨갛게(2026-11-27 룡) */
@@ -5589,7 +5598,7 @@ function paintColors() {
   byId('colorBody').innerHTML = COLORS.map(c => `<button type="button" data-c="${c[0]}" aria-pressed="${c[0] === now}"><i style="background:linear-gradient(135deg, ${colorDeep(c)} 50%, #${c[2] ? c[2].split(' ')[3] : COLOR_G[3]} 50%)">${c[0] === now ? '✓' : ''}</i>${c[1]}</button>`).join('');
   byId('colorBody').querySelectorAll('button').forEach(b => { b.onclick = () => { store.set('life_color', b.dataset.c); paintColor(); moBar(); paintColors(); const x = byId('colorBody').querySelector('[aria-pressed="true"]'); if (x) x.focus(); }; });
 }
-function amView(v) { byId('amMain').hidden = v !== 'main'; byId('amSetView').hidden = v !== 'set'; byId('pwForm').hidden = v !== 'pw'; byId('delForm').hidden = v !== 'del'; byId('amMoView').hidden = v !== 'mo'; byId('amColorView').hidden = v !== 'color'; if (v === 'color') paintColors(); if (v === 'set') { byId('amColor').hidden = CAMP_SITE || !(state && !state.wait && newUI()); byId('amColorN').textContent = colorNow()[1]; paintStItem(); paintPushItem(); paintCtItem(); byId('amMo').hidden = !(hasMoments() || state && newUI()); byId('amCamp').hidden = !(camp && camp.allowed); paintHeroItem(); const tk = token; if (tk) rpc('life_hero_info', { p_token: tk }).then(r => { if (tk === token) { heroInfo = r; paintHeroItem(); } }).catch(() => {}); /* 그사이 조장이 이었을 수 있어 열 때마다 새로 묻는다 */ } }
+function amView(v) { byId('amMain').hidden = v !== 'main'; byId('amSetView').hidden = v !== 'set'; byId('pwForm').hidden = v !== 'pw'; byId('delForm').hidden = v !== 'del'; byId('amMoView').hidden = v !== 'mo'; byId('amColorView').hidden = v !== 'color'; byId('fdForm').hidden = v !== 'fd'; if (v === 'color') paintColors(); if (v === 'set') { byId('amColor').hidden = CAMP_SITE || !(state && !state.wait && newUI()); byId('amColorN').textContent = colorNow()[1]; paintStItem(); paintPushItem(); paintCtItem(); byId('amMo').hidden = !(hasMoments() || state && newUI()); byId('amCamp').hidden = !(camp && camp.allowed); paintHeroItem(); const tk = token; if (tk) rpc('life_hero_info', { p_token: tk }).then(r => { if (tk === token) { heroInfo = r; paintHeroItem(); } }).catch(() => {}); /* 그사이 조장이 이었을 수 있어 열 때마다 새로 묻는다 */ } }
 /* 처음 온 날 묻는 것을 건너뛰거나 끈 사람이 나중에 하는 곳(2026-12-31 룡 「처음온날 못하고꺼버리면 설정가서 할수있도록」). 식사 시간·설치·알림은 원래 칸이 있어 설문만 더했다 */
 function paintStItem() {
   const b = byId('amSt'), tk = token, on = !CAMP_SITE && !!state && !state.wait && newUI(); b.hidden = !on; if (!on) return;
@@ -5599,9 +5608,43 @@ function paintStItem() {
 /* 운동방 칸은 새 화면 모두에게(2026-12-31 룡 「조원도 운동방 하고있을수있어 설정 동일하게」): 조장이 이은 사람 = 끊기, 업무 계정으로 이어진 사람 = 이어짐, 나머지 = 「운동방도 하세요?」. 앱은 안 이어진 사람이 운동방을 하는지 모르니 빠뜨렸다고 말하지 않는다 */
 const heroAsk = () => !CAMP_SITE && pushOpen() && !!heroInfo && !(heroInfo.lk > 0) && !!state && !state.wait && newUI();
 function paintHeroItem() { const b = byId('amHero'); if (!CAMP_SITE && heroInfo && heroInfo.lk > 0) { b.hidden = false; byId('amHeroTxt').textContent = '🏃 운동방과 이어짐: 끊기'; return; } if (heroAsk()) { b.hidden = false; byId('amHeroTxt').textContent = heroInfo.rooms > 0 ? '🏃 운동방과 이어짐' : '🏃 운동방도 하세요?'; return; } b.hidden = CAMP_SITE || pushOpen() || !(heroInfo && heroInfo.rooms > 0); /* 12-02부터는 늘 넣는다(2026-11-25 룡) */ byId('amHeroTxt').textContent = '🏃 운동방에도 같이 넣기: ' + (heroInfo && heroInfo.link ? '켬' : '끔'); }
-byId('menuBtn').onclick = () => { amView('main'); byId('amName').textContent = state.me.nickname + '님'; byId('amOp').hidden = !state.op; byId('amBg').hidden = false; };
+byId('menuBtn').onclick = () => { amView('main'); byId('amName').textContent = state.me.nickname + '님'; byId('amOp').hidden = !state.op; byId('amFd').hidden = CAMP_SITE || !!state.wait; byId('amBg').hidden = false; };
 byId('amOp').onclick = () => { byId('amBg').hidden = true; goTab('op'); };
 byId('amClose').onclick = () => { byId('amBg').hidden = true; };
+/* 피드백 보내기(2026-12-31 룡 「쓰다가 피드백 필요한부분 할수있도록」): 누구나 쓰고 운영자 화면에만 모인다. 보던 화면과 기기 종류를 같이 보낸다.
+   적던 글과 열쇠를 이 기기에 두어, 창을 닫거나 앱을 껐다 켜도 글이 남고 다시 눌러도 두 번 저장되지 않는다 */
+let fdSent = null, fdBusy = false;
+const fdKeep = () => { const t = byId('fdTxt').value; if (t.trim()) store.set('life_fd', JSON.stringify({ t, s: fdSent })); else store.del('life_fd'); };
+const fdScreen = () => ({ today: '기록', mine: '돌아보기', group: '조', chat: '채팅', leader: '조 관리', history: '지난 기록', op: '운영자 화면' })[tab] || '그 밖의 화면';
+const fdDevice = () => { const u = navigator.userAgent; return (/iPhone|iPod/.test(u) ? '아이폰' : /iPad/.test(u) || /Macintosh/.test(u) && navigator.maxTouchPoints > 1 ? '아이패드' : /Android/i.test(u) ? '안드로이드' : 'PC') + (phone ? ', 앱' : ', 사이트'); };
+byId('amFd').onclick = () => { byId('fdWith').textContent = `이름과 보던 화면(${fdScreen()}), 쓰는 기기(${fdDevice()})도 함께 보내져요.`; byId('fdErr').textContent = ''; if (!byId('fdTxt').value) try { const d = JSON.parse(store.get('life_fd') || 'null'); if (d) { byId('fdTxt').value = d.t; fdSent = d.s; } } catch (e) {} amView('fd'); byId('fdTxt').focus(); };
+byId('fdBack').onclick = () => amView('main');
+byId('fdTxt').oninput = () => { byId('fdErr').textContent = ''; fdKeep(); };
+byId('fdForm').onsubmit = async e => {
+  e.preventDefault(); if (fdBusy) return;
+  const v = byId('fdTxt').value.trim(), tk = token; if (!v) { byId('fdErr').textContent = '내용을 적어 주세요.'; byId('fdTxt').focus(); return; }
+  if (!fdSent || fdSent.v !== v) fdSent = { v, k: sentKey() }; fdKeep();
+  fdBusy = true; byId('fdGo').disabled = true; byId('fdErr').textContent = '';
+  try {
+    await rpc('life_app_feedback_send', { p_token: tk, p_note: v, p_screen: fdScreen(), p_device: fdDevice(), p_key: fdSent.k });
+    if (tk !== token) return;
+    fdSent = null; if (byId('fdTxt').value.trim() === v) byId('fdTxt').value = ''; fdKeep();
+    if (!byId('fdForm').hidden) byId('amBg').hidden = true;
+    toast('보냈어요. 고맙습니다.');
+  } catch (x) { if (tk === token) { const m = /느려서/.test(x.message) ? '인터넷이 느려서 갔는지 확인하지 못했어요. 「보내기」를 다시 눌러 주세요. 두 번 가지는 않아요.' : x.message; byId('fdErr').textContent = m; if (byId('amBg').hidden || byId('fdForm').hidden) toast('피드백을 못 보냈어요. ' + m, 5000); } }
+  finally { fdBusy = false; byId('fdGo').disabled = false; }
+};
+/* 운영자 화면 맨 위 「받은 피드백」. 완료한 것은 접어 두고 되돌릴 수 있다 */
+async function paintOpFd() {
+  const tk = token, box = byId('opFd'); if (!box) return;
+  let l; try { l = await rpc('life_app_feedback_list', { p_token: tk }); } catch (x) { if (tk === token && box.isConnected) box.innerHTML = `<h2>받은 피드백</h2><p class="err">${esc(x.message)}</p>`; return; }
+  if (tk !== token || !box.isConnected) return;
+  const row = f => `<div class="mem"><p style="margin:0;white-space:pre-wrap;overflow-wrap:anywhere">${esc(f.note)}</p><div class="mem-h" style="margin-top:4px"><small class="sub">${esc(f.nick)} · ${esc(f.screen)} · ${esc(f.device)} · ${esc(f.at)}</small><button type="button" class="switch" data-fd="${esc(f.id)}" data-on="${f.done ? '' : '1'}">${f.done ? '되돌리기' : '완료'}</button><button type="button" class="switch" data-fdx="${esc(f.id)}" style="color:var(--err)">지우기</button></div></div>`;
+  const open = l.filter(f => !f.done), done = l.filter(f => f.done), wasOpen = !!box.querySelector('details[open]');
+  box.innerHTML = `<h2>받은 피드백 ${open.length}</h2><div class="card" style="padding:4px 16px">${open.map(row).join('') || '<p class="sub" style="margin:12px 0">새 피드백이 없어요.</p>'}</div>${done.length ? `<details class="got"${wasOpen ? ' open' : ''}><summary>완료한 피드백 ${done.length}</summary><div class="card" style="padding:4px 16px">${done.map(row).join('')}</div></details>` : ''}`;
+  box.querySelectorAll('[data-fd]').forEach(b => { b.onclick = async () => { b.disabled = true; try { await rpc('life_app_feedback_done', { p_token: tk, p_id: +b.dataset.fd, p_done: !!b.dataset.on }); if (tk === token) paintOpFd(); } catch (x) { toast(x.message); b.disabled = false; } }; });
+  box.querySelectorAll('[data-fdx]').forEach(b => { b.onclick = async () => { if (!await ask('이 피드백을 지울까요? 되돌릴 수 없어요.', '지우기')) return; b.disabled = true; try { await rpc('life_app_feedback_del', { p_token: tk, p_id: +b.dataset.fdx }); if (tk === token) paintOpFd(); } catch (x) { toast(x.message); b.disabled = false; } }; });
+}
 byId('cnNo').onclick = () => { byId('cnBg').hidden = true; };
 byId('cnBg').onclick = e => { if (e.target === byId('cnBg')) byId('cnBg').hidden = true; };
 byId('askYes').onclick = () => { if (askDone) askDone(true); };
@@ -5625,7 +5668,7 @@ window.appBack = () => {
   if (!byId('invBg').hidden) { byId('invLater').click(); return true; } /* 초대 팝업은 「나중에 정할게요」로 닫는다 */
   if (!byId('amBg').hidden) {
     if (pwForced) return true; // 비밀번호를 꼭 바꿔야 할 때는 안 닫힌다
-    if (!byId('pwForm').hidden || !byId('amMoView').hidden || !byId('amColorView').hidden || !byId('delForm').hidden) amView('set'); else if (!byId('amSetView').hidden) amView('main'); else byId('amBg').hidden = true;
+    if (!byId('fdForm').hidden) amView('main'); else if (!byId('pwForm').hidden || !byId('amMoView').hidden || !byId('amColorView').hidden || !byId('delForm').hidden) amView('set'); else if (!byId('amSetView').hidden) amView('main'); else byId('amBg').hidden = true;
     return true;
   }
   if (!state || !token) return false;
