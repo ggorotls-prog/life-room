@@ -154,13 +154,13 @@ public abstract class HealthScreen extends Activity {
         }
     }
 
-    /** 알림이 실어 보낸 열 곳(?cheer=글번호 · ?tab=history). 그 밖의 값은 받지 않는다. 한 번 쓰면 지운다 */
+    /** 알림이 실어 보낸 열 곳(?cheer=글번호 · ?meal=lunch · ?tab=history). 그 밖의 값은 받지 않는다. 한 번 쓰면 지운다 */
     private static String openOf(Intent i) {
         if (i == null) return null;
         String o = i.getStringExtra("open");
         i.removeExtra("open");
         if (o == null) return null;
-        return o.matches("[?]cheer=[0-9]{1,12}") || o.equals("?tab=history") ? o : null;
+        return o.matches("[?]cheer=[0-9]{1,12}|[?]meal=(breakfast|lunch|dinner)") || o.equals("?tab=history") ? o : null;
     }
 
     // ---- 구글 로그인(2026-11-26 룡 「둘 다 구글 로그인」) ----
@@ -355,6 +355,14 @@ public abstract class HealthScreen extends Activity {
 
         @JavascriptInterface
         public void setTimes(String v) { Moments.setTimes(HealthScreen.this, v); pushMoments(); }
+
+        /** 정한 식사 시각 「480,720,1080」: 1시간 전과 1시간 뒤에 알린다(2026-12-31) */
+        @JavascriptInterface
+        public void setMealAt(String v) { Moments.setMealAt(HealthScreen.this, v); }
+
+        /** 자는 중인 날(아니면 빈 글): 자는 동안 알림을 쉰다(2026-12-31) */
+        @JavascriptInterface
+        public void setSleeping(String day) { Moments.setSleeping(HealthScreen.this, day); }
 
         @JavascriptInterface
         public void setEx(boolean on) {

@@ -69,7 +69,7 @@ public final class Moments {
     static void setToken(Context c, String token) {
         // 로그아웃하면 화면이 빈 글을 보낸다 → 열쇠를 지우고 조 소식 작업도 내린다(앞사람 알림이 남지 않게, 2026-11-20 점검)
         if (token == null || token.isEmpty()) {
-            p(c).edit().remove("m_token").remove("m_feed_since").apply();
+            p(c).edit().remove("m_token").remove("m_feed_since").remove("m_at").remove("m_at_done").remove("m_sleep_day").remove("m_sleep").apply();
             schedule(c);
             return;
         }
@@ -92,6 +92,27 @@ public final class Moments {
     static void setTimes(Context c, String v) {
         if (v == null || !v.matches("\\d{1,2}-\\d{1,2},\\d{1,2}-\\d{1,2},\\d{1,2}-\\d{1,2}")) return;
         p(c).edit().putString("m_times", v).apply();
+    }
+
+    /** 사이트에서 정한 식사 시각 「480,720,1080」(0시부터 몇 분, 안 먹는 끼니는 -1). 이 값이 있으면 1시간 전과 1시간 뒤에 알린다(2026-12-31 룡) */
+    static void setMealAt(Context c, String v) {
+        if (v == null || !v.matches("(-1|\\d{1,4})(,(-1|\\d{1,4})){2}")) return;
+        p(c).edit().putString("m_at", v).apply();
+    }
+
+    /** 사이트가 알려 주는 「자는 중인 날」(「잘게요」를 누른 날, 아니면 빈 글). 취침 잠금을 안 써도 자는 동안 알림이 울리지 않게 한다(2026-12-31) */
+    static void setSleeping(Context c, String day) {
+        SharedPreferences s = p(c);
+        if (day == null || !day.matches("\\d{4}-\\d{2}-\\d{2}")) {
+            if (s.contains("m_sleep_day")) s.edit().remove("m_sleep_day").remove("m_sleep").remove("m_bed_day").apply();
+        } else if (!day.equals(s.getString("m_sleep_day", ""))) {
+            s.edit().putString("m_sleep_day", day).putLong("m_sleep", System.currentTimeMillis()).putString("m_bed_day", day).apply();
+        }
+    }
+
+    /** 자는 중인가. 「일어났어요」를 잊어도 14시간이 지나면 다시 알린다 */
+    static boolean asleep(Context c) {
+        return SleepLock.isLocked(c) || System.currentTimeMillis() - p(c).getLong("m_sleep", 0) < 14 * 3600 * 1000L;
     }
 
     /** 지금이 어느 끼니 시간인가(없으면 -1) */
@@ -182,7 +203,8 @@ public final class Moments {
      *  알림에서 바로 글로 적을 수 있다(앱을 열지 않는다). 사진 권한이 필요 없어 구글 플레이용 판에도 들어간다. 15분 작업(JOB_FEED)이 부른다 */
     static void checkMealTime(Context c) {
         SharedPreferences s = p(c);
-        if (s.getString("m_token", null) == null || feedTwin(c) || SleepLock.isLocked(c)) return;
+        if (s.getString("m_token", null) == null || feedTwin(c) || asleep(c)) return;
+        if (s.getString("m_at", null) != null) { checkMealAt(c, s); return; }
         try {
             String[] ws = times(c).split(",");
             int h = Calendar.getInstance().get(Calendar.HOUR_OF_DAY);
@@ -193,18 +215,13 @@ public final class Moments {
                 String key = today() + ":" + SLOTS[i];
                 if (key.equals(s.getString("m_mealask", ""))) return; // 끼니마다 하루 한 번
                 s.edit().putString("m_mealask", key).apply();
-                Intent ri = new Intent(c, MomentAction.class).setAction("app.recordkit.health.meal_text")
-                        .putExtra("slot", SLOTS[i]).putExtra("day", today()).putExtra("nid", N_ASK);
-                PendingIntent rp = PendingIntent.getBroadcast(c, 7450 + i, ri, PendingIntent.FLAG_MUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
-                android.app.RemoteInput in = new android.app.RemoteInput.Builder("text").setLabel("예) 김치찌개, 밥 반 공기").build();
-                Notification.Action write = new Notification.Action.Builder(null, "✏️ 글로 적기", rp).addRemoteInput(in).build();
                 Notification.Builder b = new Notification.Builder(c, channel(c, CH_ASK))
                         .setSmallIcon(icon(c))
                         .setContentTitle(SLOT_NAMES[i] + " 드셨나요?")
                         .setContentText("사진을 올리거나, 뭐 드셨는지 글로 적어 주세요")
                         .setContentIntent(openApp(c, 6))
                         .addAction(new Notification.Action.Builder(null, "📷 사진 올리기", openApp(c, 6)).build())
-                        .addAction(write)
+                        .addAction(writeAction(c, i))
                         .setAutoCancel(true);
                 notify(c, N_ASK, b.build());
                 return;
@@ -212,12 +229,55 @@ public final class Moments {
         } catch (Exception ignored) {}
     }
 
+    /** 정한 식사 시각 1시간 전과 1시간 뒤에 한 번씩(2026-12-31 룡 「알림은 두 번 울려줘」). 적은 끼니와 안 먹는 끼니는 안 울린다.
+     *  15분 작업이라 조금 늦을 수 있어 글에 「한 시간」이라고 쓰지 않는다. 하루 넘게 앱을 안 열고 안 적었으면 쉰다(아침 8시·밤 10시 알림은 그대로) */
+    private static void checkMealAt(Context c, SharedPreferences s) {
+        try {
+            Calendar k = Calendar.getInstance();
+            int now = k.get(Calendar.HOUR_OF_DAY) * 60 + k.get(Calendar.MINUTE);
+            if (now < 240) now += 1440; // 새벽 4시까지는 어제의 이어짐(저녁을 밤 11시로 정한 사람)
+            k.add(Calendar.HOUR_OF_DAY, -28);
+            String day = today(), yesterday = String.format(Locale.US, "%04d-%02d-%02d", k.get(Calendar.YEAR), k.get(Calendar.MONTH) + 1, k.get(Calendar.DAY_OF_MONTH));
+            if (s.getString("m_meals_day", "").compareTo(yesterday) < 0) return;
+            String[] at = s.getString("m_at", "").split(",");
+            String rec = s.getString("m_at_done", "");
+            if (!rec.startsWith(day)) rec = day + ":";
+            for (int i = 0; i < 3; i++) {
+                int t = Integer.parseInt(at[i]);
+                if (t < 0 || mealDone(c, SLOTS[i])) continue;
+                boolean before = now >= t - 60 && now < t - 10, after = now >= t + 60 && now < t + 120;
+                String tag = i + (before ? "b;" : "a;");
+                if (!before && !after || rec.contains(tag)) continue;
+                s.edit().putString("m_at_done", rec + tag).apply();
+                PendingIntent open = openAt(c, 60 + i, "?meal=" + SLOTS[i]);
+                Notification.Builder b = new Notification.Builder(c, channel(c, CH_ASK))
+                        .setSmallIcon(icon(c))
+                        .setContentTitle(before ? "곧 " + SLOT_NAMES[i] + " 시간이에요" : SLOT_NAMES[i] + " 드셨어요?")
+                        .setContentText(before ? "드시기 전에 사진 한 장 찍어 주세요" : "사진이나 글 한 줄로 적어 주세요")
+                        .setContentIntent(open)
+                        .setAutoCancel(true);
+                if (after) b.addAction(new Notification.Action.Builder(null, "📷 사진 올리기", open).build()).addAction(writeAction(c, i));
+                notify(c, N_ASK, b.build());
+                return;
+            }
+        } catch (Exception ignored) {}
+    }
+
+    /** 앱을 열지 않고 알림에서 바로 글로 적는 단추 */
+    private static Notification.Action writeAction(Context c, int i) {
+        Intent ri = new Intent(c, MomentAction.class).setAction("app.recordkit.health.meal_text")
+                .putExtra("slot", SLOTS[i]).putExtra("day", today()).putExtra("nid", N_ASK);
+        PendingIntent rp = PendingIntent.getBroadcast(c, 7450 + i, ri, PendingIntent.FLAG_MUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+        android.app.RemoteInput in = new android.app.RemoteInput.Builder("text").setLabel("예) 김치찌개, 밥 반 공기").build();
+        return new Notification.Action.Builder(null, "✏️ 글로 적기", rp).addRemoteInput(in).build();
+    }
+
     // ---------- 조 소식 ----------
     /** 서버 life_feed: 지난번 뒤에 조원이 올린 것과 내 기록에 온 응원을 알림 하나로 모아 보인다. 자는 중에는 알리지 않고 아침에 모아서 알린다 */
     static void checkFeed(Context c) {
         SharedPreferences s = p(c);
         String token = s.getString("m_token", null);
-        if (token == null || feedTwin(c) || SleepLock.isLocked(c)) return;
+        if (token == null || feedTwin(c) || asleep(c)) return;
         try {
             String since = s.getString("m_feed_since", null);
             JSONObject body = new JSONObject().put("p_token", token).put("p_since", since == null ? JSONObject.NULL : since);
@@ -281,7 +341,8 @@ public final class Moments {
     static void campRemind(Context c, JSONObject camp) {
         if (camp == null || camp.length() == 0) return;
         try {
-            String[] ws = times(c).split(",");
+            String[] ws = times(c).split(","), df = DEFAULT_TIMES.split(",");
+            for (int i = 0; i < 3; i++) if (ws[i].endsWith("-0")) ws[i] = df[i]; // 「안 먹어요」로 정한 끼니(0-0)도 약 챙기기는 기본 시간에
             int[] st = new int[3], en = new int[3];
             for (int i = 0; i < 3; i++) { String[] ab = ws[i].split("-"); st[i] = Integer.parseInt(ab[0]); en[i] = Integer.parseInt(ab[1]); }
             int[] at = {st[0], st[0], en[0], en[1], st[2], en[2], 22};
