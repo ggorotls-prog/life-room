@@ -533,6 +533,9 @@ public abstract class HealthScreen extends Activity {
         android.util.Log.i("LifeRoom", "battery dialog shown"); // 가상 폰 시험이 이 줄을 본다
     }
 
+    /** 뒤로 가기로 나갈 때 닫지 않고 둘까. 지금은 마이 라이프가 룡 폰에서만 켠다(2026-12-31, 써 보고 모두에게) */
+    protected boolean keepOpen() { return false; }
+
     // 뒤로 가기: 사이트의 appBack(열린 창 → 직전 화면)을 먼저. 더 갈 데가 없으면 이 창을 뒤로. 자는 중에는 안 나간다.
     // 닫지 않고 뒤로 보내 둔다: 다시 누르면 새로 열지 않고 바로 보인다(2026-12-31 룡 「클릭하는 속도 0.1초로」). 못 연 화면·로그인 전이면 전처럼 닫는다
     // (2026-11-11 룡 「만든 앱들 뒤로 가기 하면 꺼지는 게 아니라 전 단계로」)
@@ -542,7 +545,7 @@ public abstract class HealthScreen extends Activity {
         if (web == null) { super.onBackPressed(); return; }
         web.evaluateJavascript("(function(){try{if(!window.appBack)return 'x';if(appBack())return 'back';return localStorage.getItem('life_token')?'keep':'x'}catch(e){return 'x'}})()", r -> {
             if ("\"back\"".equals(r)) return;
-            if ("\"keep\"".equals(r) && isTaskRoot() && moveTaskToBack(true)) return;
+            if ("\"keep\"".equals(r) && keepOpen() && isTaskRoot() && moveTaskToBack(true)) return;
             HealthScreen.super.onBackPressed();
         });
     }
