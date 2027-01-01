@@ -4886,10 +4886,11 @@ function render() {
   if (nightEnd && (openSleep() || !bedBusy && nightEnd.day !== state.today)) nightEnd(false);
   if (nightEnd) nightEnd.re();
   const sl = openSleep(), campWoke = CAMP_SITE && sl && store.get('life_awake') === sl.at;
-  if (!off12 && sl && !wakeForm && !campWoke) return renderSleeping();
-  if (!off12 && sl && wakeForm && !CAMP_SITE) return renderWake();
-  if (!off12 && state.need === 'bed_yesterday') return renderBedYesterday();
-  if (!off12 && state.need === 'wake') return renderWake();
+  const toChat = tab === 'chat' && store.get('life_lock') !== '1'; /* 「일어났어요」 전에 채팅방인 것은 알림을 누르고 왔을 때뿐(2027-01-01). 서버는 11시부터 안 누른 사람에게도 알림을 보낸다 */
+  if (!off12 && !toChat && sl && !wakeForm && !campWoke) return renderSleeping();
+  if (!off12 && !toChat && sl && wakeForm && !CAMP_SITE) return renderWake();
+  if (!off12 && !toChat && state.need === 'bed_yesterday') return renderBedYesterday();
+  if (!off12 && !toChat && state.need === 'wake') return renderWake();
   if (!CAMP_SITE && state.only3 && !state.camp3 && state.lead3 && (tab === 'today' || tab === 'mine')) return goTab('lead3');
   /* 자는 중이 아닌데 잠금이 남아 있으면 푼다(취침 기록을 지웠거나 날이 바뀐 경우) */
   if (store.get('life_lock') === '1' && !(newUI() && bedBusy)) { unlockAsked = false; unlockPhone(); }
@@ -5068,6 +5069,10 @@ function showInvite(list) {
 }
 /* 새 버전 알아차리기(2026-11-06 룡: 앱이 옛 화면을 계속 보여 줌). 앱으로 돌아올 때마다 서버의 파일 표식을 보고 바뀌었으면 새로 연다 */
 let siteTag = null;
+/* 알림을 누르고 가던 곳(1분). 그 사이 새 판으로 다시 열리거나 날이 바뀌어도 그리로 간다(2027-01-01 룡 「조원이 뭘 올렸다는 알람은 누르면 채팅방으로 가도록」) */
+let pushTo = '', pushAt = 0, reopening = false;
+const pushGo = () => pushTo && Date.now() - pushAt < 60000 ? pushTo : '';
+function reopen() { const go = pushGo(); reopening = true; location.replace(location.pathname + '?v=' + Date.now() + (go ? '&' + go : '')); }
 async function siteHead() {
   try { const r = await fetch(location.pathname, { method: 'HEAD', cache: 'no-store' }), lm = r.headers.get('last-modified') || ''; return { tag: r.headers.get('etag') || lm || null, lm: Date.parse(lm) }; }
   catch (e) { return { tag: null, lm: NaN }; }
@@ -5078,7 +5083,7 @@ function freshCheck({ tag, lm }) {
   const mine = Date.parse(document.lastModified);
   if (!lm || !mine || Math.abs(lm - mine) < 5000 || store.get('life_fresh') === tag) return false;
   store.set('life_fresh', tag);
-  location.replace(location.pathname + '?v=' + Date.now());
+  reopen();
   return true;
 }
 siteHead().then(h => { siteTag = h.tag; freshCheck(h); });
@@ -5090,7 +5095,7 @@ function writing() {
 }
 async function checkNewSite() {
   const h = await siteHead(), t = h.tag;
-  if (t && siteTag && t !== siteTag && !writing()) { store.set('life_fresh', t); location.replace(location.pathname + '?v=' + Date.now()); return true; }
+  if (t && siteTag && t !== siteTag && !writing()) { store.set('life_fresh', t); reopen(); return true; }
   if (!writing() && freshCheck(h)) return true;
   if (t && !siteTag) siteTag = t;
   return false;
@@ -5100,7 +5105,7 @@ document.addEventListener('visibilitychange', async () => {
   if (!state) { retryFirst(); return; }
   const nt = byId('nowT'); if (nt) nt.textContent = nowHM(); else if (wkPaint && byId('t') && byId('t').getAttribute('aria-label') === '일어난 시각') wkPaint(); /* 기상 화면을 켜 두고 다녀왔으면 「지금」도 지금으로 */
   if (await checkNewSite()) return;
-  if (state.today !== seoulToday()) { const past = pastDay && newUI(); tab = 'today'; pastDay = null; if (past) render(); refresh().catch(() => {}); return; }
+  if (state.today !== seoulToday()) { const past = pastDay && newUI(); if (!pushGo()) tab = 'today'; pastDay = null; if (past) render(); refresh().catch(() => {}); return; }
   if ((tab === 'today' || tab === 'group') && !writing() && !askDone && !nightEnd && !stEnd) refresh().catch(() => {}); /* 확인창이 떠 있으면 다시 그리지 않는다 */
 });
 /* 처음 열 때 못 불러왔으면 갇히지 않게: 버튼을 두고, 앱으로 돌아오거나 인터넷이 이어지면 저절로 다시 한다 */
@@ -5990,6 +5995,8 @@ const chatOn = () => !CAMP_SITE && !!(chats && chats.some(c => c.on));
 const fixTabs = () => !CAMP_SITE && !!state && !state.wait && (!state.only3 || !!(chats && chats.length));
 const chatNow = () => !CAMP_SITE && chats && chats.length ? chats.find(c => c.id === chatId) || chats.find(c => c.on) || chats[0] : null;
 let chatFail = false;
+/* 기상·자는 중 화면이 떠 있고 아직 칸을 만지지 않았다. 이 화면의 단추 때문에 writing()이 늘 참이라 따로 본다 */
+const gateUp = () => !!(state && (state.need || openSleep())) && !/^(INPUT|SELECT|TEXTAREA)$/.test((document.activeElement || {}).tagName || '');
 async function loadChats() {
   if (CAMP_SITE || !token) return;
   const tk = token, look = () => JSON.stringify([(chats || []).map(c => [c.id, c.on, c.name, c.agreed]), tabInfo.boss, tabInfo.op, tabInfo.hero]), had = look(), first = !chats;
@@ -5998,7 +6005,7 @@ async function loadChats() {
   if (tk !== token || !l || !Array.isArray(l.groups)) return;
   setTabs(l); store.set('life_tabs', JSON.stringify(l));
   if (!state || state.wait) return;
-  if (chatWant) { chatWant = false; if (chatOn() && !writing() && !sheetOpen()) { goTab('chat'); return; } }
+  if (chatWant) { chatWant = false; if (chatOn() && (gateUp() || !writing()) && !sheetOpen()) { goTab('chat'); return; } }
   if (tab === 'chat' && (first || had !== look()) && !writing()) { chatItems = []; render(); }
   else { if ($tabs.innerHTML) renderTabs(); if (tab === 'group') { if (had !== look()) chatSwitch(); paintUnread(); } }
   if (tab === 'today') gotPull();
@@ -6301,7 +6308,8 @@ let mealWant = null; /* 식사 알림을 누르고 들어온 끼니. 아직 「�
 function openFromPush(u, room) { /* room = 채팅방을 이미 물어봤다 */
   if (rpEnd) rpEnd('out'); /* 주간 보고가 떠 있으면 닫고 알림이 가리키는 곳으로 */
   try {
-    const q = new URL(u, location.href).searchParams;
+    const q = new URL(u, location.href).searchParams, to = ['chat', 'cheer', 'meal', 'tab'].find(k => q.get(k));
+    if (to) { pushTo = to + '=' + encodeURIComponent(q.get(to)); pushAt = Date.now(); if (reopening) return reopen(); }
     if (M3.includes(q.get('meal'))) { mealWant = { k: q.get('meal'), at: Date.now() }; if (token && state) goTab('today'); return; }
     /* 폰 앱이 띄운 알림은 글 번호만 온다 → 그 글을 올린 사람과 같이 있는 채팅방을 물어본다 */
     if (q.get('cheer') && !room && !CAMP_SITE && token) { const id = q.get('cheer'), tk = token, go = g => { if (tk === token) openFromPush(g ? './?chat=' + g : './?cheer=' + id, true); }; rpc('life_post_room', { p_token: tk, p_post: +id }, true).then(r => go(r && r.g), () => go(null)); return; }
