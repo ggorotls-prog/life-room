@@ -457,6 +457,12 @@
   .wf-d { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding: 9px 12px; border-radius: 14px; background: var(--c); color: #143a2c; min-height: 44px; box-sizing: border-box; } .wf-d b { flex: none; font-size: 14px; } .wf-d span { display: flex; flex-wrap: wrap; gap: 5px; min-width: 0; } .wf-d em { font-style: normal; font-size: 15px; font-weight: 600; background: #fff; border-radius: 10px; padding: 4px 9px; overflow-wrap: anywhere; } .wf-d.no { background: none; padding: 2px 0 0; min-height: 0; color: var(--sub); font-size: 13px; }
   .nu .rp-go { display: block; width: 100%; min-height: 52px; margin: 0 0 10px; border: 0; border-radius: 16px; background: #f6bd4a; color: var(--g-ink); font-size: 16px; font-weight: 700; }
   #night.rp .nu-ch > button { background: none; border: 0; padding: 0; } #night.rp #ntGo { background: #f6bd4a; } #night .wf { background: #fff; color: #143a2c; border-radius: 20px; padding: 10px 12px 12px; margin: 2px 0 10px; } #night .wf .wf-r.h, #night .wf .wf-d.no { color: #6a6a64; }
+  #night .pd { display: grid; grid-template-columns: 1fr 1.14fr 1fr; align-items: end; gap: 6px; margin: 2px 4px 10px; border-bottom: 7px solid var(--g-2b5f4a); text-align: center; } #night .pd > div { display: flex; flex-direction: column; align-items: center; min-width: 0; } #night .pd .p2 { order: -1; }
+  #night .pd i { font-style: normal; line-height: 1.12; font-size: 38px; } #night .pd .r1 i { font-size: 56px; } #night .pd s { text-decoration: none; font-size: 26px; line-height: 22px; } #night .pd b { font-size: 15px; line-height: 22px; white-space: nowrap; } #night .pd .r1 b { font-size: 18px; line-height: 26px; }
+  #night .pd u { width: 100%; box-sizing: border-box; text-decoration: none; color: #143a2c; border-radius: 12px 12px 0 0; display: flex; flex-direction: column; align-items: center; justify-content: center; } #night .pd u q { quotes: none; font-size: 24px; line-height: 28px; font-weight: 800; } #night .pd u small { font-size: 14px; font-weight: 700; line-height: 18px; }
+  #night .pd .r1 u { height: 92px; background: linear-gradient(#ffd873, #f6bd4a); } #night .pd .r1 q { font-size: 34px; line-height: 38px; } #night .pd .r2 u { height: 70px; background: linear-gradient(#f0f3f5, #cfd8dc); } #night .pd .r3 u { height: 48px; background: linear-gradient(#f2c9a2, #dd9f6c); } #night .pd .r3 q { font-size: 20px; line-height: 23px; }
+  #night .mi { background: #fff; border-radius: 20px; padding: 8px 10px; margin-bottom: 10px; color: #143a2c; } #night .mi > div { display: flex; justify-content: space-between; gap: 8px; padding: 0 4px; font-size: 14px; line-height: 20px; } #night .mi span { color: #55605a; text-align: right; } #night .mi span.on { color: #143a2c; font-weight: 700; }
+  #night .mi p { display: grid; grid-template-columns: repeat(auto-fill, minmax(34px, 1fr)); margin: 2px 0 0; } #night .mi p button { all: unset; box-sizing: border-box; height: 32px; font-size: 21px; line-height: 32px; text-align: center; border-radius: 10px; cursor: pointer; } #night .mi p button[aria-pressed="true"] { background: #dff3e7; } #night .mi p button:focus-visible { outline: 2px solid #143a2c; }
   .rv-b { display: grid; grid-template-columns: repeat(7, 1fr); gap: 7px; } .nu .rv-b button { display: block; min-height: 0; padding: 0; background: none; color: var(--sub); font-size: 14px; font-weight: 500; line-height: 22px; } .nu .rv-b button:disabled { opacity: 1; } .rv-b span { display: flex; align-items: flex-end; height: 76px; } .rv-b i { display: block; width: 100%; border-radius: 6px; } .rv-b i, .rv-l i { background: var(--g-8fd0a9); } .rv-b .ex, .rv-l .ex { background: var(--g-2e7d5b); } .rv-b .no:not(.ex) { background: var(--line); }
   .rv-l { display: flex; align-items: center; gap: 6px; margin: 6px 0 0; font-size: 13px; color: var(--sub); } .rv-l i { width: 12px; height: 12px; border-radius: 4px; } .rv-l i + i, .rv-l i:last-of-type { margin-left: 10px; } .nu .rv-o { margin: 8px 0 -6px; border-top: 1px solid var(--line); }
   .rv-n summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; list-style: none; cursor: pointer; } .rv-n summary::-webkit-details-marker { display: none; } .rv-n summary span { min-width: 0; } .rv-n small { display: block; color: var(--sub); font-size: 13px; } .rv-n summary b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 17px; } .rv-n summary em { flex: none; font-style: normal; font-weight: 700; color: var(--main); font-size: 15px; } .rv-n textarea { margin-top: 8px; }
@@ -4166,7 +4172,7 @@ function chReact(e, rows, d, today) {
   let q = 1; while (e.k !== 'snack' && (at(q).meals || []).includes(e.k)) q++;
   const st = q >= 2 ? `${nm} 기록 ${chN(q)}째 이어 가는 중!` : '';
   if (e.photo && !n) return { m: 'eat', e: '📸', h: pk([`찰칵! ${nm} 도착!`, `${nm} 사진 잘 받았어요!`, '우와, 저도 한입만요!']), t: st || pk(['드신 것도 적어 두시면 밤에 어제와 비교해 드릴게요.', '오늘 한 끼를 사진으로 남기셨네요.']), p: e.photo };
-  const no = /없|안 ?먹|못 ?먹|빼고|말고/.test(n), f = !no && CH_FOOD.find(x => x[0].test(n)), veg = /샐러드|나물|쌈|채소|야채|상추|브로콜리|시금치|오이|당근|양배추|버섯|비빔밥|토마토|호박|가지/.test(n), pro = /달걀|계란|두부|닭|치킨|생선|고등어|연어|참치|갈치|고기|삼겹살|갈비|스테이크|제육|새우|콩/.test(n);
+  const no = /없|안 ?먹|못 ?먹|빼고|말고/.test(n), f = !no && CH_FOOD.find(x => x[0].test(n)), veg = /샐러드|나물|쌈|채소|야채|상추|브로콜리|시금치|오이|당근|양배추|버섯|비빔밥|토마토|호박|가지/.test(n.replace(DW_KIM, ' ')), pro = /달걀|계란|두부|닭|치킨|생선|고등어|연어|참치|갈치|고기|삼겹살|갈비|스테이크|제육|새우|콩/.test(n);
   const say = no || e.k === 'snack' ? '' : veg && pro ? '채소에 단백질까지, 골고루 드셨네요!' : veg ? '채소도 드셨네요. 좋아요!' : pro ? '단백질 든든! 채소도 곁들이셨나요?' : '';
   return { m: 'eat', e: f ? f[1] : '🍽️', h: f ? f[2][0] : pk([`${nm} 냠냠!`, `${nm}도 잘 챙기셨네요!`, '맛있게 드셨나요?']), t: say || (f ? f[2][1] : st || '한 줄 적어 두시길 잘하셨어요.'), p: e.photo };
 }
@@ -4190,12 +4196,12 @@ async function cheerPaint() {
    셈은 이 폰에서 한다. 나아진 것만 노랗게, 나머지는 담담하게. 안 적은 것은 안 했다고 말하지 않는다 */
 /* 식단이 가장 크게, 잠·운동은 한 줄로(2026-12-31 룡 「식단에 대해 제일 크게 피드백주고 수면 운동은 간단하게」).
    글로 적은 음식 이름만 알아듣는다(사진은 읽지 않는다, 2027-01-01 룡). ML_ALL부터는 사진이 있어도 글이 먹은 것 전부다(그 전에는 사진에 없는 것만 적게 했다). 사진만 올린 끼니는 「모름」이라 셈에서 빼고, 섞인 음식(찌개·김밥 등)에는 채소가 없다고 말하지 않는다 */
-const DW = { veg: ['샐러드','시금치','콩나물','숙주','고사리','도라지','취나물','나물','상추','깻잎','쌈 채소','쌈','양배추','배추','브로콜리','오이','당근','방울토마토','토마토','버섯','애호박','호박','파프리카','피망','양파','부추','미나리','열무','케일','청경채','아스파라거스','미역','비빔밥','야채','채소','김치'],
+const DW = { veg: ['샐러드','시금치','콩나물','숙주','고사리','도라지','취나물','나물','상추','깻잎','쌈 채소','쌈','양배추','배추','브로콜리','오이','당근','방울토마토','토마토','버섯','애호박','호박','파프리카','피망','양파','부추','미나리','열무','케일','청경채','아스파라거스','미역','비빔밥','야채','채소'], /* 김치는 채소로 세지 않는다(2027-01-01 룡) */
   pro: ['달걀','계란','순두부','두부','닭가슴살','닭갈비','닭','치킨','오리','소고기','돼지고기','삼겹살','불고기','제육','갈비','스테이크','고기','고등어','연어','참치','갈치','조기','생선','오징어','새우','조개','낙지','문어','콩','요거트','요구르트','우유','치즈'],
   fru: ['사과','바나나','딸기','귤','포도','수박','참외','오렌지','키위','복숭아','단감','홍시','블루베리','망고','자두','체리','과일'] };
-const DW_ANY = /밥|빵|면|국수|떡|죽|감자|고구마|시리얼|토스트|커피|과자|라떼/, DW_MIX = /김밥|샌드위치|피자|버거|찌개|찌게|국(?!수)|탕|볶음|덮밥|카레|짜장|짬뽕|비빔|전골|샤브|만두|도시락|백반|정식|뷔페|한식|파스타|냉면|쌀국수/;
+const DW_KIM = /(^|[^가-힣])(배추|열무|총각|갓|묵은|백|물) (포기|물)?(김치|깍두기)|(양?배추|열무|오이|깻잎|부추|미나리|양파|쪽?파|갓|총각|묵은|보쌈)?(포기|백|물)?(김치|깍두기)|(오이|부추)? ?소박이|동치미/g, DW_ANY = /김치|깍두기|소박이|동치미|밥|빵|면|국수|떡|죽|감자|고구마|시리얼|토스트|커피|과자|라떼/, DW_MIX = /김밥|샌드위치|피자|버거|찌개|찌게|국(?!수)|탕|볶음|덮밥|카레|짜장|짬뽕|비빔|전골|샤브|만두|도시락|백반|정식|뷔페|한식|파스타|냉면|쌀국수/;
 function foodsOf(note) {
-  let t = ' ' + note.replace(/오리엔탈/g, '').replace(/김치(찌개|찌게|볶음밥|전|국)/g, '$1') + ' '; const o = { veg: [], pro: [], fru: [] };
+  let t = ' ' + note.replace(/오리엔탈/g, '').replace(/김치(찌개|찌게|볶음밥|전|국)/g, '$1').replace(DW_KIM, ' ') + ' '; const o = { veg: [], pro: [], fru: [] };
   if (/없|안 ?먹|못 ?먹|빼고|말고/.test(note)) return null;
   for (const k of ['veg', 'pro', 'fru']) for (const w of DW[k]) if (t.includes(w)) { o[k].push(w); t = t.split(w).join(' '); }
   const own = o.veg.filter(w => !['나물', '쌈', '쌈 채소', '야채', '채소'].includes(w)); if (own.length) o.veg = own; /* 「시금치나물」은 시금치 하나로 */
@@ -4553,11 +4559,11 @@ const rpOn = () => newUI() && !!state.op;
 /* [그림, 세는 이름, 낱말]. 위에서부터 찾고, 찾은 글자는 지워 두 번 세지 않는다(떡국이 떡으로, 국수가 국으로 세지지 않게).
    음식 낱말은 세 곳에 있다: 여기(그림·순위), DW(하루 보고의 채소·단백질), CH_FOOD(병아리 말). 낱말을 고치면 셋을 같이 본다 */
 const FD = [['', '', /설탕|사탕|천국|약국|알바(?![가-힣])|\d+\s*회|(^|[^가-힣])[한중미영태외결전각]국(?![가-힣])/g], ['🍲', '국·찌개', /떡국|만둣국|만두국|[가-힣]*국밥/g], ['🍛', '볶음밥', /[가-힣]*볶음밥/g], ['🍜', '라면', /[가-힣]*(라면|라멘)/g], ['🍝', '파스타', /[가-힣]*(파스타|스파게티)/g], ['🍜', '국수', /[가-힣]*(국수|우동|짬뽕|냉면|짜장면?|자장면|쫄면|소면|메밀면|소바|볶음면)/g],
-  ['🍛', '카레', /카레[가-힣]*/g], ['🥘', '비빔밥', /[가-힣]*비빔밥/g], ['🍙', '김밥', /[가-힣]*(김밥|주먹밥)/g], ['🍣', '초밥', /[가-힣]*(초밥|스시바?)/g], ['🌶️', '떡볶이', /[가-힣]*떡볶이/g], ['🥩', '고기', /탕수육|떡갈비|보쌈|족발|수육|육회/g], ['🍗', '닭고기', /닭가슴살|닭갈비|닭볶음탕|닭도리탕/g], ['🍟', '감자튀김', /감자튀김|프렌치프라이/g],
+  ['🍛', '카레', /카레[가-힣]*/g], ['🥘', '비빔밥', /[가-힣]*비빔밥/g], ['🍙', '김밥', /[가-힣]*(김밥|주먹밥)/g], ['🍣', '초밥', /[가-힣]*(초밥|스시바?)/g], ['🌶️', '떡볶이', /[가-힣]*떡볶이/g], ['🥩', '고기', /탕수육|떡갈비|보쌈(?!김치)|족발|수육|육회/g], ['🍗', '닭고기', /닭가슴살|닭갈비|닭볶음탕|닭도리탕/g], ['🍟', '감자튀김', /감자튀김|프렌치프라이/g],
   ['🍲', '국·찌개', /[가-힣]*(찌개|찌게|전골|샤브샤브|샤부샤부|탕|국)(?=$|[^가-힣]|이랑|하고|과 |에 )/g], ['🥣', '죽', /[가-힣]*(죽|수프|스프)(?![가-힣])|오트밀|시리얼/g], ['🍗', '닭고기', /[가-힣]*(치킨|통닭)|찜닭|닭[가-힣]*/g], ['🥚', '달걀', /[가-힣]*(달걀|계란)[가-힣]*|오믈렛|에그[가-힣]*/g],
   ['🐟', '생선', /[가-힣]*(생선|고등어|연어|참치|갈치|조기|삼치|장어|가자미|동태|명태)[가-힣]*|(광어|우럭|방어|숭어|활어|모둠|모듬|물)회(?![가-힣])|(^|[^가-힣])회(?![가-힣])/g], ['🍔', '햄버거', /[가-힣]*버거/g], ['🍰', '케이크', /[가-힣]*케이크|케익/g], ['🦐', '해산물', /[가-힣]*(새우|오징어|낙지|문어|조개|전복|꼬막|주꾸미)[가-힣]*/g],
   ['🥟', '만두', /[가-힣]*만두/g], ['🍕', '피자', /[가-힣]*피자/g], ['🥪', '샌드위치', /[가-힣]*샌드위치/g], ['🥩', '고기', /[가-힣]*(삼겹살|불고기|갈비|돈가스|돈까스|제육|스테이크|소고기|쇠고기|돼지|목살|고기|베이컨|소시지)[가-힣]*/g],
-  ['🍠', '고구마', /[가-힣]*고구마[가-힣]*/g], ['🥗', '채소', /[가-힣]*(샐러드|나물|상추|깻잎|쌈|채소|야채|브로콜리|오이|당근|양배추|버섯|시금치|토마토|파프리카|호박)[가-힣]*|가지(볶음|나물|무침|구이|전|찜|튀김)/g], ['🥬', '김치', /[가-힣]*(김치|깍두기)/g],
+  ['🍠', '고구마', /[가-힣]*고구마[가-힣]*/g], ['🥬', '김치', /(^|[^가-힣])(배추|열무|총각|갓|묵은|백|물) (포기|물)?(김치|깍두기)|(양?배추|열무|오이|깻잎|부추|미나리|양파|쪽?파|갓|총각|묵은|보쌈)?(포기|백|물)?(김치|깍두기)|(오이|부추)? ?소박이|동치미/g], ['🥗', '채소', /[가-힣]*(샐러드|나물|상추|깻잎|쌈|채소|야채|브로콜리|오이|당근|양배추|버섯|시금치|토마토|파프리카|호박)[가-힣]*|가지(볶음|나물|무침|구이|전|찜|튀김)/g],
   ['🍎', '사과', /사과[가-힣]*/g], ['🍌', '바나나', /바나나[가-힣]*/g], ['🍓', '딸기', /딸기[가-힣]*/g], ['🍊', '귤', /귤|오렌지[가-힣]*|한라봉/g], ['🍇', '포도', /[가-힣]*포도/g], ['🍉', '수박', /수박/g], ['🍑', '복숭아', /복숭아/g], ['🥝', '키위', /키위/g], ['🍎', '과일', /[가-힣]*과일|블루베리|망고|참외|체리|단감|곶감|홍시|(^|[^가-힣])감(?![가-힣])/g],
   ['🥔', '감자', /[가-힣]*감자[가-힣]*/g], ['🌽', '옥수수', /옥수수/g], ['🥛', '우유·요거트', /[가-힣]*(요거트|요구르트|우유|두유|치즈)/g], ['🥜', '견과류', /[가-힣]*(견과|아몬드|호두|땅콩)[가-힣]*/g], ['☕', '커피', /[가-힣]*(커피|라떼|아메리카노)/g], ['🥤', '음료', /[가-힣]*(콜라|사이다|주스|쥬스|음료수?|에이드)/g], ['🥘', '잡채', /잡채/g],
   ['🍞', '빵', /[가-힣]*(빵|토스트|베이글|크루아상|바게트)/g], ['🍪', '과자', /[가-힣]*(과자|쿠키|비스킷)/g], ['🍦', '아이스크림', /아이스크림/g], ['🍫', '초콜릿', /초콜릿|초콜렛|초코바|초코파이/g], ['🍫', '에너지바', /([가-힣]+ ?)?바(?![가-힣])/g], ['🥘', '두부', /[가-힣]*두부[가-힣]*/g], ['🍡', '떡', /[가-힣]*떡/g], ['🍚', '밥', /[가-힣]*밥|백반|도시락/g]];
@@ -4583,15 +4589,15 @@ function wfBind(box, by) {
 }
 /* 한 주(또는 더 긴 동안) 먹은 것: top = 많이 먹은 차례(한 끼에 한 번만 센다), known = 글로 적은 끼니 수, veg = 채소가 있던 세 끼 */
 function fdSum(by, from, to) {
-  const C = new Map(), no = { breakfast: 0, lunch: 0, dinner: 0 } /* 채소가 적힌 날보다 안 적힌 날이 얼마나 많은가 */, nn = { breakfast: 0, lunch: 0, dinner: 0 }; let known = 0, veg = 0, all = 0;
+  const LOW = ['채소', ...FD_LOW], C = new Map(), no = { breakfast: 0, lunch: 0, dinner: 0 } /* 채소가 적힌 날보다 안 적힌 날이 얼마나 많은가 */, nn = { breakfast: 0, lunch: 0, dinner: 0 }; let known = 0, veg = 0, all = 0;
   for (let d = from; d <= to; d = dayAdd(d, 1)) Object.entries(fdDay(by[d])).forEach(([k, t]) => {
     all++; if (!t || t === '금식') return;
     const seen = new Set(); fdScan(t).forEach(x => { if (seen.has(x.n)) return; seen.add(x.n); const v = C.get(x.n) || { ...x, c: 0 }; v.c++; v.last = d; C.set(x.n, v); });
     if (k === 'snack') return; known++; const f = foodsOf(t.replace(/보쌈|호박고구마|단?호박죽/g, '밥')); if (f && f.veg.length) { veg++; no[k]--; } else if (f && !f.mix && d >= ML_ALL && !by[d].foods.some(x => x.slot === k && !(x.note || '').trim())) { no[k]++; nn[k]++; } /* 사진에만 있는 채소는 모르므로 세지 않는다 */
   });
-  return { top: [...C.values()].filter(x => x.i !== '🍽️' && x.n !== '채소' && !FD_LOW.includes(x.n)).sort((a, b) => b.c - a.c || (a.last < b.last ? 1 : -1)), known, veg, all, no: Object.keys(no).map(k => [k, no[k] > 0 ? nn[k] : 0]) };
+  return { top: [...C.values()].filter(x => x.i !== '🍽️' && x.n !== '채소' && !FD_LOW.includes(x.n)).sort((a, b) => b.c - a.c || (a.last < b.last ? 1 : -1)), kinds: (q => q(x => !LOW.includes(x.n)).concat(q(x => LOW.includes(x.n))))(f => [...C.values()].filter(x => x.i !== '🍽️' && f(x)).sort((a, b) => b.c - a.c || (a.last < b.last ? 1 : -1))) /* 시상대 차례 그대로, 채소·밥·김치는 맨 뒤 */, known, veg, all, no: Object.keys(no).map(k => [k, no[k] > 0 ? nn[k] : 0]) };
 }
-const rpK = n => (['', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉', '열'][n] || n) + ' 번';
+const rpK = n => (['', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉', '열'][n] || '') + (n > 10 ? n + '번' : ' 번');
 /* 주간 보고의 글. 그 주와 그 전주만 견주고, 적은 끼니 수가 크게 다르면 채소는 견주지 않는다(덜 적은 것이 덜 먹은 것처럼 보이지 않게) */
 function rpWeekSay(by, ws, last) {
   const we = dayAdd(ws, 6), pa = dayAdd(ws, -7), A = rvStat(by, ws, we), B = rvStat(by, pa, dayAdd(ws, -1)), F = fdSum(by, ws, we), G = fdSum(by, pa, dayAdd(ws, -1)), C = [], add = (n, m, h, t) => C.push({ n, m, h, t }), goal = (state.me && !state.me.off && state.me.goal) || 0;
@@ -4624,17 +4630,55 @@ function rpShow(o) {
 }
 /* ws = 보고할 주의 일요일. auto = 앱이 스스로 띄움(사흘 이상 적은 주만). 못 불러오면 다음에 다시 */
 async function rpWeek(ws, auto) {
-  if (rpBusy) return; rpBusy = true; const tk = token, day = state.today;
+  if (rpBusy) return; rpBusy = true; const tk = token, day = state.today, at = rvView + mineBack;
   try {
-    const by = await rvRows(dayAdd(ws, -8), dayAdd(ws, 6)); if (tk !== token || !state || state.today !== day || (auto ? !rpFree() : tab !== 'mine' || dlgOn() || sheetOpen())) return; /* 불러오는 사이 다른 화면으로 갔으면 그만둔다 */
+    const by = await rvRows(dayAdd(ws, -8), dayAdd(ws, 6)); if (tk !== token || !state || state.today !== day || (auto ? !rpFree() : tab !== 'mine' || at !== rvView + mineBack || dlgOn() || sheetOpen())) return; /* 불러오는 사이 다른 화면으로 갔으면 그만둔다 */
     if (!Object.values(by).some(x => x.foods)) throw new Error('지금은 불러올 수 없어요. 잠시 뒤에 다시 열어 주세요.');
     const last = ws === dayAdd(day, -dowOf(day) - 7), S = rpWeekSay(by, ws, last); if (auto) store.set('life_rp', rpSeen = ws); if (auto && S.n < 3) return;
     rpShow({ name: last ? '지난 한 주' : '한 주 정리', sub: `${rvMd(ws)}~${rvMd(dayAdd(ws, 6))}`, say: S, mid: `<div class="wf">${wfHtml(by, ws, '')}</div>`, go: last && dowOf(day) < 3 ? '☀️ 새로운 한 주 시작!' : '닫기', bind: x => wfBind(x.querySelector('.wf'), by) });
   } catch (e) { if (!auto) toast(e.message); } finally { rpBusy = false; }
 }
-/* 일요일 기상을 적은 뒤 한 번. 일요일에 안 열었으면 화요일까지 */
+/* ---- 한 달 보고(2027-01-01 룡 「많이 먹은 거 … 상 받듯이 … 단상이 1등이 제일 높고 2등이 그 다음이고 3등」). 한 달 = 그 달 첫 일요일 ~ 다음 달 첫 일요일 앞 토요일.
+   횟수가 같으면 같은 등수(같은 높이). 3등 → 2등 → 1등 차례로 올라온다 */
+const pdHtml = L => `<div class="pd">${L.slice(0, 3).map((x, k) => { const r = 1 + L.filter(y => y.c > x.c).length; return `<div class="p${k + 1} r${r}" data-r="${r}">${r > 1 ? '' : '<s aria-hidden="true">👑</s>'}<i aria-hidden="true">${x.i}</i><b>${esc(x.n)}</b><u><q>${r}등</q><small>${x.c}번</small></u></div>`; }).join('')}</div>`;
+const pdMove = x => x.querySelectorAll('.pd > div').forEach(e => { const r = +e.dataset.r, at = 350 + (3 - r) * 420; moGo(e.querySelector('u'), [{ clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], 420, at); ['i', 'b'].forEach(q => moGo(e.querySelector(q), [{ opacity: 0, transform: 'translateY(-46px)' }, { opacity: 1, transform: 'none' }], 460, at + 240)); moGo(e.querySelector('s'), [{ opacity: 0, transform: 'translateY(-30px) rotate(-25deg)' }, { opacity: 1, transform: 'none' }], 500, at + 640); });
+const miHtml = L => L.length ? `<div class="mi"><div><b>드신 음식 ${L.length}가지</b><span aria-live="polite">그림을 눌러 보세요</span></div><p>${L.map((x, k) => `<button type="button" data-mi="${k}" aria-pressed="false" aria-label="${esc(x.n)} ${x.c}번">${x.i}</button>`).join('')}</p></div>` : '';
+const miBind = (x, L) => { const B = x.querySelectorAll('[data-mi]'), o = x.querySelector('.mi span'); B.forEach(b => b.onclick = () => { const v = L[b.dataset.mi]; B.forEach(q => q.setAttribute('aria-pressed', q === b)); o.className = 'on'; o.textContent = `${v.i} ${v.n} ${v.c}번`; }); };
+function rpMonthSay(by, ms, me) {
+  const mon = +ms.slice(5, 7), W = []; for (let d = ms; d <= me; d = dayAdd(d, 7)) W.push({ d, e: dayAdd(d, 6), s: rvStat(by, d, dayAdd(d, 6)) });
+  W.forEach((x, i) => x.n = i === W.length - 1 ? '마지막 주' : ['첫 주', '둘째 주', '셋째 주', '넷째 주'][i]);
+  const A = rvStat(by, ms, me), F = fdSum(by, ms, me), ps = rvSun(ms.slice(0, 7), -1), G = ps >= ML_ALL ? fdSum(by, ps, dayAdd(ms, -1)) : null /* 그 전에는 사진에 없는 것만 글로 적게 해서 견줄 수 없다 */, P = W.filter(x => x.s.n >= 3), a = P[0], z = P[P.length - 1], two = !!a && z !== a, L = [];
+  /* 식단: 지난달에 없던 것, 없으면 채소 */
+  const T = F.top, pd = T.length > 2 && T[0].c > 1, one = T.filter(x => x.c === (T[0] || {}).c), fresh = G && G.known >= 20 && Math.min(G.known, F.known) >= Math.max(G.known, F.known) * .7 ? T.filter(x => !G.top.some(y => y.n === x.n)).slice(0, 3).map(x => x.n) : [], fa = two && a.d >= ML_ALL ? fdSum(by, a.d, a.e) : null, fz = fa && fdSum(by, z.d, z.e), vu = fa && Math.min(fa.known, fz.known) >= 6 && Math.min(fa.known, fz.known) >= Math.max(fa.known, fz.known) * .7 && fz.veg > fa.veg;
+  if (fresh.length) L.push(['🥗', '새로 드신 것', `${+ps.slice(5, 7)}월 기록엔 없던 ${jo(fresh.join(', '), '을', '를')} 드셨어요.`]);
+  else if (F.veg) L.push(['🥗', '채소', vu ? fa.veg ? `${a.n} ${fa.veg}끼, ${z.n} ${fz.veg}끼 드셨어요.` : `${a.n} 기록엔 없고 ${z.n}엔 ${fz.veg}끼예요.` : '식사 때 채소도 챙겨 드셨어요.', [[`모두 ${F.veg}끼`, 1]]]);
+  else L.push(['🥗', '식단', F.known ? `${F.known}끼를 글로 적어 주셨어요.` : F.all ? `${F.all}끼를 기록하셨어요.` : '기록이 없어요. 한 끼라도 적어 보세요.']);
+  /* 운동: 늘었으면 그것, 아니면 가장 많이 한 주 */
+  const mx = Math.max(0, ...W.map(x => x.s.ex)), mw = W.filter(x => x.s.ex === mx), av = Math.round(A.ex / (W.filter(x => x.s.n).length || 1)) /* 아직 안 적던 주는 나누지 않는다 */;
+  L.push(['👟', '운동', !A.ex ? '기록이 없어요. 집 앞만 걸어도 운동이에요.' : two && z.s.ex > a.s.ex ? a.s.ex ? `${a.n} ${a.s.ex}일에서 ${z.n} ${z.s.ex}일로 늘었어요.` : `${a.n} 기록엔 없고 ${z.n}엔 ${rvN(z.s.ex)} 하셨어요.` : mw.length < 2 ? `${mw[0].n}에 ${mx}일로 가장 많이 하셨어요.` : av ? `한 주에 ${av}일쯤 하셨어요.` : '시작하신 것만 해도 잘하신 거예요.', A.ex ? [[`모두 ${A.ex}일`, 1]] : []]);
+  /* 잠 */
+  const c = two ? rvCmp(z.s, a.s, 'sleep') : [''], S = P.filter(x => x.s.nights > 1).sort((p, q) => q.s.sleep - p.s.sleep);
+  L.push(['😴', '잠', A.nights < 2 ? '「잘게요」와 「일어났어요」를 누르시면 얼마나 주무셨는지 알려 드릴게요.' : c[1] ? `${a.n}보다 ${z.n}에 ${chT(z.s.sleep - a.s.sleep)} 더 주무셨어요.` : S.length > 1 && S[0].s.sleep - S[S.length - 1].s.sleep < 10 ? '한 달 내내 비슷하게 주무셨어요.' : S.length > 1 && Math.round(S[0].s.sleep) > Math.round(S[1].s.sleep) ? `${S[0].n}에 가장 오래 주무셨어요.` : '한 달 동안 하루 평균 이만큼 주무셨어요.', A.nights < 2 ? [] : [[`하루 ${chT(A.sleep)}`, 1]]]);
+  /* 가장 좋았던 주: 운동을 가장 많이 한 주(같으면 더 잔 주) */
+  const b = P.slice().sort((p, q) => q.s.ex - p.s.ex || (q.s.sleep || 0) - (p.s.sleep || 0))[0];
+  if (two && b.s.ex) L.push(['🏅', '가장 좋았던 주', `${mw.length < 2 && mw[0] === b && S.length > 1 && S[0] === b && S[1].s.sleep < b.s.sleep ? '잠도 운동도 가장 잘 챙기셨어요.' : `${rvN(b.s.ex)} 운동하${b.s.sleep ? `고 하루 ${chT(b.s.sleep)}씩 주무` : ''}셨어요.`}`, [[`${b.n} ${rvMd(b.d)}~${rvMd(b.e)}`, 1]]]);
+  return { n: A.n, F, pd, m: 'best', L, ...(!pd ? { h: `${mon}월 한 달 수고하셨어요!`, t: `${A.n > 2 ? '모두 ' : ''}${rvN(A.n)} 기록하셨어요.${F.known ? '' : ' 드신 걸 글로 적으시면 순위를 보여 드려요.'}` } : { h: one.length > 2 ? `${mon}월엔 공동 1등이 ${one.length}가지예요!` : `${mon}월엔 ${one.length > 1 ? jo(one[0].n, '과', '와') + ' ' : ''}${jo(one[one.length - 1].n, '이', '가')} 1등!`, t: ms < ML_ALL ? `글로 적으신 것만 세면 ${T[0].c}번${one.length > 1 ? '씩' : ''}이에요.` : `${one.length > 2 ? one.length + '가지 모두' : one.length > 1 ? '둘 다' : '한 달 동안'} ${T[0].c}번${one.length > 1 ? '씩' : ''} 드셨어요.${one.length > 3 ? ' 시상대엔 최근에 드신 셋이 올랐어요.' : ''}` }) };
+}
+const rpTap = (b, f, d) => { if (b) b.onclick = () => { const t = b.textContent; b.textContent = '불러오는 중…'; f(d).then(() => { b.textContent = t; }); }; };
+/* ms = 그 달 첫 일요일. auto = 앱이 스스로 띄울 때 그 달 마지막 주의 일요일(한 달 보고가 뜨면 그 주의 주간 보고는 따로 띄우지 않는다). 이레보다 적게 적은 달은 주간 보고로 */
+async function rpMonth(ms, auto) {
+  if (rpBusy) return; rpBusy = true; const tk = token, day = state.today, at = rvView + rvM, ym = ms.slice(0, 7), nx = rvSun(ym, 1), me = dayAdd(nx, -1), ps = rvSun(ym, -1); let wk = false;
+  try {
+    const by = await rvRows(dayAdd(ps >= ML_ALL ? ps : ms, -1), me); if (tk !== token || !state || state.today !== day || (auto ? !rpFree() : tab !== 'mine' || at !== rvView + rvM || dlgOn() || sheetOpen())) return;
+    if (!Object.values(by).some(x => x.foods)) throw new Error('지금은 불러올 수 없어요. 잠시 뒤에 다시 열어 주세요.');
+    const S = rpMonthSay(by, ms, me); if (auto && S.n < 7) { wk = true; return; }
+    if (auto) store.set('life_rp', rpSeen = auto);
+    rpShow({ name: `${+ym.slice(5)}월 한 달`, sub: `${rvMd(ms)}~${rvMd(me)}`, say: S, mid: (S.pd ? pdHtml(S.F.top) : '') + miHtml(S.F.kinds), go: rvDiff(nx, day) < 7 ? `🌱 ${+nx.slice(5, 7)}월에도 같이 해요` : '닫기', bind: x => { pdMove(x); miBind(x, S.F.kinds); } });
+  } catch (e) { if (!auto) toast(e.message); } finally { rpBusy = false; if (wk) rpWeek(auto, true); }
+}
+/* 일요일 기상을 적은 뒤 한 번. 일요일에 안 열었으면 화요일까지. 한 달이 끝난 주에는 한 달 보고(2027년 1월부터) */
 const rpFree = () => !!token && !!state && !state.wait && !!state.day && !!state.day.wake && tab === 'today' && !pastDay && !document.hidden && !sheetOpen() && !nightEnd && !rpEnd && !stBusy && !stEnd && !mtEnd && !askDone && !dlgOn() && !openSleep() && ['invBg', 'amBg', 'cnBg'].every(k => byId(k).hidden);
-function rpAsk() { if (!state || !state.day || !rpOn() || CAMP_SITE || dowOf(state.today) > 2) return; const ws = dayAdd(state.today, -dowOf(state.today) - 7); if (rpSeen !== ws && store.get('life_rp') !== ws && rpFree()) rpWeek(ws, true); }
+function rpAsk() { if (!state || !state.day || !rpOn() || CAMP_SITE || dowOf(state.today) > 2) return; const ws = dayAdd(state.today, -dowOf(state.today) - 7); if (rpSeen !== ws && store.get('life_rp') !== ws && rpFree()) { const ms = rvSun(ws.slice(0, 7), 0); if (ms >= ML_ALL && rvSun(ws.slice(0, 7), 1) === dayAdd(ws, 7)) rpMonth(ms, ws); else rpWeek(ws, true); } }
 /* 돌아보기(2026-12-30 룡 「한 주는 매주 쌓이고 그 쌓인 게 한 달이 되고」, 12-31 「오케이」). 한 주 = 일~토. 일 년 = 1월 1일~12월 31일(2027-01-01 룡, 피드백 「일년탭하나 더 만들고 각 영역에 맞게」).
    한 달 = 그 달 첫 일요일부터 다음 달 첫 일요일 앞 토요일까지(운동방 기수와 같다). 셈은 이 폰에서 한다(AI 없음).
    끼니 수는 올린 것만 세서 안 먹은 것처럼 보이므로 말하지 않는다(2026-11-22 룡). 한 달·일 년은 「세 끼를 다 적은 날」만 센다(2027-01-01 룡) */
@@ -4768,7 +4812,7 @@ async function renderRv(openDay, stale) {
     } else {
       const W = []; for (let d = from; d <= end; d = dayAdd(d, 7)) { const e = dayAdd(d, 6); W.push({ d, e, i: W.length + 1, done: e < t, s: d > t ? null : rvStat(by, d, e < t ? e : t) }); }
       const all = rvStat(by, from, to), P = W.filter(x => x.s), mx = Math.max(480, ...P.map(x => x.s.sleep || 0)); /* 막대는 3시간부터 그려 주마다 달라진 것이 보이게(시안대로). 숫자는 막대 안에 그대로 적는다 */
-      L.push(head(rvMonthHead(P, all, now, +from.slice(5, 7))), now ? '<div id="ibTop"></div>' : '');
+      L.push(head(rvMonthHead(P, all, now, +from.slice(5, 7))), !now && all.n && rpOn() && Object.values(by).some(x => x.foods) ? '<button type="button" class="rp-go" id="rpGoM">🏆 한 달 정리 보기</button>' : '', now ? '<div id="ibTop"></div>' : '');
       L.push(box(`<div class="rv-w h"><span></span><span>하루 평균 잠</span><span>운동</span></div>${W.map(x => { const s = x.s, c = s && s.cond ? Math.round(s.cond) : 0; return `<button type="button" class="rv-w"${s ? ` data-rw="${x.d}"` : ' disabled'}><span><b>${x.i}주</b><small>${rvMd(x.d)}~${rvMd(x.e)}</small></span><span>${!s ? '<small>아직이에요</small>' : s.sleep ? `<q><i style="width:${Math.max(0, (s.sleep - 180) / (mx - 180) * 100).toFixed(0)}%">${chT(s.sleep)}</i></q>` : `<small>${s.n ? '잠 기록 없음' : '기록 없음'}</small>`}${c ? `<u role="img" aria-label="컨디션 ${CN5[c - 1]}">${CF5[c - 1]}</u>` : ''}</span><b>${s ? s.ex + '일' : ''}</b></button>`; }).join('')}`));
       const row = (n, v, e) => `<div class="rv-r"><span>${n}</span><b>${v}</b><em>${e}</em></div>`, q = K[K.length - 1], dk = K.length > 1 ? Math.round((q.weight - K[0].weight) * 10) / 10 : 0;
       { const q = Object.fromEntries(rvNights(all.D).map(x => [x.day, x])), k = rvDiff(from, end) + 1; L.push(rvBeds(all.D, Array.from({ length: k }, (_, i) => q[dayAdd(from, i)] || null), k / 7, now)); }
@@ -4776,8 +4820,9 @@ async function renderRv(openDay, stale) {
     }
     if (now && !yr) L.push('<div id="stCard"></div>');
     $app.innerHTML = L.join(''); nav(); $app.querySelectorAll('.rv-h, .rv-c').forEach((e, i) => moGo(e, [{ opacity: 0, translate: '0 10px' }, { opacity: 1, translate: '0 0' }], 420, i * 35));
+    rpTap(byId('rpGoM'), rpMonth, from);
     if (wk) {
-      if (byId('wfBox')) wfBind(byId('wfBox'), by); if (byId('rpGo')) byId('rpGo').onclick = () => rpWeek(from);
+      if (byId('wfBox')) wfBind(byId('wfBox'), by); rpTap(byId('rpGo'), rpWeek, from);
       if (now) bindFeedback(fb || []); if (byId('goalBtn')) byId('goalBtn').onclick = openGoal;
       /* 오늘은 「기록」 화면에서 고친다 */
       const open = d => { if (d === state.today) { tabTrail.push(tab); tab = 'today'; window.scrollTo(0, 0); refresh().catch(x => toast(x.message)); } else dayEditor(d); };
