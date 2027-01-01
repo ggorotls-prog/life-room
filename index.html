@@ -319,8 +319,8 @@
   .am-back { background: none; color: var(--sub); font-size: 14px; min-height: 32px; padding: 4px 2px; }
   .tabs { position: fixed; left: 0; right: 0; bottom: 0; background: var(--card); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
   /* 짧은 화면(2026-12-29 룡 「기록이 어려우면 기록하지않아」): 누른 칸은 아래에서 올라온다 · 나눠 보기 · 한 줄 목록 */
-  body.sheets #exBox:not(:empty), body.sheets #mealBox:not(:empty), body.sheets #bedBox:not(:empty), body.sheets #goalBox:not(:empty) { position: fixed; left: 0; right: 0; bottom: 0; z-index: 14; max-width: 480px; max-height: 82vh; overflow-y: auto; margin: 0 auto; padding: 14px 16px calc(16px + env(safe-area-inset-bottom)); background: var(--card); border-radius: 18px 18px 0 0; }
-  body.sheets.kb #exBox:not(:empty), body.sheets.kb #mealBox:not(:empty), body.sheets.kb #bedBox:not(:empty), body.sheets.kb #goalBox:not(:empty) { bottom: var(--kb, 0px); max-height: calc(100vh - var(--kb, 0px) - 24px); }
+  body.sheets #exBox:not(:empty), body.sheets #mealBox:not(:empty), body.sheets #bedBox:not(:empty), body.sheets #goalBox:not(:empty), body.sheets #kgBox:not(:empty) { position: fixed; left: 0; right: 0; bottom: 0; z-index: 14; max-width: 480px; max-height: 82vh; overflow-y: auto; margin: 0 auto; padding: 14px 16px calc(16px + env(safe-area-inset-bottom)); background: var(--card); border-radius: 18px 18px 0 0; }
+  body.sheets.kb #exBox:not(:empty), body.sheets.kb #mealBox:not(:empty), body.sheets.kb #bedBox:not(:empty), body.sheets.kb #goalBox:not(:empty), body.sheets.kb #kgBox:not(:empty) { bottom: var(--kb, 0px); max-height: calc(100vh - var(--kb, 0px) - 24px); }
   body.sheets #exBox > .card, body.sheets #bedBox > .card { border: 0; padding: 0; margin: 0 !important; background: none; }
   #sheetBg { position: fixed; inset: 0; z-index: 13; background: rgba(0,0,0,.35); }
   .sheetX { display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 17px; margin-bottom: 4px; } .sheetX button { min-height: 44px !important; min-width: 44px; background: none; color: var(--sub); font-size: 18px; padding: 0; margin: 0; }
@@ -463,6 +463,9 @@
   #night .pd .r1 u { height: 92px; background: linear-gradient(#ffd873, #f6bd4a); } #night .pd .r1 q { font-size: 34px; line-height: 38px; } #night .pd .r2 u { height: 70px; background: linear-gradient(#f0f3f5, #cfd8dc); } #night .pd .r3 u { height: 48px; background: linear-gradient(#f2c9a2, #dd9f6c); } #night .pd .r3 q { font-size: 20px; line-height: 23px; }
   #night .mi { background: #fff; border-radius: 20px; padding: 8px 10px; margin-bottom: 10px; color: #143a2c; } #night .mi > div { display: flex; justify-content: space-between; gap: 8px; padding: 0 4px; font-size: 14px; line-height: 20px; } #night .mi span { color: #55605a; text-align: right; } #night .mi span.on { color: #143a2c; font-weight: 700; }
   #night .mi p { display: grid; grid-template-columns: repeat(auto-fill, minmax(34px, 1fr)); margin: 2px 0 0; } #night .mi p button { all: unset; box-sizing: border-box; height: 32px; font-size: 21px; line-height: 32px; text-align: center; border-radius: 10px; cursor: pointer; } #night .mi p button[aria-pressed="true"] { background: #dff3e7; } #night .mi p button:focus-visible { outline: 2px solid #143a2c; }
+  #scBox { min-height: 70px; } .sc { display: flex; align-items: center; gap: 12px; width: 100%; box-sizing: border-box; min-height: 60px; margin: 10px 0 0; padding: 8px 10px 8px 16px; border: 1.6px dashed var(--g-5f8f7b); border-radius: 18px; background: var(--g-173f30); color: #fff; text-align: left; font: inherit; } .sc svg { flex: none; } .sc span { flex: 1; min-width: 0; } .sc b { display: block; font-size: 16px; line-height: 22px; } .sc b.k { font-size: 21px; line-height: 26px; } .sc small { display: block; font-size: 13px; line-height: 18px; color: var(--mist); word-break: keep-all; }
+  .sc em { flex: none; font-style: normal; font-weight: 700; font-size: 15px; line-height: 20px; padding: 10px 14px; border-radius: 12px; background: #f6bd4a; color: #143a2c; } .sc.ok { border: 0; padding: 9px 11px 9px 17px; background: #b7e0c6; color: #143a2c; } .sc.ok small { color: #2b5f4a; } .sc.ok em { background: none; border: 1.5px solid #2b5f4a; padding: 8px 12px; font-size: 14px; } @media (max-width: 340px) { .sc svg { display: none; } }
+  .kg-f { display: flex; align-items: baseline; justify-content: center; gap: 8px; margin: 10px 0 0; } .kg-f input { width: 168px; text-align: center; font-size: 40px; line-height: 1.2; font-weight: 800; padding: 8px 6px; } .kg-f input:focus { outline: 2px solid var(--main); outline-offset: 1px; } .kg-f span { font-size: 20px; font-weight: 700; } .kg-l { text-align: center; margin: 8px 0 0; }
   .rv-b { display: grid; grid-template-columns: repeat(7, 1fr); gap: 7px; } .nu .rv-b button { display: block; min-height: 0; padding: 0; background: none; color: var(--sub); font-size: 14px; font-weight: 500; line-height: 22px; } .nu .rv-b button:disabled { opacity: 1; } .rv-b span { display: flex; align-items: flex-end; height: 76px; } .rv-b i { display: block; width: 100%; border-radius: 6px; } .rv-b i, .rv-l i { background: var(--g-8fd0a9); } .rv-b .ex, .rv-l .ex { background: var(--g-2e7d5b); } .rv-b .no:not(.ex) { background: var(--line); }
   .rv-l { display: flex; align-items: center; gap: 6px; margin: 6px 0 0; font-size: 13px; color: var(--sub); } .rv-l i { width: 12px; height: 12px; border-radius: 4px; } .rv-l i + i, .rv-l i:last-of-type { margin-left: 10px; } .nu .rv-o { margin: 8px 0 -6px; border-top: 1px solid var(--line); }
   .rv-n summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; list-style: none; cursor: pointer; } .rv-n summary::-webkit-details-marker { display: none; } .rv-n summary span { min-width: 0; } .rv-n small { display: block; color: var(--sub); font-size: 13px; } .rv-n summary b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 17px; } .rv-n summary em { flex: none; font-style: normal; font-weight: 700; color: var(--main); font-size: 15px; } .rv-n textarea { margin-top: 8px; }
@@ -501,7 +504,7 @@
     .mo .nu-sg.new .vk { animation: mopop .5s .1s var(--mo) both; } .mo .nu-res:has(.new) .nu-cen > * { animation: mofade .5s var(--mo); } @keyframes mopop { from { opacity: 0; scale: .3; } } @keyframes mofade { from { opacity: 0; } }
     .mo .tabs .pill { transition: transform .45s var(--mo); }
     .mo .nu-ml .new { animation: mlin .36s var(--mo); } @keyframes mlin { from { opacity: 0; transform: scale(.86); } }
-    .mo body.sheets :is(#exBox, #mealBox, #bedBox, #goalBox):not(:empty) { animation: moup .48s var(--mo); } @keyframes moup { from { transform: translateY(100%); } }
+    .mo body.sheets :is(#exBox, #mealBox, #bedBox, #goalBox, #kgBox):not(:empty) { animation: moup .48s var(--mo); } @keyframes moup { from { transform: translateY(100%); } }
     .mo #sheetBg { animation: mofade .3s var(--mo); transition: opacity .3s var(--mo), display .3s allow-discrete; } .mo #sheetBg[hidden] { opacity: 0; pointer-events: none; }
     .mo #night { animation: moup .52s var(--mo); box-shadow: 0 -8px 40px rgba(0, 0, 0, .45); }
     .mo .am-bg { animation: mofade .25s var(--mo); } .mo .am { animation: moam .38s var(--mo); } @keyframes moam { from { opacity: 0; scale: .94; } }
@@ -1415,7 +1418,7 @@ function dropKeys() {
   social = null; camp = null;
   try { if (phone && phone.setToken) phone.setToken(''); } catch (e) {}
 }
-function logout() { fdAt = 0; setFdN(0); byId('fdTxt').value = ''; fdSent = null; store.del('life_fd'); if (nightEnd) nightEnd(false); if (rpEnd) rpEnd('out'); rpSeen = ''; if (mtEnd) mtEnd('out'); mt = mealWant = null; mtKey = ''; mtBusy = nightBack = false; ['life_mt', 'life_mt_later', 'life_last', 'life_rx_seen', 'life_rp'].forEach(k => store.del(k)); if (stEnd) stEnd(true); if (byId('start')) byId('start').remove(); stD = null; stTk = ''; stBusy = false; if (askDone) askDone(false); document.documentElement.classList.remove('mo'); moSc = ''; chShot = {}; mlC = {}; mlSay = null; mlDirty = false; chEv = chJust = false; nuPrev = { day: '', set: null }; pastC = { key: '', m: {}, rest: null }; pastLate = pastTouched = false; rvC = {}; document.body.classList.remove('nu'); ['ios', 'inst', 'push', 'app'].forEach(k => store.del('life_su_' + k)); setupBusy = false; aiInfo = null; aiAsk = false; chRows = null; chKey = ''; store.del('life_ai_no'); chats = null; chatId = null; chatItems = []; chatDraft = ''; tabInfo = { boss: false, op: false, hero: false, all: [] }; store.del('life_chats'); store.del('life_tabs'); store.del('life_split'); setTimeout(paintSetup); pastDay = null; wakeForm = false; pushLogout(); store.del('life_token_op'); ctShareOn = null; store.del('life_ct_ok'); store.del('life_ct_off'); store.del('life_ct_later'); dropKeys(); lcTok = null; token = null; store.del('life_token'); store.del('life_unlocked'); exDraft = { photo: null, thumb: null, note: '' }; exShareData = null; exPrepping = null; state = null; tab = 'today'; camp = null; campEdit = false; campDraft = null; groupsView = null; groupOpen = null; manageKey = null; social = null; heroInfo = null; nameKind = null; loginKind = null; screenSeq++; byId('menuBtn').hidden = true; byId('amBg').hidden = true; byId('invBg').hidden = true; invCount = 0; invLastCheck = 0; invLater.clear(); unforcePw(); renderAuth('login'); }
+function logout() { kgC = null; fdAt = 0; setFdN(0); byId('fdTxt').value = ''; fdSent = null; store.del('life_fd'); if (nightEnd) nightEnd(false); if (rpEnd) rpEnd('out'); rpSeen = ''; if (mtEnd) mtEnd('out'); mt = mealWant = null; mtKey = ''; mtBusy = nightBack = false; ['life_mt', 'life_mt_later', 'life_last', 'life_rx_seen', 'life_rp'].forEach(k => store.del(k)); if (stEnd) stEnd(true); if (byId('start')) byId('start').remove(); stD = null; stTk = ''; stBusy = false; if (askDone) askDone(false); document.documentElement.classList.remove('mo'); moSc = ''; chShot = {}; mlC = {}; mlSay = null; mlDirty = false; chEv = chJust = false; nuPrev = { day: '', set: null }; pastC = { key: '', m: {}, rest: null }; pastLate = pastTouched = false; rvC = {}; document.body.classList.remove('nu'); ['ios', 'inst', 'push', 'app'].forEach(k => store.del('life_su_' + k)); setupBusy = false; aiInfo = null; aiAsk = false; chRows = null; chKey = ''; store.del('life_ai_no'); chats = null; chatId = null; chatItems = []; chatDraft = ''; tabInfo = { boss: false, op: false, hero: false, all: [] }; store.del('life_chats'); store.del('life_tabs'); store.del('life_split'); setTimeout(paintSetup); pastDay = null; wakeForm = false; pushLogout(); store.del('life_token_op'); ctShareOn = null; store.del('life_ct_ok'); store.del('life_ct_off'); store.del('life_ct_later'); dropKeys(); lcTok = null; token = null; store.del('life_token'); store.del('life_unlocked'); exDraft = { photo: null, thumb: null, note: '' }; exShareData = null; exPrepping = null; state = null; tab = 'today'; camp = null; campEdit = false; campDraft = null; groupsView = null; groupOpen = null; manageKey = null; social = null; heroInfo = null; nameKind = null; loginKind = null; screenSeq++; byId('menuBtn').hidden = true; byId('amBg').hidden = true; byId('invBg').hidden = true; invCount = 0; invLastCheck = 0; invLater.clear(); unforcePw(); renderAuth('login'); }
 
 /* 시간 고르기: 30분 단위, 00:00부터 위에서 아래로(2026-11-24 룡) */
 function timeOptions(startHour, selected) {
@@ -2056,7 +2059,7 @@ async function act(fn, args, cheer) {
     if (dup) toast(DUP_MSG);
     else if (had && !was && allDone(state)) toast(newUI() ? '🎉 오늘 일곱 칸을 다 채웠어요' : '🎉 오늘 완성! 운동·식단·수면 3개를 다 채웠어요');
     else if (cheer && !bird) toast(cheer);
-    if (newUI() && tab === 'mine' && /^life_set_(goal|off)$/.test(fn)) nuGoalDone(); else redraw(at);
+    if (newUI() && tab === 'mine' && /^life_set_(goal|off)$/.test(fn)) nuGoalDone(); else if (kgLive()) { mlWas = allDone(state); mlDirty = true; } else redraw(at);
     return true;
   } catch (x) {
     const err = document.getElementById('err');
@@ -2205,7 +2208,7 @@ async function upPhotos(datas) {
 }
 const phUrls = new Map();
 /* 아래에서 올라오는 칸(끼니·운동·잘게요·목표). 칸이 비면 저절로 사라진다 */
-const SHEETS = ['exBox', 'mealBox', 'bedBox', 'goalBox'];
+const SHEETS = ['exBox', 'mealBox', 'bedBox', 'goalBox', 'kgBox'];
 const sheetOpen = () => document.body.classList.contains('sheets') ? SHEETS.map(byId).find(x => x && !x.inert && x.innerHTML.trim()) : null;
 function sheetClose() {
   const x = sheetOpen(); if (!x) return false;
@@ -2213,11 +2216,11 @@ function sheetClose() {
   x.innerHTML = ''; return true;
 }
 /* 적던 글이 있으면 닫기 전에 묻는다(운동 글은 exDraft에 남아 묻지 않는다) */
-const sheetDirty = () => ['mNote', 'offTxt', 'why'].map(byId).some(n => n && n.value.trim() && n.value !== n.defaultValue);
+const sheetDirty = () => ['mNote', 'offTxt', 'why', 'kgIn'].map(byId).some(n => n && n.value.trim() && n.value !== n.defaultValue);
 async function sheetTry() { if (!sheetDirty() || await ask('적던 글을 지우고 닫을까요?', '닫기', '계속 적기')) sheetClose(); }
 const $sheetBg = document.createElement('div'); $sheetBg.id = 'sheetBg'; $sheetBg.hidden = true;
 $sheetBg.onclick = () => { if (!sheetDirty()) sheetClose(); }; document.body.appendChild($sheetBg);
-const SHEET_NAME = { exBox: '🏃 운동', mealBox: '🥗 식단', bedBox: '🌙 수면', goalBox: '🎯 이번 주 운동 목표' };
+const SHEET_NAME = { exBox: '🏃 운동', mealBox: '🥗 식단', bedBox: '🌙 수면', goalBox: '🎯 이번 주 운동 목표', kgBox: '체중계 올라가기' };
 const moBar = () => { const g = !CAMP_SITE && !!$app.querySelector(':scope > .nu-head, :scope > .nu-top'); document.querySelectorAll('meta[name="theme-color"]').forEach((m, i) => { const c = g ? colorDeep(colorNow()) : ['#f6f5f1', '#161615'][i]; if (m.content !== c) m.content = c; }); };
 let shWas = null;
 new MutationObserver(rs => {
@@ -3040,19 +3043,19 @@ function weekReport(rows) {
    이번 주에 안 적었으면: 적어 본 사람에게는 맨 위, 아직 안 적어 본 사람에게는 1~7일에만 맨 위. 그 밖에는 아래.
    id = 칸 이름(ib_weight 돌아보기, si_weight 시작 설문). 서버 함수 이름과 받는 꼴은 옛 화면이 폰에 남아 있어 그대로 둔다 */
 let ibEdit = false, ibWk = false /* 옛 동의인 사람이 「일주일에 한 번 적기」를 누름 */, ibSeq = 0;
-const ibCur = d => (d.rows || []).filter(r => d.ask ? r.month === d.today.slice(0, 7) : r.day >= dayAdd(d.today, -dowOf(d.today))).pop(), ibIn = d => { if (d) (d.rows || []).forEach(r => { r.day = r.day || r.month + '-01'; }); return d; }; /* ibIn = 날짜를 안 주는 옛 서버를 만나도 안 멈추게 */
+const ibCur = d => (d.rows || []).filter(r => d.daily ? r.day === d.today : d.ask ? r.month === d.today.slice(0, 7) : r.day >= dayAdd(d.today, -dowOf(d.today))).pop(), ibIn = d => { if (d) (d.rows || []).forEach(r => { r.day = r.day || r.month + '-01'; }); return d; }; /* ibIn = 날짜를 안 주는 옛 서버를 만나도 안 멈추게 */
 const ibRead = e => { const y = e.value.trim().replace(',', '.'); return /^\d{1,3}(\.\d)?$/.test(y) ? +y : null; }, IB_BAD = '체중을 숫자로 적어 주세요. 예) 60.2';
 function ibCard(d) {
   const ws = dayAdd(d.today, -dowOf(d.today)), rows = d.rows || [], cur = ibCur(d), n = x => (+x).toFixed(1), last = rows.slice(-6), name = k => d.ask ? +k.slice(5, 7) + '월' : rvDiff(k, d.today) > 300 ? k.slice(2, 4) + '.' + +k.slice(5, 7) : rvMd(k), say = k => d.ask ? name(k) : rvMdK(k), full = k => (rvDiff(k, d.today) > 300 ? k.slice(2, 4) + '년 ' : '') + (d.ask ? +k.slice(5, 7) + '월' : rvMdK(k)); /* 오래된 것은 해와 달로 */
-  const form = d.can && (!cur || ibEdit || ibWk), a = last.map(r => +r.weight), mx = Math.max(...a), df = a.length > 1 ? Math.round((a[a.length - 1] - a[a.length - 2]) * 10) / 10 : null;
+  const form = d.can && (d.daily ? ibEdit : !cur || ibEdit || ibWk), a = last.map(r => +r.weight), mx = Math.max(...a), df = a.length > 1 ? Math.round((a[a.length - 1] - a[a.length - 2]) * 10) / 10 : null;
   const chart = a.length ? `${df === null ? '' : `<div class="ibh"><span>${say(last[last.length - 2].day)}보다 <b>${df > 0 ? '+' : ''}${n(df)}kg</b></span></div>`}${last.map((r, i) => `<div class="ibr"><span>${name(r.day)}</span><i><u style="width:${(a[i] / mx * 100).toFixed(1)}%"${i === last.length - 1 ? ' class="on"' : ''}></u></i><span>${n(a[i])}kg</span></div>`).join('')}` : '';
-  return `<div class="card" style="margin-bottom:12px"><h2 style="margin:0 0 4px">📏 ${!form ? '내 체중' : d.ask && !ibWk ? '이번 달 체중' : '이번 주 체중'}</h2>
+  return `<div class="card" style="margin-bottom:12px"><h2 style="margin:0 0 4px">📏 ${!form ? '내 체중' : d.daily ? '오늘 체중' : d.ask && !ibWk ? '이번 달 체중' : '이번 주 체중'}</h2>
     <p class="sub" style="margin:0">🔒 숫자는 나만 봐요. 조장도 못 봐요. 운영자는 앱을 고쳐야 할 때만 봐요.</p>
     ${form ? `${cur && !ibWk ? '' : `<p style="margin:8px 0 0">${d.ask && !ibWk ? '한 달에 한 번' : '일주일에 한 번'} 적을 수 있어요. 안 적어도 괜찮아요.</p>`}
       <div class="ibf"><label for="ib_weight">체중</label><input id="ib_weight" type="text" inputmode="decimal" autocomplete="off" maxlength="5" value="${cur && !(ibWk && cur.day < ws) ? n(cur.weight) : ''}"><span>kg</span></div>
       ${ibAsk(d) && !(ibEdit && !ibWk) ? ibAgree(d, !ibWk) : ''}
       <div class="err" id="ibErr"></div><button type="button" class="main" id="ibGo">저장</button>${ibEdit || ibWk ? '<button type="button" class="switch" id="ibNo">취소</button>' : ''}` : ''}
-    ${chart && !ibEdit && !ibWk ? `<div style="margin-top:${form ? 20 : 4}px">${chart}</div>${cur ? `<p class="sub" style="margin:10px 0 0">다음 체중은 ${rvMdK(d.ask ? rvNext(d.today.slice(0, 7) + '-01') : dayAdd(ws, 7))}부터 적을 수 있어요.</p>${d.ask && d.can ? '<button type="button" class="switch" id="ibWeek">일주일에 한 번 적기</button>' : ''}` : ''}
+    ${chart && !ibEdit && !ibWk ? `<div style="margin-top:${form ? 20 : 4}px">${chart}</div>${d.daily ? '<p class="sub" style="margin:10px 0 0">「기록」 화면의 체중계 단추로 하루에 한 번 적을 수 있어요.</p>' : cur ? `<p class="sub" style="margin:10px 0 0">다음 체중은 ${rvMdK(d.ask ? rvNext(d.today.slice(0, 7) + '-01') : dayAdd(ws, 7))}부터 적을 수 있어요.</p>${d.ask && d.can ? '<button type="button" class="switch" id="ibWeek">일주일에 한 번 적기</button>' : ''}` : ''}
       <details style="margin-top:12px"><summary class="sub">고치기 · 지우기</summary><div style="max-height:320px;overflow:auto">${rows.slice().reverse().map(r => `<div class="ibh"><span>${full(r.day)}</span><span>${r === cur && d.can && !form ? '<button type="button" class="pick" id="ibFix">고치기</button> ' : ''}<button type="button" class="pick" data-ibdel="${r.day}" data-n="${full(r.day)}">지우기</button></span></div>`).join('')}</div></details>` : ''}</div>`;
 }
 /* 처음 적는 사람은 꼭, 「달마다」 글에 동의했던 사람(ask)은 원할 때만 체크한다. 체크 안 하면 전처럼 한 달에 한 번이고, 일 년 그래프도 안 보인다(2027-01-01 법무) */
@@ -3068,11 +3071,11 @@ async function loadIb() {
 function paintIb(d) {
   const top = byId('ibTop'), low = byId('ibLow'); if (!top || !low) return;
   if (newUI() && d.can2) d.can = true; /* 혼자 써도 적는다(2026-12-31 룡) */
-  const up = d.can && !ibCur(d) && ((d.rows.length > 0 && !d.ask) || +d.today.slice(8) <= 7);
+  const up = d.can && !d.daily && !ibCur(d) && ((d.rows.length > 0 && !d.ask) || +d.today.slice(8) <= 7);
   top.innerHTML = low.innerHTML = '';
   if (!d.can && !d.rows.length) return;
   (up ? top : low).innerHTML = ibCard(d);
-  const go = byId('ibGo'), send = async (fn, args, msg) => { try { const r = ibIn(await rpc(fn, { p_token: token, ...args })); ibEdit = ibWk = false; paintIb(r); toast(msg); return true; } catch (x) { const e = byId('ibErr'); if (e) e.textContent = x.message; else toast(x.message); return false; } };
+  const go = byId('ibGo'), send = async (fn, args, msg) => { try { const tk = token, r = ibIn(await rpc(fn, { p_token: tk, ...args })); if (tk === token) kgPut(r); ibEdit = ibWk = false; paintIb(r); toast(msg); return true; } catch (x) { const e = byId('ibErr'); if (e) e.textContent = x.message; else toast(x.message); return false; } };
   if (go) go.onclick = async () => {
     const e = byId('ib_weight'), v = ibRead(e), er = byId('ibErr');
     if (v === null) { er.textContent = IB_BAD; e.focus(); return; }
@@ -3965,14 +3968,54 @@ function nuDone(d) {
   if (d.exercise) o.ex = exNote(d) || '했어요'; else if (d.ex_rest) o.ex = '쉬었어요';
   return o;
 }
+/* ---- 체중계 올라가기(2027-01-01 룡 「체중계 올라가기 버튼도 기록에 … 매일해주면 좋은데 … 기록하고 얼마나 지났는지 넣어주는걸로 장치하자」 「체중 체크한 숫자가 나와야겠지」). 운영자 화면에만 먼저(rpOn).
+   단추에 마지막 숫자와 며칠 지났는지, 누르면 숫자 하나. 하루에 한 번은 새 동의(IB_DAY)에 체크한 사람만이고 서버도 그 번호로 가른다. 다른 사람은 전처럼 일주일(또는 한 달)에 한 번 */
+/* 동의 글은 2027-01-01 법무팀이 본 것(모아 두는 기간·적은 시각·첫 화면). 모두에게 켤 때는 채팅방 알림을 따로 나누고 privacy.html도 같이 고친다. 글을 바꾸면 번호도 올린다 */
+const IB_DAY = '2027-01-01d', KG_AGREE = `<label style="display:flex;gap:8px;align-items:flex-start;margin:10px 0"><input type="checkbox" id="kgYes" style="width:20px;height:20px;min-height:0;flex:none"><span>[선택] 체중(건강 정보)과 적은 날짜·시각을 하루에 한 번까지 저장해 첫 화면과 한 해 그래프로 나에게 보여 주고, 적었다는 것만 한 달에 한 번 조 채팅방에 알리는 데 동의</span></label>${tmNote('첫 화면에 마지막 체중이 보여요. 채팅방에는 숫자 없이 이름과 「1월 체중을 적었어요」만 떠요.<br><b>체중은 내가 지우거나 탈퇴하면 바로, 앱을 1년 동안 안 쓰면 자동으로 지워요.</b> 채팅방 글은 90일 뒤 지워요. 동의 안 해도 앱은 그대로 쓸 수 있어요.')}${tmLink('weight')}`, KG_I = '<svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="2" y="3" width="28" height="26" rx="7" fill="#f4f1e8"/><path d="M8 13a8 8 0 0 1 16 0z" fill="#5fbd88"/><path d="M16 12.5l3-4.5" stroke="#143a2c" stroke-width="2" stroke-linecap="round"/><path d="M9 19v5M13.6 19v5M18.4 19v5M23 19v5" stroke="#cfd3c6" stroke-width="2" stroke-linecap="round"/></svg>';
+let kgC = null /* { tk, day, at, d } */, kgBusy = false, kgNo = 0; /* kgNo = 적거나 지운 뒤에 늦게 온 옛 읽기를 버리는 번호 */
+const kgLive = () => { const x = byId('kgBox'); return !!x && !!x.innerHTML; }, kgN = x => (+x).toFixed(1), kgAgo = n => n === 1 ? '어제' : n + '일 전', kgOk = () => kgC && kgC.tk === token && state && kgC.day === state.today;
+function kgTile(d) {
+  const L = d.rows || [], r = L[L.length - 1], p = L[L.length - 2], n = r ? rvDiff(r.day, state.today) : -1, t = (b, s, e) => `<button type="button" class="sc${n ? '' : ' ok'}">${KG_I}<span>${b}<small>${s}</small></span><em>${e}</em></button>`;
+  if (!r) return t('<b>체중계 올라가기</b>', '숫자는 나만 봐요', '적기');
+  if (n) return t(`<b class="k">${kgN(r.weight)}kg</b>`, kgAgo(n) + (n === 1 ? ' 쟀어요' : '에 쟀어요'), '체중계 올라가기');
+  const g = p && rvDiff(p.day, r.day), df = p && Math.round((r.weight - p.weight) * 10) / 10;
+  return t(`<b class="k">✓ ${kgN(r.weight)}kg</b>`, !p ? '오늘 쟀어요' : df ? `오늘 · ${kgAgo(g)}보다 ${df > 0 ? '+' : ''}${kgN(df)}kg` : `오늘 · ${kgAgo(g)}${g === 1 ? '와' : '과'} 같아요`, '고치기');
+}
+function kgPut(d, pop) { kgNo++; kgC = { tk: token, day: d.today, at: Date.now(), d }; kgPaint(pop); }
+/* 체중은 「기록」을 그릴 때마다 묻지 않고 10분에 한 번만 새로 읽는다. 못 읽으면 칸을 비워 둔다 */
+function kgPaint(pop) {
+  const b = byId('scBox'); if (!b) return;
+  if (kgOk()) { b.innerHTML = kgTile(kgC.d); b.firstChild.onclick = kgOpen; if (pop) moGo(b.firstChild, [{ transform: 'scale(.95)' }, { transform: 'none' }], 320); if (Date.now() - kgC.at < 6e5) return; }
+  if (kgBusy) return; kgBusy = true; const tk = token, no = kgNo;
+  rpc('life_inbody_get', { p_token: tk }, true).then(v => { kgBusy = false; if (tk !== token) return kgPaint(); if (no !== kgNo) return kgPaint(); kgC = { tk, day: v.today, at: Date.now(), d: ibIn(v) }; if (kgOk()) kgPaint(); }, () => { kgBusy = false; if (tk !== token) kgPaint(); });
+}
+function kgOpen() {
+  const x = byId('kgBox'); if (!x || sheetOpen()) return;
+  if (!kgOk()) { if (state.today !== seoulToday()) refresh().catch(e => toast(e.message)); else kgPaint(); return; }
+  const d = kgC.d, L = d.rows || [], r = L[L.length - 1], n = r ? rvDiff(r.day, state.today) : 0;
+  x.innerHTML = `<div class="kg-f"><input id="kgIn" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="5" aria-label="체중(kg)"><span>kg</span></div>
+    <p class="sub kg-l">${!r ? '🔒 숫자는 나만 봐요' : n ? `${kgAgo(n)} ${kgN(r.weight)}kg` : `오늘 적은 숫자 ${kgN(r.weight)}kg`}</p>
+    ${d.daily ? '' : KG_AGREE}
+    <div class="err" id="kgErr"></div><button type="button" class="main" id="kgGo">저장</button>`;
+  const go = byId('kgGo'), inp = byId('kgIn'), er = byId('kgErr'), yes = byId('kgYes');
+  inp.oninput = () => { er.textContent = ''; }; inp.onkeydown = e => { if (e.key === 'Enter' && !go.disabled) go.click(); };
+  go.onclick = async () => {
+    const v = ibRead(inp), tk = token; if (v === null) { er.textContent = IB_BAD; inp.focus(); return; }
+    if (yes && !yes.checked) { er.textContent = '위 동의에 체크해 주세요.'; inp.blur(); yes.focus(); return; }
+    go.disabled = true;
+    try { const q = ibIn(await rpc('life_inbody_save', { p_token: tk, p_weight: v, p_muscle: null, p_fat: null, p_ver: yes ? IB_DAY : null })); if (tk !== token) return; if (byId('kgIn') === inp) byId('kgBox').innerHTML = ''; kgPut(q, true); if (!kgOk()) refresh().catch(() => {}); }
+    catch (e) { if (tk !== token) return; if (byId('kgIn') === inp) { er.textContent = e.message; go.disabled = false; } else toast(e.message); kgNo++; if (kgC) kgC.at = 0; kgPaint(); } /* 답만 끊기고 저장은 됐을 수 있어 다시 읽는다 */
+  };
+  inp.focus({ preventScroll: true });
+}
 function nuToday(s, d) {
   const o = nuDone(d), n = snacksIn(d.meals), k = NU.filter(x => o[x[0]]).length, old = nuPrev.day === s.today ? nuPrev.set : null;
   chJust = chEv && o[chEv.k] && chEv.day === s.today && Date.now() - chEv.at < 180000 ? chEv : !!old && Object.keys(o).some(q => !old[q]) ? { k: Object.keys(o).find(q => !old[q]) } : false; nuPrev = { day: s.today, set: o };
   const say = q => !o[q] ? (q === 'bed' ? '잘게요' : '＋ 적기') : q === 'snack' && n > 1 ? n + '번' : ['금식', '쉬었어요'].includes(o[q]) ? o[q] : o[q] === '안 먹었어요' ? '안 먹음' : q === 'bed' || q === 'wake' ? o[q] : '';
   const at = q => q === 'wake' ? 'id="wakeFix"' : q === 'bed' ? 'id="bedBtn"' : q === 'ex' ? 'id="exBtn"' : `data-slot="${q}"${o[q] && q !== 'snack' ? ' data-done="1"' : ''}`;
   return nuRing(s.today, o, old, at, say, k === 7 ? '<b class="all">오늘 다<br>채웠어요</b>' : `<b>${k}<small><i>/</i>7</small></b><span>${k ? `${7 - k}칸 남았어요` : '오늘 채운 칸'}</span>`) + `
-    <div class="nu-ch"><div class="chb" id="chBtn" aria-hidden="true">${chBird('go')}</div><div class="nu-say" id="chSay" aria-live="polite"></div></div>
-    <div id="bedBox"></div><div id="mealBox"></div><div id="exBox"></div>
+    ${rpOn() ? '<div id="scBox"></div>' : ''}<div class="nu-ch"><div class="chb" id="chBtn" aria-hidden="true">${chBird('go')}</div><div class="nu-say" id="chSay" aria-live="polite"></div></div>
+    <div id="bedBox"></div><div id="mealBox"></div><div id="exBox"></div>${rpOn() ? '<div id="kgBox"></div>' : ''}
     <div hidden>${d.bed ? '<button type="button" id="reSleep"></button>' : ''}${d.exercise ? '<button type="button" id="exShare"></button><a href="#" id="exOff"></a>' : ''}</div>
     ${s.in_group === false ? '<p style="margin:0 4px 12px"><a href="#" id="noGroupGo">조가 없어요. 조 탭에서 들어가기 ›</a></p>' : ''}
     <div id="aiBox"></div><div id="heroNext"></div><div id="rxGot"></div>${feedbackPin(s.feedback, '이번 주 적용점 (내가 정함)')}${fixCard()}${pvNotes()}<div id="campBox"></div>`;
@@ -4348,7 +4391,7 @@ function stOpen() {
   const key = e => { if (e.key === 'Escape' && !askDone) stBack(); };
   stBack = () => { if (busy) return; if (step === 5 || step === 7) { step = 6; paint(); } else if (step > 1 && step < 5) { step--; paint(); } else if (step === 1 && !again) { step = 0; paint(); } else if (step < 2) leave().then(y => { if (y) end(); }); else end(); }; /* 저장한 뒤(5)에는 앞 물음으로 돌아가지 않는다 */
   document.addEventListener('keydown', key);
-  const ibOn = () => !!(ib && ib.can2 && !ibCur(ib)), steps = () => ibOn() ? 5 : 4;
+  const ibOn = () => !!(ib && ib.can2 && !ib.daily && !ibCur(ib)), steps = () => ibOn() ? 5 : 4;
   const got = rpc('life_inbody_get', { p_token: tk }, true).then(v => { ib = ibIn(v); if (step < 5 && x.isConnected) bars(); }).catch(() => {});
   const bars = () => { const t = x.querySelector('.st-b'); if (t) t.innerHTML = Array.from({ length: steps() }, (_, i) => `<i class="${i < step ? 'on' : ''}"></i>`).join(''); };
   const say = (m, h, p) => `<div class="st-s"><div>${chBird(m)}</div><p><b tabindex="-1">${h}</b>${p}</p></div>`;
@@ -4394,7 +4437,7 @@ function stOpen() {
     if (v === null) { err(IB_BAD); e.focus(); return; }
     if (c && !c.checked && !ib.ask) { err('저장하려면 동의에 체크해 주세요.'); c.scrollIntoView({ block: 'center', behavior: moOn() ? 'smooth' : 'auto' }); return; }
     busy = true; err(''); sum();
-    try { const r = await rpc('life_inbody_save', { p_token: tk, p_weight: v, p_muscle: null, p_fat: null, p_ver: c && c.checked ? IB_VER : null }); if (token !== tk) return; ib = ibIn(r); busy = false; step = 6; paint(); }
+    try { const r = await rpc('life_inbody_save', { p_token: tk, p_weight: v, p_muscle: null, p_fat: null, p_ver: c && c.checked ? IB_VER : null }); if (token !== tk) return; ib = ibIn(r); kgPut(ib); busy = false; step = 6; paint(); }
     catch (e) { busy = false; if (x.isConnected) { err(e.message); sum(); } }
   };
   const joinCode = async () => {
@@ -4499,6 +4542,7 @@ function nightAsk(d) {
 }
 function cheerHop() { const g = $app.querySelector('.hopg'); if (!g) return; g.classList.remove('hop'); void g.getBoundingClientRect(); g.classList.add('hop'); }
 function nuBind(d) {
+  kgPaint();
   cheerPaint(); if (chJust && !chJust.flew) { chJust.flew = true; cheerHop(); chFly(); } /* 기록 하나에 한 번만 난다. 말은 3분 동안 그대로(2026-12-31 룡) */
   if (chEv && chEv.pop) { chEv.pop = false; const k = chEv.k; setTimeout(() => mealNext(k), 900); } /* 칸이 채워지는 것을 보고 나서 */
   const sg = $app.querySelectorAll('.nu-sg'); $app.querySelectorAll('[data-seg]').forEach(p => p.onclick = () => sg[+p.dataset.seg].click());
@@ -4984,7 +5028,7 @@ async function refresh(soft) { /* soft = 창을 열어 두었으면 닫은 뒤�
   if (restHere()) return restShow();
   
   if (await needName(asked, split)) return;
-  if ((mlLive() || soft && sheetOpen()) && was && was.today === s.today) { if (!mlLive()) mlWas = allDone(s); mlDirty = true; } else render();
+  if ((mlLive() || (soft || kgLive()) && sheetOpen()) && was && was.today === s.today) { if (!mlLive()) mlWas = allDone(s); mlDirty = true; } else render();
   stAsk().then(() => checkInvites()); loadChats(); /* 시작 설문이 먼저, 초대 팝업은 그다음 */
 }
 /* 조 초대 알림(2026-11-24 룡 「조에 초대받았다고 승인/거절 뜨도록」): 앱을 열면 초대가 있는지 보고 팝업을 띄운다.
