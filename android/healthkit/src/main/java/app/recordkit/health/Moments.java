@@ -462,7 +462,7 @@ public final class Moments {
                 .setSmallIcon(icon(c))
                 .setLargeIcon(chick(c))
                 .setContentTitle(SLOT_NAMES[i] + " 사진인가요? 🥗")
-                .setContentText("드신 것을 적으면 사진과 같이 올라가요")
+                .setContentText("뭘 드셨는지 적으면 사진과 같이 올라가요")
                 .setContentIntent(openApp(c, 1))
                 .setAutoCancel(true)
                 .addAction(photoAction(c, found.toString(), slot))
@@ -593,6 +593,11 @@ public final class Moments {
 
     static void notify(Context c, int id, Notification n) {
         try { c.getSystemService(NotificationManager.class).notify(id, n); } catch (SecurityException ignored) {}
+    }
+
+    /** 알림에서 적은 것을 올리는 동안: 같은 자리의 알림을 단추 없는 것으로 덮는다 */
+    static void busy(Context c, int id) {
+        notify(c, id, new Notification.Builder(c, channel(c, CH_INFO)).setSmallIcon(icon(c)).setContentTitle("올리는 중이에요…").setOnlyAlertOnce(true).setTimeoutAfter(60000).build());
     }
 
     static void info(Context c, String text, boolean ok) {
