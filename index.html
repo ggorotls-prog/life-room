@@ -2488,12 +2488,12 @@ function openGoal(e) {
         .finally(() => { const g = byId('offGo'); if (g) g.disabled = false; });
     };
   }
-const pvNotes = () => `${fixTabs() && state.today < '2027-07-01' && (store.get('life_pv0106l') !== '1' || store.get('life_pv0102') !== '1' || store.get('life_pv0109') !== '1' || store.get('life_pv0109b') !== '1') ? '<details class="got" id="pvAll"><summary>📄 1월부터 개인정보 안내가 바뀌어요 · <u>보기</u></summary>' : ''}
+const pvNotes = () => `${fixTabs() && state.today < '2027-07-01' && (store.get('life_pv0106l') !== '1' || store.get('life_pv0102') !== '1' || store.get('life_pv0109c') !== '1' || store.get('life_pv0109b') !== '1') ? '<details class="got" id="pvAll"><summary>📄 1월부터 개인정보 안내가 바뀌어요 · <u>보기</u></summary>' : ''}
     ${!CAMP_SITE && state.today < '2027-07-01' && store.get('life_pv0106l') !== '1' ? '<div class="got" id="pvChat">📄 이제 내가 채팅방에 올린 글과 운동·식사 사진이 조원의 폰 알림에도 떠요. 조원의 잠금화면에 보일 수 있어요. 받는 알림은 폰 설정에서 내용을 숨기거나, 채팅방에서 그 방 알림을 끌 수 있어요.<br><br>생활개선방 조원의 사진은 이제 더 빨리 지워요. 큰 사진은 3일 뒤에 지워요. 채팅방에서는 큰 사진도 작은 사진도 3일만 보여요. 작은 사진은 전처럼 90일 동안 내 기록에 남아요.<br><br>「나만 보기」를 없앴어요. 전에 숨긴 기록은 그대로 나만 봐요. 조에 보이기 싫은 기록은 지난 7일 안에서 지울 수 있어요.<br><br>개인정보처리방침에 새로 들어가는 내용도 있어요. 켜거나 동의한 분에게만, 그때부터 적용돼요.<br>조 채팅방, 체중, 바로 오는 알림, 운동방 잇기, 시작할 때 묻는 질문, 식사 시간, AI 한마디, 피드백 보내기예요.<br>식사 시간은 정하면 식사 알림과 안내에만 써요.<br>시작할 때 묻는 질문은 요즘 잠과 끼니에 관한 거예요. 따로 동의한 분의 답만 생활개선방 조장과 조 관리자도 봐요. 조에 안 들어가도 체중을 적을 수 있어요.<br>AI 한마디는 지난번에 알린 것보다 보는 기록이 늘어, 최근 2주의 식사·운동·잠을 봐요. 하루를 마칠 때 미국 회사 Anthropic으로 보내 만들어요. <a href="privacy.html#바뀐것">바뀐 내용 보기</a><br><a href="#" id="pvChatOk">닫기</a></div>' : ''}
-    ${!CAMP_SITE && state.today < '2027-07-01' && store.get('life_pv0109') !== '1' ? '<div class="got" id="pvKg">📄 이제 체중을 일주일에 한 번까지 적을 수 있어요. 적은 날짜가 남고, 나만 보는 일 년 그래프도 생겨요. 「돌아보기」의 체중 칸에서 새 동의에 체크하면 그때부터 바뀌어요. 체크하지 않으면 전처럼 한 달에 한 번 적어요.<br>새로 가입하거나 구글 계정을 잇는 분은 구글 계정 이름이 이름 칸에 미리 채워져요. 이미 가입한 분은 달라지는 것이 없어요. <a href="privacy.html#바뀐것">바뀐 내용 보기</a><br><a href="#" id="pvKgOk">닫기</a></div>' : ''}
+    ${!CAMP_SITE && state.today < '2027-07-01' && store.get('life_pv0109c') !== '1' ? '<div class="got" id="pvKg">📄 「기록」 화면에 「체중계 올라가기」가 생겼어요. 새로 동의하면 체중을 하루에 한 번까지 적을 수 있어요. 마지막 체중과 며칠 전에 쟀는지도 보여요. 숫자는 나만 봐요. 체중을 적었다고 채팅방에 알릴지는 따로 고를 수 있어요. 동의하지 않으면 전처럼 한 달에 한 번 적으면 되고, 채팅방 알림도 그대로예요. 알림은 「돌아보기」의 체중 칸에서 끌 수 있어요.<br>새로 가입하거나 구글 계정을 잇는 분은 구글 계정 이름이 이름 칸에 미리 채워져요. 이미 가입한 분은 달라지는 것이 없어요. <a href="privacy.html#바뀐것">바뀐 내용 보기</a><br><a href="#" id="pvKgOk">닫기</a></div>' : ''}
     ${!CAMP_SITE && state.today < '2027-07-01' && store.get('life_pv0109b') !== '1' ? '<div class="got" id="pvMn">📄 기상을 적으면 조 채팅방에 「일어났어요」를 올릴 수 있어요. 동의한 분 것만 올라가고 폰 알림은 안 가요. 몇 시에 일어났는지는 안 적지만 글이 올라온 시각은 보여요.<br>평소와 1시간 이상 다르게 주무시거나 일어나신 날에는 아침에 이유를 한 번 여쭤봐요. 고른 이유는 나만 봐요. 둘 다 설정에서 끌 수 있어요.<br>오늘 식사에 글이나 사진을 더하면 그 식사가 채팅방 맨 아래에 다시 떠요. <a href="privacy.html#바뀐것">바뀐 내용 보기</a><br><a href="#" id="pvMnOk">닫기</a></div>' : ''}
     ${!CAMP_SITE && state.today < '2027-07-01' && store.get('life_pv0102') !== '1' ? '<div class="got" id="pvNote">📄 개인정보처리방침이 바뀌어요.<br>1월 1일부터는 로그아웃해도 앱이나 사이트를 마지막으로 쓴 날을 남겨요. 날짜만 남기고, 1년 동안 쓰지 않은 계정을 찾아 지우는 데에만 써요.<br>1월 2일부터는 같은 구글 계정으로 운영자의 다른 앱(업무 기록·SNS 코치 등)도 쓰는 분이 탈퇴하면 「건강 기록」과 「셀체인지 캠프」에 남긴 기록만 지워요. 다른 앱에 로그인하는 데 필요한 정보는 남겨요. <a href="privacy.html#바뀐것">바뀐 내용 보기</a><br><a href="#" id="pvOk">닫기</a></div>' : ''}
-    ${fixTabs() && state.today < '2027-07-01' && (store.get('life_pv0106l') !== '1' || store.get('life_pv0102') !== '1' || store.get('life_pv0109') !== '1' || store.get('life_pv0109b') !== '1') ? '</details>' : ''}`;
+    ${fixTabs() && state.today < '2027-07-01' && (store.get('life_pv0106l') !== '1' || store.get('life_pv0102') !== '1' || store.get('life_pv0109c') !== '1' || store.get('life_pv0109b') !== '1') ? '</details>' : ''}`;
 function renderToday() {
   const s = state, d = s.day;
   if (newUI()) $app.innerHTML = nuToday(s, d); else $app.innerHTML = `
@@ -2524,7 +2524,7 @@ function renderToday() {
   const ml = byId('moLine'); if (ml) ml.onclick = openMoments;
   const pvEnd = () => { const a = byId('pvAll'); if (a && !byId('pvChat') && !byId('pvNote') && !byId('pvKg') && !byId('pvMn')) a.remove(); };
   const pm = byId('pvMnOk'); if (pm) pm.onclick = e => { e.preventDefault(); store.set('life_pv0109b', '1'); byId('pvMn').remove(); pvEnd(); };
-  const pk = byId('pvKgOk'); if (pk) pk.onclick = e => { e.preventDefault(); store.set('life_pv0109', '1'); byId('pvKg').remove(); pvEnd(); };
+  const pk = byId('pvKgOk'); if (pk) pk.onclick = e => { e.preventDefault(); store.set('life_pv0109c', '1'); byId('pvKg').remove(); pvEnd(); };
   const pc = byId('pvChatOk'); if (pc) pc.onclick = e => { e.preventDefault(); store.set('life_pv0106l', '1'); byId('pvChat').remove(); pvEnd(); };
   const wg = byId('weekGo'); if (wg) wg.onclick = e => { e.preventDefault(); goTab('mine'); };
   const pv = byId('pvOk'); if (pv) pv.onclick = e => { e.preventDefault(); store.set('life_pv0102', '1'); byId('pvNote').remove(); pvEnd(); };
@@ -3062,30 +3062,34 @@ function weekReport(rows) {
     <p class="sub" style="margin:6px 0 0">적용점은 나와 조장이 봐요.</p>
     <div id="fbList" style="margin-top:12px"></div></div>`;
 }
-/* 체중(2026-12-31 룡 「골격근 체지방 빼고 체중만 남겨줘」, 옛 인바디): 일주일(일~토)에 한 번, 적은 날짜와 함께(2027-01-01 룡, 피드백 「적은날짜가 남도록 … 주1회」). 적고 싶은 사람만. 본인만 본다(조장도 못 봄).
+/* 체중(2026-12-31 룡 「골격근 체지방 빼고 체중만 남겨줘」, 옛 인바디): 하루에 한 번까지, 적은 날짜와 함께(2027-01-01 룡 「이건 매일해주면 좋은데」, 전에 동의한 사람은 그때 동의한 대로). 적고 싶은 사람만. 본인만 본다(조장도 못 봄).
    이번 주에 안 적었으면: 적어 본 사람에게는 맨 위, 아직 안 적어 본 사람에게는 1~7일에만 맨 위. 그 밖에는 아래.
    id = 칸 이름(ib_weight 돌아보기, si_weight 시작 설문). 서버 함수 이름과 받는 꼴은 옛 화면이 폰에 남아 있어 그대로 둔다 */
-let ibEdit = false, ibWk = false /* 옛 동의인 사람이 「일주일에 한 번 적기」를 누름 */, ibSeq = 0;
+let ibEdit = false, ibWk = false /* 옛 동의인 사람이 「하루에 한 번 적기로 바꾸기」를 누름 */, ibSeq = 0;
 const ibCur = d => (d.rows || []).filter(r => d.daily ? r.day === d.today : d.ask ? r.month === d.today.slice(0, 7) : r.day >= dayAdd(d.today, -dowOf(d.today))).pop(), ibIn = d => { if (d) (d.rows || []).forEach(r => { r.day = r.day || r.month + '-01'; }); return d; }; /* ibIn = 날짜를 안 주는 옛 서버를 만나도 안 멈추게 */
 const ibRead = e => { const y = e.value.trim().replace(',', '.'); return /^\d{1,3}(\.\d)?$/.test(y) ? +y : null; }, IB_BAD = '체중을 숫자로 적어 주세요. 예) 60.2';
 function ibCard(d) {
   const ws = dayAdd(d.today, -dowOf(d.today)), rows = d.rows || [], cur = ibCur(d), n = x => (+x).toFixed(1), last = rows.slice(-6), name = k => d.ask ? +k.slice(5, 7) + '월' : rvDiff(k, d.today) > 300 ? k.slice(2, 4) + '.' + +k.slice(5, 7) : rvMd(k), say = k => d.ask ? name(k) : rvMdK(k), full = k => (rvDiff(k, d.today) > 300 ? k.slice(2, 4) + '년 ' : '') + (d.ask ? +k.slice(5, 7) + '월' : rvMdK(k)); /* 오래된 것은 해와 달로 */
   const form = d.can && (d.daily ? ibEdit : !cur || ibEdit || ibWk), a = last.map(r => +r.weight), mx = Math.max(...a), df = a.length > 1 ? Math.round((a[a.length - 1] - a[a.length - 2]) * 10) / 10 : null;
   const chart = a.length ? `${df === null ? '' : `<div class="ibh"><span>${say(last[last.length - 2].day)}보다 <b>${df > 0 ? '+' : ''}${n(df)}kg</b></span></div>`}${last.map((r, i) => `<div class="ibr"><span>${name(r.day)}</span><i><u style="width:${(a[i] / mx * 100).toFixed(1)}%"${i === last.length - 1 ? ' class="on"' : ''}></u></i><span>${n(a[i])}kg</span></div>`).join('')}` : '';
-  return `<div class="card" style="margin-bottom:12px"><h2 style="margin:0 0 4px">📏 ${!form ? '내 체중' : d.daily ? '오늘 체중' : d.ask && !ibWk ? '이번 달 체중' : '이번 주 체중'}</h2>
+  return `<div class="card" style="margin-bottom:12px"><h2 style="margin:0 0 4px">📏 ${!form ? '내 체중' : d.daily || ibWk || !rows.length ? '오늘 체중' : d.ask ? '이번 달 체중' : '이번 주 체중'}</h2>
     <p class="sub" style="margin:0">🔒 숫자는 나만 봐요. 조장도 못 봐요. 운영자는 앱을 고쳐야 할 때만 봐요.</p>
-    ${form ? `${cur && !ibWk ? '' : `<p style="margin:8px 0 0">${d.ask && !ibWk ? '한 달에 한 번' : '일주일에 한 번'} 적을 수 있어요. 안 적어도 괜찮아요.</p>`}
-      <div class="ibf"><label for="ib_weight">체중</label><input id="ib_weight" type="text" inputmode="decimal" autocomplete="off" maxlength="5" value="${cur && !(ibWk && cur.day < ws) ? n(cur.weight) : ''}"><span>kg</span></div>
-      ${ibAsk(d) && !(ibEdit && !ibWk) ? ibAgree(d, !ibWk) : ''}
+    ${form ? `${cur && !ibWk ? '' : `<p style="margin:8px 0 0">${ibWk || !rows.length ? '하루에 한 번까지' : d.ask ? '한 달에 한 번' : '일주일에 한 번'} 적을 수 있어요. 안 적어도 괜찮아요.</p>`}
+      <div class="ibf"><label for="ib_weight">체중</label><input id="ib_weight" type="text" inputmode="decimal" autocomplete="off" maxlength="5" value="${cur && !(ibWk && cur.day < d.today) ? n(cur.weight) : ''}"><span>kg</span></div>
+      ${ibAsk(d) && !(ibEdit && !ibWk) ? ibAgree(d, 'ibC', ibWk ? '' : ' ') : ''}
       <div class="err" id="ibErr"></div><button type="button" class="main" id="ibGo">저장</button>${ibEdit || ibWk ? '<button type="button" class="switch" id="ibNo">취소</button>' : ''}` : ''}
-    ${chart && !ibEdit && !ibWk ? `<div style="margin-top:${form ? 20 : 4}px">${chart}</div>${d.daily ? '<p class="sub" style="margin:10px 0 0">「기록」 화면의 체중계 단추로 하루에 한 번 적을 수 있어요.</p>' : cur ? `<p class="sub" style="margin:10px 0 0">다음 체중은 ${rvMdK(d.ask ? rvNext(d.today.slice(0, 7) + '-01') : dayAdd(ws, 7))}부터 적을 수 있어요.</p>${d.ask && d.can ? '<button type="button" class="switch" id="ibWeek">일주일에 한 번 적기</button>' : ''}` : ''}
-      <details style="margin-top:12px"><summary class="sub">고치기 · 지우기</summary><div style="max-height:320px;overflow:auto">${rows.slice().reverse().map(r => `<div class="ibh"><span>${full(r.day)}</span><span>${r === cur && d.can && !form ? '<button type="button" class="pick" id="ibFix">고치기</button> ' : ''}<button type="button" class="pick" data-ibdel="${r.day}" data-n="${full(r.day)}">지우기</button></span></div>`).join('')}</div></details>` : ''}</div>`;
+    ${chart && !ibEdit && !ibWk ? `<div style="margin-top:${form ? 20 : 4}px">${chart}</div>${d.daily ? '<p class="sub" style="margin:10px 0 0">「기록」 화면의 체중계 단추로 하루에 한 번 적을 수 있어요.</p>' : cur ? `<p class="sub" style="margin:10px 0 0">다음 체중은 ${rvMdK(d.ask ? rvNext(d.today.slice(0, 7) + '-01') : dayAdd(ws, 7))}부터 적을 수 있어요.</p>${d.ask && d.can ? '<button type="button" class="switch" id="ibWeek">하루에 한 번 적기로 바꾸기</button>' : ''}` : ''}
+      <details style="margin-top:12px"><summary class="sub">고치기 · 지우기${d.rooms || d.share ? ' · 채팅방 알림' : ''}</summary>${d.rooms || d.share ? `<div class="ibh"><span>체중을 적었다는 사실만<br>한 달에 한 번 조 채팅방에 알리기: <b>${d.share ? '켜짐' : '꺼짐'}</b></span><button type="button" class="pick" id="ibSh">${d.share ? '끄기' : '켜기'}</button></div>` : ''}<div style="max-height:320px;overflow:auto">${rows.slice().reverse().map(r => `<div class="ibh"><span>${full(r.day)}</span><span>${r === cur && d.can && !form ? '<button type="button" class="pick" id="ibFix">고치기</button> ' : ''}<button type="button" class="pick" data-ibdel="${r.day}" data-n="${full(r.day)}">지우기</button></span></div>`).join('')}</div></details>` : ''}</div>`;
 }
 /* 처음 적는 사람은 꼭, 「달마다」 글에 동의했던 사람(ask)은 원할 때만 체크한다. 체크 안 하면 전처럼 한 달에 한 번이고, 일 년 그래프도 안 보인다(2027-01-01 법무) */
 const ibAsk = d => !(d.rows || []).length || !!d.ask;
-const IB_VER = '2027-01-01b'; /* 체중 동의 글의 번호. 글을 바꾸면 이것과 서버 life_inbody_get·save의 번호를 같이 바꾼다 */
-const IB_AGREE = `<label style="display:flex;gap:8px;align-items:flex-start;margin:10px 0"><input type="checkbox" id="ibC" style="width:20px;height:20px;min-height:0;flex:none"><span>[선택] 체중(건강 정보)과 적은 날짜를 일주일에 한 번까지 저장해 일 년까지 비교하고, 적었다는 것만 한 달에 한 번 조 채팅방에 알리는 데 동의</span></label>${tmNote('채팅방에는 숫자 없이 이름과 「1월 체중을 적었어요」만 떠요.<br><b>내가 지우거나 탈퇴하면 바로, 1년 동안 안 쓰면 자동으로 지워요.</b> 동의 안 해도 앱은 그대로 쓸 수 있어요.')}${tmLink('weight')}`;
-const ibAgree = (d, opt) => (d.ask ? `<p style="margin:10px 0 0"><b>이제 체중을 일주일에 한 번 적을 수 있어요.</b> 적은 날짜가 남고, 나만 보는 일 년 그래프도 생겨요.${opt ? ' 아래 동의에 체크하지 않으면 전처럼 한 달에 한 번 적어요.' : ''} 전에 적어 둔 체중은 그대로 있어요.</p>` : '') + IB_AGREE;
+const IB_VER = '2027-01-01e'; /* 체중 동의 글의 번호. 글을 바꾸면 이것과 서버 life_inbody_get·save의 번호를 같이 바꾼다 */
+/* 동의는 두 칸(2027-01-01 법무팀: 채팅방 알림을 싫어하는 사람도 체중은 적을 수 있게). 둘째 칸은 채팅방에 들어간 사람에게만. 돌아보기·시작 설문·체중계 단추가 같이 쓴다 */
+const ibBox = (d, id) => `<label style="display:flex;gap:8px;align-items:flex-start;margin:10px 0"><input type="checkbox" id="${id}" style="width:20px;height:20px;min-height:0;flex:none"><span>[선택] 체중(건강 정보)과 체중을 적은 날짜·시각을 하루에 한 번까지 저장해 「기록」 화면과 일 년 그래프로 나에게 보여 주는 데 동의</span></label>${d.rooms ? `<label style="display:flex;gap:8px;align-items:flex-start;margin:10px 0"><input type="checkbox" id="${id}S" style="width:20px;height:20px;min-height:0;flex:none"><span>[선택] 체중을 적었다는 사실만 한 달에 한 번 조 채팅방에 알리는 데 동의<small style="display:block;color:var(--sub)">첫 칸만 체크해도 적을 수 있어요.</small></span></label>` : ''}${tmNote(`「기록」 화면에 마지막 체중이 보여요. 숫자는 나만 보고, 운영자는 앱을 고쳐야 할 때만 봐요.${d.rooms ? ' 채팅방에는 숫자 없이 이름과 「1월 체중을 적었어요」만 떠요. 나중에 들어가는 조 채팅방에도, 알림을 켠 조원의 폰에도 떠요.' : ''}<br><b>체중은 내가 지우거나 탈퇴하면 바로 지워져요. 앱을 1년 동안 안 쓰면 자동으로 지워져요.</b>${d.rooms ? ' 채팅방 글은 90일 뒤에 지워져요.' : ''} 동의 안 해도 앱은 그대로 쓸 수 있어요.`)}${tmLink('weight')}`;
+const ibAgree = (d, id, opt) => (d.ask ? `<p style="margin:10px 0 0"><b>이제 체중을 하루에 한 번까지 적을 수 있어요.</b> 적은 날짜가 남고, 나만 보는 일 년 그래프도 생겨요.${opt ? ` 아래 ${d.rooms ? '첫 칸' : '동의'}에 체크하지 않으면 전처럼 ${opt.trim() ? opt : ''}한 달에 한 번 적으면 돼요.` : ''} 전에 적어 둔 체중은 그대로 있어요.${d.rooms && d.share ? ' 둘째 칸을 비워 두면 지금까지 뜨던 채팅방 알림이 꺼져요.' : ''}</p>` : '') + ibBox(d, id);
+/* 채팅방 알림을 나중에 켤 때도 동의라서 무엇이 어디에 뜨는지 먼저 보인다(법무팀) */
+const ibShAsk = () => { const p = ask('체중을 적었다고\n조 채팅방에 알릴까요?', '동의하고 켜기', '안 켤래요', '들어가 있는 조 채팅방마다 내 이름과 「1월 체중을 적었어요」(건강 정보)가 한 달에 한 번 떠요. 나중에 들어가는 방에도 떠요. 숫자는 안 떠요. 조원과 조장이 보고, 알림을 켠 조원의 폰에도 떠요. 90일 뒤에 지워져요. 안 켜도 체중은 그대로 적을 수 있어요.'), x = document.createElement('div'); x.innerHTML = tmLink('weight'); byId('askNote').after(x); return p.then(ok => { x.remove(); return ok; }); };
+const ibSave = (v, c) => { const s = c && byId(c.id + 'S'); return { p_weight: v, p_muscle: null, p_fat: null, p_ver: c && c.checked ? IB_VER : null, p_share: c && c.checked && s ? s.checked : null }; }; /* c = 첫 칸(없으면 이미 동의한 사람) */
 async function loadIb() {
   if (!fixTabs() || !byId('ibTop')) return;
   const tk = token, q = ++ibSeq; let d; try { d = ibIn(await rpc('life_inbody_get', { p_token: tk }, true)); } catch (e) { return; }
@@ -3104,11 +3108,12 @@ function paintIb(d) {
     if (v === null) { er.textContent = IB_BAD; e.focus(); return; }
     const c = byId('ibC'); if (c && !c.checked && (!d.ask || ibWk)) { er.textContent = '아래 동의에 체크해 주세요.'; return; }
     go.disabled = true;
-    const ok = await send('life_inbody_save', { p_weight: v, p_muscle: null, p_fat: null, p_ver: c && c.checked ? IB_VER : null }, '저장했어요');
+    const ok = await send('life_inbody_save', ibSave(v, c), '저장했어요');
     if (!ok) { if (byId('ibGo')) byId('ibGo').disabled = false; } else if (byId('ibLow') && byId('ibLow').firstChild) byId('ibLow').scrollIntoView({ block: 'start' });
   };
   if (byId('ibNo')) byId('ibNo').onclick = () => { ibEdit = ibWk = false; paintIb(d); };
   if (byId('ibWeek')) byId('ibWeek').onclick = () => { ibWk = true; paintIb(d); };
+  if (byId('ibSh')) byId('ibSh').onclick = async () => { if (!d.share && !(await ibShAsk())) return; send('life_inbody_share', { p_on: !d.share }, d.share ? '이제 채팅방에 안 알려요. 전에 뜬 글은 채팅방에서 지울 수 있어요.' : '매달 처음 적을 때 채팅방에 한 번 알려요').then(ok => { const e = byId('ibSh'); if (ok && e) e.closest('details').open = true; }); };
   if (byId('ibFix')) byId('ibFix').onclick = () => { ibEdit = true; paintIb(d); };
   [...top.querySelectorAll('[data-ibdel]'), ...low.querySelectorAll('[data-ibdel]')].forEach(b => b.onclick = async () => {
     if (await ask(`${b.dataset.n} 체중을 지울까요?\n지우면 되돌릴 수 없어요.`, '지우기')) send('life_inbody_del', { p_month: b.dataset.ibdel }, '지웠어요');
@@ -3991,15 +3996,14 @@ function nuDone(d) {
   if (d.exercise) o.ex = exNote(d) || '했어요'; else if (d.ex_rest) o.ex = '쉬었어요';
   return o;
 }
-/* ---- 체중계 올라가기(2027-01-01 룡 「체중계 올라가기 버튼도 기록에 … 매일해주면 좋은데 … 기록하고 얼마나 지났는지 넣어주는걸로 장치하자」 「체중 체크한 숫자가 나와야겠지」). 운영자 화면에만 먼저(scOn).
-   단추에 마지막 숫자와 며칠 지났는지, 누르면 숫자 하나. 하루에 한 번은 새 동의(IB_DAY)에 체크한 사람만이고 서버도 그 번호로 가른다. 다른 사람은 전처럼 일주일(또는 한 달)에 한 번 */
-/* 동의 글은 2027-01-01 법무팀이 본 것(모아 두는 기간·적은 시각·첫 화면). 모두에게 켤 때는 채팅방 알림을 따로 나누고 privacy.html도 같이 고친다. 글을 바꾸면 번호도 올린다 */
-const IB_DAY = '2027-01-01d', KG_AGREE = `<label style="display:flex;gap:8px;align-items:flex-start;margin:10px 0"><input type="checkbox" id="kgYes" style="width:20px;height:20px;min-height:0;flex:none"><span>[선택] 체중(건강 정보)과 적은 날짜·시각을 하루에 한 번까지 저장해 첫 화면과 한 해 그래프로 나에게 보여 주고, 적었다는 것만 한 달에 한 번 조 채팅방에 알리는 데 동의</span></label>${tmNote('첫 화면에 마지막 체중이 보여요. 채팅방에는 숫자 없이 이름과 「1월 체중을 적었어요」만 떠요.<br><b>체중은 내가 지우거나 탈퇴하면 바로, 앱을 1년 동안 안 쓰면 자동으로 지워요.</b> 채팅방 글은 90일 뒤 지워요. 동의 안 해도 앱은 그대로 쓸 수 있어요.')}${tmLink('weight')}`, KG_I = '<svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="2" y="3" width="28" height="26" rx="7" fill="#f4f1e8"/><path d="M8 13a8 8 0 0 1 16 0z" fill="#5fbd88"/><path d="M16 12.5l3-4.5" stroke="#143a2c" stroke-width="2" stroke-linecap="round"/><path d="M9 19v5M13.6 19v5M18.4 19v5M23 19v5" stroke="#cfd3c6" stroke-width="2" stroke-linecap="round"/></svg>';
+/* ---- 체중계 올라가기(2027-01-01 룡 「체중계 올라가기 버튼도 기록에 … 매일해주면 좋은데 … 기록하고 얼마나 지났는지 넣어주는걸로 장치하자」 「체중 체크한 숫자가 나와야겠지」). 
+   단추에 마지막 숫자와 며칠 지났는지, 누르면 숫자 하나. 숫자와 며칠은 하루에 한 번 동의(daily)한 사람에게만 보이고, 전에 동의한 사람은 새 동의에 체크하기 전에는 전처럼 돌아보기에서 적는다 */
+const KG_I = '<svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="2" y="3" width="28" height="26" rx="7" fill="#f4f1e8"/><path d="M8 13a8 8 0 0 1 16 0z" fill="#5fbd88"/><path d="M16 12.5l3-4.5" stroke="#143a2c" stroke-width="2" stroke-linecap="round"/><path d="M9 19v5M13.6 19v5M18.4 19v5M23 19v5" stroke="#cfd3c6" stroke-width="2" stroke-linecap="round"/></svg>';
 let kgC = null /* { tk, day, at, d } */, kgBusy = false, kgNo = 0; /* kgNo = 적거나 지운 뒤에 늦게 온 옛 읽기를 버리는 번호 */
 const kgLive = () => ['kgBox', 'mnBox'].some(k => { const x = byId(k); return !!x && !!x.innerHTML; }), kgN = x => (+x).toFixed(1), kgAgo = n => n === 1 ? '어제' : n + '일 전', kgOk = () => kgC && kgC.tk === token && state && kgC.day === state.today;
 function kgTile(d) {
-  const L = d.rows || [], r = L[L.length - 1], p = L[L.length - 2], n = r ? rvDiff(r.day, state.today) : -1, t = (b, s, e) => `<button type="button" class="sc${n ? '' : ' ok'}">${KG_I}<span>${b}<small>${s}</small></span><em>${e}</em></button>`;
-  if (!r) return t('<b>체중계 올라가기</b>', '숫자는 나만 봐요', '적기');
+  const L = d.rows || [], r = L[L.length - 1], p = L[L.length - 2], n = r && d.daily ? rvDiff(r.day, state.today) : -1, t = (b, s, e) => `<button type="button" class="sc${n ? '' : ' ok'}">${KG_I}<span>${b}<small>${s}</small></span><em>${e}</em></button>`;
+  if (!r || !d.daily) return t('<b>체중계 올라가기</b>', '숫자는 나만 봐요', '적기');
   if (n) return t(`<b class="k">${kgN(r.weight)}kg</b>`, kgAgo(n) + (n === 1 ? ' 쟀어요' : '에 쟀어요'), '체중계 올라가기');
   const g = p && rvDiff(p.day, r.day), df = p && Math.round((r.weight - p.weight) * 10) / 10;
   return t(`<b class="k">✓ ${kgN(r.weight)}kg</b>`, !p ? '오늘 쟀어요' : df ? `오늘 · ${kgAgo(g)}보다 ${df > 0 ? '+' : ''}${kgN(df)}kg` : `오늘 · ${kgAgo(g)}${g === 1 ? '와' : '과'} 같아요`, '고치기');
@@ -4017,16 +4021,16 @@ function kgOpen() {
   if (!kgOk()) { if (state.today !== seoulToday()) refresh().catch(e => toast(e.message)); else kgPaint(); return; }
   const d = kgC.d, L = d.rows || [], r = L[L.length - 1], n = r ? rvDiff(r.day, state.today) : 0;
   x.innerHTML = `<div class="kg-f"><input id="kgIn" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="5" aria-label="체중(kg)"><span>kg</span></div>
-    <p class="sub kg-l">${!r ? '🔒 숫자는 나만 봐요' : n ? `${kgAgo(n)} ${kgN(r.weight)}kg` : `오늘 적은 숫자 ${kgN(r.weight)}kg`}</p>
-    ${d.daily ? '' : KG_AGREE}
+    <p class="sub kg-l">${!r || !d.daily ? '🔒 숫자는 나만 봐요' : n ? `${kgAgo(n)} ${kgN(r.weight)}kg` : `오늘 적은 숫자 ${kgN(r.weight)}kg`}</p>
+    ${d.daily ? '' : ibAgree(d, 'kgYes', '「돌아보기」에서 ')}
     <div class="err" id="kgErr"></div><button type="button" class="main" id="kgGo">저장</button>`;
   const go = byId('kgGo'), inp = byId('kgIn'), er = byId('kgErr'), yes = byId('kgYes');
-  inp.oninput = () => { er.textContent = ''; }; inp.onkeydown = e => { if (e.key === 'Enter' && !go.disabled) go.click(); };
+  inp.oninput = () => { er.textContent = ''; }; if (yes) yes.onchange = inp.oninput; inp.onkeydown = e => { if (e.key === 'Enter' && !go.disabled) go.click(); };
   go.onclick = async () => {
     const v = ibRead(inp), tk = token; if (v === null) { er.textContent = IB_BAD; inp.focus(); return; }
-    if (yes && !yes.checked) { er.textContent = '위 동의에 체크해 주세요.'; inp.blur(); yes.focus(); return; }
+    if (yes && !yes.checked) { er.textContent = `위 ${d.rooms ? '첫 칸' : '동의'}에 체크해 주세요.`; inp.blur(); yes.focus(); return; }
     go.disabled = true;
-    try { const q = ibIn(await rpc('life_inbody_save', { p_token: tk, p_weight: v, p_muscle: null, p_fat: null, p_ver: yes ? IB_DAY : null })); if (tk !== token) return; if (byId('kgIn') === inp) byId('kgBox').innerHTML = ''; kgPut(q, true); if (!kgOk()) refresh().catch(() => {}); }
+    try { const q = ibIn(await rpc('life_inbody_save', { p_token: tk, ...ibSave(v, yes) })); if (tk !== token) return; if (byId('kgIn') === inp) byId('kgBox').innerHTML = ''; kgPut(q, true); if (!kgOk()) refresh().catch(() => {}); }
     catch (e) { if (tk !== token) return; if (byId('kgIn') === inp) { er.textContent = e.message; go.disabled = false; } else toast(e.message); kgNo++; if (kgC) kgC.at = 0; kgPaint(); } /* 답만 끊기고 저장은 됐을 수 있어 다시 읽는다 */
   };
   inp.focus({ preventScroll: true });
@@ -4502,7 +4506,7 @@ function stOpen() {
       <div class="st-c"><h3>일주일에 밤 9시 넘어 먹는 날은요?</h3><div class="st-n">${ST_NIGHT.map((t, i) => opt('night', i + 1, t)).join('')}</div></div>`;
     if (step === 4) return say('run', mon ? '이번에는 무엇을 바꿔 볼까요?' : '하나만 바꿔 볼까요?', '한 달 동안 제가 옆에서 응원할게요.') + `<div class="st-c"><div class="st-l">${ST_GORD.map(g => stDid(g, A) ? '' : opt('goal', g, ST_GOAL[g - 1])).join('')}</div><input id="stGt" maxlength="30" autocomplete="off" aria-label="바꾸고 싶은 것" placeholder="바꾸고 싶은 것 예) 물 자주 마시기" value="${esc(A.goal_text)}"${A.goal === 5 ? '' : ' hidden'}><p class="st-u" id="stGn"${A.goal === 5 ? '' : ' hidden'}>${share ? '조장도 봐요. ' : ''}병이나 약 이름은 적지 말아 주세요.</p>
       <h3 style="margin-top:14px">왜 바꾸고 싶으세요?</h3><input id="stWhy" maxlength="60" autocomplete="off" aria-label="바꾸고 싶은 이유" placeholder="안 적어도 돼요" value="${esc(A.why)}"><p class="st-u">🔒 이유는 조장도 못 봐요.</p></div>`;
-    if (step === 5) return say('go', '체중도 적어 둘까요?', `원하는 분만 ${ib.ask ? '한 달에' : '일주일에'} 한 번 적으면 돼요.`) + `<div class="st-c"><div class="st-t"><label for="si_weight">체중</label><input id="si_weight" type="text" inputmode="decimal" autocomplete="off" maxlength="5"><span>kg</span></div><p class="st-u">🔒 체중은 조장도 못 봐요.</p>${!ibAsk(ib) ? '' : ibAgree(ib, true).replace('id="ibC"', 'id="siC"')}</div>`;
+    if (step === 5) return say('go', '체중도 적어 둘까요?', `원하는 분만 ${ib.ask ? '한 달에 한 번 ' : ''}적으면 돼요.`) + `<div class="st-c"><div class="st-t"><label for="si_weight">체중</label><input id="si_weight" type="text" inputmode="decimal" autocomplete="off" maxlength="5"><span>kg</span></div><p class="st-u">🔒 체중은 조장도 못 봐요.</p>${!ibAsk(ib) ? '' : ibAgree(ib, 'siC', ' ')}</div>`;
     if (step === 7) return say('go', '조 코드를 넣어 주세요', '조장에게 받은 코드예요.') + `<div class="st-c"><input id="stCode" maxlength="12" placeholder="조 코드" aria-label="조 코드" autocomplete="off" autocapitalize="characters" style="text-transform:uppercase"><p class="st-u">${invWhat(2)}</p></div><div class="st-c"><h3>코드가 없으세요?</h3><p style="margin:0;line-height:1.6">조장에게 내 이름으로 초대해 달라고 하세요. 초대가 오면 앱을 열 때 알려 드려요.</p></div>`;
     const r = stLast(), f = stD.rows.length > 1 ? stD.rows[0] : null;
     return say('party', mon ? '한 달 동안 애쓰셨어요!' : f ? '다시 적으셨네요!' : '이제 시작이에요!', f ? '처음과 비교해 봤어요.' : '한 달 뒤 다시 여쭤보고 지금과 비교해 드릴게요.') + `<div class="st-c">${stTable(r, f, ib)}</div>`;
@@ -4528,7 +4532,7 @@ function stOpen() {
     if (v === null) { err(IB_BAD); e.focus(); return; }
     if (c && !c.checked && !ib.ask) { err('저장하려면 동의에 체크해 주세요.'); c.scrollIntoView({ block: 'center', behavior: moOn() ? 'smooth' : 'auto' }); return; }
     busy = true; err(''); sum();
-    try { const r = await rpc('life_inbody_save', { p_token: tk, p_weight: v, p_muscle: null, p_fat: null, p_ver: c && c.checked ? IB_VER : null }); if (token !== tk) return; ib = ibIn(r); kgPut(ib); busy = false; step = 6; paint(); }
+    try { const r = await rpc('life_inbody_save', { p_token: tk, ...ibSave(v, c) }); if (token !== tk) return; ib = ibIn(r); kgPut(ib); busy = false; step = 6; paint(); }
     catch (e) { busy = false; if (x.isConnected) { err(e.message); sum(); } }
   };
   const joinCode = async () => {
@@ -4691,7 +4695,7 @@ const nuXt = w => `<div class="card" style="padding:10px 12px"><div class="nu-xg
    한 줄 = 한 끼, 한 칸 = 하루. 그림은 적은 글의 낱말로만 고른다(사진은 읽지 않는다). 빈칸은 점 하나로 두고 안 먹었다고 말하지 않는다.
    셈은 모두 이 폰에서 한다(AI 없음). 2027-01-01 룡 「응 일단켜」로 모두에게 켬(rpOn) */
 const rpOn = () => newUI();
-const scOn = () => newUI() && !!state.op; /* 체중계 올라가기 단추는 아직 운영자에게만 */
+const scOn = () => newUI(); /* 체중계 올라가기 단추 */
 /* [그림, 세는 이름, 낱말]. 위에서부터 찾고, 찾은 글자는 지워 두 번 세지 않는다(떡국이 떡으로, 국수가 국으로 세지지 않게).
    음식 낱말은 세 곳에 있다: 여기(그림·순위), DW(하루 보고의 채소·단백질), CH_FOOD(병아리 말). 낱말을 고치면 셋을 같이 본다 */
 const FD = [['', '', /설탕|사탕|천국|약국|알바(?![가-힣])|\d+\s*회|(^|[^가-힣])[한중미영태외결전각]국(?![가-힣])/g], ['🍲', '국·찌개', /떡국|만둣국|만두국|[가-힣]*국밥/g], ['🍛', '볶음밥', /[가-힣]*볶음밥/g], ['🍜', '라면', /[가-힣]*(라면|라멘)/g], ['🍝', '파스타', /[가-힣]*(파스타|스파게티)/g], ['🍜', '국수', /[가-힣]*(국수|우동|짬뽕|냉면|짜장면?|자장면|쫄면|소면|메밀면|소바|볶음면)/g],
@@ -4878,7 +4882,7 @@ function rvArea(k, M, all, K, now, y, kAsk) {
   }
   if (k === 'kg') {
     const v = M.map(x => { const q = K.filter(r => +r.day.slice(5, 7) === x.m).pop(); return q ? +q.weight : null; }), q = K.length ? K[K.length - 1] : null, d = K.length > 1 ? Math.round((q.weight - K[0].weight) * 10) / 10 : 0;
-    return { h: kAsk === 'err' ? '체중을<br>불러오지 못했어요' : kAsk ? '체중을 일주일에 한 번<br>적으면 여기에 모여요' : !q ? (now ? '체중을 적으면<br>여기에 모여요' : none) : K.length < 2 ? `${rvMdK(q.day)}에는<br>${rvY((+q.weight).toFixed(1) + 'kg')}이었어요` : d ? `${rvMdK(K[0].day)}보다<br>${rvY(Math.abs(d).toFixed(1) + 'kg')} ${d > 0 ? '늘었어요' : '줄었어요'}` : `${rvMdK(K[0].day)}과<br>같아요`, l: now ? '가장 최근 체중' : '그해 마지막 체중', b: q ? (+q.weight).toFixed(1) + 'kg' : '-', v, f: x => x.toFixed(1), n: kAsk === 'err' ? '잠시 뒤에 다시 열어 주세요.' : kAsk ? '「한 주」의 체중 칸에서 새 동의에 체크하고 적으면 여기에 그래프가 나와요.' : '달마다 마지막으로 적은 체중이에요. 나만 볼 수 있어요.' };
+    return { h: kAsk === 'err' ? '체중을<br>불러오지 못했어요' : kAsk ? '하루에 한 번 적기로 바꾸면<br>체중이 여기에 모여요' : !q ? (now ? '체중을 적으면<br>여기에 모여요' : none) : K.length < 2 ? `${rvMdK(q.day)}에는<br>${rvY((+q.weight).toFixed(1) + 'kg')}이었어요` : d ? `${rvMdK(K[0].day)}보다<br>${rvY(Math.abs(d).toFixed(1) + 'kg')} ${d > 0 ? '늘었어요' : '줄었어요'}` : `${rvMdK(K[0].day)}과<br>같아요`, l: now ? '가장 최근 체중' : '그해 마지막 체중', b: q ? (+q.weight).toFixed(1) + 'kg' : '-', v, f: x => x.toFixed(1), n: kAsk === 'err' ? '잠시 뒤에 다시 열어 주세요.' : kAsk ? '「한 주」의 체중 칸에서 새 동의에 체크하고 적으면 여기에 그래프가 나와요.' : '달마다 마지막으로 적은 체중이에요. 나만 볼 수 있어요.' };
   }
   const f = k === 'ex' ? x => x.ex : k === 'meal' ? x => rvMeal(x) === 3 : rvGood, v = P.map(x => x.s.n ? day(x, f) : null), N = D.filter(f).length, w = k === 'meal' ? D.filter(x => rvMeal(x)).length : N, r = { v, f: x => x + '일', b: N + '일' };
   while (v.length < 12) v.push(null);
