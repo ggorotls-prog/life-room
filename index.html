@@ -265,6 +265,10 @@
   /* 서로 응원·연속 기록·에너지(2026-11-19) */
   .fire { font-size: 13px; font-weight: 700; color: var(--sun); margin-left: 4px; white-space: nowrap; }
   .en { font-size: 13px; font-weight: 700; color: var(--sun); margin-left: 6px; white-space: nowrap; }
+  /* 내가 채팅방에 올린 것에 온 반응(기록 화면, 2027-01-01 룡) */
+  .rxg { background: var(--main-soft); border-radius: 12px; padding: 4px 14px; margin: 0 0 12px; }
+  .rxg button { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; margin: 0; padding: 6px 0; background: none; border: 0; border-radius: 0; color: var(--ink); font-size: 15px; font-weight: 400; text-align: left; }
+  .rxg span { flex: 1; min-width: 0; line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; } .rxg em { flex: none; font-style: normal; font-size: 18px; } .rxg p { margin: 0 0 8px; font-size: 13px; color: var(--sub); }
   /* 「오늘 우리 조」 한눈에 아이콘(2026-11-20) */
   .dots.icons { display: flex; gap: 6px; letter-spacing: 0; }
   .consent p { margin: 6px 0 4px; font-size: 15px; }
@@ -1391,7 +1395,7 @@ function dropKeys() {
   social = null; camp = null;
   try { if (phone && phone.setToken) phone.setToken(''); } catch (e) {}
 }
-function logout() { fdAt = 0; setFdN(0); byId('fdTxt').value = ''; fdSent = null; store.del('life_fd'); if (nightEnd) nightEnd(false); if (mtEnd) mtEnd('out'); mt = mealWant = null; mtKey = ''; mtBusy = nightBack = false; ['life_mt', 'life_mt_later', 'life_last'].forEach(k => store.del(k)); if (stEnd) stEnd(true); if (byId('start')) byId('start').remove(); stD = null; stTk = ''; stBusy = false; if (askDone) askDone(false); document.documentElement.classList.remove('mo'); moSc = ''; chShot = {}; mlC = {}; mlSay = null; mlDirty = false; chEv = chJust = false; nuPrev = { day: '', set: null }; pastC = { key: '', m: {}, rest: null }; pastLate = pastTouched = false; rvC = {}; document.body.classList.remove('nu'); ['ios', 'inst', 'push', 'app'].forEach(k => store.del('life_su_' + k)); setupBusy = false; aiInfo = null; aiAsk = false; chRows = null; chKey = ''; store.del('life_ai_no'); chats = null; chatId = null; chatItems = []; chatDraft = ''; tabInfo = { boss: false, op: false, hero: false, all: [] }; store.del('life_chats'); store.del('life_tabs'); store.del('life_split'); setTimeout(paintSetup); pastDay = null; wakeForm = false; pushLogout(); store.del('life_token_op'); ctShareOn = null; store.del('life_ct_ok'); store.del('life_ct_off'); store.del('life_ct_later'); dropKeys(); lcTok = null; token = null; store.del('life_token'); store.del('life_unlocked'); exDraft = { photo: null, thumb: null, note: '' }; exShareData = null; exPrepping = null; state = null; tab = 'today'; camp = null; campEdit = false; campDraft = null; groupsView = null; groupOpen = null; manageKey = null; social = null; heroInfo = null; nameKind = null; loginKind = null; screenSeq++; byId('menuBtn').hidden = true; byId('amBg').hidden = true; byId('invBg').hidden = true; invCount = 0; invLastCheck = 0; invLater.clear(); unforcePw(); renderAuth('login'); }
+function logout() { fdAt = 0; setFdN(0); byId('fdTxt').value = ''; fdSent = null; store.del('life_fd'); if (nightEnd) nightEnd(false); if (mtEnd) mtEnd('out'); mt = mealWant = null; mtKey = ''; mtBusy = nightBack = false; ['life_mt', 'life_mt_later', 'life_last', 'life_rx_seen'].forEach(k => store.del(k)); if (stEnd) stEnd(true); if (byId('start')) byId('start').remove(); stD = null; stTk = ''; stBusy = false; if (askDone) askDone(false); document.documentElement.classList.remove('mo'); moSc = ''; chShot = {}; mlC = {}; mlSay = null; mlDirty = false; chEv = chJust = false; nuPrev = { day: '', set: null }; pastC = { key: '', m: {}, rest: null }; pastLate = pastTouched = false; rvC = {}; document.body.classList.remove('nu'); ['ios', 'inst', 'push', 'app'].forEach(k => store.del('life_su_' + k)); setupBusy = false; aiInfo = null; aiAsk = false; chRows = null; chKey = ''; store.del('life_ai_no'); chats = null; chatId = null; chatItems = []; chatDraft = ''; tabInfo = { boss: false, op: false, hero: false, all: [] }; store.del('life_chats'); store.del('life_tabs'); store.del('life_split'); setTimeout(paintSetup); pastDay = null; wakeForm = false; pushLogout(); store.del('life_token_op'); ctShareOn = null; store.del('life_ct_ok'); store.del('life_ct_off'); store.del('life_ct_later'); dropKeys(); lcTok = null; token = null; store.del('life_token'); store.del('life_unlocked'); exDraft = { photo: null, thumb: null, note: '' }; exShareData = null; exPrepping = null; state = null; tab = 'today'; camp = null; campEdit = false; campDraft = null; groupsView = null; groupOpen = null; manageKey = null; social = null; heroInfo = null; nameKind = null; loginKind = null; screenSeq++; byId('menuBtn').hidden = true; byId('amBg').hidden = true; byId('invBg').hidden = true; invCount = 0; invLastCheck = 0; invLater.clear(); unforcePw(); renderAuth('login'); }
 
 /* 시간 고르기: 30분 단위, 00:00부터 위에서 아래로(2026-11-24 룡) */
 function timeOptions(startHour, selected) {
@@ -2492,6 +2496,7 @@ function renderToday() {
   const ng = byId('noGroupGo'); if (ng) ng.onclick = e => { e.preventDefault(); goTab('group'); };
   if (camp) paintCamp(); /* 다시 그릴 때 캠프 칸이 비지 않게 */
   loadSocial();
+  gotPaint(); gotPull();
   loadAi();
   bindFix();
   /* 끼니를 누르면 「사진」 또는 「글로 적기」를 고른다(2026-11-20 룡: 사진을 못 찍었어도 뭐 먹었는지는 남기게) */
@@ -3941,7 +3946,7 @@ function nuToday(s, d) {
     <div id="bedBox"></div><div id="mealBox"></div><div id="exBox"></div>
     <div hidden>${d.bed ? '<button type="button" id="reSleep"></button>' : ''}${d.exercise ? '<button type="button" id="exShare"></button><a href="#" id="exOff"></a>' : ''}</div>
     ${s.in_group === false ? '<p style="margin:0 4px 12px"><a href="#" id="noGroupGo">조가 없어요. 조 탭에서 들어가기 ›</a></p>' : ''}
-    <div id="aiBox"></div><div id="heroNext"></div>${feedbackPin(s.feedback, '이번 주 적용점 (내가 정함)')}${fixCard()}${pvNotes()}<div id="campBox"></div>`;
+    <div id="aiBox"></div><div id="heroNext"></div><div id="rxGot"></div>${feedbackPin(s.feedback, '이번 주 적용점 (내가 정함)')}${fixCard()}${pvNotes()}<div id="campBox"></div>`;
 }
 /* 「안 먹었어요」 · 「쉬었어요」: 적은 것이 없을 때만. 다시 누르면 취소 */
 const nuMark = (box, what, on, t, day, done) => {
@@ -5782,6 +5787,7 @@ async function loadChats() {
   if (chatWant) { chatWant = false; if (chatOn() && !writing() && !sheetOpen()) { goTab('chat'); return; } }
   if (tab === 'chat' && (first || had !== look()) && !writing()) { chatItems = []; render(); }
   else { if ($tabs.innerHTML) renderTabs(); if (tab === 'group') { if (had !== look()) chatSwitch(); paintUnread(); } }
+  if (tab === 'today') gotPull();
   paintSetup();
 }
 const chatKey = x => x.k + x.id;
@@ -5808,12 +5814,34 @@ const rxHtml = x => { const l = rxOf(chatKey(x)); return l.length ? `<div class=
 function rxTake(g, tk, m) { if (tk !== token) return; const was = JSON.stringify(chatRx); chatRx = { g, t: tk, m: m || {} }; if (tab === 'chat' && chatNow() && chatNow().id === g && JSON.stringify(chatRx) !== was) paintChat(); }
 async function rxPull() {
   const c = chatNow(), tk = token, q = rxSeq; if (!c || !c.on || !c.agreed) return;
-  try { const m = await rpc('life_chat_rx', { p_token: tk, p_group: c.id }, true); if (q === rxSeq) rxTake(c.id, tk, m); } catch (e) {} /* 반응을 못 받아도 대화는 그대로 */
+  try { const m = await rpc('life_chat_rx', { p_token: tk, p_group: c.id }, true); if (q === rxSeq) rxTake(c.id, tk, m); if (tk === token && tab === 'chat' && !document.hidden) gotSeen(c.id); } catch (e) {} /* 반응을 못 받아도 대화는 그대로 */
 }
 async function rxSend(k, e) {
   const c = chatNow(), tk = token; if (!c) return;
   const q = ++rxSeq, mine = rxOf(k).find(r => r.me);
   try { const m = await rpc('life_chat_react', { p_token: tk, p_group: c.id, p_k: k[0], p_id: +k.slice(1), p_e: mine && mine.e === e ? null : e }); if (q === rxSeq) rxTake(c.id, tk, m); } catch (x) { toast(x.message); }
+}
+/* 기록 화면 병아리 아래: 내가 채팅방에 올린 것에 온 반응(2027-01-01 룡 「응원 나오던 자리를 내가 채팅방에 올린것에 반응한 것으로」).
+   누르면 그 글로 간다. 그 채팅방을 보면 사라지고, 안 봐도 하루 뒤에는 서버가 안 준다(같은 날 룡 「계속뜨지?」) */
+let gotRx = { t: null, l: [] }, rxGo = null;
+const gotRead = () => { try { return JSON.parse(store.get('life_rx_seen') || '{}') || {}; } catch (e) { return {}; } };
+function gotSeen(g) { const s = gotRead(); s[g] = Math.max(Date.now(), ...gotRx.l.filter(x => x.g === g).map(x => +new Date(x.at))); store.set('life_rx_seen', JSON.stringify(s)); }
+async function gotPull() {
+  const tk = token; if (!byId('rxGot') || !chatOn()) return;
+  try { const l = await rpc('life_chat_got', { p_token: tk }, true); if (tk !== token || !Array.isArray(l)) return; gotRx = { t: tk, l }; gotPaint(); } catch (e) {} /* 못 받아도 기록 화면은 그대로 */
+}
+function gotPaint() {
+  const box = byId('rxGot'); if (!box) return;
+  const s = gotRead(), m = new Map();
+  (gotRx.t === token ? gotRx.l : []).forEach(x => {
+    if (+new Date(x.at) <= (s[x.g] || 0)) return;
+    const k = x.g + ':' + x.k + x.id, r = m.get(k) || { x, who: [], e: [] }; m.set(k, r);
+    if (!r.who.includes(x.who)) r.who.push(x.who); if (!r.e.includes(x.e)) r.e.push(x.e);
+  });
+  const L = [...m.values()], what = x => x.k === 'm' ? '채팅' : x.kind === 'exercise' ? '운동 기록' : ((SLOTS.find(q => q[0] === x.slot) || [])[1] || '식사') + ' 기록';
+  const html = L.length ? `<div class="rxg">${L.slice(0, 3).map(r => `<button type="button" data-g="${r.x.g}" data-k="${esc(r.x.k + r.x.id)}"><span><b>${r.who.slice(0, 2).map(w => esc(w) + '님').join(', ')}</b>${r.who.length > 2 ? ` 외 ${r.who.length - 2}명` : ''}이 내 ${what(r.x)}에</span><em>${r.e.slice(0, 3).map(esc).join('')}</em></button>`).join('')}${L.length > 3 ? `<p>그 밖에 ${L.length - 3}개 글에도 반응이 왔어요</p>` : ''}</div>` : '';
+  if (box.innerHTML !== html) box.innerHTML = html;
+  box.querySelectorAll('button').forEach(b => b.onclick = () => { rxGo = { k: b.dataset.k, t: 0 }; openFromPush('./?chat=' + b.dataset.g); });
 }
 function rxClose() { const b = byId('rxBg'); if (b) b.remove(); }
 function rxOpen(el) {
@@ -5833,7 +5861,7 @@ function rxOpen(el) {
 }
 const rxStop = () => { clearTimeout(rxT); rxT = null; };
 document.addEventListener('pointerdown', e => {
-  rxStop(); rxEat = false;
+  rxStop(); rxEat = false; rxGo = null;
   const el = e.target.closest && e.target.closest('#chatList [data-rk]'); if (!el || e.button || e.target.closest('.crx, .cdelc')) return;
   rxAt = [e.clientX, e.clientY]; rxT = setTimeout(() => { rxT = null; if (!el.isConnected) return; rxEat = true; rxOpen(el); }, 450);
 }, true);
@@ -5860,7 +5888,11 @@ function paintChat(bottom) {
     try { const l = await rpc('life_chat_list', { p_token: token, p_group: c.id, p_before: chatItems[0].at }); chatMore = l.length >= 40; chatMerge(l); paintChat(); scrollTo(0, scrollY + document.documentElement.scrollHeight - h); }
     catch (x) { toast(x.message); old.disabled = false; }
   };
-  if (bottom || near) { const end = () => scrollTo(0, document.documentElement.scrollHeight); end(); box.querySelectorAll('img:not(.cn-im)').forEach(i => { if (!i.complete) i.onload = end; }); }
+  /* 기록 화면에서 반응을 누르고 왔으면 그 글을 보여 준다(최근 대화에 없으면 맨 아래). 사진이 늦게 떠 밀려도 3초 동안 붙잡고, 손을 대면 놓는다 */
+  if (rxGo && chatItems.length) { if (!rxGo.t) rxGo.t = Date.now() + 3000; else if (Date.now() > rxGo.t) rxGo = null; }
+  const go = rxGo && rxGo.t ? box.querySelector(`[data-rk="${rxGo.k}"]`) : null;
+  if (go) { const mid = () => { if (rxGo && go.isConnected && Date.now() < rxGo.t) go.scrollIntoView({ block: 'center' }); }; mid(); box.querySelectorAll('img').forEach(i => { if (!i.complete) i.addEventListener('load', mid); }); }
+  else if (bottom || near) { const end = () => scrollTo(0, document.documentElement.scrollHeight); end(); box.querySelectorAll('img:not(.cn-im)').forEach(i => { if (!i.complete) i.onload = end; }); }
 }
 /* first = 방을 열 때. full = 최근 40개를 통째로 다시(지운 것·숨긴 것·고친 것까지 맞춘다). 그 밖에는 새 것만 */
 let chatFullAt = 0;
