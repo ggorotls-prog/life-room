@@ -609,6 +609,7 @@
       <button type="button" class="am-item" id="amWs" hidden><span>☀️ 「일어났어요」 채팅방에 올리기</span><small class="am-n" id="amWsN"></small><span class="am-go">›</span></button>
       <button type="button" class="am-item" id="amWy" hidden><span>😴 평소와 다르게 잔 이유 묻기</span><small class="am-n" id="amWyN"></small><span class="am-go">›</span></button>
       <button type="button" class="am-item" id="amCt" hidden><span id="amCtTxt">📤 카톡 표에 내 이름 넣기</span><span class="am-go">›</span></button>
+      <button type="button" class="am-item" id="amCs" hidden><span id="amCsTxt">🌙 카톡 표에 내 수면 줄 넣기</span><span class="am-go">›</span></button>
       <button type="button" class="am-item" id="amInst" hidden><span>📲 홈 화면에 설치</span><span class="am-go">›</span></button>
       <button type="button" class="am-item" id="amPush" hidden><span id="amPushTxt">🔔 알림 받기</span><span class="am-go">›</span></button>
       <button type="button" class="am-item" id="amAi" hidden><span>🤖 AI 한마디 받기</span><span class="am-go">›</span></button>
@@ -643,8 +644,8 @@
       <p class="sub" id="pwMust" hidden>처음 비밀번호예요. 나만 아는 새 비밀번호로 바꿔 주세요. 바꾼 비밀번호는 다른 사람이 알 수 없어요.</p>
       <div class="consent" id="pwConsent" hidden><b>시작하기 전에</b><ul>
         <li>식단과 운동은 우리 조 사람들과 함께 봅니다.</li>
-        <li>수면과 컨디션은 조장과 나만 봅니다.</li>
-        <li>조장은 체크표 사진을 조 카톡방에 올려요. 체크표에는 내 이름(실명)이 나와요. 식단을 올렸는지와 운동했는지도 같이 나와요. 1단계 운동방에도 들어가 있으면 내 「운동했어요」가 그 운동방에도 실명으로 올라가요. 그 운동방 조장은 운동표 사진을 카톡방에 올려요.</li>
+        <li>잠든 시각·일어난 시각과 컨디션은 나와 조장, 조 관리자만 봅니다.</li>
+        <li>조장은 체크표 사진을 조 카톡방에 올려요. 체크표에는 내 이름(실명)이 나와요. 식단을 올렸는지와 운동했는지도 같이 나와요. 수면을 적었는지는 따로 동의한 사람 것만 나와요. 1단계 운동방에도 들어가 있으면 내 「운동했어요」가 그 운동방에도 실명으로 올라가요. 그 운동방 조장은 운동표 사진을 카톡방에 올려요.</li>
         <li>기록은 돌봄과 건강 관리에만 씁니다. 나중에 분석을 시작할 때는 먼저 알려 드립니다.</li>
         <li>원하면 언제든 기록을 모두 지워 드립니다.</li>
       </ul></div>
@@ -1423,7 +1424,7 @@ function dropKeys() {
   social = null; camp = null;
   try { if (phone && phone.setToken) phone.setToken(''); } catch (e) {}
 }
-function logout() { kgC = mnC = null; mnSeen = ''; ['life_mn_day', 'life_mn_s', 'life_mn_w'].forEach(k => store.del(k)); fdAt = 0; setFdN(0); byId('fdTxt').value = ''; fdSent = null; store.del('life_fd'); if (nightEnd) nightEnd(false); if (rpEnd) rpEnd('out'); rpSeen = ''; if (mtEnd) mtEnd('out'); mt = mealWant = null; mtKey = ''; mtBusy = nightBack = false; ['life_mt', 'life_mt_later', 'life_last', 'life_rx_seen', 'life_rp'].forEach(k => store.del(k)); if (stEnd) stEnd(true); if (byId('start')) byId('start').remove(); stD = null; stTk = ''; stBusy = false; if (askDone) askDone(false); document.documentElement.classList.remove('mo'); moSc = ''; chShot = {}; mlC = {}; mlSay = null; mlDirty = false; chEv = chJust = false; nuPrev = { day: '', set: null }; pastC = { key: '', m: {}, rest: null }; pastLate = pastTouched = false; rvC = {}; document.body.classList.remove('nu'); ['ios', 'inst', 'push', 'app'].forEach(k => store.del('life_su_' + k)); setupBusy = false; aiInfo = null; aiAsk = false; chRows = null; chKey = ''; store.del('life_ai_no'); chats = null; chatId = null; chatItems = []; chatDraft = ''; tabInfo = { boss: false, op: false, hero: false, all: [] }; store.del('life_chats'); store.del('life_tabs'); store.del('life_split'); setTimeout(paintSetup); pastDay = null; wakeForm = false; pushLogout(); store.del('life_token_op'); ctShareOn = null; store.del('life_ct_ok'); store.del('life_ct_off'); store.del('life_ct_later'); dropKeys(); lcTok = null; token = null; store.del('life_token'); store.del('life_unlocked'); exDraft = { photo: null, thumb: null, note: '' }; exShareData = null; exPrepping = null; state = null; tab = 'today'; camp = null; campEdit = false; campDraft = null; groupsView = null; groupOpen = null; manageKey = null; social = null; heroInfo = null; nameKind = null; loginKind = null; screenSeq++; byId('menuBtn').hidden = true; byId('amBg').hidden = true; byId('invBg').hidden = true; invCount = 0; invLastCheck = 0; invLater.clear(); unforcePw(); renderAuth('login'); }
+function logout() { kgC = mnC = null; mnSeen = ''; ['life_mn_day', 'life_mn_s', 'life_mn_w'].forEach(k => store.del(k)); fdAt = 0; setFdN(0); byId('fdTxt').value = ''; fdSent = null; store.del('life_fd'); if (nightEnd) nightEnd(false); if (rpEnd) rpEnd('out'); rpSeen = ''; if (mtEnd) mtEnd('out'); mt = mealWant = null; mtKey = ''; mtBusy = nightBack = false; ['life_mt', 'life_mt_later', 'life_last', 'life_rx_seen', 'life_rp'].forEach(k => store.del(k)); if (stEnd) stEnd(true); if (byId('start')) byId('start').remove(); stD = null; stTk = ''; stBusy = false; if (askDone) askDone(false); document.documentElement.classList.remove('mo'); moSc = ''; chShot = {}; mlC = {}; mlSay = null; mlDirty = false; chEv = chJust = false; nuPrev = { day: '', set: null }; pastC = { key: '', m: {}, rest: null }; pastLate = pastTouched = false; rvC = {}; document.body.classList.remove('nu'); ['ios', 'inst', 'push', 'app'].forEach(k => store.del('life_su_' + k)); setupBusy = false; aiInfo = null; aiAsk = false; chRows = null; chKey = ''; store.del('life_ai_no'); chats = null; chatId = null; chatItems = []; chatDraft = ''; tabInfo = { boss: false, op: false, hero: false, all: [] }; store.del('life_chats'); store.del('life_tabs'); store.del('life_split'); setTimeout(paintSetup); pastDay = null; wakeForm = false; pushLogout(); store.del('life_token_op'); ctShareOn = ctSleepOn = null; store.del('life_ct_ok'); store.del('life_ct_off'); store.del('life_ct_later'); store.del('life_cs_ok'); store.del('life_cs_no'); dropKeys(); lcTok = null; token = null; store.del('life_token'); store.del('life_unlocked'); exDraft = { photo: null, thumb: null, note: '' }; exShareData = null; exPrepping = null; state = null; tab = 'today'; camp = null; campEdit = false; campDraft = null; groupsView = null; groupOpen = null; manageKey = null; social = null; heroInfo = null; nameKind = null; loginKind = null; screenSeq++; byId('menuBtn').hidden = true; byId('amBg').hidden = true; byId('invBg').hidden = true; invCount = 0; invLastCheck = 0; invLater.clear(); unforcePw(); renderAuth('login'); }
 
 /* 시간 고르기: 30분 단위, 00:00부터 위에서 아래로(2026-11-24 룡) */
 function timeOptions(startHour, selected) {
@@ -3185,10 +3186,10 @@ async function renderMine(openDay) {
     const t = new Date((state.today || seoulToday()) + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() - 7);
     const editFrom = t.toISOString().slice(0, 10);
     const wkNav = fixTabs(), md = d => +d.slice(5, 7) + '/' + +d.slice(8, 10);
-    $app.innerHTML = `${wkNav ? `<h1>내 한 주</h1><div style="display:flex;align-items:center;justify-content:space-between;margin:4px 0 10px"><button type="button" id="wkPrev" aria-label="지난 주" style="min-width:48px"${mineBack >= 52 ? ' disabled' : ''}>◀</button><b>${md(rows[6].day)} ~ ${md(rows[0].day)}${mineBack ? '' : ' · 최근 7일'}</b><button type="button" id="wkNext" aria-label="다음 주" style="min-width:48px"${mineBack ? '' : ' disabled'}>▶</button></div>${seg('mine', [['sum', '요약'], ['day', '날짜별']], openDay ? mineView = 'day' : mineView)}` : '<h1>내 기록</h1><p class="sub" style="margin-bottom:12px">최근 2주예요. 수면과 컨디션은 조장과 나만 봐요.<br>지난 7일은 날짜를 눌러 고칠 수 있어요.</p>'}
+    $app.innerHTML = `${wkNav ? `<h1>내 한 주</h1><div style="display:flex;align-items:center;justify-content:space-between;margin:4px 0 10px"><button type="button" id="wkPrev" aria-label="지난 주" style="min-width:48px"${mineBack >= 52 ? ' disabled' : ''}>◀</button><b>${md(rows[6].day)} ~ ${md(rows[0].day)}${mineBack ? '' : ' · 최근 7일'}</b><button type="button" id="wkNext" aria-label="다음 주" style="min-width:48px"${mineBack ? '' : ' disabled'}>▶</button></div>${seg('mine', [['sum', '요약'], ['day', '날짜별']], openDay ? mineView = 'day' : mineView)}` : '<h1>내 기록</h1><p class="sub" style="margin-bottom:12px">최근 2주예요. 잠든 시각·일어난 시각과 컨디션은 나와 조장, 조 관리자만 봐요.<br>지난 7일은 날짜를 눌러 고칠 수 있어요.</p>'}
       ${wkNav ? `<div data-view="sum"${mineView === 'sum' ? '' : ' hidden'}><div id="ibTop"></div>` : ''}${wkNav && mineBack ? weekReport(rows).replace('이번 한 주 보고 <span class="sub" style="font-weight:400">최근 7일</span>', '이 주 보고') : weekReport(rows)}${wkNav ? `<div id="ibLow"></div></div><div data-view="day"${mineView === 'day' ? '' : ' hidden'}>` : ''}
       <div id="dayBox"></div>
-      <div class="card"${wkNav ? ' id="recCard"' : ''}>${wkNav ? '<p class="sub" style="margin:0 0 8px">날짜를 누르면 고칠 수 있어요(지난 7일). 수면과 컨디션은 ' + (CAMP_SITE ? '조장과 나만' : '나와 조장, 조 관리자만') + ' 봐요.</p>' : ''}<div style="overflow-x:auto">${recordTable(wkNav ? rows.slice(0, 7) : rows, editFrom)}</div></div>${wkNav ? '</div>' : ''}`;
+      <div class="card"${wkNav ? ' id="recCard"' : ''}>${wkNav ? '<p class="sub" style="margin:0 0 8px">날짜를 누르면 고칠 수 있어요(지난 7일). 잠든 시각·일어난 시각과 컨디션은 ' + (CAMP_SITE ? '조장과 나만' : '나와 조장, 조 관리자만') + ' 봐요.</p>' : ''}<div style="overflow-x:auto">${recordTable(wkNav ? rows.slice(0, 7) : rows, editFrom)}</div></div>${wkNav ? '</div>' : ''}`;
     bindSeg('mine', v => { mineView = v; });
     if (byId('goalBtn')) byId('goalBtn').onclick = openGoal;
     if (wkNav) { byId('wkPrev').onclick = () => { mineBack++; renderMine(); }; byId('wkNext').onclick = () => { mineBack--; renderMine(); }; }
@@ -4948,7 +4949,7 @@ async function renderRv(openDay, stale) {
       if (now) L.push(`<details class="card rv-c rv-n"><summary><span><small>다음 주에 해 볼 것</small><b id="rvNote"></b></span><em id="rvNoteGo"></em></summary>
         <textarea class="fb" id="fbNote" maxlength="200" aria-label="다음 주에 해 볼 것" placeholder="예) 11시 전에 눕기"></textarea><div class="err" id="fbErr"></div><button class="main" id="fbGo" type="button">${FB_BTN}</button><p class="sub" style="margin:6px 0 0">나와 조장이 봐요.</p><div id="fbList" style="margin-top:12px"></div></details>`);
       const un = A.D.reduce((a, x) => a + (x.r.unlocks || []).length, 0);
-      L.push(`<details class="card rv-c nu-more" id="recCard"><summary>날짜별로 보기 · 고치기</summary><p class="sub" style="margin:0 0 8px">날짜를 누르면 고칠 수 있어요(지난 7일). 수면과 컨디션은 ${CAMP_SITE ? '조장과 나만' : '나와 조장, 조 관리자만'} 봐요.<br>에너지 ⚡${A.D.reduce((a, x) => a + energyDay(x.r), 0)}${un ? ` · 긴급 해제 ${un}회` : ''}</p><div style="overflow-x:auto">${recordTable(A.D.map(x => ({ unlocks: [], ...x.r })).reverse(), dayAdd(t, -7))}</div></details>`, now ? '<div id="ibLow"></div>' : '');
+      L.push(`<details class="card rv-c nu-more" id="recCard"><summary>날짜별로 보기 · 고치기</summary><p class="sub" style="margin:0 0 8px">날짜를 누르면 고칠 수 있어요(지난 7일). 잠든 시각·일어난 시각과 컨디션은 ${CAMP_SITE ? '조장과 나만' : '나와 조장, 조 관리자만'} 봐요.<br>에너지 ⚡${A.D.reduce((a, x) => a + energyDay(x.r), 0)}${un ? ` · 긴급 해제 ${un}회` : ''}</p><div style="overflow-x:auto">${recordTable(A.D.map(x => ({ unlocks: [], ...x.r })).reverse(), dayAdd(t, -7))}</div></details>`, now ? '<div id="ibLow"></div>' : '');
     } else {
       const W = []; for (let d = from; d <= end; d = dayAdd(d, 7)) { const e = dayAdd(d, 6); W.push({ d, e, i: W.length + 1, done: e < t, s: d > t ? null : rvStat(by, d, e < t ? e : t) }); }
       const all = rvStat(by, from, to), P = W.filter(x => x.s), mx = Math.max(480, ...P.map(x => x.s.sleep || 0)); /* 막대는 3시간부터 그려 주마다 달라진 것이 보이게(시안대로). 숫자는 막대 안에 그대로 적는다 */
@@ -5148,7 +5149,7 @@ document.addEventListener('visibilitychange', () => { if (state && state.op) che
 const invLater = new Set();
 function invWhat(stage) {
   return stage === 3 ? '들어가면 이 조 사람들이 내 운동·식단·영양제 기록을 볼 수 있어요. 잠든 시각·일어난 시각과 컨디션은 조장과 나만 볼 수 있어요. 조장은 체크표 사진을 조 카톡방에 올려요. 체크표에는 내 이름(실명)이 나와요. 식단을 올렸는지와 운동했는지도 같이 나와요.'
-       : stage === 2 ? '들어가면 이 조 사람들이 내 운동·식단 기록을 볼 수 있어요. 잠든 시각·일어난 시각과 컨디션은 나와 조장, 조 관리자만 볼 수 있어요. ' + (stD && stD.share && stD.rows.length ? '시작할 때 적은 답도 조장과 조 관리자가 봐요(나이대와 이유는 빼고요). 보이기 싫으면 들어가기 전에 「돌아보기」에서 끄면 돼요. ' : '') + '조장은 체크표 사진을 조 카톡방에 올려요. 체크표에는 내 이름(실명)이 나와요. 식단을 올렸는지와 운동했는지도 같이 나와요.'
+       : stage === 2 ? '들어가면 이 조 사람들이 내 운동·식단 기록을 볼 수 있어요. 잠든 시각·일어난 시각과 컨디션은 나와 조장, 조 관리자만 볼 수 있어요. ' + (stD && stD.share && stD.rows.length ? '시작할 때 적은 답도 조장과 조 관리자가 봐요(나이대와 이유는 빼고요). 보이기 싫으면 들어가기 전에 「돌아보기」에서 끄면 돼요. ' : '') + '조장은 체크표 사진을 조 카톡방에 올려요. 체크표에는 내 이름(실명)이 나와요. 식단을 올렸는지와 운동했는지도 같이 나와요. 수면을 적었는지는 따로 동의한 사람 것만 나와요.'
        : '들어가면 이 방 사람들이 내 운동 기록을 볼 수 있어요. 운동방 조장은 실명과 운동했는지가 적힌 운동표 사진을 카톡방에 올려요.';
 }
 function setInvCount(n) { if (n !== invCount) { invCount = n; if ($tabs.innerHTML) renderTabs(); } }
@@ -5167,22 +5168,36 @@ async function checkInvites(force) {
   const list = (v.invites || []).filter(i => CAMP_SITE ? i.stage === 3 : i.stage !== 3); /* 셀체인지 주소: 캠프 조 초대만 */
   setInvCount(list.length);
   showInvite(list);
-  if (byId('invBg').hidden && !CAMP_SITE) ctConsent();
+  if (byId('invBg').hidden && !CAMP_SITE) ctConsent((v.groups || []).some(g => g.stage === 2 && (g.members || []).some(m => m.mine)));
 }
 /* 카톡 표 동의(2026-11-25 룡 「무조건」 + 법무사 「이미 가입한 사람은 한 번 다시 동의」): 12-02부터 동의 안 한 사람에게 한 번 묻는다.
    동의하기 전까지 서버는 그 사람을 체크표 사진과 운동방 넣기에서 뺀다 */
 let ctAsking = false;
 const ctMsg = () => (CAMP_SITE ? '[필수] 조장이' : '[선택] 조원끼리 서로 확인하고 응원하려고, 조장이') + ' 조 카톡방에 올리는 체크표 사진에 내 줄(이름(실명), 식단을 올렸는지, 운동했는지)이 들어가요.\n1단계 운동방에도 들어가 있으면, 내 「운동했어요」가 그 운동방에 실명으로 올라가요. 이 기록은 운동표 사진에 담겨 카톡방에도 올라가요.\n카톡에 올라간 사진은 운영자가 지울 수 없어요.\n동의하기 전까지는 체크표 사진과 운동방에 내 기록을 넣지 않아요. 조에서는 언제든 나갈 수 있어요.' + (CAMP_SITE ? '' : '\n동의하지 않아도 앱은 그대로 쓸 수 있어요. 언제든 메뉴(☰) → 설정에서 끌 수 있어요. 끄면 그다음 사진부터 빠져요.');
-async function ctConsent() {
-  if (!pushOpen() || ctAsking || !invCanShow() || store.get('life_ct_ok') === '1' || store.get('life_ct_off') === '1' || store.get('life_ct_later') === state.today) return;
+async function ctConsent(inSt2) { /* inSt2 = 체크표가 있는 조(2단계)의 조원 */
+  const cs = inSt2 && store.get('life_cs_ok') !== '1' && store.get('life_cs_no') !== '1';
+  if (!pushOpen() || ctAsking || !invCanShow() || (store.get('life_ct_ok') === '1' && !cs) || store.get('life_ct_off') === '1' || store.get('life_ct_later') === state.today) return;
   let r; try { r = await rpc('life_ct_share', { p_token: token }); } catch (e) { return; }
-  if (r.on) { store.set('life_ct_ok', '1'); return; }
+  if (r.on) { store.set('life_ct_ok', '1'); if (cs) csConsent(r.sleep); return; }
   if (!invCanShow()) return;
   ctAsking = true;
   const ok = await ask(ctMsg(), '동의', '나중에');
   ctAsking = false;
   if (!ok) { store.set('life_ct_later', state.today); return; }
-  try { await rpc('life_ct_share', { p_token: token, p_on: true }); store.set('life_ct_ok', '1'); toast('동의했어요'); } catch (x) { toast(x.message); }
+  try { await rpc('life_ct_share', { p_token: token, p_on: true }); store.set('life_ct_ok', '1'); toast('동의했어요'); } catch (x) { toast(x.message); return; }
+  if (cs) csConsent(false);
+}
+/* 체크표 사진의 수면 줄(2027-01-01 룡 「여기는 수면이 안나온다 나오게 해줘」): 수면은 건강 정보라 이름 넣기와 따로 한 번 묻는다. 「안 넣기」면 다시 묻지 않고, 켜고 끄는 곳은 설정 */
+const CS_MSG = '[선택] 조장이 조 카톡방에 올리는 체크표 사진에 내 수면 줄(건강 정보)도 넣을까요?', CS_NOTE = '수면을 적었는지 조원끼리 서로 확인하고 응원하려고 넣어요. 내 이름(실명) 칸에 수면을 적은 날만 보라색으로 표시되고, 몇 시에 자고 일어났는지는 나오지 않아요. 이미 적은 이번 주와 지난주 것도 나올 수 있어요.<br><b>그 카톡방에 있는 사람이 모두 봐요.</b> 나중에 들어가는 조의 카톡방에도 올라가요.<br><b>끄거나 탈퇴할 때까지 넣고, 1년 동안 앱을 안 쓰면 지워요.</b> 카톡에 올라간 사진은 그 방에 계속 남을 수 있고 운영자가 지울 수 없어요.<br>넣지 않아도 앱은 그대로 쓸 수 있어요. 언제든 메뉴(☰) → 설정에서 끌 수 있어요. 끄면 그다음 사진부터 빠져요.';
+/* 굵은 글(보는 사람·기간)이 있어 ask가 띄운 글 자리에 다시 넣는다 */
+const csAsk = no => { const r = ask(CS_MSG, '동의', no, CS_NOTE); byId('askNote').innerHTML = CS_NOTE; return r; };
+async function csConsent(on) {
+  if (on) return store.set('life_cs_ok', '1');
+  if (on !== false || !invCanShow()) return;
+  ctAsking = true; const tk = token, ok = await csAsk('안 넣기'); ctAsking = false;
+  if (tk !== token) return;
+  if (!ok) return store.set('life_cs_no', '1');
+  try { await rpc('life_ct_sleep', { p_token: tk, p_on: true }); if (tk !== token) return; store.set('life_cs_ok', '1'); toast('체크표에 내 수면 줄도 나와요'); } catch (x) { toast(x.message); }
 }
 function showInvite(list) {
   const i = list.find(x => !invLater.has(x.group));
@@ -5495,8 +5510,8 @@ async function loadCt(gid, boss, still) {
       <div class="ct st${d.stage}">${ctHtml(d)}</div>
       <div class="ct-lg">${d.boss ? '<span><i style="background:#8e7cc3"></i>윗줄 수면</span>' : ''}<span><i style="background:#b6d7a8"></i>아·점·저 식단</span><span><i style="background:#3d6fb5"></i>금식</span><span><i style="background:#e06666"></i>아랫줄 운동</span></div>
       ${boss && pushOpen() ? `<button type="button" class="main" id="ctGo" style="margin-top:12px">📤 체크표 공유하기</button>
-      <p class="sub" style="margin:6px 0 0;font-size:12px">체크표를 사진 한 장으로 만들어 드려요. 이름(실명)이 들어가고, 잠든 시각·일어난 시각과 컨디션은 들어가지 않아요. 카톡방에 올리는 표에는 동의한 조원만 들어가요.</p>` : ''}`;
-    /* 공유는 조장만, 처리방침 시행(12-02)부터. 사진에는 본인이 켠 사람만 · 수면 줄 없음(2026-11-25 룡·법무사) */
+      <p class="sub" style="margin:6px 0 0;font-size:12px">체크표를 사진 한 장으로 만들어 드려요. 이름(실명)이 들어가고, 잠든 시각·일어난 시각과 컨디션은 들어가지 않아요. 카톡방에 올리는 표에는 동의한 조원만 들어가고, 수면 줄은 따로 동의한 조원 것만 나와요.</p>` : ''}`;
+    /* 공유는 조장만, 처리방침 시행(12-02)부터. 사진에는 본인이 켠 사람만(2026-11-25 룡·법무사) · 수면 줄은 수면에도 따로 동의한 사람만(2027-01-01 룡) */
     byId('ctLast').onclick = () => { back = back ? 0 : 1; paint(); };
     if (byId('ctGo')) byId('ctGo').onclick = () => ctShare(d, byId('ctGo'));
   };
@@ -5522,7 +5537,7 @@ function ctHtml(d) {
   return h + '</tbody></table>';
 }
 async function ctShare(d0, btn) {
-  const d = Object.assign({}, d0, { members: (d0.members || []).filter(m => m.share).map(m => Object.assign({}, m, { days: Object.fromEntries(Object.entries(m.days || {}).map(([k, v]) => [k, Object.assign({}, v, { s: null }, CAMP_SITE ? {} : { f: [] })])) })) });
+  const d = Object.assign({}, d0, { members: (d0.members || []).filter(m => m.share).map(m => Object.assign({}, m, { days: Object.fromEntries(Object.entries(m.days || {}).map(([k, v]) => [k, Object.assign({}, v, CAMP_SITE ? { s: null } : { s: m.share_s ? v.s : null, f: [] })])) })) });
   if (!d.members.length) { toast('카톡방에 올리는 표에 동의한 조원이 아직 없어요.'); return; }
   const old = btn.textContent; btn.textContent = '만드는 중…'; btn.disabled = true;
   let m = null;
@@ -6095,19 +6110,30 @@ byId('amPush').onclick = async () => {
   }
 };
 /* 카톡 표에 내 이름 넣기: 본인이 켜고 끈다(2026-12-31 룡 「예」, 동의는 거둘 수 있어야 한다). 끄면 다시 묻지 않는다. 셀체인지에는 없다 */
-let ctShareOn = null;
+let ctShareOn = null, ctSleepOn = null; /* ctSleepOn = 체크표 사진의 내 수면 줄(따로 동의) */
 function paintCtItem(keep) {
   const b = byId('amCt'), t0 = token;
-  if (!keep) { ctShareOn = null; if (!CAMP_SITE && token) rpc('life_ct_share', { p_token: token }).then(r => { if (t0 === token) { ctShareOn = !!r.on; paintCtItem(true); } }).catch(() => {}); }
+  if (!keep) { ctShareOn = ctSleepOn = null; if (!CAMP_SITE && token) rpc('life_ct_share', { p_token: token }).then(r => { if (t0 === token) { ctShareOn = !!r.on; ctSleepOn = !!r.sleep; paintCtItem(true); } }).catch(() => {}); }
   b.hidden = CAMP_SITE || ctShareOn === null;
   byId('amCtTxt').textContent = '📤 카톡 표에 내 이름 넣기: ' + (ctShareOn ? '켬' : '끔');
+  byId('amCs').hidden = CAMP_SITE || !ctShareOn; byId('amCsTxt').textContent = '🌙 카톡 표에 내 수면 줄 넣기: ' + (ctSleepOn ? '켬' : '끔');
 }
+byId('amCs').onclick = async () => {
+  const on = !ctSleepOn, b = byId('amCs'), tk = token;
+  if (!await (on ? csAsk('취소') : ask('카톡 표에서 내 수면 줄을 뺄까요?', '빼기', '취소', '다음에 만드는 체크표 사진부터 빠져요. 이미 올라간 사진은 남아요.')) || tk !== token) return;
+  b.disabled = true;
+  try {
+    const r = await rpc('life_ct_sleep', { p_token: tk, p_on: on });
+    if (tk === token) { ctSleepOn = !!r.sleep; store.set(ctSleepOn ? 'life_cs_ok' : 'life_cs_no', '1'); store.del(ctSleepOn ? 'life_cs_no' : 'life_cs_ok'); paintCtItem(true); toast(ctSleepOn ? '이제 카톡 표에 내 수면 줄도 나와요' : '다음 사진부터 내 수면 줄이 빠져요'); }
+  } catch (x) { toast(x.message); }
+  b.disabled = false;
+};
 byId('amCt').onclick = async () => {
   const on = !ctShareOn, b = byId('amCt');
   if (!await (on ? ask(ctMsg(), '동의', '취소') : ask('카톡 표에서 내 이름을 뺄까요?', '빼기', '취소', '다음에 만드는 체크표 사진부터 빠지고, 내 운동도 운동방에 새로 체크되지 않아요. 이미 올라간 사진과 체크는 남아요.', '1단계 운동방에 들어가 있으면 그 방 운동표에는 이름이 계속 나와요. 거기서도 빠지려면 운동방에서 나가야 해요.'))) return;
   b.disabled = true;
   try {
-    const r = await rpc('life_ct_share', { p_token: token, p_on: on }); ctShareOn = !!r.on;
+    const r = await rpc('life_ct_share', { p_token: token, p_on: on }); ctShareOn = !!r.on; ctSleepOn = !!r.sleep; if (!ctSleepOn) store.del('life_cs_ok');
     if (ctShareOn) { store.set('life_ct_ok', '1'); store.del('life_ct_off'); } else { store.del('life_ct_ok'); store.set('life_ct_off', '1'); }
     paintCtItem(true); toast(ctShareOn ? '이제 카톡 표에 내 이름이 나와요' : '다음 사진부터 내 이름이 빠져요');
   } catch (x) { toast(x.message); }
