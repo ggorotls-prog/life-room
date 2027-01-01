@@ -6,7 +6,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 
-// 알림 버튼: 끼니 사진 [올리기]·[아니요], 운동 [적기]·[아니요]. 앱을 열지 않고 바로 저장한다.
+// 알림 버튼: 끼니 사진 [적고 올리기]·[아니요], 운동 [적기]·[아니요]. 앱을 열지 않고 바로 저장한다.
 // 폰을 다시 켜거나 앱이 업데이트되면 사진 지켜보기·운동 살피기를 다시 건다.
 public class MomentAction extends BroadcastReceiver {
     @Override
@@ -36,16 +36,18 @@ public class MomentAction extends BroadcastReceiver {
             try {
                 if (a.endsWith(".meal_up")) {
                     String name = "breakfast".equals(slot) ? "아침" : "lunch".equals(slot) ? "점심" : "저녁";
-                    String photo;
+                    // 업데이트 전에 떠 있던 알림의 「올리기」는 글이 없다. 사진만 올리지 않는다(2027-01-01 룡)
+                    if (typed.isEmpty()) { Moments.info(c, "드신 것도 적어야 올라가요. 앱에서 올려 주세요", false); return; }
+                    String note = typed.length() > 60 ? typed.substring(0, 60) : typed, photo;
                     try { photo = Moments.shrink(c, Uri.parse(data)); }
-                    catch (Exception e) { Moments.info(c, "사진을 읽지 못했어요. 앱에서 올려 주세요", false); return; }
-                    String err = Moments.post(c, "diet", photo, slot, null);
+                    catch (Exception e) { Moments.lost(c, "사진을 읽지 못했어요. 앱에서 올려 주세요", typed); return; }
+                    String err = Moments.post(c, "diet", photo, slot, note);
                     if (err == null) {
                         String meals = Moments.p(c).getString("m_meals", "");
                         if (Moments.today().equals(Moments.p(c).getString("m_meals_day", ""))) Moments.setMeals(c, Moments.today(), meals.isEmpty() ? slot : meals + "," + slot);
                         else Moments.setMeals(c, Moments.today(), slot);
                     }
-                    Moments.info(c, err == null ? name + " 사진 올렸어요 🥗" : err, err == null);
+                    if (err == null) Moments.info(c, name + " 사진과 「" + note + "」 올렸어요 🥗", true); else Moments.lost(c, err, typed);
                 } else if (a.endsWith(".meal_text")) {
                     // 끼니 시간 알림에서 바로 적은 글(2026-11-20)
                     if (typed.isEmpty()) return;

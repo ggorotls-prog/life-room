@@ -265,6 +265,15 @@ public final class Moments {
         } catch (Exception ignored) {}
     }
 
+    /** 방금 찍은 사진을 드신 것과 같이 올리는 단추. 글 없이 사진만 올리는 길은 없다(2027-01-01 룡 「사진 올리고 드신것만 적고 / 사진만 올리기는 없애」) */
+    private static Notification.Action photoAction(Context c, String photo, String slot) {
+        Intent i = new Intent(c, MomentAction.class).setAction("app.recordkit.health.meal_up")
+                .putExtra("data", photo).putExtra("slot", slot).putExtra("day", today()).putExtra("nid", N_MEAL);
+        PendingIntent pi = PendingIntent.getBroadcast(c, 7413, i, PendingIntent.FLAG_MUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+        android.app.RemoteInput in = new android.app.RemoteInput.Builder("text").setLabel("드신 것만 적어 주세요. 예) 삼겹살, 쌈 채소").build();
+        return new Notification.Action.Builder(null, "적고 올리기", pi).addRemoteInput(in).build();
+    }
+
     /** 앱을 열지 않고 알림에서 바로 글로 적는 단추 */
     private static Notification.Action writeAction(Context c, int i) {
         Intent ri = new Intent(c, MomentAction.class).setAction("app.recordkit.health.meal_text")
@@ -453,10 +462,10 @@ public final class Moments {
                 .setSmallIcon(icon(c))
                 .setLargeIcon(chick(c))
                 .setContentTitle(SLOT_NAMES[i] + " 사진인가요? 🥗")
-                .setContentText("「올리기」를 누르면 " + SLOT_NAMES[i] + "으로 올라가요")
+                .setContentText("드신 것을 적으면 사진과 같이 올라가요")
                 .setContentIntent(openApp(c, 1))
                 .setAutoCancel(true)
-                .addAction(new Notification.Action.Builder(null, "올리기", action(c, "meal_up", found.toString(), slot, 11, N_MEAL)).build())
+                .addAction(photoAction(c, found.toString(), slot))
                 .addAction(new Notification.Action.Builder(null, "아니요", action(c, "meal_no", null, slot, 12, N_MEAL)).build());
         try {
             Bitmap thumb = c.getContentResolver().loadThumbnail(found, new Size(512, 512), null);
