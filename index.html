@@ -405,6 +405,7 @@
   .nu .nu-one .o path:not(.on) { fill: var(--g-173f30); stroke: var(--g-5f8f7b); stroke-width: 1.6; stroke-dasharray: 5 4; } .nu .nu-one .nu-sg:not(.ok) { color: var(--g-a9c9ba); font-weight: 600; } .nu .nu-one .nu-sg:not(.ok) em { color: var(--g-a9c9ba); }
   .nu .nu-one .nu-sg.ok { font-weight: 800; } .nu .nu-one .nu-sg .vk { display: grid; place-items: center; width: 22px; height: 22px; margin-bottom: 2px; border-radius: 50%; background: var(--g-143a2c); color: #fff; } .nu .nu-one .nu-sg .vk svg.i { width: 14px; height: 14px; stroke-width: 3.5; } .nu .nu-one .nu-sg.ok em { font-weight: 700; min-height: 0; line-height: 16px; }
   @media (max-height: 640px), (max-width: 340px) { .nu .nu-one .nu-sg .vk { width: 15px; height: 15px; margin-bottom: 0; } .nu .nu-one .nu-sg .vk svg.i { width: 10px; height: 10px; } .nu .nu-one .nu-sg.ok { line-height: 1.12; } .nu .nu-one .nu-sg.ok em { line-height: 13px; } }
+  .nu #pvAll[open] { margin-bottom: calc(67px + env(safe-area-inset-bottom)); } /* 펼치면 마지막 「닫기」가 아래 메뉴에 가렸다(2027-01-01) */
   .nu:has(.nu-one), html:has(.nu-one) { background: var(--g-143a2c); } .nu:has(.nu-one) #app { min-height: calc(100vh - 67px - env(safe-area-inset-bottom)); min-height: calc(100dvh - 67px - env(safe-area-inset-bottom)); padding-bottom: 8px; display: flex; flex-direction: column; } .nu .nu-one { margin-bottom: 0; padding-bottom: 0; }
   .nu:has(.nu-one) .tabs { background: var(--g-143a2c); border-top-color: var(--g-28503f); } .nu:has(.nu-one) .tabs button { color: var(--mist); } .nu:has(.nu-one) .tabs button.on { background: var(--deep2); color: #fff; }
   .nu-ch { flex: 1; display: flex; align-items: center; gap: 14px; min-height: 148px; padding: 8px 0; } .nu .nu-ch > .chb { flex: none; width: clamp(100px, calc((100vh - 470px) * .36 + 20px), 150px); aspect-ratio: 7 / 8; padding: 0; margin: 0; background: none; border: 0; } .nu-ch svg { width: 100%; height: 100%; overflow: visible; display: block; }
@@ -445,7 +446,7 @@
   .nu-tg { flex: none; font-size: 12px; font-weight: 700; border-radius: 8px; padding: 2px 7px; background: var(--deep2); color: var(--mist); white-space: nowrap; } .nu-tg.b { background: #f6bd4a; color: var(--g-ink); }
   .nu-st { display: flex; } .nu-st button { flex: 1; min-height: 46px; padding: 0; background: none; color: var(--mist); font-weight: 600; border-radius: 0; border-bottom: 3px solid transparent; } .nu-st button.on { color: #fff; border-color: #f6bd4a; } .nu-num { display: inline-block; min-width: 20px; border-radius: 10px; background: #c0311f; color: #fff; font: 700 12px/20px inherit; font-size: 12px; line-height: 20px; padding: 0 5px; margin-left: 4px; font-style: normal; }
   .nu-big { font-size: 40px; font-weight: 700; line-height: 1.1; letter-spacing: -.03em; } .nu-big small { font-size: 22px; margin: 0 6px 0 1px; } .nu-dim { color: var(--mist); font-size: 15px; }
-  .rv-g { flex: 1; max-width: 168px; margin-left: auto; display: grid; grid-template-columns: 1fr 1fr; padding: 3px; border-radius: 13px; background: var(--g-215441); } .nu .rv .nu-bar { padding-right: 104px; } .nu .rv .nu-wk { margin-top: 2px; } .nu .rv .nu-wk b { color: var(--mist); font-weight: 500; font-size: 15px; } .nu .rv .nu-wk button { background: none; } .nu .rv-g button { min-height: 38px; padding: 0; border-radius: 10px; background: none; color: var(--mist); font-size: 16px; font-weight: 600; } .nu .rv-g .on { background: #fff; color: var(--deep); font-weight: 700; }
+  .rv-g { flex: 1; max-width: 186px; margin-left: auto; display: grid; grid-template-columns: repeat(3, 1fr); padding: 3px; border-radius: 13px; background: var(--g-215441); } .nu .rv .nu-bar { padding-right: 104px; } .nu .rv .nu-wk { margin-top: 2px; } .nu .rv .nu-wk b { color: var(--mist); font-weight: 500; font-size: 15px; } .nu .rv .nu-wk button { background: none; } .nu .rv-g button { min-height: 38px; padding: 0; border-radius: 10px; background: none; color: var(--mist); font-size: 16px; font-weight: 600; } .nu .rv-g .on { background: #fff; color: var(--deep); font-weight: 700; }
   .rv-h { font-size: clamp(20px, 6.4vw, 27px); line-height: 1.3; font-weight: 700; letter-spacing: -.03em; padding: 2px 0 6px; } .rv-h em { font-style: normal; color: #f6bd4a; }
   .nu .rv-c { margin-bottom: 10px; padding: 10px 16px; } .rv-c p.sub { margin: 6px 0 0; font-size: 13px; } .rv-r { display: grid; grid-template-columns: 58px 1fr auto; align-items: center; min-height: 38px; border-top: 1px solid var(--line); } .rv-r:first-child { border: 0; } .rv-r span { color: var(--sub); font-size: 15px; } .rv-r b { font-size: 18px; letter-spacing: -.02em; } .rv-r em { font-style: normal; font-size: 14px; color: var(--sub); } .rv-r .up { color: var(--main); font-weight: 700; }
   .rv-b { display: grid; grid-template-columns: repeat(7, 1fr); gap: 7px; } .nu .rv-b button { display: block; min-height: 0; padding: 0; background: none; color: var(--sub); font-size: 14px; font-weight: 500; line-height: 22px; } .nu .rv-b button:disabled { opacity: 1; } .rv-b span { display: flex; align-items: flex-end; height: 76px; } .rv-b i { display: block; width: 100%; border-radius: 6px; } .rv-b i, .rv-l i { background: var(--g-8fd0a9); } .rv-b .ex, .rv-l .ex { background: var(--g-2e7d5b); } .rv-b .no:not(.ex) { background: var(--line); }
@@ -470,7 +471,11 @@
   /* 움직임(2026-12-31 룡 「버튼 모션 간단하면서 부드럽게. 애플스럽게」): 튕기지 않고 빨리 나가서 천천히 멈춘다. html.mo = 새 화면일 때만(moScreen). 폰에서 「애니메이션 줄이기」를 켠 사람에게는 안 나온다 */
   .mo { --mo: cubic-bezier(.32, .72, 0, 1); } .nu .tabs div { position: relative; } @supports (translate: 0 0) { .mo .nu .nu-sg { transform: none; translate: -50% -50%; } }
   .tabs .pill, .rv-g .pill { position: absolute; top: 0; bottom: 0; left: 0; width: calc(100% / var(--n)); border-radius: 14px; background: var(--main-soft); transform: translateX(calc(var(--i) * 100%)); } .nu:has(.nu-one) .tabs .pill { background: var(--deep2); } .nu .tabs:has(.pill) button.on { background: none; }
-  .rv-g { position: relative; } .rv-g .pill { top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); border-radius: 10px; background: #fff; } .nu .rv-g button { position: relative; } .nu .rv-g .on { background: none; }
+  .rv-k { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 10px; } .nu .rv-k button { min-height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 22px; background: var(--card); color: var(--ink); font-size: 15px; font-weight: 600; letter-spacing: -.02em; } .nu .rv-k [aria-pressed="true"] { background: var(--main); border-color: var(--main); color: var(--main-ink); font-weight: 700; }
+  .rv-big { display: block; font-size: 26px; letter-spacing: -.03em; line-height: 1.25; } .rv-y { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; align-items: end; height: 126px; margin-top: 8px; } .rv-y div { display: flex; flex-direction: column; align-items: center; min-width: 0; } .rv-y small, .rv-y span { font-size: 11.5px; line-height: 17px; letter-spacing: -.06em; white-space: nowrap; } .rv-y span { color: var(--sub); } .rv-y .nx { opacity: .5; } .rv-y i { display: block; width: 100%; border-radius: 4px; background: var(--main); opacity: .5; } .rv-y i.on { opacity: 1; } .rv-y i.no { height: 4px; background: var(--line); opacity: 1; }
+  .rv-x { display: grid; grid-template-columns: 30px repeat(31, 1fr); gap: 2px; align-items: center; } .rv-x span { font-size: 11.5px; line-height: 1; color: var(--sub); letter-spacing: -.04em; white-space: nowrap; } .rv-x i { display: block; aspect-ratio: 1; border-radius: 2px; background: var(--main); } .rv-x .l0 { background: var(--line); } .rv-x .l1 { opacity: .28; } .rv-x .l2 { opacity: .5; } .rv-x .l3 { opacity: .74; } .rv-x .nx { background: var(--line); opacity: .4; } .rv-x .z { visibility: hidden; }
+  @media (max-width: 350px) { .nu .rv-g button { font-size: 13.5px; letter-spacing: -.08em; } .rv-y small { font-size: 9.5px; letter-spacing: -.08em; } .nu .rv-k button { font-size: 14px; } }
+  .rv-g { position: relative; } .rv-g .pill { top: 3px; bottom: 3px; left: 3px; width: calc((100% - 6px) / var(--n)); border-radius: 10px; background: #fff; } .nu .rv-g button { position: relative; } .nu .rv-g .on { background: none; }
   .mo:has(#sheetBg:not([hidden])), .mo:has(#sheetBg:not([hidden])) body, .mo:has(#night), .mo:has(#night) body { overscroll-behavior-y: none; }
   @media (prefers-reduced-motion: no-preference) {
     .mo button, .mo summary, .mo a.btn, .mo .nu-res path { transition: scale .45s var(--mo), opacity .3s var(--mo), background-color .3s var(--mo), color .3s var(--mo), fill .3s var(--mo); }
@@ -707,7 +712,7 @@ function hm(t) { return t ? t.slice(0, 5) : '-'; }
 function seoulHour() { return new Date(Date.now() + 9 * 3600000).getUTCHours(); }
 function seoulToday() { return new Date(Date.now() + 5 * 3600000).toISOString().slice(0, 10); }
 
-const READS = ['life_state', 'life_my_ex_photo', 'life_mine', 'life_group_manage', 'life_room_table', 'life_op_view', 'life_day', 'life_my_feedback', 'life_mine_week', 'life_chat_info', 'life_chat_list', 'life_chat_rx', 'life_ai_get', 'life_room_links', 'life_day_photos', 'life_report_days', 'life_meal_times_get', 'life_start_get', 'life_start_group', 'life_app_feedback_list'];
+const READS = ['life_state', 'life_my_ex_photo', 'life_mine', 'life_group_manage', 'life_room_table', 'life_op_view', 'life_day', 'life_my_feedback', 'life_mine_week', 'life_mine_year', 'life_chat_info', 'life_chat_list', 'life_chat_rx', 'life_ai_get', 'life_room_links', 'life_day_photos', 'life_report_days', 'life_meal_times_get', 'life_start_get', 'life_start_group', 'life_app_feedback_list'];
 const APK_URL = 'https://ggorotls-prog.github.io/life-room/app/life-room.apk';
 /* 인터넷이 느리거나 끊겨도 끝없이 기다리지 않는다(2026-12-23 점검). 답을 끝까지 받은 뒤에 돌려준다 */
 async function netCall(url, opt, sec) {
@@ -2457,10 +2462,11 @@ function openGoal(e) {
         .finally(() => { const g = byId('offGo'); if (g) g.disabled = false; });
     };
   }
-const pvNotes = () => `${fixTabs() && state.today < '2027-07-01' && (store.get('life_pv0106l') !== '1' || store.get('life_pv0102') !== '1') ? '<details class="got" id="pvAll"><summary>📄 1월부터 개인정보 안내가 바뀌어요 · <u>보기</u></summary>' : ''}
+const pvNotes = () => `${fixTabs() && state.today < '2027-07-01' && (store.get('life_pv0106l') !== '1' || store.get('life_pv0102') !== '1' || store.get('life_pv0109') !== '1') ? '<details class="got" id="pvAll"><summary>📄 1월부터 개인정보 안내가 바뀌어요 · <u>보기</u></summary>' : ''}
     ${!CAMP_SITE && state.today < '2027-07-01' && store.get('life_pv0106l') !== '1' ? '<div class="got" id="pvChat">📄 이제 내가 채팅방에 올린 글과 운동·식사 사진이 조원의 폰 알림에도 떠요. 조원의 잠금화면에 보일 수 있어요. 받는 알림은 폰 설정에서 내용을 숨기거나, 채팅방에서 그 방 알림을 끌 수 있어요.<br><br>생활개선방 조원의 사진은 이제 더 빨리 지워요. 큰 사진은 3일 뒤에 지워요. 채팅방에서는 큰 사진도 작은 사진도 3일만 보여요. 작은 사진은 전처럼 90일 동안 내 기록에 남아요.<br><br>「나만 보기」를 없앴어요. 전에 숨긴 기록은 그대로 나만 봐요. 조에 보이기 싫은 기록은 지난 7일 안에서 지울 수 있어요.<br><br>개인정보처리방침에 새로 들어가는 내용도 있어요. 켜거나 동의한 분에게만, 그때부터 적용돼요.<br>조 채팅방, 체중, 바로 오는 알림, 운동방 잇기, 시작할 때 묻는 질문, 식사 시간, AI 한마디, 피드백 보내기예요.<br>식사 시간은 정하면 식사 알림과 안내에만 써요.<br>시작할 때 묻는 질문은 요즘 잠과 끼니에 관한 거예요. 따로 동의한 분의 답만 생활개선방 조장과 조 관리자도 봐요. 조에 안 들어가도 체중을 적을 수 있어요.<br>AI 한마디는 지난번에 알린 것보다 보는 기록이 늘어, 최근 2주의 식사·운동·잠을 봐요. 하루를 마칠 때 미국 회사 Anthropic으로 보내 만들어요. <a href="privacy.html#바뀐것">바뀐 내용 보기</a><br><a href="#" id="pvChatOk">닫기</a></div>' : ''}
+    ${!CAMP_SITE && state.today < '2027-07-01' && store.get('life_pv0109') !== '1' ? '<div class="got" id="pvKg">📄 체중을 일주일에 한 번까지 적을 수 있게 바뀌어요. 적은 날짜가 남고, 일 년 그래프로 나만 볼 수 있어요. 「돌아보기」의 체중 칸에서 새 동의에 체크한 분에게만, 그때부터 적용돼요. 체크하지 않으면 전처럼 한 달에 한 번 적어요. <a href="privacy.html#바뀐것">바뀐 내용 보기</a><br><a href="#" id="pvKgOk">닫기</a></div>' : ''}
     ${!CAMP_SITE && state.today < '2027-07-01' && store.get('life_pv0102') !== '1' ? '<div class="got" id="pvNote">📄 개인정보처리방침이 바뀌어요.<br>1월 1일부터는 로그아웃해도 앱이나 사이트를 마지막으로 쓴 날을 남겨요. 날짜만 남기고, 1년 동안 쓰지 않은 계정을 찾아 지우는 데에만 써요.<br>1월 2일부터는 같은 구글 계정으로 운영자의 다른 앱(업무 기록·SNS 코치 등)도 쓰는 분이 탈퇴하면 「건강 기록」과 「셀체인지 캠프」에 남긴 기록만 지워요. 다른 앱에 로그인하는 데 필요한 정보는 남겨요. <a href="privacy.html#바뀐것">바뀐 내용 보기</a><br><a href="#" id="pvOk">닫기</a></div>' : ''}
-    ${fixTabs() && state.today < '2027-07-01' && (store.get('life_pv0106l') !== '1' || store.get('life_pv0102') !== '1') ? '</details>' : ''}`;
+    ${fixTabs() && state.today < '2027-07-01' && (store.get('life_pv0106l') !== '1' || store.get('life_pv0102') !== '1' || store.get('life_pv0109') !== '1') ? '</details>' : ''}`;
 function renderToday() {
   const s = state, d = s.day;
   if (newUI()) $app.innerHTML = nuToday(s, d); else $app.innerHTML = `
@@ -2489,7 +2495,8 @@ function renderToday() {
     ${CAMP_SITE ? '' : momentsLine()}`;
   bindDayNav();
   const ml = byId('moLine'); if (ml) ml.onclick = openMoments;
-  const pvEnd = () => { const a = byId('pvAll'); if (a && !byId('pvChat') && !byId('pvNote')) a.remove(); };
+  const pvEnd = () => { const a = byId('pvAll'); if (a && !byId('pvChat') && !byId('pvNote') && !byId('pvKg')) a.remove(); };
+  const pk = byId('pvKgOk'); if (pk) pk.onclick = e => { e.preventDefault(); store.set('life_pv0109', '1'); byId('pvKg').remove(); pvEnd(); };
   const pc = byId('pvChatOk'); if (pc) pc.onclick = e => { e.preventDefault(); store.set('life_pv0106l', '1'); byId('pvChat').remove(); pvEnd(); };
   const wg = byId('weekGo'); if (wg) wg.onclick = e => { e.preventDefault(); goTab('mine'); };
   const pv = byId('pvOk'); if (pv) pv.onclick = e => { e.preventDefault(); store.set('life_pv0102', '1'); byId('pvNote').remove(); pvEnd(); };
@@ -3014,50 +3021,56 @@ function weekReport(rows) {
     <p class="sub" style="margin:6px 0 0">적용점은 나와 조장이 봐요.</p>
     <div id="fbList" style="margin-top:12px"></div></div>`;
 }
-/* 체중(2026-12-31 룡 「골격근 체지방 빼고 체중만 남겨줘」, 옛 인바디): 한 달에 한 번, 적고 싶은 사람만. 본인만 본다(조장도 못 봄). 1~7일에 안 적었으면 맨 위, 그 밖에는 한 주 보고 아래.
+/* 체중(2026-12-31 룡 「골격근 체지방 빼고 체중만 남겨줘」, 옛 인바디): 일주일(일~토)에 한 번, 적은 날짜와 함께(2027-01-01 룡, 피드백 「적은날짜가 남도록 … 주1회」). 적고 싶은 사람만. 본인만 본다(조장도 못 봄).
+   이번 주에 안 적었으면: 적어 본 사람에게는 맨 위, 아직 안 적어 본 사람에게는 1~7일에만 맨 위. 그 밖에는 아래.
    id = 칸 이름(ib_weight 돌아보기, si_weight 시작 설문). 서버 함수 이름과 받는 꼴은 옛 화면이 폰에 남아 있어 그대로 둔다 */
-let ibEdit = false, ibSeq = 0;
+let ibEdit = false, ibWk = false /* 옛 동의인 사람이 「일주일에 한 번 적기」를 누름 */, ibSeq = 0;
+const ibCur = d => (d.rows || []).find(r => d.ask ? r.month === d.today.slice(0, 7) : r.day >= dayAdd(d.today, -dowOf(d.today)));
 const ibRead = e => { const y = e.value.trim().replace(',', '.'); return /^\d{1,3}(\.\d)?$/.test(y) ? +y : null; }, IB_BAD = '체중을 숫자로 적어 주세요. 예) 60.2';
 function ibCard(d) {
-  const mon = d.today.slice(0, 7), m = k => +k.slice(5) + '월', rows = d.rows || [], cur = rows.find(r => r.month === mon), n = x => (+x).toFixed(1), last = rows.slice(-6), over = last.length && last[0].month.slice(0, 4) !== last[last.length - 1].month.slice(0, 4);
-  const form = d.can && (!cur || ibEdit), name = k => over ? k.slice(2, 4) + '.' + +k.slice(5) : m(k);
-  const a = last.map(r => +r.weight), mx = Math.max(...a), df = a.length > 1 ? Math.round((a[a.length - 1] - a[a.length - 2]) * 10) / 10 : null;
-  const chart = a.length ? `${df === null ? '' : `<div class="ibh"><span>${name(last[last.length - 2].month)}보다 <b>${df > 0 ? '+' : ''}${n(df)}kg</b></span></div>`}${last.map((r, i) => `<div class="ibr"><span>${name(r.month)}</span><i><u style="width:${(a[i] / mx * 100).toFixed(1)}%"${i === last.length - 1 ? ' class="on"' : ''}></u></i><span>${n(a[i])}kg</span></div>`).join('')}` : '';
-  return `<div class="card" style="margin-bottom:12px"><h2 style="margin:0 0 4px">📏 ${form ? m(mon) + ' 체중' : '내 체중'}</h2>
+  const ws = dayAdd(d.today, -dowOf(d.today)), rows = d.rows || [], cur = ibCur(d), n = x => (+x).toFixed(1), last = rows.slice(-6), name = k => d.ask ? +k.slice(5, 7) + '월' : rvDiff(k, d.today) > 300 ? k.slice(2, 4) + '.' + +k.slice(5, 7) : rvMd(k); /* 오래된 것은 해와 달로 */
+  const form = d.can && (!cur || ibEdit || ibWk), a = last.map(r => +r.weight), mx = Math.max(...a), df = a.length > 1 ? Math.round((a[a.length - 1] - a[a.length - 2]) * 10) / 10 : null;
+  const chart = a.length ? `${df === null ? '' : `<div class="ibh"><span>${name(last[last.length - 2].day)}보다 <b>${df > 0 ? '+' : ''}${n(df)}kg</b></span></div>`}${last.map((r, i) => `<div class="ibr"><span>${name(r.day)}</span><i><u style="width:${(a[i] / mx * 100).toFixed(1)}%"${i === last.length - 1 ? ' class="on"' : ''}></u></i><span>${n(a[i])}kg</span></div>`).join('')}` : '';
+  return `<div class="card" style="margin-bottom:12px"><h2 style="margin:0 0 4px">📏 ${!form ? '내 체중' : d.ask && !ibWk ? '이번 달 체중' : '이번 주 체중'}</h2>
     <p class="sub" style="margin:0">🔒 숫자는 나만 봐요. 조장도 못 봐요. 운영자는 앱을 고쳐야 할 때만 봐요.</p>
-    ${form ? `${cur ? '' : '<p style="margin:8px 0 0">한 달에 한 번, 적고 싶을 때만 적어요.</p>'}
+    ${form ? `${cur && !ibWk ? '' : `<p style="margin:8px 0 0">${d.ask && !ibWk ? '한 달에 한 번' : '일주일에 한 번'}, 적고 싶을 때만 적어요.</p>`}
       <div class="ibf"><label for="ib_weight">체중</label><input id="ib_weight" type="text" inputmode="decimal" autocomplete="off" maxlength="5" value="${cur ? n(cur.weight) : ''}"><span>kg</span></div>
-      ${rows.length ? '' : IB_AGREE}
-      <div class="err" id="ibErr"></div><button type="button" class="main" id="ibGo">저장</button>${ibEdit ? '<button type="button" class="switch" id="ibNo">취소</button>' : ''}` : ''}
-    ${chart && !ibEdit ? `<div style="margin-top:${form ? 20 : 4}px">${chart}</div>
-      <details style="margin-top:12px"><summary class="sub">고치기 · 지우기</summary>${last.slice().reverse().map(r => `<div class="ibh"><span>${name(r.month)}</span><span>${r.month === mon && d.can && !form ? '<button type="button" class="pick" id="ibFix">고치기</button> ' : ''}<button type="button" class="pick" data-ibdel="${r.month}">지우기</button></span></div>`).join('')}</details>` : ''}</div>`;
+      ${ibAsk(d) && !(ibEdit && !ibWk) ? ibAgree(d, !ibWk) : ''}
+      <div class="err" id="ibErr"></div><button type="button" class="main" id="ibGo">저장</button>${ibEdit || ibWk ? '<button type="button" class="switch" id="ibNo">취소</button>' : ''}` : ''}
+    ${chart && !ibEdit && !ibWk ? `<div style="margin-top:${form ? 20 : 4}px">${chart}</div>${cur ? `<p class="sub" style="margin:10px 0 0">다음 체중은 ${rvMd(d.ask ? rvNext(d.today.slice(0, 7) + '-01') : dayAdd(ws, 7))}부터 적을 수 있어요.</p>${d.ask && d.can ? '<button type="button" class="switch" id="ibWeek">일주일에 한 번 적기</button>' : ''}` : ''}
+      <details style="margin-top:12px"><summary class="sub">고치기 · 지우기</summary><div style="max-height:320px;overflow:auto">${rows.slice().reverse().map(r => `<div class="ibh"><span>${name(r.day)}</span><span>${r === cur && d.can && !form ? '<button type="button" class="pick" id="ibFix">고치기</button> ' : ''}<button type="button" class="pick" data-ibdel="${r.day}">지우기</button></span></div>`).join('')}</div></details>` : ''}</div>`;
 }
-const IB_AGREE = `<label style="display:flex;gap:8px;align-items:flex-start;margin:10px 0"><input type="checkbox" id="ibC" style="width:20px;height:20px;min-height:0;flex:none"><span>[선택] 체중(건강 정보) 저장·비교, 조 채팅방에 알리는 데 동의</span></label>${tmNote('채팅방에는 숫자 없이 이름과 「1월 체중을 적었어요」만 떠요.<br><b>내가 지우거나 탈퇴하면 바로, 1년 동안 안 쓰면 자동으로 지워요.</b> 동의 안 해도 앱은 그대로 쓸 수 있어요.')}${tmLink('weight')}`;
+/* 처음 적는 사람은 꼭, 「달마다」 글에 동의했던 사람(ask)은 원할 때만 체크한다. 체크 안 하면 전처럼 한 달에 한 번이고, 일 년 그래프도 안 보인다(2027-01-01 법무) */
+const ibAsk = d => !(d.rows || []).length || !!d.ask;
+const IB_VER = '2027-01-01b'; /* 체중 동의 글의 번호. 글을 바꾸면 이것과 서버 life_inbody_get·save의 번호를 같이 바꾼다 */
+const IB_AGREE = `<label style="display:flex;gap:8px;align-items:flex-start;margin:10px 0"><input type="checkbox" id="ibC" style="width:20px;height:20px;min-height:0;flex:none"><span>[선택] 체중(건강 정보)을 일주일에 한 번까지 적은 날짜와 함께 저장·비교하고, 한 달에 한 번 조 채팅방에 알리는 데 동의</span></label>${tmNote('채팅방에는 숫자 없이 이름과 「1월 체중을 적었어요」만 떠요.<br><b>내가 지우거나 탈퇴하면 바로, 1년 동안 안 쓰면 자동으로 지워요.</b> 동의 안 해도 앱은 그대로 쓸 수 있어요.')}${tmLink('weight')}`;
+const ibAgree = (d, opt) => (d.ask ? `<p style="margin:10px 0 0"><b>체중을 일주일에 한 번 적을 수 있게 바뀌었어요.</b> 적은 날짜가 남고, 일 년 그래프로도 나만 볼 수 있어요.${opt ? ' 체크하지 않으면 전처럼 한 달에 한 번 적어요.' : ''} 적어 둔 체중은 그대로 있어요.</p>` : '') + IB_AGREE;
 async function loadIb() {
   if (!fixTabs() || !byId('ibTop')) return;
   const tk = token, q = ++ibSeq; let d; try { d = await rpc('life_inbody_get', { p_token: tk }, true); } catch (e) { return; }
-  if (tk === token && tab === 'mine' && (newUI() || !mineBack) && q === ibSeq) { ibEdit = false; paintIb(d); }
+  if (tk === token && tab === 'mine' && (newUI() || !mineBack) && q === ibSeq) { ibEdit = ibWk = false; paintIb(d); }
 }
 function paintIb(d) {
   const top = byId('ibTop'), low = byId('ibLow'); if (!top || !low) return;
   if (newUI() && d.can2) d.can = true; /* 혼자 써도 적는다(2026-12-31 룡) */
-  const cur = d.rows.find(r => r.month === d.today.slice(0, 7)), up = d.can && !cur && +d.today.slice(8) <= 7;
+  const up = d.can && !ibCur(d) && ((d.rows.length > 0 && !d.ask) || +d.today.slice(8) <= 7);
   top.innerHTML = low.innerHTML = '';
   if (!d.can && !d.rows.length) return;
   (up ? top : low).innerHTML = ibCard(d);
-  const go = byId('ibGo'), send = async (fn, args, msg) => { try { const r = await rpc(fn, { p_token: token, ...args }); ibEdit = false; paintIb(r); toast(msg); return true; } catch (x) { const e = byId('ibErr'); if (e) e.textContent = x.message; else toast(x.message); return false; } };
+  const go = byId('ibGo'), send = async (fn, args, msg) => { try { const r = await rpc(fn, { p_token: token, ...args }); ibEdit = ibWk = false; paintIb(r); toast(msg); return true; } catch (x) { const e = byId('ibErr'); if (e) e.textContent = x.message; else toast(x.message); return false; } };
   if (go) go.onclick = async () => {
     const e = byId('ib_weight'), v = ibRead(e), er = byId('ibErr');
     if (v === null) { er.textContent = IB_BAD; e.focus(); return; }
-    const c = byId('ibC'); if (c && !c.checked) { er.textContent = '아래 동의에 체크해 주세요.'; return; }
+    const c = byId('ibC'); if (c && !c.checked && (!d.ask || ibWk)) { er.textContent = '아래 동의에 체크해 주세요.'; return; }
     go.disabled = true;
-    const ok = await send('life_inbody_save', { p_weight: v, p_muscle: null, p_fat: null, p_ver: c ? TM_VER : null }, '저장했어요');
+    const ok = await send('life_inbody_save', { p_weight: v, p_muscle: null, p_fat: null, p_ver: c && c.checked ? IB_VER : null }, '저장했어요');
     if (!ok) { if (byId('ibGo')) byId('ibGo').disabled = false; } else if (byId('ibLow') && byId('ibLow').firstChild) byId('ibLow').scrollIntoView({ block: 'start' });
   };
-  if (byId('ibNo')) byId('ibNo').onclick = () => { ibEdit = false; paintIb(d); };
+  if (byId('ibNo')) byId('ibNo').onclick = () => { ibEdit = ibWk = false; paintIb(d); };
+  if (byId('ibWeek')) byId('ibWeek').onclick = () => { ibWk = true; paintIb(d); };
   if (byId('ibFix')) byId('ibFix').onclick = () => { ibEdit = true; paintIb(d); };
   [...top.querySelectorAll('[data-ibdel]'), ...low.querySelectorAll('[data-ibdel]')].forEach(b => b.onclick = async () => {
-    if (await ask(+b.dataset.ibdel.slice(5) + '월 체중을 지울까요?\n지우면 되돌릴 수 없어요.', '지우기')) send('life_inbody_del', { p_month: b.dataset.ibdel }, '지웠어요');
+    if (await ask(`${+b.dataset.ibdel.slice(5, 7)}월${d.ask ? '' : ` ${+b.dataset.ibdel.slice(8)}일`} 체중을 지울까요?\n지우면 되돌릴 수 없어요.`, '지우기')) send('life_inbody_del', { p_month: b.dataset.ibdel }, '지웠어요');
   });
 }
 const FB_BTN = '적용점 저장 · 오늘 화면에 보여요';
@@ -3880,7 +3893,7 @@ function goTab(k) {
   if (state && state.only3 && k === 'group' && !CAMP_SITE) k = state.camp3 || !state.lead3 ? 'today' : 'lead3';
   if (k === 'lead3') return goTab('lead3');
   if (k !== tab && tab !== 'leader') tabTrail.push(tab); /* 조 화면에서 나갈 때는 뒤로 가기 기록에 넣지 않는다(다시 들어가지 않게) */
-  tab = k; mineBack = rvM = 0; rvC = {}; rvView = 'week'; window.scrollTo(0, 0);
+  tab = k; mineBack = rvM = rvBack = 0; rvC = {}; rvView = 'week'; window.scrollTo(0, 0);
   const past = pastDay && newUI(); if (tab === 'today' || past) pastDay = null; if (past && (tab === 'today' || tab === 'group')) render(); /* 지난 날 화면을 남겨 두면 오늘인 줄 알고 누른다 */
   if (state && !state.wait && newUI() && $tabs.innerHTML) renderTabs(); /* 누르자마자 탭 표시부터 옮긴다 */
   if (tab === 'today' || tab === 'group') refresh().catch(x => toast(x.message)); else render();
@@ -4320,7 +4333,7 @@ function stOpen() {
   const key = e => { if (e.key === 'Escape' && !askDone) stBack(); };
   stBack = () => { if (busy) return; if (step === 5 || step === 7) { step = 6; paint(); } else if (step > 1 && step < 5) { step--; paint(); } else if (step === 1 && !again) { step = 0; paint(); } else if (step < 2) leave().then(y => { if (y) end(); }); else end(); }; /* 저장한 뒤(5)에는 앞 물음으로 돌아가지 않는다 */
   document.addEventListener('keydown', key);
-  const ibMon = () => ib && ib.rows.find(r => r.month === ib.today.slice(0, 7)), ibOn = () => !!(ib && ib.can2 && !ibMon()), steps = () => ibOn() ? 5 : 4;
+  const ibOn = () => !!(ib && ib.can2 && !ibCur(ib)), steps = () => ibOn() ? 5 : 4;
   const got = rpc('life_inbody_get', { p_token: tk }, true).then(v => { ib = v; if (step < 5 && x.isConnected) bars(); }).catch(() => {});
   const bars = () => { const t = x.querySelector('.st-b'); if (t) t.innerHTML = Array.from({ length: steps() }, (_, i) => `<i class="${i < step ? 'on' : ''}"></i>`).join(''); };
   const say = (m, h, p) => `<div class="st-s"><div>${chBird(m)}</div><p><b tabindex="-1">${h}</b>${p}</p></div>`;
@@ -4340,7 +4353,7 @@ function stOpen() {
       <div class="st-c"><h3>일주일에 밤 9시 넘어 먹는 날은요?</h3><div class="st-n">${ST_NIGHT.map((t, i) => opt('night', i + 1, t)).join('')}</div></div>`;
     if (step === 4) return say('run', mon ? '이번에는 무엇을 바꿔 볼까요?' : '하나만 바꿔 볼까요?', '한 달 동안 제가 옆에서 응원할게요.') + `<div class="st-c"><div class="st-l">${ST_GORD.map(g => stDid(g, A) ? '' : opt('goal', g, ST_GOAL[g - 1])).join('')}</div><input id="stGt" maxlength="30" autocomplete="off" aria-label="바꾸고 싶은 것" placeholder="바꾸고 싶은 것 예) 물 자주 마시기" value="${esc(A.goal_text)}"${A.goal === 5 ? '' : ' hidden'}><p class="st-u" id="stGn"${A.goal === 5 ? '' : ' hidden'}>${share ? '조장도 봐요. ' : ''}병이나 약 이름은 적지 말아 주세요.</p>
       <h3 style="margin-top:14px">왜 바꾸고 싶으세요?</h3><input id="stWhy" maxlength="60" autocomplete="off" aria-label="바꾸고 싶은 이유" placeholder="안 적어도 돼요" value="${esc(A.why)}"><p class="st-u">🔒 이유는 조장도 못 봐요.</p></div>`;
-    if (step === 5) return say('go', '체중도 적어 둘까요?', '적고 싶은 분만 적어요. 한 달에 한 번이에요.') + `<div class="st-c"><div class="st-t"><label for="si_weight">체중</label><input id="si_weight" type="text" inputmode="decimal" autocomplete="off" maxlength="5"><span>kg</span></div><p class="st-u">🔒 체중은 조장도 못 봐요.</p>${ib.rows.length ? '' : IB_AGREE.replace('id="ibC"', 'id="siC"')}</div>`;
+    if (step === 5) return say('go', '체중도 적어 둘까요?', '적고 싶은 분만 적어요. ' + (ib.ask ? '한 달에 한 번이에요.' : '일주일에 한 번이에요.')) + `<div class="st-c"><div class="st-t"><label for="si_weight">체중</label><input id="si_weight" type="text" inputmode="decimal" autocomplete="off" maxlength="5"><span>kg</span></div><p class="st-u">🔒 체중은 조장도 못 봐요.</p>${!ibAsk(ib) ? '' : ibAgree(ib, true).replace('id="ibC"', 'id="siC"')}</div>`;
     if (step === 7) return say('go', '조 코드를 넣어 주세요', '조장에게 받은 코드예요.') + `<div class="st-c"><input id="stCode" maxlength="12" placeholder="조 코드" aria-label="조 코드" autocomplete="off" autocapitalize="characters" style="text-transform:uppercase"><p class="st-u">${invWhat(2)}</p></div><div class="st-c"><h3>코드가 없으세요?</h3><p style="margin:0;line-height:1.6">조장에게 내 이름으로 초대해 달라고 하세요. 초대가 오면 앱을 열 때 알려 드려요.</p></div>`;
     const r = stLast(), f = stD.rows.length > 1 ? stD.rows[0] : null;
     return say('party', mon ? '한 달 동안 애쓰셨어요!' : f ? '다시 적으셨네요!' : '이제 시작이에요!', f ? '처음과 비교해 봤어요.' : '한 달 뒤 다시 여쭤보고 지금과 비교해 드릴게요.') + `<div class="st-c">${stTable(r, f, ib)}</div>`;
@@ -4364,9 +4377,9 @@ function stOpen() {
   const saveIb = async () => {
     const e = x.querySelector('#si_weight'), v = ibRead(e), c = x.querySelector('#siC');
     if (v === null) { err(IB_BAD); e.focus(); return; }
-    if (c && !c.checked) { err('저장하려면 동의에 체크해 주세요.'); c.scrollIntoView({ block: 'center', behavior: moOn() ? 'smooth' : 'auto' }); return; }
+    if (c && !c.checked && !ib.ask) { err('저장하려면 동의에 체크해 주세요.'); c.scrollIntoView({ block: 'center', behavior: moOn() ? 'smooth' : 'auto' }); return; }
     busy = true; err(''); sum();
-    try { const r = await rpc('life_inbody_save', { p_token: tk, p_weight: v, p_muscle: null, p_fat: null, p_ver: c ? TM_VER : null }); if (token !== tk) return; ib = r; busy = false; step = 6; paint(); }
+    try { const r = await rpc('life_inbody_save', { p_token: tk, p_weight: v, p_muscle: null, p_fat: null, p_ver: c && c.checked ? IB_VER : null }); if (token !== tk) return; ib = r; busy = false; step = 6; paint(); }
     catch (e) { busy = false; if (x.isConnected) { err(e.message); sum(); } }
   };
   const joinCode = async () => {
@@ -4524,12 +4537,14 @@ function nuTopBind(key) {
 const nuMarks = b => { const m = b.meals || [], on = { wake: b.wake, bed: b.bed, ex: b.ex }, L = ['wake', 'breakfast', 'lunch', 'dinner', 'ex', 'bed'].map(k => NU.find(x => x[0] === k)), ok = x => on[x[0]] || m.includes(x[0]); return `<span class="nu-mk" role="img" aria-label="적은 것: ${L.filter(ok).map(x => x[1] + ((b.fasts || []).includes(x[0]) ? ' 금식' : '')).join(', ') || '없음'}">${L.map(x => `<i class="${(b.fasts || []).includes(x[0]) ? 'on fast' : ok(x) ? 'on' : ''}" style="--c:${x[3]}">${nuI(x[2])}</i>`).join('')}</span>`; };
 const nuLegend = () => newUI() ? '<p class="sub" style="margin:8px 0;font-size:13px">왼쪽부터 기상, 아침, 점심, 저녁, 운동, 취침이에요. 테두리만 있으면 금식이에요. 잔 시각은 조장과 조 관리자만 봐요.</p>' : '';
 const nuXt = w => `<div class="card" style="padding:10px 12px"><div class="nu-xg h"><span></span>${w.days.map(x => `<span>${'일월화수목금토'[dowOf(x)]}</span>`).join('')}<span></span></div>${w.members.map(m => { const q = w.done[m.name] || {}, n = w.days.filter(x => q[x]).length; return `<div class="nu-xg"><b>${esc(m.name)}</b>${w.days.map(x => q[x] ? `<i class="on">${nuI('ok')}</i>` : `<i class="${x > w.today ? 'nx' : ''}"></i>`).join('')}<em class="${m.goal && n >= m.goal ? 'y' : ''}">${m.goal ? n + '/' + m.goal : '휴무'}</em></div>`; }).join('')}</div>`;
-/* 돌아보기(2026-12-30 룡 「한 주는 매주 쌓이고 그 쌓인 게 한 달이 되고」, 12-31 「오케이」). 한 주 = 일~토.
+/* 돌아보기(2026-12-30 룡 「한 주는 매주 쌓이고 그 쌓인 게 한 달이 되고」, 12-31 「오케이」). 한 주 = 일~토. 일 년 = 1월 1일~12월 31일(2027-01-01 룡, 피드백 「일년탭하나 더 만들고 각 영역에 맞게」).
    한 달 = 그 달 첫 일요일부터 다음 달 첫 일요일 앞 토요일까지(운동방 기수와 같다). 셈은 이 폰에서 한다(AI 없음).
-   끼니 수는 올린 것만 세서 안 먹은 것처럼 보이므로 말하지 않는다(2026-11-22 룡) */
-let rvM = 0, rvView = 'week', rvC = {}, rvAt = 0;
+   끼니 수는 올린 것만 세서 안 먹은 것처럼 보이므로 말하지 않는다(2026-11-22 룡). 한 달·일 년은 「세 끼를 다 적은 날」만 센다(2027-01-01 룡) */
+const RV_V = [['week', '한 주'], ['month', '한 달'], ['year', '일 년']], RV_A = [['sleep', '잠'], ['ex', '운동'], ['meal', '식사'], ['cond', '컨디션'], ['kg', '체중']];
+let rvM = 0, rvBack = 0, rvView = 'week', rvWas = 0, rvK = 'sleep', rvC = {}, rvAt = 0;
 const rvDiff = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
 const rvSun = (ym, n) => { let [y, m] = ym.split('-').map(Number); m += n; y += Math.floor((m - 1) / 12); m = ((m - 1) % 12 + 12) % 12 + 1; const d = `${y}-${String(m).padStart(2, '0')}-01`; return dayAdd(d, (7 - dowOf(d)) % 7); };
+const rvNext = a => { const [y, m] = a.split('-').map(Number); return m > 11 ? `${y + 1}-01-01` : `${y}-${String(m + 1).padStart(2, '0')}-01`; }; /* 다음 달 1일 */
 /* 서버는 8일씩 준다(p_back). 필요한 만큼만 부르고, 두 주보다 앞은 이 탭에 있는 동안 다시 안 부른다 */
 async function rvRows(from, to) {
   const t = state.today, a = Math.max(0, Math.floor(rvDiff(to, t) / 7)), b = Math.min(52, Math.max(a, Math.ceil(rvDiff(from, t) / 7) - 1)), P = Array.from({ length: b - a + 1 }, (_, i) => a + i), C = rvC;
@@ -4573,24 +4588,58 @@ function rvMonthHead(W, all, now, mon) {
   }
   return all.ex ? `${m}에 ${rvY(rvN(all.n))} 기록하고<br>${rvY(rvN(all.ex))} 운동했어요` : `${m}에 ${rvY(rvN(all.n))}<br>기록했어요`;
 }
+const rvMeal = x => ['breakfast', 'lunch', 'dinner'].filter(k => (x.r.meals || []).includes(k)).length, rvGood = x => x.c >= 4;
+/* 일 년: 고른 영역 하나의 한마디·큰 숫자·달 막대 열둘·하루 한 칸. M = 달마다의 셈, K = 그해에 적은 체중 */
+function rvArea(k, M, all, K, now, y, kAsk) {
+  const Y = now ? '올해' : y + '년', D = all.D, P = M.filter(x => x.s), full = P.filter(x => x.done && x.s.n >= 15), a = full[0], z = full[full.length - 1], two = a && z !== a; /* 견주는 것은 보름 넘게 적은, 다 지난 달끼리 */
+  const day = (x, f) => x.s.D.filter(f).length, top = (v, t) => { const q = v.filter(x => x), m = Math.max(...q); return q.length > 1 && q.filter(x => x === m).length === 1 ? t(v.indexOf(m) + 1) : ''; }, none = now ? '첫 기록을<br>기다리고 있어요' : `${Y}에는<br>적은 기록이 없어요`, grow = (f, t) => two && day(z, f) > day(a, f) ? `${t}이 한 달<br>${rvY(`${day(a, f)}일에서 ${day(z, f)}일로`)} 늘었어요` : '';
+  if (k === 'sleep') {
+    const v = M.map(x => x.s && x.s.sleep || null), up = two && rvCmp(z.s, a.s, 'sleep')[1];
+    return { h: !all.sleep ? none : up ? `${a.m}월보다 하루에<br>${rvY(chT(z.s.sleep - a.s.sleep) + ' 더')} ${now ? '자고 있어요' : '잤어요'}` : `${Y} 하루 평균<br>${rvY(chT(all.sleep))} 잤어요`, l: '하루 평균 잠', b: all.sleep ? chT(all.sleep) : '-', v, f: x => { x = Math.round(x / 5) * 5; return `${Math.floor(x / 60)}:${String(x % 60).padStart(2, '0')}`; }, n: top(v, m => `가장 많이 잔 달은 ${m}월이에요.`), p: '하루 한 칸. 진할수록 많이 잔 날', c: x => !x.len ? 0 : x.len < 330 ? 1 : x.len < 390 ? 2 : x.len < 450 ? 3 : 4 };
+  }
+  if (k === 'kg') {
+    const v = M.map(x => { const q = K.filter(r => +r.day.slice(5, 7) === x.m).pop(); return q ? +q.weight : null; }), q = K.length ? K[K.length - 1] : null, d = K.length > 1 ? Math.round((q.weight - K[0].weight) * 10) / 10 : 0;
+    return { h: kAsk ? '일주일에 한 번 적으면<br>여기에 모여요' : !q ? (now ? '체중을 적으면<br>여기에 모여요' : none) : K.length < 2 ? `${rvMd(q.day)}에<br>${rvY((+q.weight).toFixed(1) + 'kg')}이었어요` : d ? `${rvMd(K[0].day)}보다<br>${rvY(Math.abs(d).toFixed(1) + 'kg')} ${d > 0 ? '늘었어요' : '줄었어요'}` : `${rvMd(K[0].day)}과<br>같아요`, l: now ? '가장 최근 체중' : '그해 마지막 체중', b: q ? (+q.weight).toFixed(1) + 'kg' : '-', v, f: x => x.toFixed(1), n: kAsk ? '「한 주」의 체중 칸에서 동의에 체크하고 적으면 보여요.' : '달마다 마지막에 적은 체중이에요. 나만 봐요.' };
+  }
+  const f = k === 'ex' ? x => x.ex : k === 'meal' ? x => rvMeal(x) === 3 : rvGood, v = P.map(x => x.s.n ? day(x, f) : null), N = D.filter(f).length, w = k === 'meal' ? D.filter(x => rvMeal(x)).length : N, r = { v, f: x => x + '일', b: N + '일' };
+  while (v.length < 12) v.push(null);
+  if (k === 'ex') return { ...r, h: !all.n ? none : grow(f, '운동한 날') || (N ? `${now ? Y : Y + '에'} ${rvY(rvN(N))}<br>운동했어요` : now ? '올해 첫 운동을<br>기다리고 있어요' : `${Y}에는<br>운동 기록이 없어요`), l: '운동한 날', n: top(v, m => `${m}월에 가장 자주 운동했어요.`), p: '하루 한 칸. 칠한 칸이 운동한 날', c: x => x.ex ? 4 : 0 };
+  if (k === 'meal') return { ...r, h: !w ? none : `${Y} 식사를<br>${rvY(rvN(w))} 적었어요`, l: '세 끼를 다 적은 날', n: '적은 날만 세요.', p: '하루 한 칸. 진할수록 여러 끼를 적은 날', c: x => [0, 1, 2, 4][rvMeal(x)] };
+  const g = avg(D.filter(x => rvGood(x) && x.len).map(x => x.len)), gn = D.filter(x => rvGood(x) && x.len).length;
+  return { ...r, h: !all.cond ? none : grow(f, '컨디션 좋은 날') || (N ? `${Y} 컨디션 좋은 날이<br>${rvY(rvN(N))} 있었어요` : `${Y} 컨디션을<br>${rvY(rvN(D.filter(x => x.c).length))} 적었어요`), l: '컨디션이 좋았던 날', n: gn >= 5 ? `컨디션이 좋은 날은 평균 ${chT(g)} 잤어요.` : '', p: '하루 한 칸. 진할수록 컨디션이 좋은 날', c: x => x.c ? Math.max(1, Math.min(4, Math.round(x.c) - 1)) : 0 };
+}
+/* 영역 단추와 그 아래 카드. 단추를 누르면 이 안만 다시 그린다 */
+function rvYear(M, all, K, now, y, kAsk) {
+  const A = rvArea(rvK, M, all, K, now, y, kAsk), V = A.v.filter(x => x != null), hi = Math.max(...V), lo = rvK === 'kg' ? Math.min(...V) - Math.max(1, (hi - Math.min(...V)) * .6) : rvK === 'sleep' ? Math.min(300, ...V) - 30 : 0, far = M.filter(x => x.s).length;
+  const nm = RV_A.find(x => x[0] === rvK)[1], by = Object.fromEntries(all.D.map(x => [x.day, x]));
+  return { h: A.h, c: `<div class="card rv-c"><small class="sub">${A.l}</small><b class="rv-big">${A.b}</b>
+    <div class="rv-y" role="img" aria-label="${nm} 달마다. ${A.v.map((x, i) => x == null ? '' : `${i + 1}월 ${A.f(x)}`).filter(Boolean).join(', ') || '기록 없음'}">${A.v.map((x, i) => `<div>${x == null ? '<i class="no"></i>' : `<small>${A.f(x)}</small><i${x === hi && V.length > 1 && rvK !== 'kg' ? ' class="on"' : ''} style="height:${hi > lo ? Math.max(4, (x - lo) / (hi - lo) * 84).toFixed(0) : 4}px"></i>`}<span${i >= far ? ' class="nx"' : ''}>${i + 1}</span></div>`).join('')}</div>${A.n ? `<p class="sub">${A.n}</p>` : ''}</div>`
+    + (A.p ? `<div class="card rv-c"><p class="sub" style="margin:0 0 8px">${A.p}</p><div class="rv-x" role="img" aria-label="${nm} 날마다 본 일 년">${M.map(x => `<span>${x.m}월</span>${Array.from({ length: 31 }, (_, i) => { const d = `${y}-${String(x.m).padStart(2, '0')}-${String(i + 1).padStart(2, '0')}`; return i >= x.len ? '<i class="z"></i>' : by[d] ? `<i class="l${A.c(by[d])}"></i>` : '<i class="nx"></i>'; }).join('')}`).join('')}</div></div>` : '') };
+}
 async function renderRv(openDay, stale) {
   const t = state.today, ws = dayAdd(t, -dowOf(t)); if (openDay) { rvView = 'week'; rvC = {}; }
-  const wk = rvView === 'week', mo = ws.slice(0, 7), from = wk ? dayAdd(ws, -7 * mineBack) : rvSun(mo, -rvM), end = wk ? dayAdd(from, 6) : dayAdd(rvSun(mo, 1 - rvM), -1), to = end < t ? end : t, now = end >= t;
+  const wk = rvView === 'week', yr = rvView === 'year', vi = RV_V.findIndex(x => x[0] === rvView), y = +t.slice(0, 4) - rvBack, mo = ws.slice(0, 7), from = yr ? y + '-01-01' : wk ? dayAdd(ws, -7 * mineBack) : rvSun(mo, -rvM), end = yr ? y + '-12-31' : wk ? dayAdd(from, 6) : dayAdd(rvSun(mo, 1 - rvM), -1), to = end < t ? end : t, now = end >= t;
   const lab = d => { const f = rvSun(d.slice(0, 7), 0); return `${+d.slice(5, 7)}월 ${rvDiff(f, d) / 7 + 1}주`; };
-  const head = h => `<div class="nu-head rv"><div class="nu-bar"><h1>돌아보기</h1><div class="rv-g"><i class="pill" style="--n:2;--i:${wk ? 0 : 1}"></i>${[['week', '한 주'], ['month', '한 달']].map(([k, n]) => `<button type="button" data-rv="${k}" class="${rvView === k ? 'on' : ''}" aria-pressed="${rvView === k}">${n}</button>`).join('')}</div></div>
-    <div class="nu-wk"><button type="button" id="wkPrev" aria-label="${wk ? '지난주' : '지난달'}"${(wk ? mineBack >= 50 : rvM >= 10) ? ' disabled' : ''}>◀</button><b>${wk ? lab(from) : +from.slice(5, 7) + '월 한 달'} · ${rvMd(from)}~${rvMd(end)}</b><button type="button" id="wkNext" aria-label="${wk ? '다음 주' : '다음 달'}"${now ? ' disabled' : ''}>▶</button></div><div class="rv-h">${h}</div></div>`;
+  const head = h => `<div class="nu-head rv"><div class="nu-bar"><h1>돌아보기</h1><div class="rv-g"><i class="pill" style="--n:3;--i:${vi}"></i>${RV_V.map(([k, n]) => `<button type="button" data-rv="${k}" class="${rvView === k ? 'on' : ''}" aria-pressed="${rvView === k}">${n}</button>`).join('')}</div></div>
+    <div class="nu-wk"><button type="button" id="wkPrev" aria-label="${yr ? '지난해' : wk ? '지난주' : '지난달'}"${(yr ? y <= 2026 : wk ? mineBack >= 50 : rvM >= 10) ? ' disabled' : ''}>◀</button><b>${yr ? y + '년' : `${wk ? lab(from) : +from.slice(5, 7) + '월 한 달'} · ${rvMd(from)}~${rvMd(end)}`}</b><button type="button" id="wkNext" aria-label="${yr ? '다음 해' : wk ? '다음 주' : '다음 달'}"${now ? ' disabled' : ''}>▶</button></div><div class="rv-h">${h}</div></div>`;
   const nav = () => {
-    $app.querySelectorAll('[data-rv]').forEach(b => b.onclick = () => { if (rvView === b.dataset.rv) return; rvView = b.dataset.rv; rvAt = Date.now(); window.scrollTo(0, 0); renderMine(); });
-    const p = $app.querySelector('.rv-g .pill'), ms = Date.now() - rvAt, a = ms < 450 && p && moGo(p, [{ transform: `translateX(${wk ? 100 : 0}%)` }, { transform: `translateX(${wk ? 0 : 100}%)` }], 450); if (a) a.currentTime = ms; /* 불러온 뒤 다시 그려도 이어서 움직인다 */
-    const go = n => { if (wk) mineBack = Math.max(0, mineBack + n); else rvM = Math.max(0, rvM + n); renderMine(); };
+    $app.querySelectorAll('[data-rv]').forEach(b => b.onclick = () => { if (rvView === b.dataset.rv) return; rvWas = vi; rvView = b.dataset.rv; rvAt = Date.now(); window.scrollTo(0, 0); renderMine(); });
+    const p = $app.querySelector('.rv-g .pill'), ms = Date.now() - rvAt, a = ms < 450 && p && moGo(p, [{ transform: `translateX(${rvWas * 100}%)` }, { transform: `translateX(${vi * 100}%)` }], 450); if (a) a.currentTime = ms; /* 불러온 뒤 다시 그려도 이어서 움직인다 */
+    const go = n => { if (yr) rvBack = Math.max(0, rvBack + n); else if (wk) mineBack = Math.max(0, mineBack + n); else rvM = Math.max(0, rvM + n); renderMine(); };
     byId('wkPrev').onclick = () => go(1); byId('wkNext').onclick = () => go(-1);
   };
+  let rvDraw = null;
   $app.innerHTML = head('&nbsp;<br>&nbsp;') + '<div class="loading">불러오는 중…</div>'; nav();
   try {
-    const [by, fb] = await Promise.all([rvRows(dayAdd(from, wk ? -8 : -1), to), wk ? rpc('life_my_feedback', { p_token: token }) : null]);
+    const [by, fb, ib] = await Promise.all([yr ? rpc('life_mine_year', { p_token: token, p_year: y }).then(v => Object.fromEntries((v || []).map(x => [x.day, x]))) : rvRows(dayAdd(from, wk ? -8 : -1), to), wk ? rpc('life_my_feedback', { p_token: token }) : null, wk ? null : rpc('life_inbody_get', { p_token: token }, true).catch(() => null)]);
     if (stale()) return;
+    const kAsk = yr && !!(ib && ib.ask), K = (!kAsk && ib && ib.rows || []).filter(r => r.day >= from && r.day <= end);
     const box = x => `<div class="card rv-c">${x}</div>`, L = [];
-    if (wk) {
+    if (yr) {
+      const all = rvStat(by, from, to), M = Array.from({ length: 12 }, (_, i) => { const a = `${y}-${String(i + 1).padStart(2, '0')}-01`, e = dayAdd(rvNext(a), -1); return { m: i + 1, len: +e.slice(8), done: e < t, s: a > t ? null : rvStat(by, a, e < t ? e : t) }; }), A = rvYear(M, all, K, now, y, kAsk);
+      L.push(head(A.h), `<div class="rv-k" role="group" aria-label="볼 것">${RV_A.map(([k, n]) => `<button type="button" data-rk="${k}" aria-pressed="${rvK === k}">${n}</button>`).join('')}</div><div id="rvY">${A.c}</div>`);
+      rvDraw = () => { const A = rvYear(M, all, K, now, y, kAsk); $app.querySelector('.rv-h').innerHTML = A.h; byId('rvY').innerHTML = A.c; };
+    } else if (wk) {
       /* 지나는 중인 주는 지난주의 같은 요일까지와 견준다 */
       const A = rvStat(by, from, to), B = rvStat(by, dayAdd(from, -7), dayAdd(to, -7)), last = L => L.D[L.D.length - 1], row = (n, v, k) => { const c = rvCmp(A, B, k); return `<div class="rv-r"><span>${n}</span><b>${v}</b><em class="${c[1] ? 'up' : ''}">${c[0]}</em></div>`; }, cl = A.cond ? Math.round(A.cond) : 0;
       if (to === t && !last(A).ex && last(B).ex) B.ex--; /* 오늘 운동을 아직 안 적었으면 운동은 어제까지로 견준다 */
@@ -4609,9 +4658,10 @@ async function renderRv(openDay, stale) {
       const all = rvStat(by, from, to), P = W.filter(x => x.s), mx = Math.max(480, ...P.map(x => x.s.sleep || 0)); /* 막대는 3시간부터 그려 주마다 달라진 것이 보이게(시안대로). 숫자는 막대 안에 그대로 적는다 */
       L.push(head(rvMonthHead(P, all, now, +from.slice(5, 7))), now ? '<div id="ibTop"></div>' : '');
       L.push(box(`<div class="rv-w h"><span></span><span>하루 평균 잠</span><span>운동</span></div>${W.map(x => { const s = x.s, c = s && s.cond ? Math.round(s.cond) : 0; return `<button type="button" class="rv-w"${s ? ` data-rw="${x.d}"` : ' disabled'}><span><b>${x.i}주</b><small>${rvMd(x.d)}~${rvMd(x.e)}</small></span><span>${!s ? '<small>아직이에요</small>' : s.sleep ? `<q><i style="width:${Math.max(0, (s.sleep - 180) / (mx - 180) * 100).toFixed(0)}%">${chT(s.sleep)}</i></q>` : `<small>${s.n ? '잠 기록 없음' : '기록 없음'}</small>`}${c ? `<u role="img" aria-label="컨디션 ${CN5[c - 1]}">${CF5[c - 1]}</u>` : ''}</span><b>${s ? s.ex + '일' : ''}</b></button>`; }).join('')}`));
-      L.push(box(`<small class="sub">한 달 모두</small><b class="rv-s">${all.sleep ? `평균 잠 ${chT(all.sleep)} · ` : ''}운동 ${all.ex}일</b><p class="sub">주를 누르면 그 주가 열려요.</p>`), now ? '<div id="ibLow"></div>' : '');
+      const row = (n, v, e) => `<div class="rv-r"><span>${n}</span><b>${v}</b><em>${e}</em></div>`, q = K[K.length - 1], dk = K.length > 1 ? Math.round((q.weight - K[0].weight) * 10) / 10 : 0;
+      L.push(box(`<small class="sub">한 달 모두</small>${row('잠', all.sleep ? chT(all.sleep) : '-', '하루 평균')}${row('운동', all.ex + '일', '운동한 날')}${row('식사', all.D.filter(x => rvMeal(x) === 3).length + '일', '세 끼를 다 적은 날')}${row('컨디션', all.cond ? all.D.filter(rvGood).length + '일' : '-', '좋았던 날')}${q ? row('체중', (+q.weight).toFixed(1) + 'kg', dk ? `${rvMd(K[0].day)}보다 ${dk > 0 ? '+' : ''}${dk.toFixed(1)}kg` : '🔒 나만 봐요') : ''}<p class="sub">주를 누르면 그 주가 열려요.</p>`), now ? '<div id="ibLow"></div>' : '');
     }
-    if (now) L.push('<div id="stCard"></div>');
+    if (now && !yr) L.push('<div id="stCard"></div>');
     $app.innerHTML = L.join(''); nav(); $app.querySelectorAll('.rv-h, .rv-c').forEach((e, i) => moGo(e, [{ opacity: 0, translate: '0 10px' }, { opacity: 1, translate: '0 0' }], 420, i * 35));
     if (wk) {
       if (now) bindFeedback(fb || []); if (byId('goalBtn')) byId('goalBtn').onclick = openGoal;
@@ -4621,7 +4671,8 @@ async function renderRv(openDay, stale) {
       $app.querySelectorAll('tr[data-day]').forEach(tr => tr.onclick = e => { if (!e.target.closest('details:not(#recCard)')) open(tr.dataset.day); });
       if (openDay) dayEditor(openDay);
     } else $app.querySelectorAll('[data-rw]').forEach(b => b.onclick = () => { mineBack = rvDiff(b.dataset.rw, ws) / 7; rvView = 'week'; window.scrollTo(0, 0); renderMine(); });
-    if (now) { loadIb(); loadSt(); }
+    if (yr) $app.querySelectorAll('[data-rk]').forEach(b => b.onclick = () => { rvK = b.dataset.rk; $app.querySelectorAll('[data-rk]').forEach(q => q.setAttribute('aria-pressed', q === b)); rvDraw(); });
+    if (now && !yr) { loadIb(); loadSt(); }
   } catch (x) { if (token && !stale()) { $app.innerHTML = head('&nbsp;') + `<p class="err">${esc(x.message)}</p>`; nav(); } }
 }
 /* 목표·휴무를 바꿔도 적던 적용점·체중이 지워지지 않게 그 줄만 고친다 */
