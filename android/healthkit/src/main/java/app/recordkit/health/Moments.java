@@ -311,24 +311,19 @@ public final class Moments {
                 } else b.setContentText(rec(cheers.getJSONObject(0)) + "에 뭐라고 남기셨는지 같이 봐요.");
                 notify(c, N_FEED, b.build());
             }
-            // 조원이 올린 글은 글마다 알림 하나 + 「👏 응원 한마디」(2026-11-25 룡). 알림 안에서 한마디를 적어 보낸다(한마디는 꼭 적는다, 추천 문구 없음)
+            // 조원이 올린 글은 글마다 알림 하나. 누르면 채팅방으로 간다. 「👏 응원 한마디」 단추는 뺐다(2027-01-01 룡: 보낸 글을 받는 사람이 볼 화면이 없다. 응원은 채팅방 이모티콘으로)
             for (int i = 0; posts != null && i < posts.length() && i < 6; i++) {
                 JSONObject x = posts.getJSONObject(i);
                 long id = x.optLong("id");
                 String note = x.isNull("note") ? "" : x.optString("note");
                 String who = x.optString("nickname");
                 int nid = N_POST + (int) (id % 500);
-                Intent ri = new Intent(c, MomentAction.class).setAction("app.recordkit.health.cheer")
-                        .putExtra("post", id).putExtra("who", who).putExtra("nid", nid);
-                PendingIntent rp = PendingIntent.getBroadcast(c, 7600 + (int) (id % 500), ri, PendingIntent.FLAG_MUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
-                android.app.RemoteInput in = new android.app.RemoteInput.Builder("text").setLabel(who + "님께 응원 한마디").build();
                 Notification.Builder b = new Notification.Builder(c, channel(c, CH_FEED))
                         .setSmallIcon(icon(c))
                         .setLargeIcon(chick(c))
                         .setContentTitle(who + "님이 " + rec(x) + "을 올리셨어요!")
                         .setContentText(note.isEmpty() ? "저랑 같이 응원해요. 한마디 남겨 주세요." : note)
                         .setContentIntent(openAt(c, 1000 + (int) (id % 500), "?cheer=" + id))
-                        .addAction(new Notification.Action.Builder(null, "👏 응원 한마디", rp).addRemoteInput(in).build())
                         .setGroup(G_FEED)
                         .setAutoCancel(true);
                 notify(c, nid, b.build());

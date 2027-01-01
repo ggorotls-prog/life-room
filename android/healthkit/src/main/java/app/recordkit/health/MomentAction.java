@@ -19,8 +19,9 @@ public class MomentAction extends BroadcastReceiver {
         }
         int nid = intent.getIntExtra("nid", 0);
         NotificationManager nm = c.getSystemService(NotificationManager.class);
-        if (a.endsWith(".cheer")) { cheer(c, intent, nm, nid); return; } // 한마디가 비면 알림을 남겨 다시 적게 한다
         if (nid != 0) nm.cancel(nid);
+        // 「👏 응원 한마디」는 뺐다(2027-01-01 룡). 업데이트 전에 떠 있던 알림에서 적은 글만 말없이 사라지지 않게 돌려준다
+        if (a.endsWith(".cheer")) { String t = typed(intent); if (!t.isEmpty()) Moments.lost(c, "응원은 이제 채팅방에서 글을 길게 눌러 보내요", t); return; }
         if (a.endsWith(".meal_no") || a.endsWith(".ex_no")) return;
         // 어제 뜬 알림을 오늘 누르면 오늘 기록이 되지 않게 한다(2026-12-23 점검). 하루 경계는 새벽 4시
         String day = intent.getStringExtra("day"), typed = typed(intent);
@@ -70,28 +71,5 @@ public class MomentAction extends BroadcastReceiver {
         android.os.Bundle r = android.app.RemoteInput.getResultsFromIntent(intent);
         CharSequence t = r == null ? null : r.getCharSequence("text");
         return t == null ? "" : t.toString().trim();
-    }
-
-    /** 조원 글 알림의 「👏 응원 한마디」(2026-11-25 룡). 서버 life_cheer는 빈 한마디를 받지 않는다 */
-    private void cheer(Context c, Intent intent, NotificationManager nm, int nid) {
-        String msg = typed(intent);
-        String who = intent.getStringExtra("who");
-        long post = intent.getLongExtra("post", 0);
-        if (msg.isEmpty() || post == 0) { Moments.info(c, "응원 한마디를 적어 주세요", false); return; }
-        if (nid != 0) nm.cancel(nid);
-        if (msg.codePointCount(0, msg.length()) > 100) msg = msg.substring(0, msg.offsetByCodePoints(0, 100));
-        String token = Moments.p(c).getString("m_token", null);
-        if (token == null) { Moments.lost(c, "응원을 보내려면 앱에서 다시 로그인해 주세요", msg); return; }
-        final String m = msg;
-        PendingResult pr = goAsync();
-        new Thread(() -> {
-            try {
-                String res = Moments.call("life_cheer", new org.json.JSONObject().put("p_token", token).put("p_post", post).put("p_msg", m));
-                if (res != null) Moments.info(c, (who == null ? "" : who + "님께 ") + "응원을 보냈어요 👏", true);
-                else Moments.lost(c, "응원을 못 보냈어요. 앱을 열고 다시 보내 주세요", m);
-            } catch (Exception e) {
-                Moments.lost(c, "응원을 못 보냈어요. 앱을 열고 다시 보내 주세요", m);
-            } finally { pr.finish(); }
-        }).start();
     }
 }
