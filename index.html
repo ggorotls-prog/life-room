@@ -3991,7 +3991,7 @@ function nuDone(d) {
   if (d.exercise) o.ex = exNote(d) || '했어요'; else if (d.ex_rest) o.ex = '쉬었어요';
   return o;
 }
-/* ---- 체중계 올라가기(2027-01-01 룡 「체중계 올라가기 버튼도 기록에 … 매일해주면 좋은데 … 기록하고 얼마나 지났는지 넣어주는걸로 장치하자」 「체중 체크한 숫자가 나와야겠지」). 운영자 화면에만 먼저(rpOn).
+/* ---- 체중계 올라가기(2027-01-01 룡 「체중계 올라가기 버튼도 기록에 … 매일해주면 좋은데 … 기록하고 얼마나 지났는지 넣어주는걸로 장치하자」 「체중 체크한 숫자가 나와야겠지」). 운영자 화면에만 먼저(scOn).
    단추에 마지막 숫자와 며칠 지났는지, 누르면 숫자 하나. 하루에 한 번은 새 동의(IB_DAY)에 체크한 사람만이고 서버도 그 번호로 가른다. 다른 사람은 전처럼 일주일(또는 한 달)에 한 번 */
 /* 동의 글은 2027-01-01 법무팀이 본 것(모아 두는 기간·적은 시각·첫 화면). 모두에게 켤 때는 채팅방 알림을 따로 나누고 privacy.html도 같이 고친다. 글을 바꾸면 번호도 올린다 */
 const IB_DAY = '2027-01-01d', KG_AGREE = `<label style="display:flex;gap:8px;align-items:flex-start;margin:10px 0"><input type="checkbox" id="kgYes" style="width:20px;height:20px;min-height:0;flex:none"><span>[선택] 체중(건강 정보)과 적은 날짜·시각을 하루에 한 번까지 저장해 첫 화면과 한 해 그래프로 나에게 보여 주고, 적었다는 것만 한 달에 한 번 조 채팅방에 알리는 데 동의</span></label>${tmNote('첫 화면에 마지막 체중이 보여요. 채팅방에는 숫자 없이 이름과 「1월 체중을 적었어요」만 떠요.<br><b>체중은 내가 지우거나 탈퇴하면 바로, 앱을 1년 동안 안 쓰면 자동으로 지워요.</b> 채팅방 글은 90일 뒤 지워요. 동의 안 해도 앱은 그대로 쓸 수 있어요.')}${tmLink('weight')}`, KG_I = '<svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="2" y="3" width="28" height="26" rx="7" fill="#f4f1e8"/><path d="M8 13a8 8 0 0 1 16 0z" fill="#5fbd88"/><path d="M16 12.5l3-4.5" stroke="#143a2c" stroke-width="2" stroke-linecap="round"/><path d="M9 19v5M13.6 19v5M18.4 19v5M23 19v5" stroke="#cfd3c6" stroke-width="2" stroke-linecap="round"/></svg>';
@@ -4105,8 +4105,8 @@ function nuToday(s, d) {
   const say = q => !o[q] ? (q === 'bed' ? '잘게요' : '＋ 적기') : q === 'snack' && n > 1 ? n + '번' : ['금식', '쉬었어요'].includes(o[q]) ? o[q] : o[q] === '안 먹었어요' ? '안 먹음' : q === 'bed' || q === 'wake' ? o[q] : '';
   const at = q => q === 'wake' ? 'id="wakeFix"' : q === 'bed' ? 'id="bedBtn"' : q === 'ex' ? 'id="exBtn"' : `data-slot="${q}"${o[q] && q !== 'snack' ? ' data-done="1"' : ''}`;
   return nuRing(s.today, o, old, at, say, k === 7 ? '<b class="all">오늘 다<br>채웠어요</b>' : `<b>${k}<small><i>/</i>7</small></b><span>${k ? `${7 - k}칸 남았어요` : '오늘 채운 칸'}</span>`) + `
-    ${rpOn() ? '<div id="scBox"></div>' : ''}<div class="nu-ch"><div class="chb" id="chBtn" aria-hidden="true">${chBird('go')}</div><div class="nu-say" id="chSay" aria-live="polite"></div></div>
-    <div id="bedBox"></div><div id="mealBox"></div><div id="exBox"></div>${rpOn() ? '<div id="kgBox"></div>' : ''}<div id="mnBox"></div>
+    ${scOn() ? '<div id="scBox"></div>' : ''}<div class="nu-ch"><div class="chb" id="chBtn" aria-hidden="true">${chBird('go')}</div><div class="nu-say" id="chSay" aria-live="polite"></div></div>
+    <div id="bedBox"></div><div id="mealBox"></div><div id="exBox"></div>${scOn() ? '<div id="kgBox"></div>' : ''}<div id="mnBox"></div>
     <div hidden>${d.bed ? '<button type="button" id="reSleep"></button>' : ''}${d.exercise ? '<button type="button" id="exShare"></button><a href="#" id="exOff"></a>' : ''}</div>
     ${s.in_group === false ? '<p style="margin:0 4px 12px"><a href="#" id="noGroupGo">조가 없어요. 조 탭에서 들어가기 ›</a></p>' : ''}
     <div id="aiBox"></div><div id="heroNext"></div><div id="rxGot"></div>${feedbackPin(s.feedback, '이번 주 적용점 (내가 정함)')}${fixCard()}${pvNotes()}<div id="campBox"></div>`;
@@ -4689,8 +4689,9 @@ const nuLegend = () => newUI() ? '<p class="sub" style="margin:8px 0;font-size:1
 const nuXt = w => `<div class="card" style="padding:10px 12px"><div class="nu-xg h"><span></span>${w.days.map(x => `<span>${'일월화수목금토'[dowOf(x)]}</span>`).join('')}<span></span></div>${w.members.map(m => { const q = w.done[m.name] || {}, n = w.days.filter(x => q[x]).length; return `<div class="nu-xg"><b>${esc(m.name)}</b>${w.days.map(x => q[x] ? `<i class="on">${nuI('ok')}</i>` : `<i class="${x > w.today ? 'nx' : ''}"></i>`).join('')}<em class="${m.goal && n >= m.goal ? 'y' : ''}">${m.goal ? n + '/' + m.goal : '휴무'}</em></div>`; }).join('')}</div>`;
 /* ---- 식단 바 · 주간 보고(2027-01-01 룡 「아침바 점심바 저녁바 … 계란 조그만 아이콘이 들어가고 누르면 뭘 먹었는지」 「기록은 단순하게, 그걸 다채롭게 모아서 계속 보고」).
    한 줄 = 한 끼, 한 칸 = 하루. 그림은 적은 글의 낱말로만 고른다(사진은 읽지 않는다). 빈칸은 점 하나로 두고 안 먹었다고 말하지 않는다.
-   셈은 모두 이 폰에서 한다(AI 없음). 먼저 운영자에게만 보인다(rpOn) */
-const rpOn = () => newUI() && !!state.op;
+   셈은 모두 이 폰에서 한다(AI 없음). 2027-01-01 룡 「응 일단켜」로 모두에게 켬(rpOn) */
+const rpOn = () => newUI();
+const scOn = () => newUI() && !!state.op; /* 체중계 올라가기 단추는 아직 운영자에게만 */
 /* [그림, 세는 이름, 낱말]. 위에서부터 찾고, 찾은 글자는 지워 두 번 세지 않는다(떡국이 떡으로, 국수가 국으로 세지지 않게).
    음식 낱말은 세 곳에 있다: 여기(그림·순위), DW(하루 보고의 채소·단백질), CH_FOOD(병아리 말). 낱말을 고치면 셋을 같이 본다 */
 const FD = [['', '', /설탕|사탕|천국|약국|알바(?![가-힣])|\d+\s*회|(^|[^가-힣])[한중미영태외결전각]국(?![가-힣])/g], ['🍲', '국·찌개', /떡국|만둣국|만두국|[가-힣]*국밥/g], ['🍛', '볶음밥', /[가-힣]*볶음밥/g], ['🍜', '라면', /[가-힣]*(라면|라멘)/g], ['🍝', '파스타', /[가-힣]*(파스타|스파게티)/g], ['🍜', '국수', /[가-힣]*(국수|우동|짬뽕|냉면|짜장면?|자장면|쫄면|소면|메밀면|소바|볶음면)/g],
