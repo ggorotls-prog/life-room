@@ -449,6 +449,14 @@
   .rv-g { flex: 1; max-width: 186px; margin-left: auto; display: grid; grid-template-columns: repeat(3, 1fr); padding: 3px; border-radius: 13px; background: var(--g-215441); } .nu .rv .nu-bar { padding-right: 104px; } .nu .rv .nu-wk { margin-top: 2px; } .nu .rv .nu-wk b { color: var(--mist); font-weight: 500; font-size: 15px; } .nu .rv .nu-wk button { background: none; } .nu .rv-g button { min-height: 38px; padding: 0; border-radius: 10px; background: none; color: var(--mist); font-size: 16px; font-weight: 600; } .nu .rv-g .on { background: #fff; color: var(--deep); font-weight: 700; }
   .rv-h { font-size: clamp(20px, 6.4vw, 27px); line-height: 1.3; font-weight: 700; letter-spacing: -.03em; padding: 2px 0 6px; } .rv-h em { font-style: normal; color: #f6bd4a; }
   .nu .rv-c { margin-bottom: 10px; padding: 10px 16px; } .rv-c p.sub { margin: 6px 0 0; font-size: 13px; } .rv-r { display: grid; grid-template-columns: 58px 1fr auto; align-items: center; min-height: 38px; border-top: 1px solid var(--line); } .rv-r:first-child { border: 0; } .rv-r span { color: var(--sub); font-size: 15px; } .rv-r b { font-size: 18px; letter-spacing: -.02em; } .rv-r em { font-style: normal; font-size: 14px; color: var(--sub); } .rv-r .up { color: var(--main); font-weight: 700; }
+  /* 식단 바 · 주간 보고(2027-01-01 룡) */
+  .wf-t { display: flex; align-items: baseline; margin: 2px 0 6px; font-size: 17px; letter-spacing: -.02em; }
+  .wf-r { display: grid; grid-template-columns: 32px 1fr; align-items: center; gap: 4px; margin-top: 6px; font-size: 13.5px; font-weight: 700; } .wf-r > div { display: grid; grid-template-columns: repeat(7, 1fr); border-radius: 13px; } .wf-r.h { margin: 0; color: var(--sub); font-weight: 500; text-align: center; line-height: 18px; } .wf-r.h i { font-style: normal; } .wf-r.h .td { color: var(--main); font-weight: 800; }
+  .wf-r button, .nu .wf-r button { display: grid; place-items: center; min-width: 0; min-height: 42px; height: 42px; margin: 0; padding: 0; border: 0; border-radius: 13px; background: none; font-size: 21px; line-height: 1; } .wf-r button:disabled { opacity: 1; } .wf-r button:disabled::after { content: ''; width: 5px; height: 5px; border-radius: 50%; background: rgba(0, 0, 0, .13); } .wf-r button small { font-size: 11px; font-weight: 700; letter-spacing: -.04em; color: #5a5a55; }
+  .wf-r button[aria-pressed=true], .nu .wf-r button[aria-pressed=true] { background: #fff; box-shadow: 0 0 0 2.5px var(--k), 0 3px 8px rgba(0, 0, 0, .14); }
+  .wf-d { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding: 9px 12px; border-radius: 14px; background: var(--c); color: #143a2c; min-height: 44px; box-sizing: border-box; } .wf-d b { flex: none; font-size: 14px; } .wf-d span { display: flex; flex-wrap: wrap; gap: 5px; min-width: 0; } .wf-d em { font-style: normal; font-size: 15px; font-weight: 600; background: #fff; border-radius: 10px; padding: 4px 9px; overflow-wrap: anywhere; } .wf-d.no { background: none; padding: 2px 0 0; min-height: 0; color: var(--sub); font-size: 13px; }
+  .nu .rp-go { display: block; width: 100%; min-height: 52px; margin: 0 0 10px; border: 0; border-radius: 16px; background: #f6bd4a; color: var(--g-ink); font-size: 16px; font-weight: 700; }
+  #night.rp .nu-ch > button { background: none; border: 0; padding: 0; } #night.rp #ntGo { background: #f6bd4a; } #night .wf { background: #fff; color: #143a2c; border-radius: 20px; padding: 10px 12px 12px; margin: 2px 0 10px; } #night .wf .wf-r.h, #night .wf .wf-d.no { color: #6a6a64; }
   .rv-b { display: grid; grid-template-columns: repeat(7, 1fr); gap: 7px; } .nu .rv-b button { display: block; min-height: 0; padding: 0; background: none; color: var(--sub); font-size: 14px; font-weight: 500; line-height: 22px; } .nu .rv-b button:disabled { opacity: 1; } .rv-b span { display: flex; align-items: flex-end; height: 76px; } .rv-b i { display: block; width: 100%; border-radius: 6px; } .rv-b i, .rv-l i { background: var(--g-8fd0a9); } .rv-b .ex, .rv-l .ex { background: var(--g-2e7d5b); } .rv-b .no:not(.ex) { background: var(--line); }
   .rv-l { display: flex; align-items: center; gap: 6px; margin: 6px 0 0; font-size: 13px; color: var(--sub); } .rv-l i { width: 12px; height: 12px; border-radius: 4px; } .rv-l i + i, .rv-l i:last-of-type { margin-left: 10px; } .nu .rv-o { margin: 8px 0 -6px; border-top: 1px solid var(--line); }
   .rv-n summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; list-style: none; cursor: pointer; } .rv-n summary::-webkit-details-marker { display: none; } .rv-n summary span { min-width: 0; } .rv-n small { display: block; color: var(--sub); font-size: 13px; } .rv-n summary b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 17px; } .rv-n summary em { flex: none; font-style: normal; font-weight: 700; color: var(--main); font-size: 15px; } .rv-n textarea { margin-top: 8px; }
@@ -1401,7 +1409,7 @@ function dropKeys() {
   social = null; camp = null;
   try { if (phone && phone.setToken) phone.setToken(''); } catch (e) {}
 }
-function logout() { fdAt = 0; setFdN(0); byId('fdTxt').value = ''; fdSent = null; store.del('life_fd'); if (nightEnd) nightEnd(false); if (mtEnd) mtEnd('out'); mt = mealWant = null; mtKey = ''; mtBusy = nightBack = false; ['life_mt', 'life_mt_later', 'life_last', 'life_rx_seen'].forEach(k => store.del(k)); if (stEnd) stEnd(true); if (byId('start')) byId('start').remove(); stD = null; stTk = ''; stBusy = false; if (askDone) askDone(false); document.documentElement.classList.remove('mo'); moSc = ''; chShot = {}; mlC = {}; mlSay = null; mlDirty = false; chEv = chJust = false; nuPrev = { day: '', set: null }; pastC = { key: '', m: {}, rest: null }; pastLate = pastTouched = false; rvC = {}; document.body.classList.remove('nu'); ['ios', 'inst', 'push', 'app'].forEach(k => store.del('life_su_' + k)); setupBusy = false; aiInfo = null; aiAsk = false; chRows = null; chKey = ''; store.del('life_ai_no'); chats = null; chatId = null; chatItems = []; chatDraft = ''; tabInfo = { boss: false, op: false, hero: false, all: [] }; store.del('life_chats'); store.del('life_tabs'); store.del('life_split'); setTimeout(paintSetup); pastDay = null; wakeForm = false; pushLogout(); store.del('life_token_op'); ctShareOn = null; store.del('life_ct_ok'); store.del('life_ct_off'); store.del('life_ct_later'); dropKeys(); lcTok = null; token = null; store.del('life_token'); store.del('life_unlocked'); exDraft = { photo: null, thumb: null, note: '' }; exShareData = null; exPrepping = null; state = null; tab = 'today'; camp = null; campEdit = false; campDraft = null; groupsView = null; groupOpen = null; manageKey = null; social = null; heroInfo = null; nameKind = null; loginKind = null; screenSeq++; byId('menuBtn').hidden = true; byId('amBg').hidden = true; byId('invBg').hidden = true; invCount = 0; invLastCheck = 0; invLater.clear(); unforcePw(); renderAuth('login'); }
+function logout() { fdAt = 0; setFdN(0); byId('fdTxt').value = ''; fdSent = null; store.del('life_fd'); if (nightEnd) nightEnd(false); if (rpEnd) rpEnd('out'); rpSeen = ''; if (mtEnd) mtEnd('out'); mt = mealWant = null; mtKey = ''; mtBusy = nightBack = false; ['life_mt', 'life_mt_later', 'life_last', 'life_rx_seen', 'life_rp'].forEach(k => store.del(k)); if (stEnd) stEnd(true); if (byId('start')) byId('start').remove(); stD = null; stTk = ''; stBusy = false; if (askDone) askDone(false); document.documentElement.classList.remove('mo'); moSc = ''; chShot = {}; mlC = {}; mlSay = null; mlDirty = false; chEv = chJust = false; nuPrev = { day: '', set: null }; pastC = { key: '', m: {}, rest: null }; pastLate = pastTouched = false; rvC = {}; document.body.classList.remove('nu'); ['ios', 'inst', 'push', 'app'].forEach(k => store.del('life_su_' + k)); setupBusy = false; aiInfo = null; aiAsk = false; chRows = null; chKey = ''; store.del('life_ai_no'); chats = null; chatId = null; chatItems = []; chatDraft = ''; tabInfo = { boss: false, op: false, hero: false, all: [] }; store.del('life_chats'); store.del('life_tabs'); store.del('life_split'); setTimeout(paintSetup); pastDay = null; wakeForm = false; pushLogout(); store.del('life_token_op'); ctShareOn = null; store.del('life_ct_ok'); store.del('life_ct_off'); store.del('life_ct_later'); dropKeys(); lcTok = null; token = null; store.del('life_token'); store.del('life_unlocked'); exDraft = { photo: null, thumb: null, note: '' }; exShareData = null; exPrepping = null; state = null; tab = 'today'; camp = null; campEdit = false; campDraft = null; groupsView = null; groupOpen = null; manageKey = null; social = null; heroInfo = null; nameKind = null; loginKind = null; screenSeq++; byId('menuBtn').hidden = true; byId('amBg').hidden = true; byId('invBg').hidden = true; invCount = 0; invLastCheck = 0; invLater.clear(); unforcePw(); renderAuth('login'); }
 
 /* 시간 고르기: 30분 단위, 00:00부터 위에서 아래로(2026-11-24 룡) */
 function timeOptions(startHour, selected) {
@@ -4319,7 +4327,7 @@ async function stAsk() {
   try { d = await rpc('life_start_get', { p_token: tk }, true); } catch (e) { if (tk === token) { stTk = ''; stBusy = false; paintSetup(); } return; }
   if (tk !== token) return;
   stBusy = false; stD = d; if (!d.show) return paintSetup();
-  const free = tab === 'today' && !pastDay && !openSleep() && !sheetOpen() && !nightEnd && !stEnd && !mtEnd && !askDone && !chatWant && !document.hidden && ['invBg', 'amBg', 'cnBg'].every(k => byId(k).hidden);
+  const free = tab === 'today' && !pastDay && !openSleep() && !sheetOpen() && !nightEnd && !rpEnd && !stEnd && !mtEnd && !askDone && !chatWant && !document.hidden && ['invBg', 'amBg', 'cnBg'].every(k => byId(k).hidden);
   if (free) stOpen(); else { stTk = ''; paintSetup(); }
 }
 function stOpen() {
@@ -4538,6 +4546,95 @@ function nuTopBind(key) {
 const nuMarks = b => { const m = b.meals || [], on = { wake: b.wake, bed: b.bed, ex: b.ex }, L = ['wake', 'breakfast', 'lunch', 'dinner', 'ex', 'bed'].map(k => NU.find(x => x[0] === k)), ok = x => on[x[0]] || m.includes(x[0]); return `<span class="nu-mk" role="img" aria-label="적은 것: ${L.filter(ok).map(x => x[1] + ((b.fasts || []).includes(x[0]) ? ' 금식' : '')).join(', ') || '없음'}">${L.map(x => `<i class="${(b.fasts || []).includes(x[0]) ? 'on fast' : ok(x) ? 'on' : ''}" style="--c:${x[3]}">${nuI(x[2])}</i>`).join('')}</span>`; };
 const nuLegend = () => newUI() ? '<p class="sub" style="margin:8px 0;font-size:13px">왼쪽부터 기상, 아침, 점심, 저녁, 운동, 취침이에요. 테두리만 있으면 금식이에요. 잔 시각은 조장과 조 관리자만 봐요.</p>' : '';
 const nuXt = w => `<div class="card" style="padding:10px 12px"><div class="nu-xg h"><span></span>${w.days.map(x => `<span>${'일월화수목금토'[dowOf(x)]}</span>`).join('')}<span></span></div>${w.members.map(m => { const q = w.done[m.name] || {}, n = w.days.filter(x => q[x]).length; return `<div class="nu-xg"><b>${esc(m.name)}</b>${w.days.map(x => q[x] ? `<i class="on">${nuI('ok')}</i>` : `<i class="${x > w.today ? 'nx' : ''}"></i>`).join('')}<em class="${m.goal && n >= m.goal ? 'y' : ''}">${m.goal ? n + '/' + m.goal : '휴무'}</em></div>`; }).join('')}</div>`;
+/* ---- 식단 바 · 주간 보고(2027-01-01 룡 「아침바 점심바 저녁바 … 계란 조그만 아이콘이 들어가고 누르면 뭘 먹었는지」 「기록은 단순하게, 그걸 다채롭게 모아서 계속 보고」).
+   한 줄 = 한 끼, 한 칸 = 하루. 그림은 적은 글의 낱말로만 고른다(사진은 읽지 않는다). 빈칸은 점 하나로 두고 안 먹었다고 말하지 않는다.
+   셈은 모두 이 폰에서 한다(AI 없음). 먼저 운영자에게만 보인다(rpOn) */
+const rpOn = () => newUI() && !!state.op;
+/* [그림, 세는 이름, 낱말]. 위에서부터 찾고, 찾은 글자는 지워 두 번 세지 않는다(떡국이 떡으로, 국수가 국으로 세지지 않게).
+   음식 낱말은 세 곳에 있다: 여기(그림·순위), DW(하루 보고의 채소·단백질), CH_FOOD(병아리 말). 낱말을 고치면 셋을 같이 본다 */
+const FD = [['', '', /설탕|사탕|천국|약국|알바(?![가-힣])|\d+\s*회|(^|[^가-힣])[한중미영태외결전각]국(?![가-힣])/g], ['🍲', '국·찌개', /떡국|만둣국|만두국|[가-힣]*국밥/g], ['🍛', '볶음밥', /[가-힣]*볶음밥/g], ['🍜', '라면', /[가-힣]*(라면|라멘)/g], ['🍝', '파스타', /[가-힣]*(파스타|스파게티)/g], ['🍜', '국수', /[가-힣]*(국수|우동|짬뽕|냉면|짜장면?|자장면|쫄면|소면|메밀면|소바|볶음면)/g],
+  ['🍛', '카레', /카레[가-힣]*/g], ['🥘', '비빔밥', /[가-힣]*비빔밥/g], ['🍙', '김밥', /[가-힣]*(김밥|주먹밥)/g], ['🍣', '초밥', /[가-힣]*(초밥|스시바?)/g], ['🌶️', '떡볶이', /[가-힣]*떡볶이/g], ['🥩', '고기', /탕수육|떡갈비|보쌈|족발|수육|육회/g], ['🍗', '닭고기', /닭가슴살|닭갈비|닭볶음탕|닭도리탕/g], ['🍟', '감자튀김', /감자튀김|프렌치프라이/g],
+  ['🍲', '국·찌개', /[가-힣]*(찌개|찌게|전골|샤브샤브|샤부샤부|탕|국)(?=$|[^가-힣]|이랑|하고|과 |에 )/g], ['🥣', '죽', /[가-힣]*(죽|수프|스프)(?![가-힣])|오트밀|시리얼/g], ['🍗', '닭고기', /[가-힣]*(치킨|통닭)|찜닭|닭[가-힣]*/g], ['🥚', '달걀', /[가-힣]*(달걀|계란)[가-힣]*|오믈렛|에그[가-힣]*/g],
+  ['🐟', '생선', /[가-힣]*(생선|고등어|연어|참치|갈치|조기|삼치|장어|가자미|동태|명태)[가-힣]*|(광어|우럭|방어|숭어|활어|모둠|모듬|물)회(?![가-힣])|(^|[^가-힣])회(?![가-힣])/g], ['🍔', '햄버거', /[가-힣]*버거/g], ['🍰', '케이크', /[가-힣]*케이크|케익/g], ['🦐', '해산물', /[가-힣]*(새우|오징어|낙지|문어|조개|전복|꼬막|주꾸미)[가-힣]*/g],
+  ['🥟', '만두', /[가-힣]*만두/g], ['🍕', '피자', /[가-힣]*피자/g], ['🥪', '샌드위치', /[가-힣]*샌드위치/g], ['🥩', '고기', /[가-힣]*(삼겹살|불고기|갈비|돈가스|돈까스|제육|스테이크|소고기|쇠고기|돼지|목살|고기|베이컨|소시지)[가-힣]*/g],
+  ['🍠', '고구마', /[가-힣]*고구마[가-힣]*/g], ['🥗', '채소', /[가-힣]*(샐러드|나물|상추|깻잎|쌈|채소|야채|브로콜리|오이|당근|양배추|버섯|시금치|토마토|파프리카|호박)[가-힣]*|가지(볶음|나물|무침|구이|전|찜|튀김)/g], ['🥬', '김치', /[가-힣]*(김치|깍두기)/g],
+  ['🍎', '사과', /사과[가-힣]*/g], ['🍌', '바나나', /바나나[가-힣]*/g], ['🍓', '딸기', /딸기[가-힣]*/g], ['🍊', '귤', /귤|오렌지[가-힣]*|한라봉/g], ['🍇', '포도', /[가-힣]*포도/g], ['🍉', '수박', /수박/g], ['🍑', '복숭아', /복숭아/g], ['🥝', '키위', /키위/g], ['🍎', '과일', /[가-힣]*과일|블루베리|망고|참외|체리|단감|곶감|홍시|(^|[^가-힣])감(?![가-힣])/g],
+  ['🥔', '감자', /[가-힣]*감자[가-힣]*/g], ['🌽', '옥수수', /옥수수/g], ['🥛', '우유·요거트', /[가-힣]*(요거트|요구르트|우유|두유|치즈)/g], ['🥜', '견과류', /[가-힣]*(견과|아몬드|호두|땅콩)[가-힣]*/g], ['☕', '커피', /[가-힣]*(커피|라떼|아메리카노)/g], ['🥤', '음료', /[가-힣]*(콜라|사이다|주스|쥬스|음료수?|에이드)/g], ['🥘', '잡채', /잡채/g],
+  ['🍞', '빵', /[가-힣]*(빵|토스트|베이글|크루아상|바게트)/g], ['🍪', '과자', /[가-힣]*(과자|쿠키|비스킷)/g], ['🍦', '아이스크림', /아이스크림/g], ['🍫', '초콜릿', /초콜릿|초콜렛|초코바|초코파이/g], ['🍫', '에너지바', /([가-힣]+ ?)?바(?![가-힣])/g], ['🥘', '두부', /[가-힣]*두부[가-힣]*/g], ['🍡', '떡', /[가-힣]*떡/g], ['🍚', '밥', /[가-힣]*밥|백반|도시락/g]];
+const FD_LOW = ['밥', '김치']; /* 거의 끼니마다 있어 그림을 고를 때와 순위에서는 뺀다. 채소는 끼니 수로 따로 말하므로 순위에서만 뺀다 */
+/* 글 → [{ i 그림, n 이름 }] 적은 차례대로. 모르는 음식은 적은 이름 그대로 */
+const fdScan = note => mlCut(note).flatMap(p => {
+  p = p.replace(/[가-힣]+\s*(없이|빼고|말고)/g, ' ').replace(/\(\s*\)/g, ' ').trim(); if (p === '금식' || /없|안 ?먹|못 ?먹/.test(p)) return [];
+  let t = p; const L = []; FD.forEach(([i, n, re]) => { t = t.replace(re, (...a) => { if (n) L.push({ i, n, at: a.find(x => typeof x === 'number') }); return '_'.repeat(a[0].length); }); });
+  if (L.length) return L.sort((a, b) => a.at - b.at);
+  const n = p.replace(/\s*[\d.,/]+\s*[가-힣a-z]*\s*$/i, '').trim(); return n ? [{ i: '🍽️', n: [...n].slice(0, 12).join('') }] : [];
+});
+const fdIcon = note => { const L = fdScan(note); return (L.find(x => !FD_LOW.includes(x.n) && x.i !== '🍽️') || L.find(x => x.i !== '🍽️') || { i: '🍽️' }).i; };
+/* 하루 { 끼니: 글 }. 글이 없는 끼니(사진만)는 '' */
+const fdDay = r => { const o = {}; ((r && r.meals) || []).forEach(k => { const N = (r.foods || []).filter(f => f.slot === k).map(f => (f.note || '').trim()).filter(Boolean), E = N.filter(n => n !== '금식'); o[k] = E.length ? E.join(', ') : N.length ? '금식' : ''; }); return o; };
+const WF_S = [['breakfast', '아침', '#fde7dc', '#f79f72'], ['lunch', '점심', '#dff3e7', '#5fbd88'], ['dinner', '저녁', '#e1edfd', '#86b4f5'], ['snack', '간식', '#fce6ec', '#f3a3b8']], WF_W = d => '일월화수목금토'[dowOf(d)];
+function wfHtml(by, from, today) {
+  const E = [0, 1, 2, 3, 4, 5, 6].map(i => dayAdd(from, i)).map(d => [d, fdDay(by[d])]), any = E.some(x => Object.keys(x[1]).length);
+  return `<div class="wf-r h" aria-hidden="true"><span></span><div>${E.map(([d]) => `<i class="${d === today ? 'td' : ''}">${WF_W(d)}</i>`).join('')}</div></div>` + WF_S.map(([k, n, c, z]) => `<div class="wf-r" style="--k:${z}"><span>${n}</span><div style="background:${c}">${E.map(([d, o]) => { const t = o[k], w = `${WF_W(d)}요일 ${n}`; return t == null ? `<button type="button" disabled aria-label="${w} 기록 없음"></button>` : `<button type="button" data-wf="${d}|${k}" aria-pressed="false" aria-label="${w} ${esc(t || '사진만 올림')}">${t === '금식' ? '<small>금식</small>' : t ? fdIcon(t) : '📷'}</button>`; }).join('')}</div></div>`).join('') + `<div class="wf-d no" aria-live="polite">${any ? '그림을 누르면 뭘 먹었는지 보여요.' : '먹은 걸 글로 적으면 여기에 그림이 나와요.'}</div>`;
+}
+function wfBind(box, by) {
+  const B = box.querySelectorAll('[data-wf]'), o = box.querySelector('.wf-d');
+  B.forEach(b => b.onclick = () => { const [d, k] = b.dataset.wf.split('|'), S = WF_S.find(x => x[0] === k), t = fdDay(by[d])[k]; B.forEach(q => q.setAttribute('aria-pressed', q === b)); o.className = 'wf-d'; o.style.setProperty('--c', S[2]); o.innerHTML = `<b>${WF_W(d)}요일 ${S[1]}</b><span>${t === '금식' ? '<em>금식</em>' : t ? mlCut(t).map(x => `<em>${fdIcon(x)} ${esc(x)}</em>`).join('') : '<em>📷 사진만 올린 끼니예요.</em>'}</span>`; });
+}
+/* 한 주(또는 더 긴 동안) 먹은 것: top = 많이 먹은 차례(한 끼에 한 번만 센다), known = 글로 적은 끼니 수, veg = 채소가 있던 세 끼 */
+function fdSum(by, from, to) {
+  const C = new Map(), no = { breakfast: 0, lunch: 0, dinner: 0 } /* 채소가 적힌 날보다 안 적힌 날이 얼마나 많은가 */, nn = { breakfast: 0, lunch: 0, dinner: 0 }; let known = 0, veg = 0, all = 0;
+  for (let d = from; d <= to; d = dayAdd(d, 1)) Object.entries(fdDay(by[d])).forEach(([k, t]) => {
+    all++; if (!t || t === '금식') return;
+    const seen = new Set(); fdScan(t).forEach(x => { if (seen.has(x.n)) return; seen.add(x.n); const v = C.get(x.n) || { ...x, c: 0 }; v.c++; v.last = d; C.set(x.n, v); });
+    if (k === 'snack') return; known++; const f = foodsOf(t.replace(/보쌈|호박고구마|단?호박죽/g, '밥')); if (f && f.veg.length) { veg++; no[k]--; } else if (f && !f.mix && d >= ML_ALL && !by[d].foods.some(x => x.slot === k && !(x.note || '').trim())) { no[k]++; nn[k]++; } /* 사진에만 있는 채소는 모르므로 세지 않는다 */
+  });
+  return { top: [...C.values()].filter(x => x.i !== '🍽️' && x.n !== '채소' && !FD_LOW.includes(x.n)).sort((a, b) => b.c - a.c || (a.last < b.last ? 1 : -1)), known, veg, all, no: Object.keys(no).map(k => [k, no[k] > 0 ? nn[k] : 0]) };
+}
+const rpK = n => (['', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉', '열'][n] || n) + ' 번';
+/* 주간 보고의 글. 그 주와 그 전주만 견주고, 적은 끼니 수가 크게 다르면 채소는 견주지 않는다(덜 적은 것이 덜 먹은 것처럼 보이지 않게) */
+function rpWeekSay(by, ws, last) {
+  const we = dayAdd(ws, 6), pa = dayAdd(ws, -7), A = rvStat(by, ws, we), B = rvStat(by, pa, dayAdd(ws, -1)), F = fdSum(by, ws, we), G = fdSum(by, pa, dayAdd(ws, -1)), C = [], add = (n, m, h, t) => C.push({ n, m, h, t }), goal = (state.me && !state.me.off && state.me.goal) || 0;
+  /* 식단 */
+  const now2 = pa >= ML_ALL /* 그 전에는 사진에 없는 것만 글로 적게 해서 견줄 수 없다 */, near = now2 && F.known >= 6 && G.known >= 6 && Math.min(F.known, G.known) >= Math.max(F.known, G.known) * .7, fp = near && F.veg !== G.veg ? [[`채소 ${G.veg}끼 → ${F.veg}끼`, F.veg > G.veg]] : [], M = F.top.filter(x => x.c === (F.top[0] || {}).c), fresh = now2 && G.known >= 8 ? F.top.filter(x => !(x.c > 1 && M.slice(0, 3).includes(x)) && !G.top.some(y => y.n === x.n)).slice(0, 2).map(x => x.n) : [];
+  let ft = !F.all ? '식단 기록이 없어요. 이번 주엔 한 끼라도 적어 보세요.' : !F.known && !F.top.length ? '드신 걸 글로도 적어 주시면 뭘 자주 드셨는지 알려 드릴게요.' : F.top.length && F.top[0].c > 1 ? M.length > 2 ? `${M.slice(0, 3).map(x => x.n).join(', ')}${M.length > 3 ? ' 등을' : jo(M[2].n, '을', '를').slice(M[2].n.length)} ${rpK(M[0].c)}씩 드셨어요.` : M.length > 1 ? `${jo(M[0].n, '과', '와')} ${jo(M[1].n, '을', '를')} 가장 자주 드셨어요. 각각 ${rpK(M[0].c)}이에요.` : `${jo(M[0].n, '을', '를')} 가장 자주 드셨어요. 모두 ${rpK(M[0].c)}이에요.` : F.known > 4 ? F.top.length > 4 ? '매번 다른 음식을 드셨어요.' : `${F.known}끼를 글로 잘 적어 주셨어요.` : '조금 더 적어 주시면 뭘 자주 드셨는지 알려 드릴게요.';
+  if (fresh.length) ft += ` 그 전주엔 없던 ${fresh.length > 1 ? jo(fresh[0], '과', '와') + ' ' + fresh[1] : fresh[0]}도 드셨네요.`; else if (F.veg > 1 && !fp.length) ft += ` 채소는 ${F.veg}끼 챙겨 드셨어요.`;
+  if (fp.length && fp[0][1]) add(90, 'party', G.veg ? '채소를 더 드셨네요!' : '채소도 드셨네요!', G.veg ? `그 전주엔 ${G.veg}끼였는데 ${F.veg}끼로 늘었어요.` : `그 전주 기록엔 없었는데 ${F.veg}끼 드셨어요.`);
+  /* 운동 */
+  const xd = A.D.filter(x => x.ex).map(x => WF_W(x.day)), ep = B.n && A.ex !== B.ex ? [[`${B.ex}일 → ${A.ex}일`, A.ex > B.ex]] : [], et = xd.length > 6 ? '하루도 안 거르고 운동하셨어요.' : xd.length ? `${xd.join('·')}요일에 운동하셨어요.` : '운동 기록이 없어요. 집 앞만 걸으셔도 운동이에요.';
+  if (ep.length && ep[0][1]) add(85, 'run', B.ex ? '운동을 더 하셨네요!' : '운동도 하셨네요!', B.ex ? `그 전주엔 ${B.ex}일이었는데 ${A.ex}일로 늘었어요.` : `그 전주 기록엔 없었는데 ${rvN(A.ex)} 하셨어요.`);
+  /* 잠 */
+  const s = rvCmp(A, B, 'sleep'), sd = s[0] && s[0] !== '비슷해요' ? A.sleep - B.sleep : 0, zp = sd ? [[`${chT(Math.abs(sd))} ${sd > 0 ? '더' : '덜'}`, !!s[1]]] : [], zt = A.nights > 1 ? `하루 평균 ${chT(A.sleep)} 주무셨어요.${s[0] === '비슷해요' ? ' 그 전주와 비슷해요.' : ''}` : '「잘게요」와 「일어났어요」를 누르시면 얼마나 주무셨는지 알려 드릴게요.';
+  if (s[1]) add(70, 'nap', '더 푹 주무셨네요!', `그 전주보다 하루 평균 ${chT(sd)} 더 주무셨어요.`);
+  if (A.n === 7) add(60, 'best', '일주일 내내 기록하셨네요!', '하루도 안 빠뜨리셨어요.');
+  const nv = F.no.sort((a, b) => b[1] - a[1])[0], nm = Object.fromEntries(SLOTS);
+  const one = sd <= -40 ? '평소보다 30분만 일찍 누워 보세요.' : !A.ex ? '점심 드시고 10분만 걸어 보세요. 처음엔 그 정도면 돼요.' : nv[1] >= 3 ? `${nm[nv[0]]} 기록엔 채소가 적어요. 나물 한 접시 어떠세요?` : goal > A.ex ? `운동을 ${rvN(A.ex + 1)} 해 볼까요?` : '지금처럼만 하시면 돼요!';
+  const top = C.sort((a, b) => b.n - a.n)[0] || { m: 'best', h: '한 주 동안 수고하셨어요!', t: A.n ? `${rvN(A.n)} 기록하셨어요.` : '이번 주에 다시 만나요.' };
+  return { n: A.n, ...top, L: [['🥗', '식단', ft, fp], ['👟', '운동', et, ep], ['😴', '잠', zt, zp], ...(last ? [['🌱', '이번 주엔 이것 하나만', one]] : [])] };
+}
+/* 보고 창 하나. o = { name, sub, say: { m, h, t, L }, mid: 가운데 그림, go: 단추 글, bind } */
+let rpEnd = null, rpBusy = false, rpT = 0, rpSeen = ''; /* rpSeen = 저장이 막힌 폰에서도 한 번만 뜨게 */
+function rpShow(o) {
+  if (rpEnd) rpEnd();
+  const x = document.createElement('div'), back = document.activeElement; x.id = 'night'; x.className = 'rp'; x.setAttribute('role', 'dialog'); x.setAttribute('aria-modal', 'true'); x.setAttribute('aria-label', o.name);
+  const key = e => { if (e.key === 'Escape') end(); }, end = rpEnd = how => { if (rpEnd === end) rpEnd = null; if (x.inert) return; document.removeEventListener('keydown', key); const a = moGo(x, [{ transform: 'none' }, { transform: 'translateY(100%)' }], 360); x.inert = true; x.style.pointerEvents = 'none'; if (a) setTimeout(() => x.remove(), 350); else x.remove(); if (back && back.isConnected) back.focus({ preventScroll: true }); if (how !== 'out' && token && state) { paintSetup(); checkInvites(true); } }; /* 미뤄 둔 설치 물음·초대를 이어서 */
+  x.innerHTML = `<div class="nb"><div class="nt"><h2>${esc(o.name)}</h2><span>${esc(o.sub)}</span><button type="button" id="ntX" aria-label="닫기">✕</button></div><div class="nm"><div class="nu-ch"><button type="button" tabindex="-1" aria-hidden="true">${chBird(o.say.m)}</button><div class="nu-say"><b>${esc(o.say.h)}</b><p>${esc(o.say.t)}</p></div></div>${o.mid}
+    <div class="n3">${o.say.L.map(l => `<div><span aria-hidden="true">${l[0]}</span><div><b>${l[1]}${(l[3] || []).map(v => `<em class="${v[1] ? 'up' : ''}">${esc(v[0])}</em>`).join('')}</b><p>${esc(l[2])}</p></div></div>`).join('')}</div></div><div class="ng"><button type="button" id="ntGo">${o.go}</button></div></div>`;
+  x.querySelector('#ntX').onclick = x.querySelector('#ntGo').onclick = end; document.addEventListener('keydown', key); document.body.appendChild(x); moGo(x, [{ transform: 'translateY(100%)' }, { transform: 'none' }], 420); if (o.bind) o.bind(x); x.querySelector('#ntGo').focus({ preventScroll: true });
+}
+/* ws = 보고할 주의 일요일. auto = 앱이 스스로 띄움(사흘 이상 적은 주만). 못 불러오면 다음에 다시 */
+async function rpWeek(ws, auto) {
+  if (rpBusy) return; rpBusy = true; const tk = token, day = state.today;
+  try {
+    const by = await rvRows(dayAdd(ws, -8), dayAdd(ws, 6)); if (tk !== token || !state || state.today !== day || (auto ? !rpFree() : tab !== 'mine' || dlgOn() || sheetOpen())) return; /* 불러오는 사이 다른 화면으로 갔으면 그만둔다 */
+    if (!Object.values(by).some(x => x.foods)) throw new Error('지금은 불러올 수 없어요. 잠시 뒤에 다시 열어 주세요.');
+    const last = ws === dayAdd(day, -dowOf(day) - 7), S = rpWeekSay(by, ws, last); if (auto) store.set('life_rp', rpSeen = ws); if (auto && S.n < 3) return;
+    rpShow({ name: last ? '지난 한 주' : '한 주 정리', sub: `${rvMd(ws)}~${rvMd(dayAdd(ws, 6))}`, say: S, mid: `<div class="wf">${wfHtml(by, ws, '')}</div>`, go: last && dowOf(day) < 3 ? '☀️ 새로운 한 주 시작!' : '닫기', bind: x => wfBind(x.querySelector('.wf'), by) });
+  } catch (e) { if (!auto) toast(e.message); } finally { rpBusy = false; }
+}
+/* 일요일 기상을 적은 뒤 한 번. 일요일에 안 열었으면 화요일까지 */
+const rpFree = () => !!token && !!state && !state.wait && !!state.day && !!state.day.wake && tab === 'today' && !pastDay && !document.hidden && !sheetOpen() && !nightEnd && !rpEnd && !stBusy && !stEnd && !mtEnd && !askDone && !dlgOn() && !openSleep() && ['invBg', 'amBg', 'cnBg'].every(k => byId(k).hidden);
+function rpAsk() { if (!state || !state.day || !rpOn() || CAMP_SITE || dowOf(state.today) > 2) return; const ws = dayAdd(state.today, -dowOf(state.today) - 7); if (rpSeen !== ws && store.get('life_rp') !== ws && rpFree()) rpWeek(ws, true); }
 /* 돌아보기(2026-12-30 룡 「한 주는 매주 쌓이고 그 쌓인 게 한 달이 되고」, 12-31 「오케이」). 한 주 = 일~토. 일 년 = 1월 1일~12월 31일(2027-01-01 룡, 피드백 「일년탭하나 더 만들고 각 영역에 맞게」).
    한 달 = 그 달 첫 일요일부터 다음 달 첫 일요일 앞 토요일까지(운동방 기수와 같다). 셈은 이 폰에서 한다(AI 없음).
    끼니 수는 올린 것만 세서 안 먹은 것처럼 보이므로 말하지 않는다(2026-11-22 룡). 한 달·일 년은 「세 끼를 다 적은 날」만 센다(2027-01-01 룡) */
@@ -4657,7 +4754,8 @@ async function renderRv(openDay, stale) {
       /* 지나는 중인 주는 지난주의 같은 요일까지와 견준다 */
       const A = rvStat(by, from, to), B = rvStat(by, dayAdd(from, -7), dayAdd(to, -7)), last = L => L.D[L.D.length - 1], row = (n, v, k) => { const c = rvCmp(A, B, k); return `<div class="rv-r"><span>${n}</span><b>${v}</b><em class="${c[1] ? 'up' : ''}">${c[0]}</em></div>`; }, cl = A.cond ? Math.round(A.cond) : 0;
       if (to === t && !last(A).ex && last(B).ex) B.ex--; /* 오늘 운동을 아직 안 적었으면 운동은 어제까지로 견준다 */
-      L.push(head(rvWeekHead(A, B, now)), now ? '<div id="ibTop"></div>' : '');
+      const wf = rpOn() && Object.values(by).some(x => x.foods); /* 서버가 먹은 글을 줄 때만 */
+      L.push(head(rvWeekHead(A, B, now)), wf ? box(`<b class="wf-t">${now ? '이번 주에' : '그 주에'} 먹은 것</b><div id="wfBox">${wfHtml(by, from, t)}</div>`) + (!now && A.n ? '<button type="button" class="rp-go" id="rpGo">📖 한 주 정리 보기</button>' : '') : '', now ? '<div id="ibTop"></div>' : '');
       L.push(box(row('잠', A.sleep ? chT(A.sleep) : '-', 'sleep') + row('취침', A.bed == null ? '-' : rvT(A.bed), 'bed') + row('기상', A.wake == null ? '-' : rvT(A.wake), 'wake') + row('운동', A.ex + '일', 'ex') + row('컨디션', cl ? `${CF5[cl - 1]} ${CN5[cl - 1]}` : '-', 'cond') + `<p class="sub">하루 평균이에요.${!B.n ? '' : now && to !== end ? ' 지난주 같은 요일까지와 비교했어요.' : ' 바로 전주와 비교했어요.'}</p>`));
       const all = [0, 1, 2, 3, 4, 5, 6].map(i => dayAdd(from, i)), can = d => d <= t && d >= dayAdd(t, -7);
       L.push(box(`<div class="rv-b">${all.map(d => { const x = A.D.find(q => q.day === d), w = '일월화수목금토'[dowOf(d)], i = `<i class="${x && x.ex ? 'ex' : ''}${x && x.len ? '' : ' no'}" style="height:${x && x.len ? Math.max(14, Math.min(100, x.len / 6)).toFixed(0) : 8}%"></i>`; return `<button type="button"${can(d) ? ` data-rd="${d}"` : ' disabled'} aria-label="${w}요일 ${x && x.len ? chT(x.len) + ' 잠' : '잠 기록 없음'}${x && x.ex ? ', 운동함' : ''}${can(d) ? '. 고치기' : ''}"><span>${i}</span>${w}</button>`; }).join('')}</div>
@@ -4679,6 +4777,7 @@ async function renderRv(openDay, stale) {
     if (now && !yr) L.push('<div id="stCard"></div>');
     $app.innerHTML = L.join(''); nav(); $app.querySelectorAll('.rv-h, .rv-c').forEach((e, i) => moGo(e, [{ opacity: 0, translate: '0 10px' }, { opacity: 1, translate: '0 0' }], 420, i * 35));
     if (wk) {
+      if (byId('wfBox')) wfBind(byId('wfBox'), by); if (byId('rpGo')) byId('rpGo').onclick = () => rpWeek(from);
       if (now) bindFeedback(fb || []); if (byId('goalBtn')) byId('goalBtn').onclick = openGoal;
       /* 오늘은 「기록」 화면에서 고친다 */
       const open = d => { if (d === state.today) { tabTrail.push(tab); tab = 'today'; window.scrollTo(0, 0); refresh().catch(x => toast(x.message)); } else dayEditor(d); };
@@ -4752,6 +4851,7 @@ function render() {
   document.body.classList.toggle('nu', newUI());
   renderTabs();
   paintSetup();
+  rpT = rpT || setTimeout(() => { rpT = 0; rpAsk(); }, 1600); /* 병아리 인사를 보고 나서. 그사이 다시 그려도 처음 시간 그대로 */
   if (tab === 'chat') return renderChat();
   if (tab === 'mine') return renderMine();
   if (tab === 'leader') return renderLeader();
@@ -4868,7 +4968,7 @@ function setInvCount(n) { if (n !== invCount) { invCount = n; if ($tabs.innerHTM
 /* 팝업을 띄워도 되는 때: 아래 버튼이 있는 보통 화면이고, 다른 창·입력 중인 것이 없을 때 */
 function invCanShow() {
   return byId('invBg').hidden && tab !== 'group' && $tabs.innerHTML && !pwForced && !(state.me && state.me.need_consent)
-    && byId('amBg').hidden && byId('cnBg').hidden && !askDone && !nightEnd && !stEnd && !mtEnd && !byId('go') && !byId('exGo');
+    && byId('amBg').hidden && byId('cnBg').hidden && !askDone && !nightEnd && !rpEnd && !stEnd && !mtEnd && !byId('go') && !byId('exGo');
 }
 function invClose() { byId('invBg').hidden = true; }
 async function checkInvites(force) {
@@ -5598,6 +5698,7 @@ window.appBack = () => {
   if (tmEnd) { tmEnd(); return true; } /* 약관 창 */
   if (mtEnd) { mtEnd(); return true; } /* 식사 시간 정하기 */
   if (nightEnd) { if (!bedBusy) nightEnd(false); return true; } /* 하루 보고 창 */
+  if (rpEnd) { rpEnd(); return true; } /* 주간 보고 창 */
   if (stBack) { stBack(); return true; } /* 시작 설문: 앞 물음으로, 첫 물음이면 닫기 */
   if (!byId('invBg').hidden) { byId('invLater').click(); return true; } /* 초대 팝업은 「나중에 정할게요」로 닫는다 */
   if (!byId('amBg').hidden) {
@@ -6096,7 +6197,7 @@ paintInst();
 let setupBusy = false;
 async function setupAsk(kind) {
   const key = 'life_su_' + kind;
-  if (setupBusy || mtBusy || mtEnd || store.get(key) === '1' || !token || !state || tab !== 'today' || pastDay || !byId('wakeFix') || sheetOpen() || nightEnd || stBusy || stEnd || !byId('invBg').hidden || document.hidden || askDone) return;
+  if (setupBusy || mtBusy || mtEnd || store.get(key) === '1' || !token || !state || tab !== 'today' || pastDay || !byId('wakeFix') || sheetOpen() || nightEnd || rpEnd || stBusy || stEnd || !byId('invBg').hidden || document.hidden || askDone) return;
   setupBusy = true;
   if (kind === 'push') { /* 이미 켠 사람에게 끄기 창이 뜨지 않게, 켜져 있는지 먼저 읽는다 */
     try { const r = await navigator.serviceWorker.getRegistration(); if (r && !pushSub) pushSub = await r.pushManager.getSubscription(); } catch (e) {}
@@ -6153,6 +6254,7 @@ function bindGm(d) {
 /* 알림을 누르면 그 화면으로. 조원 글(?cheer=)과 옛 히스토리 주소(?tab=history)는 채팅방으로 간다(?cheer=는 그 글을 올린 사람과 같이 있는 조의 방). 채팅방이 없으면 기록 화면 그대로 */
 let mealWant = null; /* 식사 알림을 누르고 들어온 끼니. 아직 「일어났어요」 전이면 오늘 화면이 나올 때까지 기다린다(30분) */
 function openFromPush(u, room) { /* room = 채팅방을 이미 물어봤다 */
+  if (rpEnd) rpEnd('out'); /* 주간 보고가 떠 있으면 닫고 알림이 가리키는 곳으로 */
   try {
     const q = new URL(u, location.href).searchParams;
     if (M3.includes(q.get('meal'))) { mealWant = { k: q.get('meal'), at: Date.now() }; if (token && state) goTab('today'); return; }
