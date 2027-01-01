@@ -436,7 +436,9 @@
   .nu #chatF { bottom: calc(67px + env(safe-area-inset-bottom)); } .nu.kb #chatF { bottom: var(--kb, 0px); }
   .nu-top { position: sticky; top: 0; z-index: 4; background: var(--deep); color: #fff; margin: 0 -16px 12px; padding: 4px 16px 10px; border-radius: 0 0 22px 22px; } .nu .nu-top ~ h1 { display: none; }
   .nu-nm { display: flex; align-items: center; gap: 8px; min-height: 50px; padding-right: 92px; } .nu .nu-nm h1 { font-size: 19px; margin: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .nu .nu-bk { background: none; color: #fff; padding: 0; margin: 0 -6px 0 -12px; width: 44px; min-height: 44px; display: grid; place-items: center; flex: none; }
-  .nu .nu-nm .nu-bell { margin: 0 -4px 0 auto; } .nu-nm:has(.nu-bell) .nu-tg { margin-right: -8px; }
+  .nu .nu-nm .nu-bell { margin: 0 0 0 auto; } .nu .nu-nm .nu-out { margin: 0 -10px 0 -8px; } .nu-nm:has(.nu-bell) { padding-right: 0; } .nu:has(.nu-bell) #menuBtn { display: none !important; } .nu-nm:has(.nu-bell) h1 { font-weight: 900; }
+  /* 새 채팅이 보내기 칸 바로 위에 붙게: 말이 적어도 아래부터 쌓인다(2026-12-31 룡) */
+  .nu:has(.nu-bell) #app { flex: 1 0 auto; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; } .nu:has(.nu-bell) #chatList { margin-top: auto; } .nu:has(.nu-bell) #chatFoot { padding: 0; }
   .nu-tg { flex: none; font-size: 12px; font-weight: 700; border-radius: 8px; padding: 2px 7px; background: var(--deep2); color: var(--mist); white-space: nowrap; } .nu-tg.b { background: #f6bd4a; color: var(--g-ink); }
   .nu-st { display: flex; } .nu-st button { flex: 1; min-height: 46px; padding: 0; background: none; color: var(--mist); font-weight: 600; border-radius: 0; border-bottom: 3px solid transparent; } .nu-st button.on { color: #fff; border-color: #f6bd4a; } .nu-num { display: inline-block; min-width: 20px; border-radius: 10px; background: #c0311f; color: #fff; font: 700 12px/20px inherit; font-size: 12px; line-height: 20px; padding: 0 5px; margin-left: 4px; font-style: normal; }
   .nu-big { font-size: 40px; font-weight: 700; line-height: 1.1; letter-spacing: -.03em; } .nu-big small { font-size: 22px; margin: 0 6px 0 1px; } .nu-dim { color: var(--mist); font-size: 15px; }
@@ -459,7 +461,7 @@
   @media (max-width: 375px) { .nu-xg { grid-template-columns: minmax(42px, 1fr) repeat(7, 24px) 32px; gap: 3px; } .nu-xg i { height: 26px; } }
   @media (max-width: 355px) { .nu-tl { font-size: 17px; } .nu-tl .nu-ck svg + svg { margin-left: -11px; } .nu-xg { grid-template-columns: minmax(42px, 1fr) repeat(7, 21px) 30px; gap: 3px; } .nu-xg i { height: 24px; } .nu-mk { gap: 2px; } .nu-mk i { width: 23px; height: 23px; } .nu-st button { font-size: 15px; } }
   /* 설치·알림 안내는 새 화면에서 맨 아래로(첫 화면이 넘치지 않게) */
-  body.nu { display: flex; flex-direction: column; } .nu #app { width: 100%; box-sizing: border-box; } .nu #setupBar { order: 1; width: 100%; box-sizing: border-box; padding: 0 16px 96px; } .nu:has(#setupBar:not([hidden])) #app { padding-bottom: 0; } .nu:has(#chatF) #setupBar { display: none; } .nu:has(#chatF) #app { padding-bottom: 96px; }
+  body.nu { display: flex; flex-direction: column; } .nu #app { width: 100%; box-sizing: border-box; } .nu #setupBar { order: 1; width: 100%; box-sizing: border-box; padding: 0 16px 96px; } .nu:has(#setupBar:not([hidden])) #app { padding-bottom: 0; } .nu:has(#chatF) #setupBar { display: none; } .nu:has(#chatF) #app { padding-bottom: calc(131px + env(safe-area-inset-bottom)); } .nu.kb:has(#chatF) #app { padding-bottom: calc(64px + var(--kb, 0px)); }
   .nu h2.sect-h { color: var(--ink); border: 0; margin: 0 4px 6px; padding: 0; font-size: 18px; } .nu h2.sect-h .backb { border: 0; background: none; color: var(--main); min-height: 44px; margin: 0; }
   .nu-mk i.fast { background: none; box-shadow: inset 0 0 0 2px var(--c); color: var(--ink); }
   /* 움직임(2026-12-31 룡 「버튼 모션 간단하면서 부드럽게. 애플스럽게」): 튕기지 않고 빨리 나가서 천천히 멈춘다. html.mo = 새 화면일 때만(moScreen). 폰에서 「애니메이션 줄이기」를 켠 사람에게는 안 나온다 */
@@ -518,7 +520,7 @@
 <symbol id="nu-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></symbol>
 <symbol id="nu-ppl" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 5a3.5 3.5 0 0 1 0 6.5M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></symbol>
 <symbol id="nu-lock" viewBox="0 0 24 24"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></symbol>
-<symbol id="nu-back" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol><symbol id="nu-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 21h4"/></symbol><symbol id="nu-belloff" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 21h4"/><path d="M4 3l16 18"/></symbol>
+<symbol id="nu-back" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol><symbol id="nu-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 21h4"/></symbol><symbol id="nu-out" viewBox="0 0 24 24"><path d="M14 4H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h8"/><path d="M10 12h10m-4-4 4 4-4 4"/></symbol><symbol id="nu-belloff" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 21h4"/><path d="M4 3l16 18"/></symbol>
 <symbol id="nu-gear" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
 <symbol id="nu-send" viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6"/></symbol>
 </defs></svg>
@@ -2460,10 +2462,10 @@ function openGoal(e) {
         .finally(() => { const g = byId('offGo'); if (g) g.disabled = false; });
     };
   }
-const pvNotes = () => `${fixTabs() && state.today < '2027-07-01' && (store.get('life_pv0106j') !== '1' || store.get('life_pv0102') !== '1') ? '<details class="got" id="pvAll"><summary>📄 1월부터 개인정보 안내가 바뀌어요 · <u>보기</u></summary>' : ''}
-    ${!CAMP_SITE && state.today < '2027-07-01' && store.get('life_pv0106j') !== '1' ? '<div class="got" id="pvChat">📄 생활개선방 조원의 사진은 이제 더 빨리 지워요. 큰 사진은 3일 뒤에 지워요. 채팅방에서는 큰 사진도 작은 사진도 3일만 보여요. 작은 사진은 전처럼 90일 동안 내 기록에 남아요.<br><br>「나만 보기」를 없앴어요. 전에 숨긴 기록은 그대로 나만 봐요. 조에 보이기 싫은 기록은 지난 7일 안에서 지울 수 있어요.<br><br>개인정보처리방침에 새로 들어가는 내용도 있어요. 켜거나 동의한 분에게만, 그때부터 적용돼요.<br>조 채팅방, 체중, 바로 오는 알림, 운동방 잇기, 시작할 때 묻는 질문, 식사 시간, AI 한마디, 피드백 보내기예요.<br>식사 시간은 정하면 식사 알림과 안내에만 써요.<br>시작할 때 묻는 질문은 요즘 잠과 끼니에 관한 거예요. 따로 동의한 분의 답만 생활개선방 조장과 조 관리자도 봐요. 조에 안 들어가도 체중을 적을 수 있어요.<br>AI 한마디는 지난번에 알린 것보다 보는 기록이 늘어, 최근 2주의 식사·운동·잠을 봐요. 하루를 마칠 때 미국 회사 Anthropic으로 보내 만들어요. <a href="privacy.html#바뀐것">바뀐 내용 보기</a><br><a href="#" id="pvChatOk">닫기</a></div>' : ''}
+const pvNotes = () => `${fixTabs() && state.today < '2027-07-01' && (store.get('life_pv0106k') !== '1' || store.get('life_pv0102') !== '1') ? '<details class="got" id="pvAll"><summary>📄 1월부터 개인정보 안내가 바뀌어요 · <u>보기</u></summary>' : ''}
+    ${!CAMP_SITE && state.today < '2027-07-01' && store.get('life_pv0106k') !== '1' ? '<div class="got" id="pvChat">📄 1월 8일부터 내가 채팅방에 올린 글과 운동·식사 사진이 조원의 폰 알림에도 떠요. 조원의 잠금화면에 보일 수 있어요. 받는 알림은 폰 설정에서 내용을 숨기거나, 채팅방에서 그 방 알림을 끌 수 있어요.<br><br>생활개선방 조원의 사진은 이제 더 빨리 지워요. 큰 사진은 3일 뒤에 지워요. 채팅방에서는 큰 사진도 작은 사진도 3일만 보여요. 작은 사진은 전처럼 90일 동안 내 기록에 남아요.<br><br>「나만 보기」를 없앴어요. 전에 숨긴 기록은 그대로 나만 봐요. 조에 보이기 싫은 기록은 지난 7일 안에서 지울 수 있어요.<br><br>개인정보처리방침에 새로 들어가는 내용도 있어요. 켜거나 동의한 분에게만, 그때부터 적용돼요.<br>조 채팅방, 체중, 바로 오는 알림, 운동방 잇기, 시작할 때 묻는 질문, 식사 시간, AI 한마디, 피드백 보내기예요.<br>식사 시간은 정하면 식사 알림과 안내에만 써요.<br>시작할 때 묻는 질문은 요즘 잠과 끼니에 관한 거예요. 따로 동의한 분의 답만 생활개선방 조장과 조 관리자도 봐요. 조에 안 들어가도 체중을 적을 수 있어요.<br>AI 한마디는 지난번에 알린 것보다 보는 기록이 늘어, 최근 2주의 식사·운동·잠을 봐요. 하루를 마칠 때 미국 회사 Anthropic으로 보내 만들어요. <a href="privacy.html#바뀐것">바뀐 내용 보기</a><br><a href="#" id="pvChatOk">닫기</a></div>' : ''}
     ${!CAMP_SITE && state.today < '2027-07-01' && store.get('life_pv0102') !== '1' ? '<div class="got" id="pvNote">📄 개인정보처리방침이 바뀌어요.<br>1월 1일부터는 로그아웃해도 앱이나 사이트를 마지막으로 쓴 날을 남겨요. 날짜만 남기고, 1년 동안 쓰지 않은 계정을 찾아 지우는 데에만 써요.<br>1월 2일부터는 같은 구글 계정으로 운영자의 다른 앱(업무 기록·SNS 코치 등)도 쓰는 분이 탈퇴하면 「건강 기록」과 「셀체인지 캠프」에 남긴 기록만 지워요. 다른 앱에 로그인하는 데 필요한 정보는 남겨요. <a href="privacy.html#바뀐것">바뀐 내용 보기</a><br><a href="#" id="pvOk">닫기</a></div>' : ''}
-    ${fixTabs() && state.today < '2027-07-01' && (store.get('life_pv0106j') !== '1' || store.get('life_pv0102') !== '1') ? '</details>' : ''}`;
+    ${fixTabs() && state.today < '2027-07-01' && (store.get('life_pv0106k') !== '1' || store.get('life_pv0102') !== '1') ? '</details>' : ''}`;
 function renderToday() {
   const s = state, d = s.day;
   if (newUI()) $app.innerHTML = nuToday(s, d); else $app.innerHTML = `
@@ -2494,7 +2496,7 @@ function renderToday() {
   bindDayNav();
   const ml = byId('moLine'); if (ml) ml.onclick = openMoments;
   const pvEnd = () => { const a = byId('pvAll'); if (a && !byId('pvChat') && !byId('pvNote')) a.remove(); };
-  const pc = byId('pvChatOk'); if (pc) pc.onclick = e => { e.preventDefault(); store.set('life_pv0106j', '1'); byId('pvChat').remove(); pvEnd(); };
+  const pc = byId('pvChatOk'); if (pc) pc.onclick = e => { e.preventDefault(); store.set('life_pv0106k', '1'); byId('pvChat').remove(); pvEnd(); };
   const wg = byId('weekGo'); if (wg) wg.onclick = e => { e.preventDefault(); goTab('mine'); };
   const pv = byId('pvOk'); if (pv) pv.onclick = e => { e.preventDefault(); store.set('life_pv0102', '1'); byId('pvNote').remove(); pvEnd(); };
   const ng = byId('noGroupGo'); if (ng) ng.onclick = e => { e.preventDefault(); goTab('group'); };
@@ -4280,7 +4282,7 @@ function nightSay(R, d, today) {
    처음 열 때 한 번(건너뛸 수 있음), 그 뒤 한 달마다 한 번 다시 물어 나란히 보여 준다. 매일 적는 화면은 그대로다.
    나이대와 이유는 본인만. 잠·끼니·바꿀 것은 「조장에게 보여 주기」에 따로 동의한 사람만 생활개선방 조장과 조 관리자도 본다(법무팀 12-31). 셀체인지 주소에는 띄우지 않는다(룡). stD = 서버가 준 내 답, stEnd = 떠 있는 창을 닫는 일 */
 /* 동의 기록에 남는 약관 글의 번호. 동의 글(화면·privacy.html 「화면별 약관」)의 뜻이 바뀌면 이것도 새로 바꾼다. 이미 동의한 분의 번호는 서버가 그대로 두고, 다시 묻지 않는다(2026-12-31 룡) */
-const TM_VER = '2026-12-31b', ST_AGE = ['20대 이하', '30대', '40대', '50대', '60대 이상'], ST_FEEL = ['많이 피곤', '피곤', '보통', '개운', '아주 개운'], ST_EAT = ['거의 매일', '가끔', '거의 안 먹음'], ST_NIGHT = ['없어요', '1~2일', '3~4일', '더 자주'], ST_GOAL = ['일찍 자기', '같은 시간에 일어나기', '아침 챙겨 먹기', '밤에 덜 먹기', '직접 적기', '점심 챙겨 먹기', '저녁 챙겨 먹기'], ST_GORD = [1, 2, 3, 6, 7, 4, 5]; /* 번호는 저장되므로 바꾸지 않고 뒤에만 더한다. ST_GORD = 보이는 순서 */
+const TM_VER = '2026-12-31c', ST_AGE = ['20대 이하', '30대', '40대', '50대', '60대 이상'], ST_FEEL = ['많이 피곤', '피곤', '보통', '개운', '아주 개운'], ST_EAT = ['거의 매일', '가끔', '거의 안 먹음'], ST_NIGHT = ['없어요', '1~2일', '3~4일', '더 자주'], ST_GOAL = ['일찍 자기', '같은 시간에 일어나기', '아침 챙겨 먹기', '밤에 덜 먹기', '직접 적기', '점심 챙겨 먹기', '저녁 챙겨 먹기'], ST_GORD = [1, 2, 3, 6, 7, 4, 5]; /* 번호는 저장되므로 바꾸지 않고 뒤에만 더한다. ST_GORD = 보이는 순서 */
 /* 미국수면재단 권고(2015년 발표, 2026년 재확인. 팩트체커 12-31). 나이대 버튼이 여러 나이를 품으므로 갈리는 나이를 그대로 적는다 */
 const ST_REC = ['18세부터는 하루 7~9시간, 14~17세는 8~10시간 자라고 권해요.', ...[30, 40, 50].map(n => n + '대는 하루 7~9시간 자라고 권해요.'), '64세까지는 하루 7~9시간, 65세부터는 7~8시간 자라고 권해요.'];
 /* 이미 하고 있다고 답한 것은 보기에서 뺀다(2026-12-31 룡 「난 아침 다 먹는다고 했는데 아침 챙겨 먹기가 나왔어」). 일찍 자기 = 밤 11시 전에 잠들고 7시간 이상(룡 확인). 점심·저녁도 거르는 사람에게만(룡). 「같은 시간에 일어나기」는 이미 하는지 묻지 않으므로 늘 둔다 */
@@ -4502,8 +4504,8 @@ const nuGroup = (v, cards, inv, warn, body, mk) => `<div class="nu-head nu-rel">
 function nuTop(key, name, role, view) {
   const lead = role === 'leader', c = (chats || []).find(x => 'g' + x.id === key);
   const L = key[0] === 'r' ? (lead ? [['today', '운동표'], ['mem', '참가자'], ['set', '설정']] : []) : [['today', '오늘'], ...(c ? [['chat', '채팅']] : []), ...(lead ? [['mem', '조원'], ['set', '설정']] : [])];
-  const bell = view === 'chat' && c && c.on && c.agreed; /* 종이 들어가면 메뉴 단추 너비만큼만 비워 방 이름이 덜 잘리게 */
-  return `<div class="nu-top"><div class="nu-nm"${bell ? ` style="padding-right:${byId('menuBtn').offsetWidth || 92}px"` : ''}><button type="button" class="nu-bk" id="mgBack" aria-label="조 목록으로">${nuI('back')}</button><h1>${esc(name)}</h1>${nuTag(role)}${bell ? `<button type="button" class="nu-bk nu-bell" id="chatMute" aria-label="${bellLabel(c)}">${bellIcon(c)}</button>` : ''}</div>${L.length > 1 ? `<div class="nu-st" data-seg="lead">${L.map(([k, n]) => `<button type="button" data-v="${k}" class="${k === view ? 'on' : ''}" aria-pressed="${k === view}">${n}${k === 'chat' && view !== 'chat' && c.n ? `<i class="nu-num">${c.n > 99 ? '99+' : c.n}</i>` : ''}</button>`).join('')}</div>` : ''}</div>`;
+  const bell = view === 'chat' && c && c.on && c.agreed; /* 채팅방 안에서는 종과 나가기가 맨 오른쪽(2026-12-31 룡) */
+  return `<div class="nu-top"><div class="nu-nm"><button type="button" class="nu-bk" id="mgBack" aria-label="조 목록으로">${nuI('back')}</button><h1>${esc(name)}</h1>${nuTag(role)}${bell ? `<button type="button" class="nu-bk nu-bell" id="chatMute" aria-label="${bellLabel(c)}">${bellIcon(c)}</button><button type="button" class="nu-bk nu-out" id="chatOut" aria-label="채팅방 나가기">${nuI('out')}</button>` : ''}</div>${L.length > 1 ? `<div class="nu-st" data-seg="lead">${L.map(([k, n]) => `<button type="button" data-v="${k}" class="${k === view ? 'on' : ''}" aria-pressed="${k === view}">${n}${k === 'chat' && view !== 'chat' && c.n ? `<i class="nu-num">${c.n > 99 ? '99+' : c.n}</i>` : ''}</button>`).join('')}</div>` : ''}</div>`;
 }
 function nuTopBind(key) {
   const b = byId('mgBack'); if (!b) return;
@@ -5692,11 +5694,17 @@ function paintPushItem() {
   b.hidden = !(pushOpen() && !phone && (pushOk() || isIOS));
   byId('amPushTxt').textContent = '🔔 알림 받기: ' + (pushSub && window.Notification && Notification.permission === 'granted' ? '켬' : '끔');
 }
-async function savePush(sub) { const j = sub.toJSON(); await rpc('life_push_save', { p_token: token, p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth }); }
+/* 이 폰에 떠 있는 알림 가운데 고른 것을 닫는다 */
+const roomNoti = f => navigator.serviceWorker.getRegistration().then(r => r ? r.getNotifications() : []).then(a => a.filter(f).forEach(n => n.close())).catch(() => {});
+/* 이 폰의 알림을 지금 로그인과 묶는다(2027-01-01). 로그인이 끊기면(비밀번호 바꿈·모두 로그아웃) 알림에 글·사진이 안 뜨고 답장도 막힌다. 앱을 열 때마다 다시 묶는다 */
+let pushTied = '';
+function pushTie() { if (CAMP_SITE || !pushSub || !token || pushTied === token) return; const t = pushTied = token; rpc('life_push_tie', { p_token: t, p_endpoint: pushSub.endpoint }, true).catch(() => { if (pushTied === t) pushTied = ''; }); }
+async function savePush(sub) { const j = sub.toJSON(); await rpc('life_push_save', { p_token: token, p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth }); pushTied = ''; pushTie(); }
 const b64u = x => { const r = atob((x + '='.repeat((4 - x.length % 4) % 4)).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(r, c => c.charCodeAt(0)); };
 if (!phone && 'serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js').then(async r => {
     pushSub = pushOk() ? await r.pushManager.getSubscription() : null; /* 다른 계정으로 저절로 옮기지 않는다. 로그아웃하면 끈다 */
+    if (token) pushTie(); else pushLogout();
     paintPushItem();
   }).catch(() => {});
   navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.open) openFromPush(e.data.open); });
@@ -5756,7 +5764,9 @@ function pushLogout() {
     if (a && t) rpc('life_push_off', { p_token: t, p_endpoint: 'app:' + a }).catch(() => {});
     store.del('life_app_push'); appPushSynced = false; paintPushItem();
   }
-  if (!pushSub) return;
+  pushTied = ''; if (!pushOk()) return;
+  roomNoti(n => /[?&]chat=/.test((n.data || {}).url || '')); /* 떠 있는 방 알림의 글·사진도 치운다 */
+  if (!pushSub) { navigator.serviceWorker.getRegistration().then(r => r && r.pushManager.getSubscription()).then(s => { if (s && !token) s.unsubscribe(); }).catch(() => {}); return; } /* 앱을 열자마자 로그인이 끊긴 때 */
   const sub = pushSub, t = token; pushSub = null;
   if (t) rpc('life_push_off', { p_token: t, p_endpoint: sub.endpoint }).catch(() => {});
   sub.unsubscribe().catch(() => {});
@@ -5881,6 +5891,7 @@ async function chatPull(first, full) {
       chatItems = joined ? chatItems.filter(x => x.at < l[0].at) : [];
     }
     chatMerge(l);
+    if ((first || l.length) && !document.hidden && pushOk()) roomNoti(n => !(n.data || {}).txt && new RegExp('[?&]chat=' + c.id + '$').test((n.data || {}).url || '')); /* 방에서 읽은 알림은 치운다 */
     if (c.n) { c.n = 0; if (tab === 'chat') renderTabs(); }
     if (tab === 'chat' && (first || JSON.stringify(chatItems) !== was)) paintChat(first);
   } catch (x) {
@@ -5926,7 +5937,7 @@ function renderChat() {
   if (!c.agreed) { /* 처음 한 번: 무엇이 누구에게 보이는지 알리고 들어간다(법무 2026-12-28) */
     chatItems = [];
     $app.innerHTML = `${chatHead(c)}${chatBar(c)}<div class="card" style="margin-top:12px"><b>우리 조 채팅방에 들어갈까요?</b>
-      ${tmNote('서로 응원하도록, <b>들어간 뒤 올린 내 운동·식사(건강 정보)가 이름과 함께 우리 조에 보여요.</b><br>잠든·일어난 시각은 안 보여요.<br><b>채팅 글은 90일 뒤, 탈퇴하면 바로 지워요.</b> 동의 안 해도 기록은 그대로 할 수 있어요.')}
+      ${tmNote('서로 응원하도록, <b>들어간 뒤 올린 내 운동·식사(건강 정보)가 이름과 함께 우리 조에 보여요.</b> 1월 8일부터는 알림을 켠 조원의 폰에 글과 사진이 알림으로도 떠요. 잠금화면에 보일 수 있어요.<br>잠든·일어난 시각은 안 보여요.<br><b>채팅 글은 90일 뒤, 탈퇴하면 바로 지워요.</b> 동의 안 해도 기록은 그대로 할 수 있어요.')}
       ${tmLink('chat')}<div class="err" id="caErr"></div><button type="button" class="main" id="caGo">[선택] 동의하고 들어가기</button></div>
       ${chatInv()}`;
     bindChatFoot();
@@ -5938,12 +5949,12 @@ function renderChat() {
   }
   $app.innerHTML = `${chatHead(c)}${chatBar(c, true)}
     <div id="chatList"><div class="loading">불러오는 중…</div></div>
-    <div id="chatFoot"><p class="sub" style="margin:20px 0 0;line-height:2.2;font-size:13px"><a href="#" style="color:var(--sub);white-space:nowrap" data-cl="out" id="chatOut">채팅방 나가기</a></p>${chatInv()}</div>
+    <div id="chatFoot">${newUI() ? '' : `<p class="sub" style="margin:20px 0 0;line-height:2.2;font-size:13px"><a href="#" style="color:var(--sub);white-space:nowrap" data-cl="out" id="chatOut">채팅방 나가기</a></p>`}${chatInv()}</div>
     <form id="chatF"><textarea id="chatT" rows="1" maxlength="500" placeholder="메시지 쓰기" aria-label="메시지 쓰기"></textarea><button type="submit" class="pick" id="chatGo">보내기</button></form>`;
   bindChatFoot();
   byId('chatOut').onclick = async e => {
     e.preventDefault();
-    if (!await ask('채팅방에서 나갈까요?\n내 기록이 채팅방에 더 안 떠요. 내가 쓴 말은 90일까지 남으니, 먼저 지우고 나가도 돼요.', '나가기')) return;
+    if (!await ask('진짜 나갈까요?\n내 기록이 채팅방에 더 안 떠요. 내가 쓴 말은 90일까지 남으니, 먼저 지우고 나가도 돼요.', '나가기')) return;
     try { await rpc('life_chat_agree', { p_token: token, p_group: c.id, p_on: false }); c.agreed = false; c.n = 0; chatItems = []; chatDraft = ''; if (tab === 'chat') renderChat(); } catch (x) { toast(x.message); }
   };
   byId('chatMute').onclick = async () => {
@@ -5951,6 +5962,8 @@ function renderChat() {
   };
   const t = byId('chatT'), fit = () => { t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight + 2, 120) + 'px'; };
   t.value = chatDraft; t.oninput = () => { chatDraft = t.value; if (chatSent && t.value.trim() !== chatSent.v) chatSent = null; fit(); }; if (chatDraft) fit();
+  /* 맨 아래를 보다가 글 칸을 누르면 키보드가 올라온 뒤에도 새 채팅이 바로 위에 보이게 */
+  t.onfocus = () => { if (innerHeight + scrollY > document.documentElement.scrollHeight - 160) [350, 800].forEach(ms => setTimeout(() => { if (document.activeElement === t) scrollTo(0, document.documentElement.scrollHeight); }, ms)); };
   byId('chatGo').onpointerdown = e => e.preventDefault(); /* 보내도 키보드가 안 닫히게 */
   byId('chatF').onsubmit = async e => {
     e.preventDefault(); const v = t.value.trim(); if (!v || chatSending) return;
@@ -5961,13 +5974,22 @@ function renderChat() {
     chatSending = false; const g = byId('chatGo'); if (g) g.disabled = false;
   };
   if (chatItems.length) paintChat(true);
-  chatPull(true); rxPull();
+  chatPull(true); rxPull(); backReply(c);
+}
+/* 알림에서 못 보낸 답장을 글 칸에 다시 넣는다. 열쇠도 그대로라 이미 간 글이면 두 번 안 올라간다 */
+async function backReply(c) {
+  if (!pushOk() || chatDraft) return;
+  try {
+    const r = await navigator.serviceWorker.getRegistration(), n = (r ? await r.getNotifications() : []).find(n => (n.data || {}).txt && n.data.g === c.id), t = byId('chatT');
+    if (!n || !t || t.value || !chatNow() || chatNow().id !== c.id) return;
+    t.value = chatDraft = n.data.txt; chatSent = { v: n.data.txt, g: c.id, k: n.data.key }; n.close(); t.style.height = Math.min(t.scrollHeight + 2, 120) + 'px';
+  } catch (e) {}
 }
 /* 채팅방을 보고 있으면 3초마다, 다른 화면이면 30초마다 안 읽은 수만 */
 setInterval(() => { if (tab === 'chat' && !document.hidden && token && byId('chatList')) chatPull(); }, 3000);
 setInterval(() => { if (tab === 'chat' && !document.hidden && token && byId('chatList')) rxPull(); }, 10000);
 setInterval(() => { if ((tab === 'chat' ? !byId('chatList') : chatOn()) && !document.hidden && token && state && !state.wait) loadChats(); }, 30000);
-document.addEventListener('visibilitychange', () => { if (!document.hidden && token && state && !state.wait) { if (tab === 'chat' && byId('chatList')) { chatPull(false, true); rxPull(); } else loadChats(); if (tab === 'today' && aiInfo && aiInfo.on && !aiInfo.line) { aiWait = 0; loadAi(true); } } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && token && state && !state.wait) { if (tab === 'chat' && byId('chatList')) { chatPull(false, true); rxPull(); if (chatNow()) backReply(chatNow()); } else loadChats(); if (tab === 'today' && aiInfo && aiInfo.on && !aiInfo.line) { aiWait = 0; loadAi(true); } } });
 /* 아이폰은 키보드가 떠도 화면 높이가 안 줄어 글 칸이 가려진다 → 키보드만큼 올린다 */
 if (window.visualViewport) { const up = () => document.documentElement.style.setProperty('--kb', Math.max(0, Math.round(innerHeight - visualViewport.height - visualViewport.offsetTop)) + 'px'); visualViewport.addEventListener('resize', up); visualViewport.addEventListener('scroll', up); }
 
