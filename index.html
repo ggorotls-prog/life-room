@@ -319,8 +319,8 @@
   .am-back { background: none; color: var(--sub); font-size: 14px; min-height: 32px; padding: 4px 2px; }
   .tabs { position: fixed; left: 0; right: 0; bottom: 0; background: var(--card); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
   /* 짧은 화면(2026-12-29 룡 「기록이 어려우면 기록하지않아」): 누른 칸은 아래에서 올라온다 · 나눠 보기 · 한 줄 목록 */
-  body.sheets #exBox:not(:empty), body.sheets #mealBox:not(:empty), body.sheets #bedBox:not(:empty), body.sheets #goalBox:not(:empty), body.sheets #kgBox:not(:empty) { position: fixed; left: 0; right: 0; bottom: 0; z-index: 14; max-width: 480px; max-height: 82vh; overflow-y: auto; margin: 0 auto; padding: 14px 16px calc(16px + env(safe-area-inset-bottom)); background: var(--card); border-radius: 18px 18px 0 0; }
-  body.sheets.kb #exBox:not(:empty), body.sheets.kb #mealBox:not(:empty), body.sheets.kb #bedBox:not(:empty), body.sheets.kb #goalBox:not(:empty), body.sheets.kb #kgBox:not(:empty) { bottom: var(--kb, 0px); max-height: calc(100vh - var(--kb, 0px) - 24px); }
+  body.sheets #exBox:not(:empty), body.sheets #mealBox:not(:empty), body.sheets #bedBox:not(:empty), body.sheets #goalBox:not(:empty), body.sheets #kgBox:not(:empty), body.sheets #mnBox:not(:empty) { position: fixed; left: 0; right: 0; bottom: 0; z-index: 14; max-width: 480px; max-height: 82vh; overflow-y: auto; margin: 0 auto; padding: 14px 16px calc(16px + env(safe-area-inset-bottom)); background: var(--card); border-radius: 18px 18px 0 0; }
+  body.sheets.kb #exBox:not(:empty), body.sheets.kb #mealBox:not(:empty), body.sheets.kb #bedBox:not(:empty), body.sheets.kb #goalBox:not(:empty), body.sheets.kb #kgBox:not(:empty), body.sheets.kb #mnBox:not(:empty) { bottom: var(--kb, 0px); max-height: calc(100vh - var(--kb, 0px) - 24px); }
   body.sheets #exBox > .card, body.sheets #bedBox > .card { border: 0; padding: 0; margin: 0 !important; background: none; }
   #sheetBg { position: fixed; inset: 0; z-index: 13; background: rgba(0,0,0,.35); }
   .sheetX { display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 17px; margin-bottom: 4px; } .sheetX button { min-height: 44px !important; min-width: 44px; background: none; color: var(--sub); font-size: 18px; padding: 0; margin: 0; }
@@ -465,6 +465,7 @@
   #night .mi p { display: grid; grid-template-columns: repeat(auto-fill, minmax(34px, 1fr)); margin: 2px 0 0; } #night .mi p button { all: unset; box-sizing: border-box; height: 32px; font-size: 21px; line-height: 32px; text-align: center; border-radius: 10px; cursor: pointer; } #night .mi p button[aria-pressed="true"] { background: #dff3e7; } #night .mi p button:focus-visible { outline: 2px solid #143a2c; }
   #scBox { min-height: 70px; } .sc { display: flex; align-items: center; gap: 12px; width: 100%; box-sizing: border-box; min-height: 60px; margin: 10px 0 0; padding: 8px 10px 8px 16px; border: 1.6px dashed var(--g-5f8f7b); border-radius: 18px; background: var(--g-173f30); color: #fff; text-align: left; font: inherit; } .sc svg { flex: none; } .sc span { flex: 1; min-width: 0; } .sc b { display: block; font-size: 16px; line-height: 22px; } .sc b.k { font-size: 21px; line-height: 26px; } .sc small { display: block; font-size: 13px; line-height: 18px; color: var(--mist); word-break: keep-all; }
   .sc em { flex: none; font-style: normal; font-weight: 700; font-size: 15px; line-height: 20px; padding: 10px 14px; border-radius: 12px; background: #f6bd4a; color: #143a2c; } .sc.ok { border: 0; padding: 9px 11px 9px 17px; background: #b7e0c6; color: #143a2c; } .sc.ok small { color: #2b5f4a; } .sc.ok em { background: none; border: 1.5px solid #2b5f4a; padding: 8px 12px; font-size: 14px; } @media (max-width: 340px) { .sc svg { display: none; } }
+  .mn-q { margin: 10px 0 0; font-size: 20px; font-weight: 800; line-height: 1.4; word-break: keep-all; } .mn-w { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 4px; } .mn-w button { min-height: 56px; margin: 0; padding: 6px 4px; font-size: 17px; font-weight: 700; border-radius: 14px; word-break: keep-all; } @media (max-width: 340px) { .mn-w button { font-size: 15px; } } .mn-e { margin: 12px 0 0; } #mnBox .switch { width: 100%; }
   .kg-f { display: flex; align-items: baseline; justify-content: center; gap: 8px; margin: 10px 0 0; } .kg-f input { width: 168px; text-align: center; font-size: 40px; line-height: 1.2; font-weight: 800; padding: 8px 6px; } .kg-f input:focus { outline: 2px solid var(--main); outline-offset: 1px; } .kg-f span { font-size: 20px; font-weight: 700; } .kg-l { text-align: center; margin: 8px 0 0; }
   .rv-b { display: grid; grid-template-columns: repeat(7, 1fr); gap: 7px; } .nu .rv-b button { display: block; min-height: 0; padding: 0; background: none; color: var(--sub); font-size: 14px; font-weight: 500; line-height: 22px; } .nu .rv-b button:disabled { opacity: 1; } .rv-b span { display: flex; align-items: flex-end; height: 76px; } .rv-b i { display: block; width: 100%; border-radius: 6px; } .rv-b i, .rv-l i { background: var(--g-8fd0a9); } .rv-b .ex, .rv-l .ex { background: var(--g-2e7d5b); } .rv-b .no:not(.ex) { background: var(--line); }
   .rv-l { display: flex; align-items: center; gap: 6px; margin: 6px 0 0; font-size: 13px; color: var(--sub); } .rv-l i { width: 12px; height: 12px; border-radius: 4px; } .rv-l i + i, .rv-l i:last-of-type { margin-left: 10px; } .nu .rv-o { margin: 8px 0 -6px; border-top: 1px solid var(--line); }
@@ -603,6 +604,8 @@
       <button type="button" class="am-item" id="amHero" hidden><span id="amHeroTxt">🏃 운동방에도 같이 넣기</span><span class="am-go">›</span></button>
       <button type="button" class="am-item" id="amCamp" hidden><span>💊 캠프 설정</span><span class="am-go">›</span></button>
       <button type="button" class="am-item" id="amMo" hidden><span>🍚 식사 알림</span><small class="am-n" id="amMoN"></small><span class="am-go">›</span></button>
+      <button type="button" class="am-item" id="amWs" hidden><span>☀️ 「일어났어요」 채팅방에 올리기</span><small class="am-n" id="amWsN"></small><span class="am-go">›</span></button>
+      <button type="button" class="am-item" id="amWy" hidden><span>😴 평소와 다르게 잔 이유 묻기</span><small class="am-n" id="amWyN"></small><span class="am-go">›</span></button>
       <button type="button" class="am-item" id="amCt" hidden><span id="amCtTxt">📤 카톡 표에 내 이름 넣기</span><span class="am-go">›</span></button>
       <button type="button" class="am-item" id="amInst" hidden><span>📲 홈 화면에 설치</span><span class="am-go">›</span></button>
       <button type="button" class="am-item" id="amPush" hidden><span id="amPushTxt">🔔 알림 받기</span><span class="am-go">›</span></button>
@@ -730,7 +733,7 @@ function hm(t) { return t ? t.slice(0, 5) : '-'; }
 function seoulHour() { return new Date(Date.now() + 9 * 3600000).getUTCHours(); }
 function seoulToday() { return new Date(Date.now() + 5 * 3600000).toISOString().slice(0, 10); }
 
-const READS = ['life_state', 'life_my_ex_photo', 'life_mine', 'life_group_manage', 'life_room_table', 'life_op_view', 'life_day', 'life_my_feedback', 'life_mine_week', 'life_mine_year', 'life_chat_info', 'life_chat_list', 'life_chat_rx', 'life_ai_get', 'life_room_links', 'life_day_photos', 'life_report_days', 'life_meal_times_get', 'life_start_get', 'life_start_group', 'life_app_feedback_list'];
+const READS = ['life_state', 'life_my_ex_photo', 'life_mine', 'life_group_manage', 'life_room_table', 'life_op_view', 'life_day', 'life_my_feedback', 'life_mine_week', 'life_mine_year', 'life_chat_info', 'life_chat_list', 'life_chat_rx', 'life_ai_get', 'life_room_links', 'life_day_photos', 'life_report_days', 'life_meal_times_get', 'life_start_get', 'life_start_group', 'life_app_feedback_list', 'life_morning_get'];
 const APK_URL = 'https://ggorotls-prog.github.io/life-room/app/life-room.apk';
 /* 인터넷이 느리거나 끊겨도 끝없이 기다리지 않는다(2026-12-23 점검). 답을 끝까지 받은 뒤에 돌려준다 */
 async function netCall(url, opt, sec) {
@@ -1418,7 +1421,7 @@ function dropKeys() {
   social = null; camp = null;
   try { if (phone && phone.setToken) phone.setToken(''); } catch (e) {}
 }
-function logout() { kgC = null; fdAt = 0; setFdN(0); byId('fdTxt').value = ''; fdSent = null; store.del('life_fd'); if (nightEnd) nightEnd(false); if (rpEnd) rpEnd('out'); rpSeen = ''; if (mtEnd) mtEnd('out'); mt = mealWant = null; mtKey = ''; mtBusy = nightBack = false; ['life_mt', 'life_mt_later', 'life_last', 'life_rx_seen', 'life_rp'].forEach(k => store.del(k)); if (stEnd) stEnd(true); if (byId('start')) byId('start').remove(); stD = null; stTk = ''; stBusy = false; if (askDone) askDone(false); document.documentElement.classList.remove('mo'); moSc = ''; chShot = {}; mlC = {}; mlSay = null; mlDirty = false; chEv = chJust = false; nuPrev = { day: '', set: null }; pastC = { key: '', m: {}, rest: null }; pastLate = pastTouched = false; rvC = {}; document.body.classList.remove('nu'); ['ios', 'inst', 'push', 'app'].forEach(k => store.del('life_su_' + k)); setupBusy = false; aiInfo = null; aiAsk = false; chRows = null; chKey = ''; store.del('life_ai_no'); chats = null; chatId = null; chatItems = []; chatDraft = ''; tabInfo = { boss: false, op: false, hero: false, all: [] }; store.del('life_chats'); store.del('life_tabs'); store.del('life_split'); setTimeout(paintSetup); pastDay = null; wakeForm = false; pushLogout(); store.del('life_token_op'); ctShareOn = null; store.del('life_ct_ok'); store.del('life_ct_off'); store.del('life_ct_later'); dropKeys(); lcTok = null; token = null; store.del('life_token'); store.del('life_unlocked'); exDraft = { photo: null, thumb: null, note: '' }; exShareData = null; exPrepping = null; state = null; tab = 'today'; camp = null; campEdit = false; campDraft = null; groupsView = null; groupOpen = null; manageKey = null; social = null; heroInfo = null; nameKind = null; loginKind = null; screenSeq++; byId('menuBtn').hidden = true; byId('amBg').hidden = true; byId('invBg').hidden = true; invCount = 0; invLastCheck = 0; invLater.clear(); unforcePw(); renderAuth('login'); }
+function logout() { kgC = mnC = null; mnSeen = ''; ['life_mn_day', 'life_mn_s', 'life_mn_w'].forEach(k => store.del(k)); fdAt = 0; setFdN(0); byId('fdTxt').value = ''; fdSent = null; store.del('life_fd'); if (nightEnd) nightEnd(false); if (rpEnd) rpEnd('out'); rpSeen = ''; if (mtEnd) mtEnd('out'); mt = mealWant = null; mtKey = ''; mtBusy = nightBack = false; ['life_mt', 'life_mt_later', 'life_last', 'life_rx_seen', 'life_rp'].forEach(k => store.del(k)); if (stEnd) stEnd(true); if (byId('start')) byId('start').remove(); stD = null; stTk = ''; stBusy = false; if (askDone) askDone(false); document.documentElement.classList.remove('mo'); moSc = ''; chShot = {}; mlC = {}; mlSay = null; mlDirty = false; chEv = chJust = false; nuPrev = { day: '', set: null }; pastC = { key: '', m: {}, rest: null }; pastLate = pastTouched = false; rvC = {}; document.body.classList.remove('nu'); ['ios', 'inst', 'push', 'app'].forEach(k => store.del('life_su_' + k)); setupBusy = false; aiInfo = null; aiAsk = false; chRows = null; chKey = ''; store.del('life_ai_no'); chats = null; chatId = null; chatItems = []; chatDraft = ''; tabInfo = { boss: false, op: false, hero: false, all: [] }; store.del('life_chats'); store.del('life_tabs'); store.del('life_split'); setTimeout(paintSetup); pastDay = null; wakeForm = false; pushLogout(); store.del('life_token_op'); ctShareOn = null; store.del('life_ct_ok'); store.del('life_ct_off'); store.del('life_ct_later'); dropKeys(); lcTok = null; token = null; store.del('life_token'); store.del('life_unlocked'); exDraft = { photo: null, thumb: null, note: '' }; exShareData = null; exPrepping = null; state = null; tab = 'today'; camp = null; campEdit = false; campDraft = null; groupsView = null; groupOpen = null; manageKey = null; social = null; heroInfo = null; nameKind = null; loginKind = null; screenSeq++; byId('menuBtn').hidden = true; byId('amBg').hidden = true; byId('invBg').hidden = true; invCount = 0; invLastCheck = 0; invLater.clear(); unforcePw(); renderAuth('login'); }
 
 /* 시간 고르기: 30분 단위, 00:00부터 위에서 아래로(2026-11-24 룡) */
 function timeOptions(startHour, selected) {
@@ -2211,7 +2214,7 @@ async function upPhotos(datas) {
 }
 const phUrls = new Map();
 /* 아래에서 올라오는 칸(끼니·운동·잘게요·목표). 칸이 비면 저절로 사라진다 */
-const SHEETS = ['exBox', 'mealBox', 'bedBox', 'goalBox', 'kgBox'];
+const SHEETS = ['exBox', 'mealBox', 'bedBox', 'goalBox', 'kgBox', 'mnBox'];
 const sheetOpen = () => document.body.classList.contains('sheets') ? SHEETS.map(byId).find(x => x && !x.inert && x.innerHTML.trim()) : null;
 function sheetClose() {
   const x = sheetOpen(); if (!x) return false;
@@ -2223,7 +2226,7 @@ const sheetDirty = () => ['mNote', 'offTxt', 'why', 'kgIn'].map(byId).some(n => 
 async function sheetTry() { if (!sheetDirty() || await ask('적던 글을 지우고 닫을까요?', '닫기', '계속 적기')) sheetClose(); }
 const $sheetBg = document.createElement('div'); $sheetBg.id = 'sheetBg'; $sheetBg.hidden = true;
 $sheetBg.onclick = () => { if (!sheetDirty()) sheetClose(); }; document.body.appendChild($sheetBg);
-const SHEET_NAME = { exBox: '🏃 운동', mealBox: '🥗 식단', bedBox: '🌙 수면', goalBox: '🎯 이번 주 운동 목표', kgBox: '체중계 올라가기' };
+const SHEET_NAME = { exBox: '🏃 운동', mealBox: '🥗 식단', bedBox: '🌙 수면', goalBox: '🎯 이번 주 운동 목표', kgBox: '체중계 올라가기', mnBox: '☀️ 기상' };
 const moBar = () => { const g = !CAMP_SITE && !!$app.querySelector(':scope > .nu-head, :scope > .nu-top'); document.querySelectorAll('meta[name="theme-color"]').forEach((m, i) => { const c = g ? colorDeep(colorNow()) : ['#f6f5f1', '#161615'][i]; if (m.content !== c) m.content = c; }); };
 let shWas = null;
 new MutationObserver(rs => {
@@ -2483,11 +2486,12 @@ function openGoal(e) {
         .finally(() => { const g = byId('offGo'); if (g) g.disabled = false; });
     };
   }
-const pvNotes = () => `${fixTabs() && state.today < '2027-07-01' && (store.get('life_pv0106l') !== '1' || store.get('life_pv0102') !== '1' || store.get('life_pv0109') !== '1') ? '<details class="got" id="pvAll"><summary>📄 1월부터 개인정보 안내가 바뀌어요 · <u>보기</u></summary>' : ''}
+const pvNotes = () => `${fixTabs() && state.today < '2027-07-01' && (store.get('life_pv0106l') !== '1' || store.get('life_pv0102') !== '1' || store.get('life_pv0109') !== '1' || store.get('life_pv0109b') !== '1') ? '<details class="got" id="pvAll"><summary>📄 1월부터 개인정보 안내가 바뀌어요 · <u>보기</u></summary>' : ''}
     ${!CAMP_SITE && state.today < '2027-07-01' && store.get('life_pv0106l') !== '1' ? '<div class="got" id="pvChat">📄 이제 내가 채팅방에 올린 글과 운동·식사 사진이 조원의 폰 알림에도 떠요. 조원의 잠금화면에 보일 수 있어요. 받는 알림은 폰 설정에서 내용을 숨기거나, 채팅방에서 그 방 알림을 끌 수 있어요.<br><br>생활개선방 조원의 사진은 이제 더 빨리 지워요. 큰 사진은 3일 뒤에 지워요. 채팅방에서는 큰 사진도 작은 사진도 3일만 보여요. 작은 사진은 전처럼 90일 동안 내 기록에 남아요.<br><br>「나만 보기」를 없앴어요. 전에 숨긴 기록은 그대로 나만 봐요. 조에 보이기 싫은 기록은 지난 7일 안에서 지울 수 있어요.<br><br>개인정보처리방침에 새로 들어가는 내용도 있어요. 켜거나 동의한 분에게만, 그때부터 적용돼요.<br>조 채팅방, 체중, 바로 오는 알림, 운동방 잇기, 시작할 때 묻는 질문, 식사 시간, AI 한마디, 피드백 보내기예요.<br>식사 시간은 정하면 식사 알림과 안내에만 써요.<br>시작할 때 묻는 질문은 요즘 잠과 끼니에 관한 거예요. 따로 동의한 분의 답만 생활개선방 조장과 조 관리자도 봐요. 조에 안 들어가도 체중을 적을 수 있어요.<br>AI 한마디는 지난번에 알린 것보다 보는 기록이 늘어, 최근 2주의 식사·운동·잠을 봐요. 하루를 마칠 때 미국 회사 Anthropic으로 보내 만들어요. <a href="privacy.html#바뀐것">바뀐 내용 보기</a><br><a href="#" id="pvChatOk">닫기</a></div>' : ''}
     ${!CAMP_SITE && state.today < '2027-07-01' && store.get('life_pv0109') !== '1' ? '<div class="got" id="pvKg">📄 이제 체중을 일주일에 한 번까지 적을 수 있어요. 적은 날짜가 남고, 나만 보는 일 년 그래프도 생겨요. 「돌아보기」의 체중 칸에서 새 동의에 체크하면 그때부터 바뀌어요. 체크하지 않으면 전처럼 한 달에 한 번 적어요.<br>새로 가입하거나 구글 계정을 잇는 분은 구글 계정 이름이 이름 칸에 미리 채워져요. 이미 가입한 분은 달라지는 것이 없어요. <a href="privacy.html#바뀐것">바뀐 내용 보기</a><br><a href="#" id="pvKgOk">닫기</a></div>' : ''}
+    ${!CAMP_SITE && state.today < '2027-07-01' && store.get('life_pv0109b') !== '1' ? '<div class="got" id="pvMn">📄 기상을 적으면 조 채팅방에 「일어났어요」를 올릴 수 있어요. 동의한 분 것만 올라가고 폰 알림은 안 가요. 몇 시에 일어났는지는 안 적지만 글이 올라온 시각은 보여요.<br>평소와 1시간 이상 다르게 주무시거나 일어나신 날에는 아침에 이유를 한 번 여쭤봐요. 고른 이유는 나만 봐요. 둘 다 설정에서 끌 수 있어요.<br>오늘 식사에 글이나 사진을 더하면 그 식사가 채팅방 맨 아래에 다시 떠요. <a href="privacy.html#바뀐것">바뀐 내용 보기</a><br><a href="#" id="pvMnOk">닫기</a></div>' : ''}
     ${!CAMP_SITE && state.today < '2027-07-01' && store.get('life_pv0102') !== '1' ? '<div class="got" id="pvNote">📄 개인정보처리방침이 바뀌어요.<br>1월 1일부터는 로그아웃해도 앱이나 사이트를 마지막으로 쓴 날을 남겨요. 날짜만 남기고, 1년 동안 쓰지 않은 계정을 찾아 지우는 데에만 써요.<br>1월 2일부터는 같은 구글 계정으로 운영자의 다른 앱(업무 기록·SNS 코치 등)도 쓰는 분이 탈퇴하면 「건강 기록」과 「셀체인지 캠프」에 남긴 기록만 지워요. 다른 앱에 로그인하는 데 필요한 정보는 남겨요. <a href="privacy.html#바뀐것">바뀐 내용 보기</a><br><a href="#" id="pvOk">닫기</a></div>' : ''}
-    ${fixTabs() && state.today < '2027-07-01' && (store.get('life_pv0106l') !== '1' || store.get('life_pv0102') !== '1' || store.get('life_pv0109') !== '1') ? '</details>' : ''}`;
+    ${fixTabs() && state.today < '2027-07-01' && (store.get('life_pv0106l') !== '1' || store.get('life_pv0102') !== '1' || store.get('life_pv0109') !== '1' || store.get('life_pv0109b') !== '1') ? '</details>' : ''}`;
 function renderToday() {
   const s = state, d = s.day;
   if (newUI()) $app.innerHTML = nuToday(s, d); else $app.innerHTML = `
@@ -2516,7 +2520,8 @@ function renderToday() {
     ${CAMP_SITE ? '' : momentsLine()}`;
   bindDayNav();
   const ml = byId('moLine'); if (ml) ml.onclick = openMoments;
-  const pvEnd = () => { const a = byId('pvAll'); if (a && !byId('pvChat') && !byId('pvNote') && !byId('pvKg')) a.remove(); };
+  const pvEnd = () => { const a = byId('pvAll'); if (a && !byId('pvChat') && !byId('pvNote') && !byId('pvKg') && !byId('pvMn')) a.remove(); };
+  const pm = byId('pvMnOk'); if (pm) pm.onclick = e => { e.preventDefault(); store.set('life_pv0109b', '1'); byId('pvMn').remove(); pvEnd(); };
   const pk = byId('pvKgOk'); if (pk) pk.onclick = e => { e.preventDefault(); store.set('life_pv0109', '1'); byId('pvKg').remove(); pvEnd(); };
   const pc = byId('pvChatOk'); if (pc) pc.onclick = e => { e.preventDefault(); store.set('life_pv0106l', '1'); byId('pvChat').remove(); pvEnd(); };
   const wg = byId('weekGo'); if (wg) wg.onclick = e => { e.preventDefault(); goTab('mine'); };
@@ -3976,7 +3981,7 @@ function nuDone(d) {
 /* 동의 글은 2027-01-01 법무팀이 본 것(모아 두는 기간·적은 시각·첫 화면). 모두에게 켤 때는 채팅방 알림을 따로 나누고 privacy.html도 같이 고친다. 글을 바꾸면 번호도 올린다 */
 const IB_DAY = '2027-01-01d', KG_AGREE = `<label style="display:flex;gap:8px;align-items:flex-start;margin:10px 0"><input type="checkbox" id="kgYes" style="width:20px;height:20px;min-height:0;flex:none"><span>[선택] 체중(건강 정보)과 적은 날짜·시각을 하루에 한 번까지 저장해 첫 화면과 한 해 그래프로 나에게 보여 주고, 적었다는 것만 한 달에 한 번 조 채팅방에 알리는 데 동의</span></label>${tmNote('첫 화면에 마지막 체중이 보여요. 채팅방에는 숫자 없이 이름과 「1월 체중을 적었어요」만 떠요.<br><b>체중은 내가 지우거나 탈퇴하면 바로, 앱을 1년 동안 안 쓰면 자동으로 지워요.</b> 채팅방 글은 90일 뒤 지워요. 동의 안 해도 앱은 그대로 쓸 수 있어요.')}${tmLink('weight')}`, KG_I = '<svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="2" y="3" width="28" height="26" rx="7" fill="#f4f1e8"/><path d="M8 13a8 8 0 0 1 16 0z" fill="#5fbd88"/><path d="M16 12.5l3-4.5" stroke="#143a2c" stroke-width="2" stroke-linecap="round"/><path d="M9 19v5M13.6 19v5M18.4 19v5M23 19v5" stroke="#cfd3c6" stroke-width="2" stroke-linecap="round"/></svg>';
 let kgC = null /* { tk, day, at, d } */, kgBusy = false, kgNo = 0; /* kgNo = 적거나 지운 뒤에 늦게 온 옛 읽기를 버리는 번호 */
-const kgLive = () => { const x = byId('kgBox'); return !!x && !!x.innerHTML; }, kgN = x => (+x).toFixed(1), kgAgo = n => n === 1 ? '어제' : n + '일 전', kgOk = () => kgC && kgC.tk === token && state && kgC.day === state.today;
+const kgLive = () => ['kgBox', 'mnBox'].some(k => { const x = byId(k); return !!x && !!x.innerHTML; }), kgN = x => (+x).toFixed(1), kgAgo = n => n === 1 ? '어제' : n + '일 전', kgOk = () => kgC && kgC.tk === token && state && kgC.day === state.today;
 function kgTile(d) {
   const L = d.rows || [], r = L[L.length - 1], p = L[L.length - 2], n = r ? rvDiff(r.day, state.today) : -1, t = (b, s, e) => `<button type="button" class="sc${n ? '' : ' ok'}">${KG_I}<span>${b}<small>${s}</small></span><em>${e}</em></button>`;
   if (!r) return t('<b>체중계 올라가기</b>', '숫자는 나만 봐요', '적기');
@@ -4011,6 +4016,74 @@ function kgOpen() {
   };
   inp.focus({ preventScroll: true });
 }
+/* ---- 아침에 하나만 묻는다(2027-01-01 룡 「일어났어요하면 채팅방에도 올라가도록 해주고 기상 취침이 1시간 이상 차이나버리면 이유묻기」 「추천대로」).
+   ① 「일어났어요」를 조 채팅방에도 올릴지 처음 한 번(채팅방에 들어간 사람만) ② 평소(최근 14일 가운데 값)와 1시간 넘게 다른 날 이유 하나. 셈은 서버 life_morning_ask가 한다.
+   올리는 것도 서버 life_wake가 한다: 동의한 사람이 일어난 지 3시간 안에 처음 적을 때만(늦게 적은 사람이 늦잠으로 보이지 않게), 폰 알림 없이. 동의 글을 바꾸면 번호(MN_VER)도 올린다 */
+const MN_VER = '2027-01-01', MN_SAY = '☀️ 일어났어요', MN_W = { work: ['💼', '일·공부'], kid: ['👶', '아이·가족'], plan: ['🍻', '약속'], phone: ['📱', '폰 보다가'], awake: ['😵', '잠이 안 와서'], tired: ['😪', '피곤해서'], early: ['⏰', '일찍 일어나려고'], off: ['🛋️', '쉬는 날'], woke: ['👀', '잠이 깨서'], just: ['🙂', '그냥'] };
+let mnC = null /* { k, d } */, mnT = 0, mnSeen = '';
+const mnKeys = a => (a.bed > 0 ? 'work kid plan phone awake just' : a.bed ? 'tired kid early just' : a.wake > 0 ? 'tired kid off just' : 'work kid woke just').split(' ');
+const mnTalk = a => { const t = v => `${chT(Math.abs(v))} ${v > 0 ? '늦게' : '일찍'}`; return a.bed ? `어젯밤엔 평소보다<br>${t(a.bed)} ${a.wake ? `주무시고<br>${t(a.wake)} 일어나셨네요` : '주무셨네요'}` : `오늘은 평소보다<br>${t(a.wake)} 일어나셨네요`; };
+/* 그동안 적은 이유(많은 것 셋). 돌아보기와 보고에 쓴다 */
+const mnSum = (from, to) => { const c = {}; ((mnC && mnC.d.whys) || []).forEach(x => { if (x.day >= from && x.day <= to && MN_W[x.why]) c[x.why] = (c[x.why] || 0) + 1; }); return Object.keys(c).sort((a, b) => c[b] - c[a]).slice(0, 3).map(k => `${MN_W[k].join(' ')} ${c[k]}번`.replace(/ /g, ' ')).join(', '); };
+const mnLine = (from, to) => { const t = mnSum(from, to); return t ? `<p class="sub">평소와 다르게 잔 이유: ${t}<br>이유는 나만 봐요.</p>` : ''; };
+const mnKey = () => [token, state.today, (state.day || {}).wake].join('|');
+async function mnLoad() {
+  const k = mnKey(), tk = token; if (mnC && mnC.k === k) return mnC.d;
+  const d = await rpc('life_morning_get', { p_token: tk }, true); if (tk === token) mnC = { k, d }; return d;
+}
+const mnPut = (tk, d) => { if (tk === token && state) mnC = { k: mnKey(), d }; }, mnN = k => +store.get(k) || 0;
+/* 병아리 인사와 보고가 먼저. 다른 창이 떠 있으면 닫힐 때까지 기다린다 */
+async function mnAsk() {
+  if (!token || !state || state.wait || !state.day || !state.day.wake || CAMP_SITE || !newUI() || tab !== 'today' || pastDay || document.hidden) return;
+  const day = state.today, tk = token, later = () => { mnT = mnT || setTimeout(() => { mnT = 0; mnAsk(); }, 3000); };
+  if (mnSeen === day || store.get('life_mn_day') === day) return; if (!rpFree() || rpBusy) return later();
+  let d; try { d = await mnLoad(); } catch (e) { return; }
+  if (tk !== token || !state || state.today !== day) return;
+  const share = d.rooms > 0 && !d.share && mnN('life_mn_s') < 2, why = !!d.ask && !d.off && d.ask.day === day && (d.why || mnN('life_mn_w') < 2); if (!share && !why) return;
+  if (!rpFree() || rpBusy) return later();
+  store.set('life_mn_day', mnSeen = day); if (share) mnShare(); else mnWhy(d);
+}
+const mnShut = () => { const x = byId('mnBox'); if (x) x.innerHTML = ''; };
+const mnOpen = h => { const x = byId('mnBox'); if (!x || sheetOpen()) return false; x.innerHTML = h + '<div class="err" id="mnErr"></div>'; return true; };
+async function mnDo(fn, a, done) {
+  const x = byId('mnBox'), tk = token, B = x.querySelectorAll('button'), er = byId('mnErr'); B.forEach(b => b.disabled = true); er.textContent = '';
+  try { const d = await rpc(fn, { p_token: tk, ...a }); mnPut(tk, d); if (tk !== token) return; if (byId('mnErr') === er) mnShut(); toast(done); }
+  catch (e) { if (tk !== token) return; mnC = null; /* 저장은 됐는데 답만 끊겼을 수 있어 다음에 새로 읽는다 */ if (byId('mnErr') === er) { er.textContent = e.message; B.forEach(b => b.disabled = false); } else toast(e.message); }
+}
+/* 두 번 그냥 닫으면 더 안 묻는다(설정에서 켤 수 있다) */
+function mnShare() {
+  if (!mnOpen(`<p class="mn-q">「일어났어요」를<br>조 채팅방에도 올릴까요?</p><div class="cmsg me mn-e"><div class="ln"><div class="bb rec"><b>${MN_SAY}</b></div></div></div>
+    ${tmNote('서로 응원하려고 올리는 글이에요. 기상을 적으면 <b>내가 들어가 있는 조 채팅방마다 내 이름과 「일어났어요」(건강 정보)가 올라가요. 그 방 조원과 조장이 봐요.</b> 나중에 들어가는 채팅방에도 올라가요.<br>몇 시에 일어났는지는 안 적지만, 글이 올라온 시각을 보면 짐작할 수 있어요. 폰 알림은 안 가요.<br>일어난 지 3시간 안에 적은 날만 올라가요. 아직 3시간이 안 됐으면 오늘 것도 바로 올라가요.<br><b>올라간 글은 90일이 지나면 지워요. 설정에서 끄거나 탈퇴하면 바로 지워요.</b> 동의 안 해도 기록은 그대로 할 수 있어요.')}${tmLink('chat')}
+    <button type="button" class="main" id="mnYes">[선택] 동의하고 올리기</button><button type="button" class="switch" id="mnNo">안 올리기</button>`)) return;
+  store.set('life_mn_s', mnN('life_mn_s') + 1);
+  byId('mnYes').onclick = () => mnDo('life_morning_set', { p_what: 'share', p_on: true, p_ver: MN_VER }, '이제 채팅방에도 올라가요');
+  byId('mnNo').onclick = () => { store.set('life_mn_s', 9); mnShut(); };
+}
+function mnWhy(d) {
+  const a = d.ask; if (!mnOpen(`<p class="mn-q">${mnTalk(a)}</p><p class="sub" style="margin:6px 0 0">무슨 일이었는지 하나만 눌러 주세요. 나만 봐요.</p>
+    ${d.why ? '' : `<label style="display:flex;gap:8px;align-items:flex-start;margin:12px 0 0"><input type="checkbox" id="mnOk" style="width:20px;height:20px;min-height:0;flex:none"><span>[선택] <b>평소와 다르게 자거나 일어난 이유(건강 정보)</b>를 저장하고 나에게만 보여 주는 것에 동의해요</span></label>`}
+    <div class="mn-w">${mnKeys(a).map(k => `<button type="button" data-mn="${k}">${MN_W[k].join(' ')}</button>`).join('')}</div>
+    ${d.why ? '' : tmNote('고른 이유는 「돌아보기」와 「보고」에 모아서 보여 드려요. 조원과 조장에게는 안 보이고, 운영자는 앱을 고칠 때만 봐요. <b>설정에서 끄거나 탈퇴하면 바로 지워요. 앱을 1년 동안 안 써도 자동으로 지워요.</b> 동의 안 해도 앱은 그대로 쓸 수 있어요.') + tmLink('why')}<button type="button" class="switch" id="mnNo">넘어가기</button>`)) return;
+  if (!d.why) store.set('life_mn_w', mnN('life_mn_w') + 1);
+  const c = byId('mnOk'); byId('mnNo').onclick = mnShut; if (c) c.onchange = () => { byId('mnErr').textContent = ''; };
+  byId('mnBox').querySelectorAll('[data-mn]').forEach(b => b.onclick = () => {
+    if (c && !c.checked) { byId('mnErr').textContent = '위 동의 칸에 먼저 체크해 주세요.'; c.focus(); return; }
+    mnDo('life_morning_why', { p_day: a.day, p_why: b.dataset.mn, p_ver: c ? MN_VER : null }, '적었어요');
+  });
+}
+/* 설정의 두 칸. 동의 없이 두 번 넘겨 그만 묻는 것도 「꺼짐」으로 보인다 */
+const mnOn = d => !d.off && (d.why || mnN('life_mn_w') < 2);
+function paintMnItem() {
+  const A = byId('amWs'), B = byId('amWy'), on = !CAMP_SITE && !!state && !state.wait && newUI(), tk = token; A.hidden = B.hidden = true; if (!on) return;
+  const put = d => { A.hidden = !(d.rooms > 0 || d.share); B.hidden = false; byId('amWsN').textContent = d.share ? '켜짐' : '꺼짐'; byId('amWyN').textContent = mnOn(d) ? '켜짐' : '꺼짐'; };
+  mnLoad().then(d => { if (tk === token) put(d); }, () => {});
+}
+async function mnFlip(w) {
+  const tk = token, d = mnC && mnC.d; if (!d) return; const on = w === 'share' ? d.share : mnOn(d);
+  if (w === 'share' && !on) { byId('amClose').click(); goTab('today'); const end = Date.now() + 12000, go = () => { if (tk !== token || tab !== 'today' || sheetOpen()) return; if (byId('mnBox')) return mnShare(); if (state && state.day && !state.day.wake && Date.now() > end - 11000) return toast('오늘 기상을 먼저 적어 주세요'); if (Date.now() < end) setTimeout(go, 250); }; setTimeout(go, 500); return; }
+  if (on && !await ask(w === 'share' ? '「일어났어요」를 채팅방에 그만 올릴까요?\n이미 올라간 「일어났어요」도 바로 지워져요.' : '평소와 다르게 잔 이유를 그만 물을까요?\n지금까지 적은 이유도 바로 지워져요.', w === 'share' ? '그만 올리기' : '그만 묻기', '그대로 두기')) return;
+  try { mnPut(tk, await rpc('life_morning_set', { p_token: tk, p_what: w, p_on: !on })); if (w === 'why' && !on) { store.del('life_mn_w'); toast('평소와 1시간 이상 다르게 주무시거나 일어나시면 아침에 여쭤볼게요'); } else toast('껐어요'); } catch (e) { if (tk !== token) return; mnC = null; toast(e.message); } paintMnItem();
+}
 function nuToday(s, d) {
   const o = nuDone(d), n = snacksIn(d.meals), k = NU.filter(x => o[x[0]]).length, old = nuPrev.day === s.today ? nuPrev.set : null;
   chJust = chEv && o[chEv.k] && chEv.day === s.today && Date.now() - chEv.at < 180000 ? chEv : !!old && Object.keys(o).some(q => !old[q]) ? { k: Object.keys(o).find(q => !old[q]) } : false; nuPrev = { day: s.today, set: o };
@@ -4018,7 +4091,7 @@ function nuToday(s, d) {
   const at = q => q === 'wake' ? 'id="wakeFix"' : q === 'bed' ? 'id="bedBtn"' : q === 'ex' ? 'id="exBtn"' : `data-slot="${q}"${o[q] && q !== 'snack' ? ' data-done="1"' : ''}`;
   return nuRing(s.today, o, old, at, say, k === 7 ? '<b class="all">오늘 다<br>채웠어요</b>' : `<b>${k}<small><i>/</i>7</small></b><span>${k ? `${7 - k}칸 남았어요` : '오늘 채운 칸'}</span>`) + `
     ${rpOn() ? '<div id="scBox"></div>' : ''}<div class="nu-ch"><div class="chb" id="chBtn" aria-hidden="true">${chBird('go')}</div><div class="nu-say" id="chSay" aria-live="polite"></div></div>
-    <div id="bedBox"></div><div id="mealBox"></div><div id="exBox"></div>${rpOn() ? '<div id="kgBox"></div>' : ''}
+    <div id="bedBox"></div><div id="mealBox"></div><div id="exBox"></div>${rpOn() ? '<div id="kgBox"></div>' : ''}<div id="mnBox"></div>
     <div hidden>${d.bed ? '<button type="button" id="reSleep"></button>' : ''}${d.exercise ? '<button type="button" id="exShare"></button><a href="#" id="exOff"></a>' : ''}</div>
     ${s.in_group === false ? '<p style="margin:0 4px 12px"><a href="#" id="noGroupGo">조가 없어요. 조 탭에서 들어가기 ›</a></p>' : ''}
     <div id="aiBox"></div><div id="heroNext"></div><div id="rxGot"></div>${feedbackPin(s.feedback, '이번 주 적용점 (내가 정함)')}${fixCard()}${pvNotes()}<div id="campBox"></div>`;
@@ -4657,7 +4730,7 @@ function rpWeekSay(by, ws, last) {
   const xd = A.D.filter(x => x.ex).map(x => WF_W(x.day)), ep = B.n && A.ex !== B.ex ? [[`${B.ex}일 → ${A.ex}일`, A.ex > B.ex]] : [], et = xd.length > 6 ? '하루도 안 거르고 운동하셨어요.' : xd.length ? `${xd.join('·')}요일에 운동하셨어요.` : '운동 기록이 없어요. 집 앞만 걸으셔도 운동이에요.';
   if (ep.length && ep[0][1]) add(85, 'run', B.ex ? '운동을 더 하셨네요!' : '운동도 하셨네요!', B.ex ? `그 전주엔 ${B.ex}일이었는데 ${A.ex}일로 늘었어요.` : `그 전주 기록엔 없었는데 ${rvN(A.ex)} 하셨어요.`);
   /* 잠 */
-  const s = rvCmp(A, B, 'sleep'), sd = s[0] && s[0] !== '비슷해요' ? A.sleep - B.sleep : 0, zp = sd ? [[`${chT(Math.abs(sd))} ${sd > 0 ? '더' : '덜'}`, !!s[1]]] : [], zt = A.nights > 1 ? `하루 평균 ${chT(A.sleep)} 주무셨어요.${s[0] === '비슷해요' ? ' 그 전주와 비슷해요.' : ''}` : '「잘게요」와 「일어났어요」를 누르시면 얼마나 주무셨는지 알려 드릴게요.';
+  const mw = mnSum(ws, we), s = rvCmp(A, B, 'sleep'), sd = s[0] && s[0] !== '비슷해요' ? A.sleep - B.sleep : 0, zp = sd ? [[`${chT(Math.abs(sd))} ${sd > 0 ? '더' : '덜'}`, !!s[1]]] : [], zt = A.nights > 1 ? `하루 평균 ${chT(A.sleep)} 주무셨어요.${s[0] === '비슷해요' ? ' 그 전주와 비슷해요.' : ''}${mw ? ` 평소와 다르게 주무신 이유는 ${mw}이에요.` : ''}` : '「잘게요」와 「일어났어요」를 누르시면 얼마나 주무셨는지 알려 드릴게요.';
   if (s[1]) add(70, 'nap', '더 푹 주무셨네요!', `그 전주보다 하루 평균 ${chT(sd)} 더 주무셨어요.`);
   if (A.n === 7) add(60, 'best', '일주일 내내 기록하셨네요!', '하루도 안 빠뜨리셨어요.');
   const nv = F.no.sort((a, b) => b[1] - a[1])[0], nm = Object.fromEntries(SLOTS);
@@ -4679,7 +4752,7 @@ function rpShow(o) {
 async function rpWeek(ws, auto) {
   if (rpBusy) return; rpBusy = true; const tk = token, day = state.today, at = rvView + mineBack;
   try {
-    const by = await rvRows(dayAdd(ws, -8), dayAdd(ws, 6)); if (tk !== token || !state || state.today !== day || (auto ? !rpFree() : tab !== 'mine' || at !== rvView + mineBack || dlgOn() || sheetOpen())) return; /* 불러오는 사이 다른 화면으로 갔으면 그만둔다 */
+    const [by] = await Promise.all([rvRows(dayAdd(ws, -8), dayAdd(ws, 6)), mnLoad().catch(() => null)]); if (tk !== token || !state || state.today !== day || (auto ? !rpFree() : tab !== 'mine' || at !== rvView + mineBack || dlgOn() || sheetOpen())) return; /* 불러오는 사이 다른 화면으로 갔으면 그만둔다 */
     if (!Object.values(by).some(x => x.foods)) throw new Error('지금은 불러올 수 없어요. 잠시 뒤에 다시 열어 주세요.');
     const last = ws === dayAdd(day, -dowOf(day) - 7), S = rpWeekSay(by, ws, last); if (auto) store.set('life_rp', rpSeen = ws); if (auto && S.n < 3) return;
     rpShow({ name: last ? '지난 한 주' : '한 주 정리', sub: `${rvMd(ws)}~${rvMd(dayAdd(ws, 6))}`, say: S, mid: `<div class="wf">${wfHtml(by, ws, '')}</div>`, go: last && dowOf(day) < 3 ? '☀️ 새로운 한 주 시작!' : '닫기', bind: x => wfBind(x.querySelector('.wf'), by) });
@@ -4705,7 +4778,7 @@ function rpMonthSay(by, ms, me) {
   L.push(['👟', '운동', !A.ex ? '기록이 없어요. 집 앞만 걸어도 운동이에요.' : two && z.s.ex > a.s.ex ? a.s.ex ? `${a.n} ${a.s.ex}일에서 ${z.n} ${z.s.ex}일로 늘었어요.` : `${a.n} 기록엔 없고 ${z.n}엔 ${rvN(z.s.ex)} 하셨어요.` : mw.length < 2 ? `${mw[0].n}에 ${mx}일로 가장 많이 하셨어요.` : av ? `한 주에 ${av}일쯤 하셨어요.` : '시작하신 것만 해도 잘하신 거예요.', A.ex ? [[`모두 ${A.ex}일`, 1]] : []]);
   /* 잠 */
   const c = two ? rvCmp(z.s, a.s, 'sleep') : [''], S = P.filter(x => x.s.nights > 1).sort((p, q) => q.s.sleep - p.s.sleep);
-  L.push(['😴', '잠', A.nights < 2 ? '「잘게요」와 「일어났어요」를 누르시면 얼마나 주무셨는지 알려 드릴게요.' : c[1] ? `${a.n}보다 ${z.n}에 ${chT(z.s.sleep - a.s.sleep)} 더 주무셨어요.` : S.length > 1 && S[0].s.sleep - S[S.length - 1].s.sleep < 10 ? '한 달 내내 비슷하게 주무셨어요.' : S.length > 1 && Math.round(S[0].s.sleep) > Math.round(S[1].s.sleep) ? `${S[0].n}에 가장 오래 주무셨어요.` : '한 달 동안 하루 평균 이만큼 주무셨어요.', A.nights < 2 ? [] : [[`하루 ${chT(A.sleep)}`, 1]]]);
+  L.push(['😴', '잠', (A.nights < 2 ? '「잘게요」와 「일어났어요」를 누르시면 얼마나 주무셨는지 알려 드릴게요.' : c[1] ? `${a.n}보다 ${z.n}에 ${chT(z.s.sleep - a.s.sleep)} 더 주무셨어요.` : S.length > 1 && S[0].s.sleep - S[S.length - 1].s.sleep < 10 ? '한 달 내내 비슷하게 주무셨어요.' : S.length > 1 && Math.round(S[0].s.sleep) > Math.round(S[1].s.sleep) ? `${S[0].n}에 가장 오래 주무셨어요.` : '한 달 동안 하루 평균 이만큼 주무셨어요.') + (A.nights > 1 && mnSum(ms, me) ? ` 평소와 다르게 주무신 이유는 ${mnSum(ms, me)}이에요.` : ''), A.nights < 2 ? [] : [[`하루 ${chT(A.sleep)}`, 1]]]);
   /* 가장 좋았던 주: 운동을 가장 많이 한 주(같으면 더 잔 주) */
   const b = P.slice().sort((p, q) => q.s.ex - p.s.ex || (q.s.sleep || 0) - (p.s.sleep || 0))[0];
   if (two && b.s.ex) L.push(['🏅', '가장 좋았던 주', `${mw.length < 2 && mw[0] === b && S.length > 1 && S[0] === b && S[1].s.sleep < b.s.sleep ? '잠도 운동도 가장 잘 챙기셨어요.' : `${rvN(b.s.ex)} 운동하${b.s.sleep ? `고 하루 ${chT(b.s.sleep)}씩 주무` : ''}셨어요.`}`, [[`${b.n} ${rvMd(b.d)}~${rvMd(b.e)}`, 1]]]);
@@ -4716,7 +4789,7 @@ const rpTap = (b, f, d) => { if (b) b.onclick = () => { const t = b.textContent;
 async function rpMonth(ms, auto) {
   if (rpBusy) return; rpBusy = true; const tk = token, day = state.today, at = rvView + rvM, ym = ms.slice(0, 7), nx = rvSun(ym, 1), me = dayAdd(nx, -1), ps = rvSun(ym, -1); let wk = false;
   try {
-    const by = await rvRows(dayAdd(ps >= ML_ALL ? ps : ms, -1), me); if (tk !== token || !state || state.today !== day || (auto ? !rpFree() : tab !== 'mine' || at !== rvView + rvM || dlgOn() || sheetOpen())) return;
+    const [by] = await Promise.all([rvRows(dayAdd(ps >= ML_ALL ? ps : ms, -1), me), mnLoad().catch(() => null)]); if (tk !== token || !state || state.today !== day || (auto ? !rpFree() : tab !== 'mine' || at !== rvView + rvM || dlgOn() || sheetOpen())) return;
     if (!Object.values(by).some(x => x.foods)) throw new Error('지금은 불러올 수 없어요. 잠시 뒤에 다시 열어 주세요.');
     const S = rpMonthSay(by, ms, me); if (auto && S.n < 7) { wk = true; return; }
     if (auto) store.set('life_rp', rpSeen = auto);
@@ -4808,7 +4881,7 @@ function rvBeds(D, C, n, now) { /* C = 막대 하나씩(없으면 null), n = 0�
   return `<div class="card rv-c"><div class="rv-t"><div><small class="sub">보통 자는 시각</small><b>${rvT(b)}</b></div><div><small class="sub">보통 일어나는 시각</small><b>${rvT(e)}</b></div></div>
     <div class="rv-b${n ? ' m' : ''}" role="img" aria-label="${n ? '날' : '달'}마다 자고 일어난 시각. 보통 ${rvT(b)}에 자고 ${rvT(e)}에 일어남" style="height:${H + pd * 2}px">${n ? line(b, rvHM(b)) + line(e, rvHM(e)) : ''}<div style="grid-template-columns:repeat(${C.length},1fr)">${C.map(x => `<span>${x ? `<i style="top:${Y(x.b)}px;height:${(Y(x.e) - Y(x.b)).toFixed(1)}px"></i>${n ? '' : `<small${rvHM(x.b).length > 4 ? ' class="w"' : ''} style="top:${Y(x.b) - 17}px">${rvHM(x.b)}</small><small${rvHM(x.e).length > 4 ? ' class="w"' : ''} style="top:${+Y(x.e) + 1}px">${rvHM(x.e)}</small>`}` : ''}</span>`).join('')}</div></div>
     <div class="rv-l${n ? ' m' : ''}" style="grid-template-columns:repeat(${n || 12},1fr)">${Array.from({ length: n || 12 }, (_, i) => `<span>${i + 1}${n ? '주' : ''}</span>`).join('')}</div>
-    <p class="sub">막대 위쪽이 잔 시각, 아래쪽이 일어난 시각이에요.${n ? ' 끝이 가지런할수록 규칙적으로 잔 거예요.' : ''}</p></div>`;
+    <p class="sub">막대 위쪽이 잔 시각, 아래쪽이 일어난 시각이에요.${n ? ' 끝이 가지런할수록 규칙적으로 잔 거예요.' : ''}</p>${mnLine(D[0].day, D[D.length - 1].day)}</div>`;
 }
 /* 영역 단추와 그 아래 카드. 단추를 누르면 이 안만 다시 그린다 */
 function rvYear(M, all, K, now, y, kAsk) {
@@ -4833,7 +4906,7 @@ async function renderRv(openDay, stale) {
   let rvDraw = null;
   $app.innerHTML = head('&nbsp;<br>&nbsp;') + '<div class="loading">불러오는 중…</div>'; nav();
   try {
-    const [by, fb, ib] = await Promise.all([yr ? rpc('life_mine_year', { p_token: token, p_year: y }).then(v => Object.fromEntries((v || []).map(x => [x.day, x]))) : rvRows(dayAdd(from, wk ? -8 : -1), to), wk ? rpc('life_my_feedback', { p_token: token }) : null, wk ? null : rpc('life_inbody_get', { p_token: token }, true).then(ibIn).catch(() => null)]);
+    const [by, fb, ib] = await Promise.all([yr ? rpc('life_mine_year', { p_token: token, p_year: y }).then(v => Object.fromEntries((v || []).map(x => [x.day, x]))) : rvRows(dayAdd(from, wk ? -8 : -1), to), wk ? rpc('life_my_feedback', { p_token: token }) : null, wk ? null : rpc('life_inbody_get', { p_token: token }, true).then(ibIn).catch(() => null), CAMP_SITE || !newUI() ? null : mnLoad().catch(() => null)]);
     if (stale()) return;
     const kAsk = !yr ? '' : !ib ? 'err' : ib.ask ? 'ask' : '' /* 체중을 못 읽음 · 새 동의 전 */, K = (!kAsk && ib && ib.rows || []).filter(r => r.day >= from && r.day <= end);
     const box = x => `<div class="card rv-c">${x}</div>`, L = [];
@@ -4847,7 +4920,7 @@ async function renderRv(openDay, stale) {
       if (to === t && !last(A).ex && last(B).ex) B.ex--; /* 오늘 운동을 아직 안 적었으면 운동은 어제까지로 견준다 */
       const wf = rpOn() && Object.values(by).some(x => x.foods); /* 서버가 먹은 글을 줄 때만 */
       L.push(head(rvWeekHead(A, B, now)), wf ? box(`<b class="wf-t">${now ? '이번 주에' : '그 주에'} 먹은 것</b><div id="wfBox">${wfHtml(by, from, t)}</div>`) + (!now && A.n ? '<button type="button" class="rp-go" id="rpGo">📖 한 주 정리 보기</button>' : '') : '', now ? '<div id="ibTop"></div>' : '');
-      L.push(box(row('잠', A.sleep ? chT(A.sleep) : '-', 'sleep') + row('취침', A.bed == null ? '-' : rvT(A.bed), 'bed') + row('기상', A.wake == null ? '-' : rvT(A.wake), 'wake') + row('운동', A.ex + '일', 'ex') + row('컨디션', cl ? `${CF5[cl - 1]} ${CN5[cl - 1]}` : '-', 'cond') + `<p class="sub">하루 평균이에요.${!B.n ? '' : now && to !== end ? ' 지난주 같은 요일까지와 비교했어요.' : ' 바로 전주와 비교했어요.'}</p>`));
+      L.push(box(row('잠', A.sleep ? chT(A.sleep) : '-', 'sleep') + row('취침', A.bed == null ? '-' : rvT(A.bed), 'bed') + row('기상', A.wake == null ? '-' : rvT(A.wake), 'wake') + row('운동', A.ex + '일', 'ex') + row('컨디션', cl ? `${CF5[cl - 1]} ${CN5[cl - 1]}` : '-', 'cond') + `<p class="sub">하루 평균이에요.${!B.n ? '' : now && to !== end ? ' 지난주 같은 요일까지와 비교했어요.' : ' 바로 전주와 비교했어요.'}</p>${mnLine(from, to)}`));
       const all = [0, 1, 2, 3, 4, 5, 6].map(i => dayAdd(from, i)), can = d => d <= t && d >= dayAdd(t, -7);
       L.push(box(`<div class="rv-b">${all.map(d => { const x = A.D.find(q => q.day === d), w = '일월화수목금토'[dowOf(d)], i = `<i class="${x && x.ex ? 'ex' : ''}${x && x.len ? '' : ' no'}" style="height:${x && x.len ? Math.max(14, Math.min(100, x.len / 6)).toFixed(0) : 8}%"></i>`; return `<button type="button"${can(d) ? ` data-rd="${d}"` : ' disabled'} aria-label="${w}요일 ${x && x.len ? chT(x.len) + ' 잠' : '잠 기록 없음'}${x && x.ex ? ', 운동함' : ''}${can(d) ? '. 고치기' : ''}"><span>${i}</span>${w}</button>`; }).join('')}</div>
         <p class="rv-l"><i class="ex"></i>운동한 날<i></i>막대 높이 = 잔 시간</p>
@@ -4944,6 +5017,7 @@ function render() {
   document.body.classList.toggle('nu', newUI());
   renderTabs();
   paintSetup();
+  mnT = mnT || setTimeout(() => { mnT = 0; mnAsk(); }, 2200);
   rpT = rpT || setTimeout(() => { rpT = 0; rpAsk(); }, 1600); /* 병아리 인사를 보고 나서. 그사이 다시 그려도 처음 시간 그대로 */
   if (tab === 'chat') return renderChat();
   if (tab === 'mine') return renderMine();
@@ -5061,7 +5135,7 @@ function setInvCount(n) { if (n !== invCount) { invCount = n; if ($tabs.innerHTM
 /* 팝업을 띄워도 되는 때: 아래 버튼이 있는 보통 화면이고, 다른 창·입력 중인 것이 없을 때 */
 function invCanShow() {
   return byId('invBg').hidden && tab !== 'group' && $tabs.innerHTML && !pwForced && !(state.me && state.me.need_consent)
-    && byId('amBg').hidden && byId('cnBg').hidden && !askDone && !nightEnd && !rpEnd && !stEnd && !mtEnd && !byId('go') && !byId('exGo');
+    && byId('amBg').hidden && byId('cnBg').hidden && !askDone && !nightEnd && !rpEnd && !stEnd && !mtEnd && !sheetOpen() && !byId('go') && !byId('exGo');
 }
 function invClose() { byId('invBg').hidden = true; }
 async function checkInvites(force) {
@@ -5732,7 +5806,7 @@ function paintColors() {
   byId('colorBody').innerHTML = COLORS.map(c => `<button type="button" data-c="${c[0]}" aria-pressed="${c[0] === now}"><i style="background:linear-gradient(135deg, ${colorDeep(c)} 50%, #${c[2].split(' ')[3]} 50%)">${c[0] === now ? '✓' : ''}</i>${c[1]}</button>`).join('');
   byId('colorBody').querySelectorAll('button').forEach(b => { b.onclick = () => { store.set('life_color', b.dataset.c); paintColor(); moBar(); paintColors(); const x = byId('colorBody').querySelector('[aria-pressed="true"]'); if (x) x.focus(); }; });
 }
-function amView(v) { byId('amMain').hidden = v !== 'main'; byId('amSetView').hidden = v !== 'set'; byId('pwForm').hidden = v !== 'pw'; byId('delForm').hidden = v !== 'del'; byId('amMoView').hidden = v !== 'mo'; byId('amColorView').hidden = v !== 'color'; byId('fdForm').hidden = v !== 'fd'; if (v === 'color') paintColors(); if (v === 'set') { byId('amColor').hidden = CAMP_SITE || !(state && !state.wait && newUI()); byId('amColorN').textContent = colorNow()[1]; paintStItem(); paintPushItem(); paintCtItem(); byId('amMo').hidden = !(hasMoments() || state && newUI()); byId('amCamp').hidden = !(camp && camp.allowed); paintHeroItem(); const tk = token; if (tk) rpc('life_hero_info', { p_token: tk }).then(r => { if (tk === token) { heroInfo = r; paintHeroItem(); } }).catch(() => {}); /* 그사이 조장이 이었을 수 있어 열 때마다 새로 묻는다 */ } }
+function amView(v) { byId('amMain').hidden = v !== 'main'; byId('amSetView').hidden = v !== 'set'; byId('pwForm').hidden = v !== 'pw'; byId('delForm').hidden = v !== 'del'; byId('amMoView').hidden = v !== 'mo'; byId('amColorView').hidden = v !== 'color'; byId('fdForm').hidden = v !== 'fd'; if (v === 'color') paintColors(); if (v === 'set') { byId('amColor').hidden = CAMP_SITE || !(state && !state.wait && newUI()); byId('amColorN').textContent = colorNow()[1]; paintStItem(); paintMnItem(); paintPushItem(); paintCtItem(); byId('amMo').hidden = !(hasMoments() || state && newUI()); byId('amCamp').hidden = !(camp && camp.allowed); paintHeroItem(); const tk = token; if (tk) rpc('life_hero_info', { p_token: tk }).then(r => { if (tk === token) { heroInfo = r; paintHeroItem(); } }).catch(() => {}); /* 그사이 조장이 이었을 수 있어 열 때마다 새로 묻는다 */ } }
 /* 처음 온 날 묻는 것을 건너뛰거나 끈 사람이 나중에 하는 곳(2026-12-31 룡 「처음온날 못하고꺼버리면 설정가서 할수있도록」). 식사 시간·설치·알림은 원래 칸이 있어 설문만 더했다 */
 function paintStItem() {
   const b = byId('amSt'), tk = token, on = !CAMP_SITE && !!state && !state.wait && newUI(); b.hidden = !on; if (!on) return;
@@ -5835,6 +5909,7 @@ byId('amSet').onclick = () => {
   if (token) rpc('life_login_kind', { p_token: token }).then(r => { loginKind = r; paintLoginKind(); }).catch(() => {});
 };
 byId('amMo').onclick = openMoments;
+byId('amWs').onclick = () => mnFlip('share'); byId('amWy').onclick = () => mnFlip('why');
 byId('amSt').onclick = async () => {
   const tk = token; if (!stD) try { const d = await rpc('life_start_get', { p_token: tk }); if (tk !== token) return; stD = stD || d; } catch (e) { return toast(e.message); }
   if (byId('amBg').hidden) return; /* 기다리는 사이 닫았으면 열지 않는다 */
@@ -6068,10 +6143,10 @@ function chatMerge(l) {
 function chatTime(at) { const d = new Date(at), h = d.getHours(); return (h < 12 ? '오전 ' : '오후 ') + (h % 12 || 12) + ':' + String(d.getMinutes()).padStart(2, '0'); }
 function chatRow(x) {
   const slot = Object.fromEntries(SLOTS)[x.slot];
-  const what = x.k === 'm' ? esc(x.body)
+  const up = x.k === 'm' && x.body === MN_SAY, what = up ? `<b>${MN_SAY}</b>` : x.k === 'm' ? esc(x.body)
     : `<b>${x.kind === 'exercise' ? '🏃 운동했어요' : '🥗 ' + (slot ? slot + ' 식단' : '식단') + '을 올렸어요'}</b>${x.day && x.day !== new Date(new Date(x.at).getTime() + 5 * 3600000).toISOString().slice(0, 10) ? `<small> · ${+x.day.slice(5, 7)}/${+x.day.slice(8, 10)} 기록</small>` : ''}${x.note ? '<div>' + esc(x.note) + '</div>' : ''}${phHtml(x, x.kind === 'exercise' ? '운동 사진' : '식단 사진')}`;
   if (x.card) return `<div class="cmsg cd ${x.mine ? 'me' : ''}" data-rk="${chatKey(x)}">${x.mine ? '' : `<div class="who">${esc(x.nickname)}</div>`}<div class="ccard">${cnHtml({ ...x.card, b: x.card.b || '', d: x.card.d || '' })}</div><small>${chatTime(x.at)}</small>${x.mine ? ` <a href="#" class="cdelc" data-cdel="${x.id}">지우기</a>` : ''}${rxHtml(x)}</div>`;
-  return `<div class="cmsg ${x.mine ? 'me' : ''}" data-rk="${chatKey(x)}">${x.mine ? '' : `<div class="who">${esc(x.nickname)}</div>`}<div class="ln"><div class="bb ${x.k === 'p' ? 'rec' : ''}"${x.mine && x.k === 'm' ? ` data-cdel="${x.id}" role="button" tabindex="0"` : ''}>${what}</div><small>${chatTime(x.at)}</small></div>${rxHtml(x)}</div>`;
+  return `<div class="cmsg ${x.mine ? 'me' : ''}" data-rk="${chatKey(x)}">${x.mine ? '' : `<div class="who">${esc(x.nickname)}</div>`}<div class="ln"><div class="bb ${x.k === 'p' || up ? 'rec' : ''}"${x.mine && x.k === 'm' ? ` data-cdel="${x.id}" role="button" tabindex="0"` : ''}>${what}</div><small>${chatTime(x.at)}</small></div>${rxHtml(x)}</div>`;
 }
 /* 채팅을 길게 누르면 반응 이모티콘(2026-12-31 룡 「카톡처럼」). 한 사람이 글 하나에 하나, 같은 것을 다시 누르면 뺀다.
    목록은 서버 life_chat_rx_ok와 같게 둔다. 컴퓨터는 오른쪽 단추로도 열린다 */
@@ -6227,13 +6302,13 @@ function renderChat() {
   if (!c.agreed) { /* 처음 한 번: 무엇이 누구에게 보이는지 알리고 들어간다(법무 2026-12-28) */
     chatItems = [];
     $app.innerHTML = `${chatHead(c)}${chatBar(c)}<div class="card" style="margin-top:12px"><b>우리 조 채팅방에 들어갈까요?</b>
-      ${tmNote('서로 응원하도록, <b>들어간 뒤 올린 내 운동·식사(건강 정보)가 이름과 함께 우리 조에 보여요.</b> 알림을 켠 조원의 폰에 글과 사진이 알림으로도 떠요. 잠금화면에 보일 수 있어요.<br>잠든·일어난 시각은 안 보여요.<br><b>채팅 글은 90일 뒤, 탈퇴하면 바로 지워요.</b> 동의 안 해도 기록은 그대로 할 수 있어요.')}
+      ${tmNote('서로 응원하도록, <b>들어간 뒤 올린 내 운동·식사(건강 정보)가 이름과 함께 우리 조에 보여요.</b> 알림을 켠 조원의 폰에 글과 사진이 알림으로도 떠요. 잠금화면에 보일 수 있어요.<br>잠든·일어난 시각은 안 보여요. 「일어났어요」는 따로 동의한 분 것만 올라가요. 몇 시에 일어났는지는 안 적지만 글이 올라온 시각은 보여요.<br><b>채팅 글은 90일 뒤, 탈퇴하면 바로 지워요.</b> 동의 안 해도 기록은 그대로 할 수 있어요.')}
       ${tmLink('chat')}<div class="err" id="caErr"></div><button type="button" class="main" id="caGo">[선택] 동의하고 들어가기</button></div>
       ${chatInv()}`;
     bindChatFoot();
     byId('caGo').onclick = async () => {
       byId('caGo').disabled = true;
-      try { await rpc('life_chat_agree', { p_token: token, p_group: c.id, p_on: true, p_ver: TM_VER }); c.agreed = true; if (tab === 'chat') renderChat(); } catch (x) { const e = byId('caErr'); if (e) { e.textContent = x.message; byId('caGo').disabled = false; } }
+      try { await rpc('life_chat_agree', { p_token: token, p_group: c.id, p_on: true, p_ver: TM_VER }); mnC = null; c.agreed = true; if (tab === 'chat') renderChat(); } catch (x) { const e = byId('caErr'); if (e) { e.textContent = x.message; byId('caGo').disabled = false; } }
     };
     return;
   }
@@ -6245,7 +6320,7 @@ function renderChat() {
   byId('chatOut').onclick = async e => {
     e.preventDefault();
     if (!await ask('진짜 나갈까요?\n내 기록이 채팅방에 더 안 떠요. 내가 쓴 말은 90일까지 남으니, 먼저 지우고 나가도 돼요.', '나가기')) return;
-    try { await rpc('life_chat_agree', { p_token: token, p_group: c.id, p_on: false }); c.agreed = false; c.n = 0; chatItems = []; chatDraft = ''; if (tab === 'chat') renderChat(); } catch (x) { toast(x.message); }
+    try { await rpc('life_chat_agree', { p_token: token, p_group: c.id, p_on: false }); mnC = null; c.agreed = false; c.n = 0; chatItems = []; chatDraft = ''; if (tab === 'chat') renderChat(); } catch (x) { toast(x.message); }
   };
   byId('chatMute').onclick = async () => {
     try { const r = await rpc('life_chat_mute', { p_token: token, p_group: c.id, p_on: !c.muted }); c.muted = r.muted; const b = byId('chatMute'); if (b) { if (newUI()) { b.innerHTML = bellIcon(c); b.setAttribute('aria-label', bellLabel(c)); } else b.textContent = bellTxt(c); } toast(c.muted ? '이 방 알림을 껐어요' : '이 방 알림을 켰어요'); } catch (x) { toast(x.message); }
