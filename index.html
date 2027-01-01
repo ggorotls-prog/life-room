@@ -4347,34 +4347,36 @@ function foodsOf(note) {
   return o.veg.length + o.pro.length + o.fru.length || DW_ANY.test(note) || DW_MIX.test(note) ? { ...o, mix: DW_MIX.test(note) } : null;
 }
 /* 하루 식단: 끼니마다 { note, photo, fast, f: 알아들은 음식 또는 null } */
-const ML_ALL = '2027-01-02';
+const ML_ALL = '2027-01-01';
 function dietOf(posts, day) {
   const o = {}, all = day >= ML_ALL; (posts || []).filter(p => p.kind === 'diet' && p.slot).forEach(p => { const n = (p.note || '').trim(), x = o[p.slot] = o[p.slot] || { note: '', photo: false, fast: false }; if (n === '금식') x.fast = true; else if (n) x.note += (x.note ? ', ' : '') + n; else x.photo = true; if (p.photo && !(all && n)) x.photo = true; });
-  Object.values(o).forEach(x => { x.f = x.note ? foodsOf(x.note) : null; if (x.f && x.photo) x.f.mix = true; }); return o;
+  Object.values(o).forEach(x => { if (all && x.note) x.photo = false; /* 글을 적은 끼니에 사진만 더한 것도 글이 전부다 */ x.f = x.note ? foodsOf(x.note) : null; if (x.f && x.photo) x.f.mix = true; }); return o;
 }
 /* 으로·로 (ㄹ 받침은 로) */
 const joRo = w => { const c = w.charCodeAt(w.length - 1) - 44032, k = c >= 0 && c < 11172 ? c % 28 : 0; return w + (k && k !== 8 ? '으로' : '로'); };
 const jo = (w, a, b) => { const c = w.charCodeAt(w.length - 1) - 44032; return w + (c >= 0 && c < 11172 && c % 28 ? a : b); };
 function dietSay(T, Y, D) {
   const nm = Object.fromEntries(SLOTS), K = SLOTS.map(x => x[0]), on = (o, g) => K.slice(0, 3).filter(k => o[k] && o[k].f && o[k].f[g].length), KN = ['', '한 끼', '두 끼', '세 끼'], list = a => a.slice(0, used ? 2 : 3).join(', ');
-  const all = o => ['veg', 'pro', 'fru'].flatMap(g => K.flatMap(k => o[k] && o[k].f ? o[k].f[g] : [])), uniq = a => [...new Set(a)], clear = o => { const L = K.filter(k => o[k]); return L.length && L.every(k => o[k].f && !o[k].fast && !o[k].photo); }, half = K.some(k => [T, Y].some(o => o[k] && o[k].f && o[k].photo)); /* 금식이나 못 읽은 사진이 있는 날은 견주지 않는다 */
+  const all = o => ['veg', 'pro', 'fru'].flatMap(g => K.flatMap(k => o[k] && o[k].f ? o[k].f[g] : [])), uniq = a => [...new Set(a)], clear = o => { const L = K.filter(k => o[k]); return L.length && L.every(k => o[k].f && !o[k].fast && !o[k].photo); }; /* 금식이나 글 없는 끼니가 있으면 하루를 통째로 견주지 않는다 */
   let used = '';
   const main = K.slice(0, 3), rec = main.filter(k => T[k]), known = K.filter(k => T[k] && T[k].f), blind = K.some(k => T[k] && !T[k].f && !T[k].fast), miss = main.filter(k => !T[k]).map(k => nm[k]);
   const vt = on(T, 'veg'), pt = on(T, 'pro'), say = (L, g) => L.map(k => `${nm[k]} ${T[k].f[g].slice(0, 2).join('·')}`).join(', '), w = L => KN[L.length];
   /* 병아리: 가장 골고루였던 끼니 */
   const sc = k => ['veg', 'pro', 'fru'].filter(g => T[k].f[g].length).length * 3 + all({ [k]: T[k] }).length, best = known.slice().sort((a, b) => sc(b) - sc(a))[0], star = best && sc(best) >= 8 ? { h: `오늘은 ${jo(nm[best], '이', '가')} 주인공!`, t: `${uniq(all({ [best]: T[best] })).slice(0, 3).join(', ')}까지 골고루 드셨어요.` } : null;
   const fast = main.filter(k => T[k] && T[k].fast).length;
-  const both = clear(T) && clear(Y), vy = on(Y, 'veg'), py = on(Y, 'pro'), C = [], W = L => L.length > 2 ? '세 끼 모두' : L.length ? jo(L.map(k => nm[k])[0], '과', '와').slice(0, L.length > 1 ? undefined : -1) + (L.length > 1 ? ' ' + nm[L[1]] : '') + '에' : '';
+  /* 모르는 끼니가 있으면 그 끼니만 빼고, 이틀 모두 아는 끼니(cm)끼리만 견준다(2027-01-01 룡 「추천대로」). pre = 어느 끼니를 견줬는지 먼저 말한다 */
+  const both = clear(T) && clear(Y), okm = x => x && x.f && !x.fast && !x.photo, cm = both ? main : main.filter(k => okm(T[k]) && okm(Y[k])), part = !both && cm.length > 0 && !K.some(k => [T, Y].some(o => o[k] && o[k].fast)), cn = cm.length > 1 ? jo(nm[cm[0]], '과', '와') + ' ' + nm[cm[1]] : cm.length ? nm[cm[0]] : '', pre = !part ? '' : cm.length > 2 ? '간식을 빼고 비교하면 ' : cn + '만 비교하면 ', cmp = both || part, cut = L => part ? L.filter(k => cm.includes(k)) : L;
+  const va = cut(vt), pa = cut(pt), vy = cut(on(Y, 'veg')), py = cut(on(Y, 'pro')), C = [], W = L => part && cm.length === 1 ? '' : L.length > 2 ? '세 끼 모두' : L.length ? jo(L.map(k => nm[k])[0], '과', '와').slice(0, L.length > 1 ? undefined : -1) + (L.length > 1 ? ' ' + nm[L[1]] : '') + '에' : '', Wt = L => (w => w && w + ' ')(W(L));
   /* 끼니에는 없어도 간식에 있으면 「없다」고 말하지 않으려고 그 종류는 견주지 않는다 */
-  const sn = (o, g) => !!(o.snack && o.snack.f && o.snack.f[g].length), okv = both && (vt.length || !sn(T, 'veg')) && (vy.length || !sn(Y, 'veg')), okp = both && (pt.length || !sn(T, 'pro')) && (py.length || !sn(Y, 'pro'));
-  if (okv && vt.length !== vy.length) { used = 'veg'; C.push(!vy.length ? `어제는 없던 채소를 오늘은 ${W(vt)} 드셨어요.` : !vt.length ? `어제 ${W(vy)} 드신 채소가 오늘은 안 보여요.` : vt.length > vy.length ? `채소를 어제는 ${W(vy)}만, 오늘은 ${W(vt)} 드셨어요.` : `채소를 어제는 ${W(vy)}, 오늘은 ${W(vt)}만 드셨어요.`); }
-  else if (okp && pt.length !== py.length) { used = 'pro'; C.push(!py.length ? `어제는 없던 단백질 음식을 오늘은 ${W(pt)} 드셨어요.` : !pt.length ? `어제 ${W(py)} 드신 단백질 음식이 오늘은 안 보여요.` : `단백질 음식을 어제는 ${w(py)}, 오늘은 ${w(pt)} 드셨어요.`); }
-  const fresh = both ? uniq(all(T)).filter(x => !all(Y).includes(x)) : []; if (fresh.length) C.push(used ? `${jo(list(fresh), '을', '를')} 새로 드셨어요.` : `어제 없던 ${jo(list(fresh), '을', '를')} 드셨어요.`);
+  const sn = (o, g) => !!(o.snack && o.snack.f && o.snack.f[g].length), okv = cmp && (va.length || !sn(T, 'veg')) && (vy.length || !sn(Y, 'veg')), okp = cmp && (pa.length || !sn(T, 'pro')) && (py.length || !sn(Y, 'pro'));
+  if (okv && va.length !== vy.length) { used = 'veg'; C.push(!vy.length ? `어제는 없던 채소를 오늘은 ${Wt(va)}드셨어요.` : !va.length ? `어제 ${Wt(vy)}드신 채소가 오늘은 안 보여요.` : va.length > vy.length ? `채소를 어제는 ${W(vy)}만, 오늘은 ${W(va)} 드셨어요.` : `채소를 어제는 ${W(vy)}, 오늘은 ${W(va)}만 드셨어요.`); }
+  else if (okp && pa.length !== py.length) { used = 'pro'; C.push(!py.length ? `어제는 없던 단백질 음식을 오늘은 ${Wt(pa)}드셨어요.` : !pa.length ? `어제 ${Wt(py)}드신 단백질 음식이 오늘은 안 보여요.` : `단백질 음식을 어제는 ${w(py)}, 오늘은 ${w(pa)} 드셨어요.`); }
+  const fresh = cmp ? uniq(all(part ? Object.fromEntries(cm.map(k => [k, T[k]])) : T)).filter(x => !all(Y).includes(x)) : []; if (fresh.length) C.push(used ? `${jo(list(fresh), '을', '를')} 새로 드셨어요.` : `어제 없던 ${jo(list(fresh), '을', '를')} 드셨어요.`);
   const good = vt.length >= 2 && used !== 'veg' ? `${say(vt, 'veg')}. ${vt.length > 2 ? '세 끼 모두' : '두 끼나'} 채소를 드셨어요.` : pt.length >= 2 ? `${say(pt, 'pro')}. ${pt.length > 2 ? '끼니마다' : '두 끼나'} 단백질을 챙기셨어요.` : vt.length ? `${joRo(say(vt, 'veg'))} 채소를 챙기셨네요.` : pt.length ? `${joRo(say(pt, 'pro'))} 단백질을 챙기셨네요.` : fast ? '금식한 끼니까지 잘 적어 두셨어요.' : rec.length === 3 ? '아침, 점심, 저녁을 빠짐없이 적으셨어요.' : K.some(k => T[k]) ? `${jo(K.filter(k => T[k]).map(k => nm[k]).join(', '), '을', '를')} 잘 적으셨어요.` : '오늘은 끼니 기록이 없어요.';
-  const diff = !K.some(k => T[k]) ? '내일 한 끼만 적어도 이야기해 드릴게요.' : fast ? '금식한 날은 비교를 쉬어 갈게요.' : blind && !known.length ? K.some(k => T[k] && T[k].photo && !T[k].note) ? '사진만 올리셔서 어제와 비교를 못 했어요. 드신 것도 글로 적어 주시면 비교해 드릴게요.' : '적어 주신 음식을 제가 아직 몰라서 오늘은 비교를 못 했어요.' : !Object.keys(Y).length ? '내일 밤부터 어제 드신 것과 비교해 드릴게요.' : main.some(k => Y[k] && Y[k].fast) ? '어제는 금식하셔서 비교를 쉬어 갈게요.' : half ? '사진으로 올리신 끼니가 있어서 어제와 비교를 못 했어요.' : C.length ? C.join(' ') : both ? '어제와 비슷하게 드셨어요.' : (blind ? '' : '어제 ') + '뭘 드셨는지 제가 모르는 끼니가 있어서 오늘은 비교를 못 했어요.';
+  const diff = !K.some(k => T[k]) ? '내일 한 끼만 적어도 이야기해 드릴게요.' : fast ? '금식한 날은 비교를 쉬어 갈게요.' : blind && !known.length ? K.some(k => T[k] && T[k].photo && !T[k].note) ? '사진만 올리셔서 어제와 비교를 못 했어요. 드신 것도 글로 적어 주시면 비교해 드릴게요.' : '적어 주신 음식을 제가 아직 몰라서 오늘은 비교를 못 했어요.' : !Object.keys(Y).length ? '내일 밤부터 어제 드신 것과 비교해 드릴게요.' : main.some(k => Y[k] && Y[k].fast) ? '어제는 금식하셔서 비교를 쉬어 갈게요.' : C.length ? pre + C.join(' ') : both ? '어제와 비슷하게 드셨어요.' : part ? (cm.length > 2 ? '간식을 빼면' : jo(cn, '은', '는')) + ' 어제와 비슷하게 드셨어요.' : (blind ? '' : '어제 ') + '뭘 드셨는지 제가 모르는 끼니가 있어서 오늘은 비교를 못 했어요.';
   const nv = main.filter(k => T[k] && T[k].f && !T[k].f.veg.length && !T[k].f.mix), np = main.filter(k => T[k] && T[k].f && !T[k].f.pro.length && !T[k].f.mix), v = nv[D % (nv.length || 1)], q = np[D % (np.length || 1)];
   const next = fast ? '내일도 제가 응원할게요.' : nv.length ? `${nm[v]} 기록엔 채소가 안 보여요. 내일 ${nm[v]}엔 ${['나물 한 접시', '쌈 채소 몇 장', '오이나 토마토 하나'][D % 3]} 어때요?` : np.length ? `내일 ${nm[q]}엔 달걀이나 두부를 곁들이면 든든하겠어요.` : miss.length ? `내일은 ${miss.join(', ')}도 적어 볼까요?` : known.length ? '내일도 오늘처럼 골고루 드세요!' : '내일도 세 끼 모두 기록해 볼까요?';
-  const pill = [okv && ['🥬 채소', vy.length, vt.length], okp && ['🥚 단백질', py.length, pt.length]].filter(x => x && x[1] !== x[2]);
+  const pill = part ? [] /* 끼니 수는 하루를 통째로 견줄 때만 */ : [okv && ['🥬 채소', vy.length, vt.length], okp && ['🥚 단백질', py.length, pt.length]].filter(x => x && x[1] !== x[2]);
   return { star, L: [['👍', '잘한 점', good], ['🔎', '어제와 달라진 점', diff, pill], ['🌱', '내일 하나', next]] };
 }
 /* 운동 글 하나에서 이름·시간·횟수를 뽑는다. 「걷기 30분」 → { t: '걷기 30분', w: '걷기', m: 30, c: 0 } */
