@@ -49,7 +49,7 @@ function onPush(d) {
 }
 async function pushed(d) {
   const m = /^(chat|post)-/.test(d.tag || '') && /[?&]chat=(\d+)/.exec(d.url || '');
-  if (m && Date.now() >= Date.parse('2027-01-08T00:00:00+09:00')) try { /* 안내에 적은 시행일 전에는 전처럼(2027-01-01 알림, 7일 뒤) */
+  if (m) try { /* 2027-01-01 룡 「바로해줘」: 유예 없이 바로 */
     const v = await room(+m[1]);
     if (!v.none) return self.registration.showNotification(v.title, v.o);
     /* 채팅방을 보고 있어 이미 읽었으면 띄우지 않는다(아이폰은 안 띄우면 알림이 끊길 수 있어 띄운다) */
