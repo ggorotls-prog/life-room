@@ -3873,7 +3873,7 @@ function leadShort(g, rows, al, back) {
   const line = m => { const w = (m.records || []).slice(0, 7), last = w.find(x => x.exercise || x.wake || x.bed || x.diet || (x.meals || []).length); return `운동 ${w.filter(x => x.exercise).length}/${m.goal || '-'}${last ? '' : ' · 7일 기록 없음'}`; };
   $app.innerHTML = `${back}<h1>${esc(g.name)} <span class="sub" style="font-weight:400;font-size:14px">${g.members.length}명</span></h1>
     ${newUI() ? '' : seg('lead', [['today', '오늘'], ['mem', '조원'], ['set', '설정']], leadView)}
-    <div data-view="today"${hid('today')}>${al}${rows ? `<div class="card" style="padding:4px 16px">${rows}</div>` : ''}<details class="card" style="margin-top:12px"><summary style="min-height:36px;line-height:36px;font-weight:700">📊 체크표 보기 · 공유하기</summary><div id="ctBox"><div class="loading">체크표 불러오는 중…</div></div></details></div>
+    <div data-view="today"${hid('today')}>${al}${rows ? `<div class="card" style="padding:4px 16px">${rows}</div><div id="tdBox"></div>` : ''}<details class="card" style="margin-top:12px"><summary style="min-height:36px;line-height:36px;font-weight:700">📊 체크표 보기 · 공유하기</summary><div id="ctBox"><div class="loading">체크표 불러오는 중…</div></div></details></div>
     <div data-view="mem"${hid('mem')}><p class="sub" style="margin:0 0 8px;font-size:13px">심방 때 참고해 주세요. 여기 내용은 다른 곳에 옮기지 말아 주세요.</p>
       <div class="card lst">${g.members.map(m => li(esc(m.nickname) + (m.leader ? ' ⭐' : '') + (m.me ? ' <small class="sub">(나)</small>' : ''), line(m), memberCard(m, g.admin, false, g.name))).join('') || '<p class="sub" style="margin:12px 0">아직 조원이 없어요. 「설정」에서 조 코드를 전해 주세요.</p>'}</div></div>
     <div data-view="set"${hid('set')}><div class="card lst">
@@ -5786,6 +5786,7 @@ async function loadCt(gid, boss, still) {
       <p class="sub" style="margin:6px 0 0;font-size:12px">체크표를 사진 한 장으로 만들어 드려요. 이름(실명)이 들어가고, 잠든 시각·일어난 시각과 컨디션은 들어가지 않아요. 카톡방에 올리는 표에는 동의한 조원만 들어가고, 수면 줄은 따로 동의한 조원 것만 나와요.</p>` : ''}`;
     /* 공유는 조장만, 처리방침 시행(12-02)부터. 사진에는 본인이 켠 사람만(2026-11-25 룡·법무사) · 수면 줄은 수면에도 따로 동의한 사람만(2027-01-01 룡) */
     byId('ctLast').onclick = () => { back = back ? 0 : 1; paint(); };
+    if (boss && pushOpen() && !back && byId('tdBox')) tdPaint(gid, d);
     if (byId('ctGo')) byId('ctGo').onclick = () => ctShare(d, byId('ctGo'));
   };
   paint();
@@ -5823,6 +5824,41 @@ async function ctShare(d0, btn) {
   } catch (e) { m = null; } finally { byId('shotArea').innerHTML = ''; btn.textContent = old; btn.disabled = false; }
   if (!m) { toast('표 사진을 만들지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.'); return; }
   shotShow(m);
+}
+/* 「오늘」 표를 사진 한 장으로(2027-01-02 룡 「하루에 할 게 많으니 매일 이것처럼 공유하게 되네, 공유 버튼 넣어줘」). 조장만.
+   나가는 것은 체크표 사진과 같다: 동의한 조원의 이름, 아침·점심·저녁·운동을 적었는지, 수면은 따로 동의한 사람만.
+   간식·금식·연속 날수·기상과 취침을 나눈 것은 동의 글에 없어 넣지 않는다. 그림은 canvas에 바로 그린다(바깥 파일 없이) */
+const tdList = d => (d.members || []).filter(m => m.share).map(m => { const c = (m.days || {})[d.today] || {}, q = c.m || []; return { n: m.nickname, on: [q.includes('breakfast'), q.includes('lunch'), q.includes('dinner'), !!c.e, m.share_s ? !!c.s : null] }; });
+function tdPaint(gid, d) {
+  const L = tdList(d), off = (d.members || []).length - L.length;
+  byId('tdBox').innerHTML = `<button type="button" class="main" id="tdGo" style="margin-top:12px"${L.length ? '' : ' disabled'}>📤 오늘 표 공유하기</button>
+    <p class="sub" style="margin:6px 0 0;font-size:12px">${L.length ? `누르면 카톡방에 올릴 표를 먼저 보여 드려요. 공유에 동의한 조원 ${L.length}명의 이름과 오늘 적은 끼니·운동이 담겨요. 수면 기록은 따로 동의한 조원 것만 담겨요.${off ? ` 아직 동의하지 않은 ${off}명은 빠져요.` : ''}` : '카톡방에 기록을 올려도 된다고 동의한 조원이 아직 없어요.'}</p>`;
+  byId('tdGo').onclick = async () => {
+    const b = byId('tdGo'), old = b.textContent, tk = token; b.textContent = '만드는 중…'; b.disabled = true;
+    let m = null, none = false;
+    try { const n = await rpc('life_group_table', { p_token: tk, p_group: gid, p_back: 0 }); none = !tdList(n).length; if (!none) m = await shotPack(await tdDraw(n), n.name.replace(/[\\/:*?"<>|]/g, '') + ' 오늘_' + n.today.slice(5) + '.jpg', n.today); } catch (e) { m = null; }
+    b.textContent = old; b.disabled = false;
+    if (tk !== token || !byId('tdBox') || manageKey !== 'g' + gid) return; /* 그 사이 다른 화면으로 갔으면 안 띄운다 */
+    if (!m) { toast(none ? '카톡방에 기록을 올려도 된다고 동의한 조원이 아직 없어요.' : '표를 만들지 못했어요. 인터넷이 되는지 확인하고 다시 눌러 주세요.'); return; }
+    shotShow(m);
+  };
+}
+async function tdDraw(d) {
+  const L = tdList(d), K = ['breakfast', 'lunch', 'dinner', 'ex', 'bed'].map(k => NU.find(x => x[0] === k)).slice(0, L.some(m => m.on[4] !== null) ? 5 : 4), W = 1080, TOP = 236, HD = 92, RH = 132, PAD = 44, R = 46;
+  const H = TOP + HD + L.length * RH + PAD * 2, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const x = cv.getContext('2d'), F = (w, z) => `${w} ${z}px ${getComputedStyle(document.body).fontFamily}`, px = i => W - PAD - 36 - R - (K.length - 1 - i) * 124;
+  const ic = (n, c) => new Promise((ok, no) => { const y = document.getElementById('nu-' + n), g = new Image(), a = [...y.attributes].filter(t => t.name !== 'id').map(t => `${t.name}="${t.value}"`).join(' '), q = getComputedStyle(document.querySelector('svg.i') || y); g.onload = () => ok(g); g.onerror = no; g.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" ${a} width="96" height="96" fill="none" stroke="${c}" stroke-width="${parseFloat(q.strokeWidth) || 2}" stroke-linecap="round" stroke-linejoin="round" color="${c}">${y.innerHTML}</svg>`); });
+  const I = await Promise.all(K.map(k => Promise.all([ic(k[2], '#06301c'), ic(k[2], '#b9b7af')]))); const TX = d.name + L.map(m => m.n).join('') + '0123456789 일월화수목금토요일아침점심저녁운동수면'; await Promise.all([600, 700, 800].map(w => document.fonts.load(F(w, 46), TX).catch(() => {}))); /* 화면에 없던 글자의 글꼴도 먼저 받는다 */
+  const fit = (t, w, z, max) => { do x.font = F(w, z); while (x.measureText(t).width > max && --z > 20); };
+  const rr = (a, b, w, h, r) => { x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); };
+  x.fillStyle = '#f6f5f0'; x.fillRect(0, 0, W, H); x.fillStyle = '#b5e4c7'; x.beginPath(); rr(0, -60, W, TOP + 36, 60); x.fill();
+  x.textBaseline = 'middle'; x.fillStyle = '#06301c'; fit(d.name, 800, 62, W - PAD * 2 - 24); x.fillText(d.name, PAD + 12, 82); x.fillStyle = '#1d5a3b'; x.font = F(600, 38); x.fillText(`${+d.today.slice(5, 7)}월 ${+d.today.slice(8)}일 ${'일월화수목금토'[dowOf(d.today)]}요일`, PAD + 12, 156);
+  x.fillStyle = '#fff'; x.beginPath(); rr(PAD, TOP, W - PAD * 2, HD + L.length * RH + 20, 44); x.fill();
+  x.textAlign = 'center'; x.fillStyle = '#6b6963'; x.font = F(600, 32); K.forEach((k, i) => x.fillText(i === 4 ? '수면' : k[1], px(i), TOP + 56));
+  L.forEach((m, r) => { const y = TOP + HD + r * RH + RH / 2; x.fillStyle = '#ecebe6'; if (r) x.fillRect(PAD + 36, y - RH / 2 - 1, W - PAD * 2 - 72, 3);
+    x.textAlign = 'left'; x.fillStyle = '#1b1b19'; fit(m.n, 700, 46, px(0) - R - PAD - 36 - 24); x.fillText(m.n, PAD + 36, y);
+    K.forEach((k, i) => { if (m.on[i] === null) return; x.fillStyle = m.on[i] ? k[3] : '#f4f3ee'; x.beginPath(); x.arc(px(i), y, R, 0, 7); x.fill(); x.drawImage(I[i][m.on[i] ? 0 : 1], px(i) - 27, y - 27, 54, 54); }); });
+  return cv;
 }
 const xtMade = {}; /* 방·주 → 만들어 둔 사진 */
 function xtGet(w) {
