@@ -1458,7 +1458,7 @@ function dropKeys() {
   social = null; camp = null;
   try { if (phone && phone.setToken) phone.setToken(''); } catch (e) {}
 }
-function logout() { kgC = mnC = null; mnSeen = ''; ['life_mn_day', 'life_mn_s', 'life_mn_w', 'life_jc_n'].forEach(k => store.del(k)); jcUp = false; fdAt = 0; setFdN(0); byId('fdTxt').value = ''; fdSent = null; store.del('life_fd'); if (nightEnd) nightEnd(false); if (rpEnd) rpEnd('out'); rpSeen = rpDay = rpQd = ''; rpYs = rvQ = 0; rvL = {}; if (mtEnd) mtEnd('out'); mt = mealWant = null; mtKey = ''; mtBusy = nightBack = false; ['life_mt', 'life_mt_later', 'life_last', 'life_rx_seen', 'life_rp', 'life_rp_y', 'life_rp_q', 'life_rp_d'].forEach(k => store.del(k)); if (stEnd) stEnd(true); if (byId('start')) byId('start').remove(); stD = null; stTk = ''; stBusy = false; if (askDone) askDone(false); document.documentElement.classList.remove('mo'); moSc = ''; chShot = {}; mlC = {}; mlSay = null; mlDirty = false; chEv = chJust = false; nuPrev = { day: '', set: null }; pastC = { key: '', m: {}, rest: null }; pastLate = pastTouched = false; rvC = {}; document.body.classList.remove('nu'); ['ios', 'inst', 'push', 'app'].forEach(k => store.del('life_su_' + k)); setupBusy = false; aiInfo = null; aiAsk = false; chRows = null; chKey = ''; store.del('life_ai_no'); chats = null; chatId = null; chatItems = []; chatDraft = ''; tabInfo = { boss: false, op: false, hero: false, all: [] }; store.del('life_chats'); store.del('life_tabs'); store.del('life_split'); setTimeout(paintSetup); pastDay = null; wakeForm = false; pushLogout(); store.del('life_token_op'); ctShareOn = ctSleepOn = null; store.del('life_ct_ok'); store.del('life_ct_off'); store.del('life_ct_later'); store.del('life_cs_ok'); store.del('life_cs_no'); dropKeys(); lcTok = null; token = null; store.del('life_token'); store.del('life_unlocked'); exDraft = { photo: null, thumb: null, note: '' }; exShareData = null; exPrepping = null; state = null; tab = 'today'; camp = null; campEdit = false; campDraft = null; groupsView = null; groupOpen = null; manageKey = null; social = null; heroInfo = null; nameKind = null; loginKind = null; screenSeq++; byId('menuBtn').hidden = true; byId('amBg').hidden = true; byId('invBg').hidden = true; invCount = 0; invLastCheck = 0; invLater.clear(); unforcePw(); renderAuth('login'); }
+function logout() { kgC = mnC = null; mnSeen = ''; ['life_mn_day', 'life_mn_s', 'life_mn_l', 'life_mn_m', 'life_ph3', 'life_mn_w', 'life_kg_e', 'life_jc_n'].forEach(k => store.del(k)); jcUp = false; fdAt = 0; setFdN(0); byId('fdTxt').value = ''; fdSent = null; store.del('life_fd'); if (nightEnd) nightEnd(false); if (rpEnd) rpEnd('out'); rpSeen = rpDay = rpQd = ''; rpYs = rvQ = 0; rvL = {}; if (mtEnd) mtEnd('out'); mt = mealWant = null; mtKey = ''; mtBusy = nightBack = false; ['life_mt', 'life_mt_later', 'life_last', 'life_rx_seen', 'life_rp', 'life_rp_y', 'life_rp_q', 'life_rp_d'].forEach(k => store.del(k)); if (stEnd) stEnd(true); if (byId('start')) byId('start').remove(); stD = null; stTk = ''; stBusy = false; if (askDone) askDone(false); document.documentElement.classList.remove('mo'); moSc = ''; chShot = {}; mlC = {}; mlSay = null; mlDirty = false; chEv = chJust = false; nuPrev = { day: '', set: null }; pastC = { key: '', m: {}, rest: null }; pastLate = pastTouched = false; rvC = {}; document.body.classList.remove('nu'); ['ios', 'inst', 'push', 'app'].forEach(k => store.del('life_su_' + k)); setupBusy = false; aiInfo = null; aiAsk = false; chRows = null; chKey = ''; store.del('life_ai_no'); chats = null; chatId = null; chatItems = []; chatDraft = ''; tabInfo = { boss: false, op: false, hero: false, all: [] }; store.del('life_chats'); store.del('life_tabs'); store.del('life_split'); setTimeout(paintSetup); pastDay = null; wakeForm = false; pushLogout(); store.del('life_token_op'); ctShareOn = ctSleepOn = null; store.del('life_ct_ok'); store.del('life_ct_off'); store.del('life_ct_later'); store.del('life_cs_ok'); store.del('life_cs_no'); dropKeys(); lcTok = null; token = null; store.del('life_token'); store.del('life_unlocked'); exDraft = { photo: null, thumb: null, note: '' }; exShareData = null; exPrepping = null; state = null; tab = 'today'; camp = null; campEdit = false; campDraft = null; groupsView = null; groupOpen = null; manageKey = null; social = null; heroInfo = null; nameKind = null; loginKind = null; screenSeq++; byId('menuBtn').hidden = true; byId('amBg').hidden = true; byId('invBg').hidden = true; invCount = 0; invLastCheck = 0; invLater.clear(); unforcePw(); renderAuth('login'); }
 
 /* 시간 고르기: 30분 단위, 00:00부터 위에서 아래로(2026-11-24 룡) */
 function timeOptions(startHour, selected) {
@@ -1849,8 +1849,8 @@ function renderGoogleAuth(msg) {
 /* 가입할 때 한 번에 동의(2027-01-01 룡 「추천대로 만들고 바로 올려줘」, 법무팀 검토함). 글을 바꾸면 번호(JC_VER)도 바꾼다.
    선택은 두 줄만: 체중·잔 이유·시작 설문은 처음 적을 때 그 자리에서 묻는다. 1단계 운동방은 가입 안 한 사람도 보는 곳이라 이을 때 따로 묻는다(askHeroLink).
    서버: 채팅 동의는 사람마다 한 번 저장하고, 조에 들어갈 때 그 조 채팅방에 저절로 적용한다(스스로 나간 방은 그대로) */
-const JC_VER = '2027-01-01', JC_IDS = ['cName', 'cHealth', 'cChat', 'cCt'];
-const JC_CHAT = ['조 채팅방에 올리기', '서로 응원하려고 내 운동·식사 글과 사진, 「일어났어요」(모두 <b>건강 정보</b>)를 이름과 함께 올려요. <b>내가 들어간 조의 조원과 조장이 봐요. 나중에 들어가는 조에도 올라가요.</b> 운동·식사는 조원 폰 알림에도 떠요. 「일어났어요」는 아침에 일어난 시각을 적으면 올라가요. 시각은 안 적히지만, 올라온 때를 보고 짐작할 수 있어요. <b>90일이 지나면 지우고, 탈퇴하면 바로 지워요.</b>'];
+const JC_VER = '2027-01-02', JC_IDS = ['cName', 'cHealth', 'cChat', 'cCt'];
+const JC_CHAT = ['조 채팅방에 올리기', '서로 응원하려고 아래 기록(모두 <b>건강 정보</b>)을 내 이름과 함께 조 채팅방에 올려요.<br>· 운동·식사 글과 사진<br>· 간식 「안 먹었어요」, 운동 「쉬었어요」<br>· 「일어났어요」, 「기상을 적었어요」<br><b>내가 들어간 조의 조원과 조장이 봐요. 나중에 새로 들어가는 조 채팅방에도 올라가요.</b> 운동·식사 글과 사진은 조원 폰에 알림으로도 떠요.<br>일어난 지 3시간 안에 시각을 적으면 「일어났어요」가, 3시간이 지나서 적으면 「기상을 적었어요」가 올라가요. 몇 시에 일어났는지는 채팅방에 안 나와요. 그래도 글이 올라온 때를 보고 짐작할 수는 있어요.<br><b>올라간 글은 90일이 지나면 지워지고, 탈퇴하면 바로 지워져요. 설정에서 「조 채팅방에 올리기」를 끄면 채팅방에서 바로 사라져요.</b>'];
 function jcForm() {
   const row = (id, tag, t, n) => `<label class="ag-r"><input type="checkbox" id="${id}"><span><b class="t">[${tag}] ${t}</b>${n ? `<small>${n}</small>` : ''}</span></label>`;
   return `<div class="ag"><label class="ag-14"><input type="checkbox" id="cAge"><span>만 14세 이상이에요 [필수]</span></label>
@@ -1884,7 +1884,7 @@ function renderJoinAsk() {
   B[0].onclick = () => say(true); B[1].onclick = () => say(false);
 }
 /* 조에 들어가기 전 한 줄: 나중에 들어가는 조까지 동의한 분께만 */
-const jcBox = id => CAMP_SITE || !(tabInfo.jc && tabInfo.jc.chat) ? '' : `<div class="jc-j"><p>이 조 채팅방에도 내 운동·식사와 「일어났어요」가 올라가요. 올라간 기록도, 내가 쓴 글과 누른 이모티콘도 90일 뒤에 지워요.</p><label><input type="checkbox" id="${id}"><span>이 조 채팅방에는 안 올리기</span></label></div>`;
+const jcBox = id => CAMP_SITE || !(tabInfo.jc && tabInfo.jc.chat) ? '' : `<div class="jc-j"><p>이 조 채팅방에도 내 운동·식사${tabInfo.jc.mark ? ', 간식 「안 먹었어요」·운동 「쉬었어요」, ' : '와 '}「일어났어요」가 올라가요. 올라간 기록도, 내가 쓴 글과 누른 이모티콘도 90일 뒤에 지워요.</p><label><input type="checkbox" id="${id}"><span>이 조 채팅방에는 안 올리기</span></label></div>`;
 const jcLoad = async () => { if (CAMP_SITE || tabInfo.jc || !token) return; const tk = token; try { const l = await rpc('life_tabs', { p_token: tk }, true); if (tk === token && l && Array.isArray(l.groups)) setTabs(l); } catch (e) {} }; /* 안내 없이 저절로 켜지지 않게, 초대·코드 칸을 그리기 전에 부른다 */
 const jcArg = id => { const c = byId(id); return c && c.checked ? { p_chat: false } : {}; };
 function renderGoogleApply() {
@@ -1925,7 +1925,7 @@ function renderGoogleApply() {
     try {
       const d = await gRpc('life_google_apply', { p_name: byId('gaName').value, p_with: CAMP_SITE ? byId('gaWith').value : null, p_consent: true, ...(CAMP_SITE ? { p_camp: byId('cCamp').checked } : { p_chat: byId('cChat').checked, p_ct: byId('cCt').checked, p_ver: JC_VER }) });
       if (d.error) { err.textContent = d.error; lock(false); return; }
-      if (!CAMP_SITE) { jcPut({ ask: false, chat: byId('cChat').checked, hero: false }); if (!byId('cCt').checked) store.set('life_ct_off', '1'); } /* 안 고른 체크표는 다시 묻지 않는다. 켜는 곳은 설정 */
+      if (!CAMP_SITE) { jcPut({ ask: false, chat: byId('cChat').checked, mark: byId('cChat').checked, hero: false }); if (!byId('cCt').checked) store.set('life_ct_off', '1'); } /* 안 고른 체크표는 다시 묻지 않는다. 켜는 곳은 설정 */
       token = d.token; store.set('life_token', token); gDone(); await splitSave();
       await refresh();
     } catch (x) { err.textContent = x.message; lock(false); }
@@ -2317,7 +2317,7 @@ new MutationObserver(rs => {
   const x = sheetOpen(); $sheetBg.hidden = !x; if (shWas && !x) { moDown(shWas, rs); mlEnd(); pastShut(); if (nightBack) { nightBack = false; setTimeout(() => { const b = byId('bedBtn'); if (b && tab === 'today' && !pastDay && !sheetOpen() && !nightEnd && !dlgOn() && state && state.day && !state.day.bed) b.click(); }, 380); } } if (x && !shWas && $app.getAnimations) $app.getAnimations({ subtree: true }).forEach(a => { if (a.constructor === Animation) a.finish(); }); /* 화면이 나타나는 중에 창을 열면 창이 뒤에 깔리지 않게 */ shWas = x; if (!x || x.querySelector('.sheetX')) return;
   const h = document.createElement('div'); h.className = 'sheetX';
   const m = x.id === 'mealBox' && SLOTS.find(s => s[0] === x.dataset.k);
-  h.innerHTML = `<span>${m ? SLOT_ICON[m[0]] + ' ' + m[1] : pastDay && x.id === 'bedBox' ? (x.dataset.k === 'wake' ? '☀️ 기상' : '🌙 취침') : SHEET_NAME[x.id]}${pastDay ? ' · ' + dayWord(pastDay) : ''}</span><button type="button" aria-label="닫기">✕</button>`;
+  h.innerHTML = `<span>${m ? SLOT_ICON[m[0]] + ' ' + m[1] : pastDay && x.id === 'bedBox' ? (x.dataset.k === 'wake' ? '☀️ 기상' : '🌙 취침') : x.dataset.k === 'mark' ? '💬 조 채팅방' : SHEET_NAME[x.id]}${pastDay ? ' · ' + dayWord(pastDay) : ''}</span><button type="button" aria-label="닫기">✕</button>`;
   h.querySelector('button').onclick = sheetTry; x.prepend(h);
 }).observe($app, { childList: true, subtree: true });
 async function phView(ids) {
@@ -2568,12 +2568,13 @@ function openGoal(e) {
         .finally(() => { const g = byId('offGo'); if (g) g.disabled = false; });
     };
   }
-const pvNotes = () => `${fixTabs() && state.today < '2027-07-01' && (store.get('life_pv0106l') !== '1' || store.get('life_pv0102') !== '1' || store.get('life_pv0109c') !== '1' || store.get('life_pv0109b') !== '1') ? '<details class="got" id="pvAll"><summary>📄 1월부터 개인정보 안내가 바뀌어요 · <u>보기</u></summary>' : ''}
+const pvNotes = () => `${fixTabs() && state.today < '2027-07-01' && (store.get('life_pv0106l') !== '1' || store.get('life_pv0102') !== '1' || store.get('life_pv0109c') !== '1' || store.get('life_pv0109b') !== '1' || store.get('life_pv0102c') !== '1') ? '<details class="got" id="pvAll"><summary>📄 1월부터 개인정보 안내가 바뀌어요 · <u>보기</u></summary>' : ''}
+    ${!CAMP_SITE && state.today < '2027-07-01' && store.get('life_pv0102c') !== '1' ? '<div class="got" id="pvAllUp">📄 조 채팅방에 올라가는 기록이 늘었어요. 조 채팅방에 들어가 있는 분만 보시면 돼요.<br><br>운동 기록이나 지난 7일 동안 적은 기록에 글이나 사진을 더하면 그 기록이 채팅방 맨 아래에 다시 올라가요.<br>셀체인지 조와 생활개선 조에 둘 다 들어가 있으면 앞으로 올리는 식사·운동 사진부터 생활개선 조 채팅방에도 올라가요. 셀체인지 조에는 전처럼 안 보여요.<br><br>새로 동의하면 아래 글도 올라가요.<br>· 간식 「안 먹었어요」, 운동 「쉬었어요」<br>· 일어난 시각을 늦게 적은 날 「기상을 적었어요」<br>· 체중을 적는 날마다 「체중을 적었어요」(숫자는 안 올라가요)<br>전에 동의한 분도 새로 동의하기 전까지는 이 글이 안 올라가요. 취침 시각과 컨디션은 올라가지 않아요. <a href="privacy.html#바뀐것">바뀐 내용 보기</a><br><a href="#" id="pvAllUpOk">닫기</a></div>' : ''}
     ${!CAMP_SITE && state.today < '2027-07-01' && store.get('life_pv0106l') !== '1' ? '<div class="got" id="pvChat">📄 이제 내가 채팅방에 올린 글과 운동·식사 사진이 조원의 폰 알림에도 떠요. 조원의 잠금화면에 보일 수 있어요. 받는 알림은 폰 설정에서 내용을 숨기거나, 채팅방에서 그 방 알림을 끌 수 있어요.<br><br>생활개선방 조원의 사진은 이제 더 빨리 지워요. 큰 사진은 3일 뒤에 지워요. 채팅방에서는 큰 사진도 작은 사진도 3일만 보여요. 작은 사진은 전처럼 90일 동안 내 기록에 남아요.<br><br>「나만 보기」를 없앴어요. 전에 숨긴 기록은 그대로 나만 봐요. 조에 보이기 싫은 기록은 지난 7일 안에서 지울 수 있어요.<br><br>개인정보처리방침에 새로 들어가는 내용도 있어요. 켜거나 동의한 분에게만, 그때부터 적용돼요.<br>조 채팅방, 체중, 바로 오는 알림, 운동방 잇기, 시작할 때 묻는 질문, 식사 시간, AI 한마디, 피드백 보내기예요.<br>식사 시간은 정하면 식사 알림과 안내에만 써요.<br>시작할 때 묻는 질문은 요즘 잠과 끼니에 관한 거예요. 따로 동의한 분의 답만 생활개선방 조장과 조 관리자도 봐요. 조에 안 들어가도 체중을 적을 수 있어요.<br>AI 한마디는 지난번에 알린 것보다 보는 기록이 늘어, 최근 2주의 식사·운동·잠을 봐요. 하루를 마칠 때 미국 회사 Anthropic으로 보내 만들어요. <a href="privacy.html#바뀐것">바뀐 내용 보기</a><br><a href="#" id="pvChatOk">닫기</a></div>' : ''}
     ${!CAMP_SITE && state.today < '2027-07-01' && store.get('life_pv0109c') !== '1' ? '<div class="got" id="pvKg">📄 「기록」 화면에 「체중계 올라가기」가 생겼어요. 새로 동의하면 체중을 하루에 한 번까지 적을 수 있어요. 마지막 체중과 며칠 전에 쟀는지도 보여요. 숫자는 나만 봐요. 체중을 적었다고 채팅방에 알릴지는 따로 고를 수 있어요. 동의하지 않으면 전처럼 한 달에 한 번 적으면 되고, 채팅방 알림도 그대로예요. 알림은 「돌아보기」의 체중 칸에서 끌 수 있어요.<br>새로 가입하거나 구글 계정을 잇는 분은 구글 계정 이름이 이름 칸에 미리 채워져요. 이미 가입한 분은 달라지는 것이 없어요. <a href="privacy.html#바뀐것">바뀐 내용 보기</a><br><a href="#" id="pvKgOk">닫기</a></div>' : ''}
     ${!CAMP_SITE && state.today < '2027-07-01' && store.get('life_pv0109b') !== '1' ? '<div class="got" id="pvMn">📄 기상을 적으면 조 채팅방에 「일어났어요」를 올릴 수 있어요. 동의한 분 것만 올라가고 폰 알림은 안 가요. 몇 시에 일어났는지는 안 적지만 글이 올라온 시각은 보여요.<br>평소와 1시간 이상 다르게 주무시거나 일어나신 날에는 아침에 이유를 한 번 여쭤봐요. 고른 이유는 나만 봐요. 둘 다 설정에서 끌 수 있어요.<br>오늘 식사에 글이나 사진을 더하면 그 식사가 채팅방 맨 아래에 다시 떠요. <a href="privacy.html#바뀐것">바뀐 내용 보기</a><br><a href="#" id="pvMnOk">닫기</a></div>' : ''}
     ${!CAMP_SITE && state.today < '2027-07-01' && store.get('life_pv0102') !== '1' ? '<div class="got" id="pvNote">📄 개인정보처리방침이 바뀌어요.<br>1월 1일부터는 로그아웃해도 앱이나 사이트를 마지막으로 쓴 날을 남겨요. 날짜만 남기고, 1년 동안 쓰지 않은 계정을 찾아 지우는 데에만 써요.<br>1월 2일부터는 같은 구글 계정으로 운영자의 다른 앱(업무 기록·SNS 코치 등)도 쓰는 분이 탈퇴하면 「건강 기록」과 「셀체인지 캠프」에 남긴 기록만 지워요. 다른 앱에 로그인하는 데 필요한 정보는 남겨요. <a href="privacy.html#바뀐것">바뀐 내용 보기</a><br><a href="#" id="pvOk">닫기</a></div>' : ''}
-    ${fixTabs() && state.today < '2027-07-01' && (store.get('life_pv0106l') !== '1' || store.get('life_pv0102') !== '1' || store.get('life_pv0109c') !== '1' || store.get('life_pv0109b') !== '1') ? '</details>' : ''}`;
+    ${fixTabs() && state.today < '2027-07-01' && (store.get('life_pv0106l') !== '1' || store.get('life_pv0102') !== '1' || store.get('life_pv0109c') !== '1' || store.get('life_pv0109b') !== '1' || store.get('life_pv0102c') !== '1') ? '</details>' : ''}`;
 function renderToday() {
   const s = state, d = s.day;
   if (newUI()) $app.innerHTML = nuToday(s, d); else $app.innerHTML = `
@@ -2602,7 +2603,8 @@ function renderToday() {
     ${CAMP_SITE ? '' : momentsLine()}`;
   bindDayNav();
   const ml = byId('moLine'); if (ml) ml.onclick = openMoments;
-  const pvEnd = () => { const a = byId('pvAll'); if (a && !byId('pvChat') && !byId('pvNote') && !byId('pvKg') && !byId('pvMn')) a.remove(); };
+  const pvEnd = () => { const a = byId('pvAll'); if (a && !byId('pvChat') && !byId('pvNote') && !byId('pvKg') && !byId('pvMn') && !byId('pvAllUp')) a.remove(); };
+  const pu = byId('pvAllUpOk'); if (pu) pu.onclick = e => { e.preventDefault(); store.set('life_pv0102c', '1'); byId('pvAllUp').remove(); pvEnd(); };
   const pm = byId('pvMnOk'); if (pm) pm.onclick = e => { e.preventDefault(); store.set('life_pv0109b', '1'); byId('pvMn').remove(); pvEnd(); };
   const pk = byId('pvKgOk'); if (pk) pk.onclick = e => { e.preventDefault(); store.set('life_pv0109c', '1'); byId('pvKg').remove(); pvEnd(); };
   const pc = byId('pvChatOk'); if (pc) pc.onclick = e => { e.preventDefault(); store.set('life_pv0106l', '1'); byId('pvChat').remove(); pvEnd(); };
@@ -2790,7 +2792,7 @@ async function mlUp(pics) {
 /* 서버에서 이 끼니를 읽는다. full = 사진 목록까지 새로(창을 열 때, 답이 끊겼을 때) */
 async function mlLoad(C, full) {
   const had = C.posts || [], ex = C.slot === 'ex', v = await mlRpc(C, 'life_day', { p_day: C.day }), need = [];
-  const L = (v.posts || []).filter(p => ex ? p.kind === 'exercise' : p.kind === 'diet' && p.slot === C.slot).map(p => { const n = (p.note || '').trim(); return { id: p.id, fast: !ex && n === '금식', txt: mlCut(n), photo: p.photo, own: p.shared === false, pics: [] }; });
+  const L = (v.posts || []).filter(p => ex ? p.kind === 'exercise' : p.kind === 'diet' && p.slot === C.slot).map(p => { const n = (p.note || '').trim(); return { id: p.id, fast: !ex && n === '금식', txt: mlCut(n), photo: p.photo, own: p.shared === false && !p.room /* room = 셀체인지 조에는 안 보이고 생활개선 채팅방에는 보임 */, pics: [] }; });
   L.forEach(p => { if (!p.photo) return; const o = had.find(h => h.id === p.id) || had.find(h => !h.id && h.pics.length && h.txt.join() === p.txt.join()); if (!full && o && o.pics.length) p.pics = o.pics; else need.push(p); });
   if (need.length) { const H = await mlRpc(C, 'life_day_photos', { p_day: C.day }); need.forEach(p => { p.pics = H.filter(h => h.post === p.id).map(h => h.data ? { data: h.data, t: h.t || h.data } : h.o === false && h.t ? { data: h.t, t: h.t } /* 큰 사진을 지운 뒤에는 작은 사진으로 고치고 저장한다 */ : { id: h.id, t: h.t || '' }); }); }
   const old = had.flatMap(h => h.pics); need.forEach(p => { if (!p.pics.length) p.pics = [{ t: '' }]; p.pics.forEach(g => { const o = g.t && old.find(x => x.t === g.t && x.data); if (o) g.data = o.data; }); });
@@ -2888,6 +2890,11 @@ function mlOpen(box, slot, name, day, after) {
     <button type="button" id="mPhoto"></button><div class="ml-or">또는</div><form class="exbox"><input id="mNote" maxlength="60" autocomplete="off" aria-label="${ex ? '한 운동' : name + '에 드신 것'}"><button type="submit" id="mGo">추가</button></form>
     <p class="sub ml-h"></p><div class="err" id="err"></div><button type="button" id="mRe" hidden>못 넣은 것 다시 저장하기</button><button type="button" id="mFast" hidden>금식했어요</button><button type="button" class="main" id="mDone" hidden>다 적었어요</button>${ex && !past ? '<button type="button" id="mShare" hidden>카톡방에 올리기</button>' : ''}</div>`;
   const root = C.root = box.firstElementChild, $ = q => root.querySelector(q), inp = $('#mNote'), live = () => root.isConnected && !root.closest('[inert]');
+  if (!CAMP_SITE && newUI() && store.get('life_ph3') !== '1') { const tk = token; mnLoad().then(d => {
+    if (!d || !d.two || tk !== token || !live() || store.get('life_ph3') === '1') return;
+    const q = document.createElement('div'); q.className = 'got'; q.id = 'ph3'; q.innerHTML = '📷 앞으로 올리는 식사·운동 사진은 <b>생활개선 조 채팅방에도 올라가요.</b> 전에 올린 사진은 지금처럼 나만 봐요. <a href="#" id="ph3Ok" style="color:inherit;font-weight:700">알겠어요</a>'; $('#mPhoto').before(q);
+    q.querySelector('a').onclick = e => { e.preventDefault(); store.set('life_ph3', '1'); q.remove(); };
+  }).catch(() => {}); }
   let ed = null, seen = null, closing = false;
   const say = m => { C.err = m; $('#err').textContent = m; };
   const paint = C.view = () => {
@@ -3162,16 +3169,16 @@ function ibCard(d) {
       ${ibAsk(d) && !(ibEdit && !ibWk) ? ibAgree(d, 'ibC', ibWk ? '' : ' ') : ''}
       <div class="err" id="ibErr"></div><button type="button" class="main" id="ibGo">저장</button>${ibEdit || ibWk ? '<button type="button" class="switch" id="ibNo">취소</button>' : ''}` : ''}
     ${chart && !ibEdit && !ibWk ? `<div style="margin-top:${form ? 20 : 4}px">${chart}</div>${d.daily ? '<p class="sub" style="margin:10px 0 0">「기록」 화면의 체중계 단추로 하루에 한 번 적을 수 있어요.</p>' : cur ? `<p class="sub" style="margin:10px 0 0">다음 체중은 ${rvMdK(d.ask ? rvNext(d.today.slice(0, 7) + '-01') : dayAdd(ws, 7))}부터 적을 수 있어요.</p>${d.ask && d.can ? '<button type="button" class="switch" id="ibWeek">하루에 한 번 적기로 바꾸기</button>' : ''}` : ''}
-      <details style="margin-top:12px"><summary class="sub">고치기 · 지우기${d.rooms || d.share ? ' · 채팅방 알림' : ''}</summary>${d.rooms || d.share ? `<div class="ibh"><span>체중을 적었다는 사실만<br>한 달에 한 번 조 채팅방에 알리기: <b>${d.share ? '켜짐' : '꺼짐'}</b></span><button type="button" class="pick" id="ibSh">${d.share ? '끄기' : '켜기'}</button></div>` : ''}<div style="max-height:320px;overflow:auto">${rows.slice().reverse().map(r => `<div class="ibh"><span>${full(r.day)}</span><span>${r === cur && d.can && !form ? '<button type="button" class="pick" id="ibFix">고치기</button> ' : ''}<button type="button" class="pick" data-ibdel="${r.day}" data-n="${full(r.day)}">지우기</button></span></div>`).join('')}</div></details>` : ''}</div>`;
+      <details style="margin-top:12px"><summary class="sub">고치기 · 지우기${d.rooms || d.share ? ' · 채팅방에 올리기' : ''}</summary>${d.rooms || d.share ? `<div class="ibh"><span>체중을 적었다는 사실만<br>${d.share && !d.each ? '한 달에 한 번' : '적는 날마다'} 조 채팅방에 올리기: <b>${d.share ? '켜짐' : '꺼짐'}</b></span><button type="button" class="pick" id="ibSh">${d.share ? '끄기' : '켜기'}</button></div>${d.share && !d.each && d.rooms ? '<button type="button" class="switch" id="ibEach" style="margin:0 0 8px">적는 날마다 올리기로 바꾸기</button>' : ''}` : ''}<div style="max-height:320px;overflow:auto">${rows.slice().reverse().map(r => `<div class="ibh"><span>${full(r.day)}</span><span>${r === cur && d.can && !form ? '<button type="button" class="pick" id="ibFix">고치기</button> ' : ''}<button type="button" class="pick" data-ibdel="${r.day}" data-n="${full(r.day)}">지우기</button></span></div>`).join('')}</div></details>` : ''}</div>`;
 }
 /* 처음 적는 사람은 꼭, 「달마다」 글에 동의했던 사람(ask)은 원할 때만 체크한다. 체크 안 하면 전처럼 한 달에 한 번이고, 일 년 그래프도 안 보인다(2027-01-01 법무) */
 const ibAsk = d => !(d.rows || []).length || !!d.ask;
-const IB_VER = '2027-01-01e'; /* 체중 동의 글의 번호. 글을 바꾸면 이것과 서버 life_inbody_get·save의 번호를 같이 바꾼다 */
+const IB_VER = '2027-01-02'; /* 체중 동의 글의 번호. 글을 바꾸면 이것과 서버 life_inbody_get·save의 번호를 같이 바꾼다 */
 /* 동의는 두 칸(2027-01-01 법무팀: 채팅방 알림을 싫어하는 사람도 체중은 적을 수 있게). 둘째 칸은 채팅방에 들어간 사람에게만. 돌아보기·시작 설문·체중계 단추가 같이 쓴다 */
-const ibBox = (d, id) => `<label style="display:flex;gap:8px;align-items:flex-start;margin:10px 0"><input type="checkbox" id="${id}" style="width:20px;height:20px;min-height:0;flex:none"><span>[선택] 체중(건강 정보)과 체중을 적은 날짜·시각을 하루에 한 번까지 저장해 「기록」 화면과 일 년 그래프로 나에게 보여 주는 데 동의</span></label>${d.rooms ? `<label style="display:flex;gap:8px;align-items:flex-start;margin:10px 0"><input type="checkbox" id="${id}S" style="width:20px;height:20px;min-height:0;flex:none"><span>[선택] 체중을 적었다는 사실만 한 달에 한 번 조 채팅방에 알리는 데 동의<small style="display:block;color:var(--sub)">첫 칸만 체크해도 적을 수 있어요.</small></span></label>` : ''}${tmNote(`「기록」 화면에 마지막 체중이 보여요. 숫자는 나만 보고, 운영자는 앱을 고쳐야 할 때만 봐요.${d.rooms ? ' 채팅방에는 숫자 없이 이름과 「1월 체중을 적었어요」만 떠요. 나중에 들어가는 조 채팅방에도, 알림을 켠 조원의 폰에도 떠요.' : ''}<br><b>체중은 내가 지우거나 탈퇴하면 바로 지워져요. 앱을 1년 동안 안 쓰면 자동으로 지워져요.</b>${d.rooms ? ' 채팅방 글은 90일 뒤에 지워져요.' : ''} 동의 안 해도 앱은 그대로 쓸 수 있어요.`)}${tmLink('weight')}`;
-const ibAgree = (d, id, opt) => (d.ask ? `<p style="margin:10px 0 0"><b>이제 체중을 하루에 한 번까지 적을 수 있어요.</b> 적은 날짜가 남고, 나만 보는 일 년 그래프도 생겨요.${opt ? ` 아래 ${d.rooms ? '첫 칸' : '동의'}에 체크하지 않으면 전처럼 ${opt.trim() ? opt : ''}한 달에 한 번 적으면 돼요.` : ''} 전에 적어 둔 체중은 그대로 있어요.${d.rooms && d.share ? ' 둘째 칸을 비워 두면 지금까지 뜨던 채팅방 알림이 꺼져요.' : ''}</p>` : '') + ibBox(d, id);
+const ibBox = (d, id) => `<label style="display:flex;gap:8px;align-items:flex-start;margin:10px 0"><input type="checkbox" id="${id}" style="width:20px;height:20px;min-height:0;flex:none"><span>[선택] 체중(건강 정보)과 체중을 적은 날짜·시각을 하루에 한 번까지 저장해 「기록」 화면과 일 년 그래프로 나에게 보여 주는 데 동의</span></label>${d.rooms ? `<label style="display:flex;gap:8px;align-items:flex-start;margin:10px 0"><input type="checkbox" id="${id}S" style="width:20px;height:20px;min-height:0;flex:none"><span>[선택] 서로 응원하려고, 체중을 적는 날마다 「체중을 적었어요」(<b>건강 정보</b>)만 조 채팅방에 올리는 데 동의<small style="display:block;color:var(--sub)">이 칸은 체크하지 않아도 돼요. 첫 칸만 체크해도 체중을 적을 수 있어요.</small></span></label>` : ''}${tmNote(`「기록」 화면에 마지막 체중이 보여요. 숫자는 나만 보고, 운영자는 앱을 고쳐야 할 때만 봐요.${d.rooms ? ' 채팅방에는 숫자 없이 이름과 「체중을 적었어요」만 하루에 한 번까지 올라가요. <b>조원과 조장이 봐요.</b> 나중에 새로 들어가는 조 채팅방에도 올라가요. 폰 알림은 안 가요.' : ''}<br><b>체중은 내가 지우거나 탈퇴하면 바로 지워져요. 앱을 1년 동안 안 쓰면 자동으로 지워져요.</b>${d.rooms ? ' <b>올라간 글은 90일이 지나면 지워져요. 「돌아보기」 체중 칸에서 끄거나 탈퇴하면 바로 지워져요.</b>' : ''} 동의 안 해도 앱은 그대로 쓸 수 있어요.`)}${tmLink('weight')}`;
+const ibAgree = (d, id, opt) => (d.ask ? `<p style="margin:10px 0 0"><b>이제 체중을 하루에 한 번까지 적을 수 있어요.</b> 적은 날짜가 남고, 나만 보는 일 년 그래프도 생겨요.${opt ? ` 아래 ${d.rooms ? '첫 칸' : '동의'}에 체크하지 않으면 전처럼 ${opt.trim() ? opt : ''}한 달에 한 번 적으면 돼요.` : ''} 전에 적어 둔 체중은 그대로 있어요.${d.rooms && d.share ? ' 둘째 칸을 비워 두면 지금까지 한 달에 한 번 뜨던 채팅방 글도 꺼져요.' : ''}</p>` : '') + ibBox(d, id);
 /* 채팅방 알림을 나중에 켤 때도 동의라서 무엇이 어디에 뜨는지 먼저 보인다(법무팀) */
-const ibShAsk = () => { const p = ask('체중을 적었다고\n조 채팅방에 알릴까요?', '동의하고 켜기', '안 켤래요', '들어가 있는 조 채팅방마다 내 이름과 「1월 체중을 적었어요」(건강 정보)가 한 달에 한 번 떠요. 나중에 들어가는 방에도 떠요. 숫자는 안 떠요. 조원과 조장이 보고, 알림을 켠 조원의 폰에도 떠요. 90일 뒤에 지워져요. 안 켜도 체중은 그대로 적을 수 있어요.'), x = document.createElement('div'); x.innerHTML = tmLink('weight'); byId('askNote').after(x); return p.then(ok => { x.remove(); return ok; }); };
+const ibShAsk = now => { const t = `서로 응원하려고 올리는 글이에요.${now ? ' 지금은 체중을 적었다는 글이 한 달에 한 번만 올라가요.' : ''}<br>동의하면 <b>다음에 체중을 적을 때부터 「체중을 적었어요」(건강 정보)가 내 이름과 함께 하루에 한 번까지 올라가요. 내가 들어가 있는 조 채팅방마다 올라가고, 그 방 조원과 조장이 봐요.</b> 나중에 새로 들어가는 조 채팅방에도 올라가요.<br>체중 숫자는 안 올라가고, 폰 알림은 안 가요.<br><b>올라간 글은 90일이 지나면 지워져요. 「돌아보기」 체중 칸에서 끄거나 탈퇴하면 바로 지워져요.</b><br>동의하지 않아도 체중은 그대로 적을 수 있어요.`, p = ask('체중을 적는 날마다\n조 채팅방에 올릴까요?', now ? '[선택] 동의하고 바꾸기' : '[선택] 동의하고 켜기', now ? '지금처럼 두기' : '안 켤래요', t), x = document.createElement('div'); byId('askNote').innerHTML = t; /* 굵은 글이 있어 다시 넣는다 */ x.innerHTML = tmLink('weight'); byId('askNote').after(x); return p.then(ok => { x.remove(); return ok; }); };
 const ibSave = (v, c) => { const s = c && byId(c.id + 'S'); return { p_weight: v, p_muscle: null, p_fat: null, p_ver: c && c.checked ? IB_VER : null, p_share: c && c.checked && s ? s.checked : null }; }; /* c = 첫 칸(없으면 이미 동의한 사람) */
 async function loadIb() {
   if (!fixTabs() || !byId('ibTop')) return;
@@ -3196,7 +3203,8 @@ function paintIb(d) {
   };
   if (byId('ibNo')) byId('ibNo').onclick = () => { ibEdit = ibWk = false; paintIb(d); };
   if (byId('ibWeek')) byId('ibWeek').onclick = () => { ibWk = true; paintIb(d); };
-  if (byId('ibSh')) byId('ibSh').onclick = async () => { if (!d.share && !(await ibShAsk())) return; send('life_inbody_share', { p_on: !d.share }, d.share ? '이제 채팅방에 안 알려요. 전에 뜬 글은 채팅방에서 지울 수 있어요.' : '매달 처음 적을 때 채팅방에 한 번 알려요').then(ok => { const e = byId('ibSh'); if (ok && e) e.closest('details').open = true; }); };
+  if (byId('ibSh')) byId('ibSh').onclick = async () => { if (!d.share && !(await ibShAsk())) return; send('life_inbody_share', { p_on: !d.share, ...(d.share ? {} : { p_ver: IB_VER }) }, d.share ? '껐어요. 채팅방에 올라간 체중 글도 지웠어요.' : '이제 체중을 적는 날마다 채팅방에 올라가요').then(ok => { const e = byId('ibSh'); if (ok && e) e.closest('details').open = true; }); };
+  if (byId('ibEach')) byId('ibEach').onclick = async () => { if (await ibShAsk(true)) send('life_inbody_share', { p_on: true, p_ver: IB_VER }, '이제 체중을 적는 날마다 채팅방에 올라가요').then(ok => { const e = byId('ibSh'); if (ok && e) e.closest('details').open = true; }); };
   if (byId('ibFix')) byId('ibFix').onclick = () => { ibEdit = true; paintIb(d); };
   [...top.querySelectorAll('[data-ibdel]'), ...low.querySelectorAll('[data-ibdel]')].forEach(b => b.onclick = async () => {
     if (await ask(`${b.dataset.n} 체중을 지울까요?\n지우면 되돌릴 수 없어요.`, '지우기')) send('life_inbody_del', { p_month: b.dataset.ibdel }, '지웠어요');
@@ -3327,7 +3335,7 @@ async function dayEditor(day) {
   const ex = posts.filter(p => p.kind === 'exercise'), diet = posts.filter(p => p.kind === 'diet');
   const had = sl => diet.some(p => p.slot === sl);
   pastSnacks = snacksIn(diet.map(p => p.slot));
-  const del = p => `${fixTabs() && p.shared === false ? `<button type="button" class="del" data-pshr="${p.id}" style="background:none;color:var(--sub);min-height:32px;padding:0 4px;font-size:13px">👀 조에 보이기</button> ` : ''}<button type="button" class="del" data-pdel="${p.id}" style="background:none;color:var(--sub);min-height:32px;padding:0 4px;font-size:13px">지우기</button>`;
+  const del = p => `${fixTabs() && p.shared === false && !p.room ? `<button type="button" class="del" data-pshr="${p.id}" style="background:none;color:var(--sub);min-height:32px;padding:0 4px;font-size:13px">👀 조에 보이기</button> ` : ''}<button type="button" class="del" data-pdel="${p.id}" style="background:none;color:var(--sub);min-height:32px;padding:0 4px;font-size:13px">지우기</button>`;
   let face = newUI() ? cLv(d) : d.condition || null, slotSel = null; box.dataset.day = day;
   byId('dayBox').innerHTML = `<div class="card" style="margin-bottom:12px">
     <b>${dayName(day)} 기록</b>
@@ -4099,6 +4107,15 @@ function kgPaint(pop) {
   if (kgBusy) return; kgBusy = true; const tk = token, no = kgNo;
   rpc('life_inbody_get', { p_token: tk }, true).then(v => { kgBusy = false; if (tk !== token) return kgPaint(); if (no !== kgNo) return kgPaint(); kgC = { tk, day: v.today, at: Date.now(), d: ibIn(v) }; if (kgOk()) kgPaint(); }, () => { kgBusy = false; if (tk !== token) kgPaint(); });
 }
+/* 한 달에 한 번만 올리던 사람에게 체중을 적은 뒤 한 번 묻는다. 「지금처럼 두기」면 다시 안 묻는다(「돌아보기」 체중 칸에서 바꿀 수 있다) */
+async function kgEach(d, tk) {
+  if (!d.share || d.each !== false || !d.rooms || (+store.get('life_kg_e') || 0) >= 2) return;
+  await new Promise(r => setTimeout(r, 900));
+  if (tk !== token || tab !== 'today' || sheetOpen() || !byId('askBg').hidden) return;
+  store.set('life_kg_e', String((+store.get('life_kg_e') || 0) + 1));
+  const y = await ibShAsk(true); if (tk !== token) return; if (!y) { store.set('life_kg_e', '9'); return; }
+  try { const r = ibIn(await rpc('life_inbody_share', { p_token: tk, p_on: true, p_ver: IB_VER })); if (tk !== token) return; kgPut(r); toast('이제 체중을 적는 날마다 채팅방에 올라가요'); } catch (e) { if (tk === token) toast(e.message); }
+}
 function kgOpen() {
   const x = byId('kgBox'); if (!x || sheetOpen()) return;
   if (!kgOk()) { if (state.today !== seoulToday()) refresh().catch(e => toast(e.message)); else kgPaint(); return; }
@@ -4113,15 +4130,15 @@ function kgOpen() {
     const v = ibRead(inp), tk = token; if (v === null) { er.textContent = IB_BAD; inp.focus(); return; }
     if (yes && !yes.checked) { er.textContent = `위 ${d.rooms ? '첫 칸' : '동의'}에 체크해 주세요.`; inp.blur(); yes.focus(); return; }
     go.disabled = true;
-    try { const q = ibIn(await rpc('life_inbody_save', { p_token: tk, ...ibSave(v, yes) })); if (tk !== token) return; if (byId('kgIn') === inp) byId('kgBox').innerHTML = ''; kgPut(q, true); if (!kgOk()) refresh().catch(() => {}); }
+    try { const q = ibIn(await rpc('life_inbody_save', { p_token: tk, ...ibSave(v, yes) })); if (tk !== token) return; if (byId('kgIn') === inp) byId('kgBox').innerHTML = ''; kgPut(q, true); if (!kgOk()) refresh().catch(() => {}); if (!yes) kgEach(q, tk); }
     catch (e) { if (tk !== token) return; if (byId('kgIn') === inp) { er.textContent = e.message; go.disabled = false; } else toast(e.message); kgNo++; if (kgC) kgC.at = 0; kgPaint(); } /* 답만 끊기고 저장은 됐을 수 있어 다시 읽는다 */
   };
   inp.focus({ preventScroll: true });
 }
 /* ---- 아침에 하나만 묻는다(2027-01-01 룡 「일어났어요하면 채팅방에도 올라가도록 해주고 기상 취침이 1시간 이상 차이나버리면 이유묻기」 「추천대로」).
    ① 「일어났어요」를 조 채팅방에도 올릴지 처음 한 번(채팅방에 들어간 사람만) ② 평소(최근 14일 가운데 값)와 1시간 넘게 다른 날 이유 하나. 셈은 서버 life_morning_ask가 한다.
-   올리는 것도 서버 life_wake가 한다: 동의한 사람이 일어난 지 3시간 안에 처음 적을 때만(늦게 적은 사람이 늦잠으로 보이지 않게), 폰 알림 없이. 동의 글을 바꾸면 번호(MN_VER)도 올린다 */
-const MN_VER = '2027-01-01', MN_SAY = '☀️ 일어났어요', MN_W = { work: ['💼', '일·공부'], kid: ['👶', '아이·가족'], plan: ['🍻', '약속'], phone: ['📱', '폰 보다가'], awake: ['😵', '잠이 안 와서'], tired: ['😪', '피곤해서'], early: ['⏰', '일찍 일어나려고'], off: ['🛋️', '쉬는 날'], woke: ['👀', '잠이 깨서'], just: ['🙂', '그냥'] };
+   올리는 것도 서버 life_wake가 한다: 그날 처음 적을 때, 폰 알림 없이. 3시간이 지나서 적으면 늦잠으로 보이지 않게 「기상을 적었어요」로(2027-01-02부터, 새 글에 동의한 사람만. 전에 동의한 사람은 3시간 안만). 동의 글을 바꾸면 번호(MN_VER)도 올린다 */
+const MN_VER = '2027-01-02', MN_SAY = '☀️ 일어났어요', MN_LATE = '☀️ 기상을 적었어요', MN_W = { work: ['💼', '일·공부'], kid: ['👶', '아이·가족'], plan: ['🍻', '약속'], phone: ['📱', '폰 보다가'], awake: ['😵', '잠이 안 와서'], tired: ['😪', '피곤해서'], early: ['⏰', '일찍 일어나려고'], off: ['🛋️', '쉬는 날'], woke: ['👀', '잠이 깨서'], just: ['🙂', '그냥'] };
 let mnC = null /* { k, d } */, mnT = 0, mnSeen = '';
 const mnKeys = a => (a.bed > 0 ? 'work kid plan phone awake just' : a.bed ? 'tired kid early just' : a.wake > 0 ? 'tired kid off just' : 'work kid woke just').split(' ');
 const mnTalk = a => { const t = v => `${chT(Math.abs(v))} ${v > 0 ? '늦게' : '일찍'}`; return a.bed ? `어젯밤엔 평소보다<br>${t(a.bed)} ${a.wake ? `주무시고<br>${t(a.wake)} 일어나셨네요` : '주무셨네요'}` : `오늘은 평소보다<br>${t(a.wake)} 일어나셨네요`; };
@@ -4141,12 +4158,12 @@ async function mnAsk() {
   if (mnSeen === day || store.get('life_mn_day') === day) return; if (!rpFree() || rpBusy) return later();
   let d; try { d = await mnLoad(); } catch (e) { return; }
   if (tk !== token || !state || state.today !== day) return;
-  const share = d.rooms > 0 && !d.share && mnN('life_mn_s') < 2, why = !!d.ask && !d.off && d.ask.day === day && (d.why || mnN('life_mn_w') < 2); if (!share && !why) return;
+  const share = d.rooms > 0 && !d.share && mnN('life_mn_s') < 2, late = d.rooms > 0 && d.share && d.late === false && mnN('life_mn_l') < 2, why = !!d.ask && !d.off && d.ask.day === day && (d.why || mnN('life_mn_w') < 2); if (!share && !late && !why) return;
   if (!rpFree() || rpBusy) return later();
-  store.set('life_mn_day', mnSeen = day); if (share) mnShare(); else mnWhy(d);
+  store.set('life_mn_day', mnSeen = day); if (share) mnShare(); else if (late) mnLate(); else mnWhy(d);
 }
 const mnShut = () => { const x = byId('mnBox'); if (x) x.innerHTML = ''; };
-const mnOpen = h => { const x = byId('mnBox'); if (!x || sheetOpen()) return false; x.innerHTML = h + '<div class="err" id="mnErr"></div>'; return true; };
+const mnOpen = (h, k) => { const x = byId('mnBox'); if (!x || sheetOpen()) return false; x.dataset.k = k || ''; x.innerHTML = h + '<div class="err" id="mnErr"></div>'; return true; };
 async function mnDo(fn, a, done) {
   const x = byId('mnBox'), tk = token, B = x.querySelectorAll('button'), er = byId('mnErr'); B.forEach(b => b.disabled = true); er.textContent = '';
   try { const d = await rpc(fn, { p_token: tk, ...a }); mnPut(tk, d); if (tk !== token) return; if (byId('mnErr') === er) mnShut(); toast(done); }
@@ -4155,11 +4172,39 @@ async function mnDo(fn, a, done) {
 /* 두 번 그냥 닫으면 더 안 묻는다(설정에서 켤 수 있다) */
 function mnShare() {
   if (!mnOpen(`<p class="mn-q">「일어났어요」를<br>조 채팅방에도 올릴까요?</p><div class="cmsg me mn-e"><div class="ln"><div class="bb rec"><b>${MN_SAY}</b></div></div></div>
-    ${tmNote('서로 응원하려고 올리는 글이에요. 기상을 적으면 <b>내가 들어가 있는 조 채팅방마다 내 이름과 「일어났어요」(건강 정보)가 올라가요. 그 방 조원과 조장이 봐요.</b> 나중에 들어가는 채팅방에도 올라가요.<br>몇 시에 일어났는지는 안 적지만, 글이 올라온 시각을 보면 짐작할 수 있어요. 폰 알림은 안 가요.<br>일어난 지 3시간 안에 적은 날만 올라가요. 아직 3시간이 안 됐으면 오늘 것도 바로 올라가요.<br><b>올라간 글은 90일이 지나면 지워요. 설정에서 끄거나 탈퇴하면 바로 지워요.</b> 동의 안 해도 기록은 그대로 할 수 있어요.')}${tmLink('chat')}
+    ${tmNote('서로 응원하려고 올리는 글이에요. 기상을 적으면 <b>내가 들어가 있는 조 채팅방마다 내 이름과 「일어났어요」(건강 정보)가 올라가요. 그 방 조원과 조장이 봐요.</b> 나중에 새로 들어가는 조 채팅방에도 올라가요.<br>몇 시에 일어났는지는 안 적지만, 글이 올라온 시각을 보면 짐작할 수 있어요. 폰 알림은 안 가요.<br>일어난 지 3시간이 지나서 적은 날에는 「기상을 적었어요」로 올라가요. 오늘 적은 것도 바로 올라가요.<br><b>올라간 글은 90일이 지나면 지워져요. 설정에서 「일어났어요」 올리기를 끄거나 탈퇴하면 바로 지워져요.</b> 동의 안 해도 기록은 그대로 할 수 있어요.')}${tmLink('chat')}
     <button type="button" class="main" id="mnYes">[선택] 동의하고 올리기</button><button type="button" class="switch" id="mnNo">안 올리기</button>`)) return;
   store.set('life_mn_s', mnN('life_mn_s') + 1);
   byId('mnYes').onclick = () => mnDo('life_morning_set', { p_what: 'share', p_on: true, p_ver: MN_VER }, '이제 채팅방에도 올라가요');
   byId('mnNo').onclick = () => { store.set('life_mn_s', 9); mnShut(); };
+}
+/* 「일어났어요」에 먼저 동의한 사람에게 한 번 더(2027-01-02 룡 「취침빼곤 다올라오도록」): 늦게 적은 날도 올릴지. 답을 안 하면 전처럼 3시간 안에 적은 날만 */
+function mnLate() {
+  if (!mnOpen(`<p class="mn-q">일어난 시각을 늦게 적은<br>날에도 채팅방에 올릴까요?</p><div class="cmsg me mn-e"><div class="ln"><div class="bb rec"><b>${MN_LATE}</b></div></div></div>
+    ${tmNote('서로 응원하려고 올리는 글이에요. 지금은 일어난 지 3시간 안에 적은 날만 「일어났어요」가 올라가요. 동의하면 <b>3시간이 지나서 적은 날에도 「기상을 적었어요」(건강 정보)가 내 이름과 함께 올라가요. 내가 들어가 있는 조 채팅방마다 올라가고, 그 방 조원과 조장이 봐요.</b> 나중에 새로 들어가는 조 채팅방에도 올라가요.<br>몇 시에 일어났는지는 채팅방에 안 나와요. 그래도 글이 올라온 때를 보고 짐작할 수는 있어요. 폰 알림은 안 가요. 오늘 늦게 적었으면 오늘 것도 바로 올라가요.<br><b>올라간 글은 90일이 지나면 지워져요. 설정에서 「일어났어요」 올리기를 끄거나 탈퇴하면 바로 지워져요.</b> 동의하지 않으면 지금처럼 3시간 안에 적은 날에만 올라가요.')}${tmLink('chat')}
+    <button type="button" class="main" id="mnYes">[선택] 동의하고 올리기</button><button type="button" class="switch" id="mnNo">지금처럼 두기</button>`)) return;
+  store.set('life_mn_l', mnN('life_mn_l') + 1);
+  byId('mnYes').onclick = () => mnDo('life_morning_set', { p_what: 'share', p_on: true, p_ver: MN_VER }, '이제 늦게 적은 날에도 채팅방에 올라가요');
+  byId('mnNo').onclick = () => { store.set('life_mn_l', 9); mnShut(); };
+}
+/* 전에 본 동의 글은 「운동·식사 글과 사진」이라 「안 먹었어요」·「쉬었어요」는 새로 동의한 사람 것만 올린다(2027-01-02 법무팀). 누른 뒤에 묻고, 「지금처럼 두기」면 다시 안 묻는다.
+   창이 떠 있거나 다른 화면이면 1분까지 기다렸다가 그만둔다(다음에 누를 때 묻는다). 글을 바꾸면 번호(MK_VER)와 서버 life_mark_ok·life_morning_set의 번호도 바꾼다 */
+const MK_VER = '2027-01-02';
+let mkAt = 0;
+async function mkAsk(what, n = 0) {
+  if (!n) { if (Date.now() - mkAt < 62000) return; mkAt = Date.now(); }
+  const tk = token, day = state && state.today; if (!tk || !day || CAMP_SITE || !newUI() || mnN('life_mn_m') >= 2) return;
+  const wait = () => { if (n < 40) setTimeout(() => { if (tk === token && state && state.today === day) mkAsk(what, n + 1); }, 1500); };
+  if (tab !== 'today' || pastDay || document.hidden || !rpFree() || rpBusy || !byId('mnBox')) return wait();
+  let d; try { d = await mnLoad(); } catch (e) { return; }
+  if (tk !== token || !state || state.today !== day || !(d.rooms > 0) || d.mark !== false || !state.day || !(what === 'snack' ? state.day.snack_none : state.day.ex_rest)) return;
+  if (tab !== 'today' || pastDay || !rpFree() || rpBusy) return wait();
+  if (!mnOpen(`<p class="mn-q">「안 먹었어요」·「쉬었어요」도<br>채팅방에 올릴까요?</p><div class="cmsg me mn-e"><div class="ln"><div class="bb rec"><b>${what === 'snack' ? '🍪 오늘 간식은 안 먹었어요' : '🛌 오늘 운동은 쉬었어요'}</b></div></div></div>
+    ${tmNote('서로 응원하려고 올리는 글이에요. 동의하면 <b>간식 「안 먹었어요」나 운동 「쉬었어요」를 누른 날 그 글(건강 정보)이 내 이름과 함께 올라가요. 내가 들어가 있는 조 채팅방마다 올라가고, 그 방 조원과 조장이 봐요.</b> 나중에 새로 들어가는 조 채팅방에도 올라가요. 오늘 누른 것도 바로 올라가요.<br>폰 알림은 안 가요. 누른 것을 취소하거나 그날 간식이나 운동을 적으면 올라간 글이 바로 지워져요.<br><b>올라간 글은 90일이 지나면 지워져요. 설정에서 「조 채팅방에 올리기」를 끄거나 탈퇴하면 바로 지워져요.</b> 동의하지 않아도 누른 것은 내 기록에 그대로 남아요.')}${tmLink('chat')}
+    <button type="button" class="main" id="mnYes">[선택] 동의하고 올리기</button><button type="button" class="switch" id="mnNo">지금처럼 두기</button>`, 'mark')) return wait();
+  store.set('life_mn_m', mnN('life_mn_m') + 1);
+  byId('mnYes').onclick = () => mnDo('life_morning_set', { p_what: 'mark', p_on: true, p_ver: MK_VER }, '이제 「안 먹었어요」·「쉬었어요」도 채팅방에 올라가요').then(() => { if (tk === token && mnC && mnC.d.mark && tabInfo.jc && tabInfo.jc.chat) jcPut({ ...tabInfo.jc, mark: true }); });
+  byId('mnNo').onclick = () => { store.set('life_mn_m', 9); mnShut(); };
 }
 function mnWhy(d) {
   const a = d.ask; if (!mnOpen(`<p class="mn-q">${mnTalk(a)}</p><p class="sub" style="margin:6px 0 0">무슨 일이었는지 하나만 눌러 주세요. 나만 봐요.</p>
@@ -4177,13 +4222,13 @@ function mnWhy(d) {
 const mnOn = d => !d.off && (d.why || mnN('life_mn_w') < 2);
 function paintMnItem() {
   const A = byId('amWs'), B = byId('amWy'), on = !CAMP_SITE && !!state && !state.wait && newUI(), tk = token; A.hidden = B.hidden = true; if (!on) return;
-  const put = d => { A.hidden = !(d.rooms > 0 || d.share); B.hidden = false; byId('amWsN').textContent = d.share ? '켜짐' : '꺼짐'; byId('amWyN').textContent = mnOn(d) ? '켜짐' : '꺼짐'; };
+  const put = d => { A.hidden = !(d.rooms > 0 || d.share); B.hidden = false; byId('amWsN').textContent = d.share ? d.late === false ? '3시간 안에 적은 날만' : '켜짐' : '꺼짐'; byId('amWyN').textContent = mnOn(d) ? '켜짐' : '꺼짐'; };
   mnLoad().then(d => { if (tk === token) put(d); }, () => {});
 }
 async function mnFlip(w) {
   const tk = token, d = mnC && mnC.d; if (!d) return; const on = w === 'share' ? d.share : mnOn(d);
   if (w === 'share' && !on) { byId('amClose').click(); goTab('today'); const end = Date.now() + 12000, go = () => { if (tk !== token || tab !== 'today' || sheetOpen()) return; if (byId('mnBox')) return mnShare(); if (state && state.day && !state.day.wake && Date.now() > end - 11000) return toast('오늘 기상을 먼저 적어 주세요'); if (Date.now() < end) setTimeout(go, 250); }; setTimeout(go, 500); return; }
-  if (on && !await ask(w === 'share' ? '「일어났어요」를 채팅방에 그만 올릴까요?\n이미 올라간 「일어났어요」도 바로 지워져요.' : '평소와 다르게 잔 이유를 그만 물을까요?\n지금까지 적은 이유도 바로 지워져요.', w === 'share' ? '그만 올리기' : '그만 묻기', '그대로 두기')) return;
+  if (on && !await ask(w === 'share' ? '일어난 것을 채팅방에 그만 올릴까요?\n이미 올라간 「일어났어요」와 「기상을 적었어요」도 바로 지워져요.' : '평소와 다르게 잔 이유를 그만 물을까요?\n지금까지 적은 이유도 바로 지워져요.', w === 'share' ? '그만 올리기' : '그만 묻기', '그대로 두기')) return;
   try { mnPut(tk, await rpc('life_morning_set', { p_token: tk, p_what: w, p_on: !on })); if (w === 'why' && !on) { store.del('life_mn_w'); toast('평소와 1시간 이상 다르게 주무시거나 일어나시면 아침에 여쭤볼게요'); } else toast('껐어요'); } catch (e) { if (tk !== token) return; mnC = null; toast(e.message); } paintMnItem();
 }
 function nuToday(s, d) {
@@ -4202,7 +4247,7 @@ function nuToday(s, d) {
 const nuMark = (box, what, on, t, day, done) => {
   if (!box || !box.innerHTML || box.querySelector('.nu-sub')) return;
   const b = document.createElement('button'); b.type = 'button'; b.className = 'nu-sub'; b.textContent = on ? `「${t}」 취소하기` : (day ? dayWord(day) + '는 ' : '오늘은 ') + t;
-  b.onclick = () => { b.disabled = true; if (day) return rpc('life_mark_day', { p_token: token, p_day: day, p_what: what, p_on: !on }).then(done).catch(x => { toast(x.message); b.disabled = false; }); act('life_mark', { p_token: token, p_what: what, p_on: !on }, on ? '취소했어요' : '적었어요').then(ok => { if (!ok) b.disabled = false; }); };
+  b.onclick = () => { b.disabled = true; if (day) return rpc('life_mark_day', { p_token: token, p_day: day, p_what: what, p_on: !on }).then(done).catch(x => { toast(x.message); b.disabled = false; }); act('life_mark', { p_token: token, p_what: what, p_on: !on }, on ? '취소했어요' : '적었어요').then(ok => { if (!ok) b.disabled = false; else if (!on) setTimeout(() => mkAsk(what), 1200); }); };
   box.appendChild(b);
 };
 /* 지난 3일(2026-12-31 룡 「지나간 기록들은 기록이 힘드네. 기록창에서 화살표 해가지고 최근 3일 거」): 오늘과 같은 동그라미 화면에서 그날 것을 적고 고친다.
@@ -4697,7 +4742,7 @@ function nightAsk(d) {
       const k = b.dataset.m || b.dataset.u, on = !!b.dataset.m, nm = NU.find(v => v[0] === k)[1];
       if (!ALT[k] && !await ask(`${nm}을 금식으로 적을까요?`, '금식으로 적기')) return;
       busy = did[k] = true; x.querySelectorAll('.lf button, #ntGo').forEach(q => q.disabled = true);
-      if (ALT[k]) await act('life_mark', { p_token: token, p_what: ALT[k][1], p_on: on }); else await act('life_post', { p_token: token, p_kind: 'diet', p_photo: null, p_slot: k, p_note: '금식' });
+      if (ALT[k]) { if (await act('life_mark', { p_token: token, p_what: ALT[k][1], p_on: on }) && on) setTimeout(() => mkAsk(ALT[k][1]), 1200); } else await act('life_post', { p_token: token, p_kind: 'diet', p_photo: null, p_slot: k, p_note: '금식' });
       busy = false; if (x.inert) return; x.querySelector('#ntGo').disabled = false; end.re();
     };
     x.querySelector('#ntGo').onclick = e => { e.target.disabled = true; e.target.textContent = '저장 중…'; done(true); };
@@ -6254,10 +6299,11 @@ byId('amSet').onclick = () => {
   if (token) rpc('life_login_kind', { p_token: token }).then(r => { loginKind = r; paintLoginKind(); }).catch(() => {});
 };
 byId('amMo').onclick = openMoments;
-/* 조 채팅방에 올리기를 한 번에 켜고 끄는 곳. 채팅방마다 따로 동의한 분(전부터 쓰던 분)은 그 채팅방에서 끈다 */
-function paintChItem() { const J = !CAMP_SITE && tabInfo.jc; byId('amCh').hidden = !J || !J.chat && (chats || []).some(c => c.agreed); byId('amChN').textContent = J && J.chat ? '켜짐' : '꺼짐'; }
+/* 조 채팅방에 올리기를 한 번에 켜고 끄는 곳. 채팅방마다 따로 동의한 분(전부터 쓰던 분)도 여기서 한 번에 끌 수 있다(2027-01-02: 동의 글이 「설정에서 끄면」이라고 알려 준다) */
+const chRooms = () => !!(tabInfo.jc && !tabInfo.jc.chat && (chats || []).some(c => c.agreed));
+function paintChItem() { const J = !CAMP_SITE && tabInfo.jc; byId('amCh').hidden = !J; byId('amChN').textContent = J && J.chat ? '켜짐' : chRooms() ? '들어간 방만' : '꺼짐'; }
 byId('amCh').onclick = async () => {
-  const b = byId('amCh'), tk = token, on = !tabInfo.jc.chat, w = on ? ask('[선택] 내 기록을 조 채팅방에 올릴까요?', '동의', '취소', JC_CHAT[1]) : ask('조 채팅방에 그만 올릴까요?', '그만 올리기', '취소', '끄면 들어가 있는 조 채팅방에서 모두 나가고, 나중에 들어가는 조에도 올리지 않아요. 이미 올라간 운동·식사와 「일어났어요」는 채팅방에서 바로 사라져요. 내가 쓴 채팅 글은 90일 동안 남아요. 그전에 지우고 싶으면 끄기 전에 지워 주세요.');
+  const b = byId('amCh'), tk = token, on = !tabInfo.jc.chat && !chRooms(), w = on ? ask('[선택] 내 기록을 조 채팅방에 올릴까요?', '동의', '취소', JC_CHAT[1]) : ask('조 채팅방에 그만 올릴까요?', '그만 올리기', '취소', '끄면 들어가 있는 조 채팅방에서 모두 나가고, 나중에 들어가는 조에도 올리지 않아요. 이미 올라간 기록과 「일어났어요」 같은 글은 채팅방에서 바로 사라져요. 내가 쓴 채팅 글은 90일 동안 남아요. 그전에 지우고 싶으면 끄기 전에 지워 주세요.');
   if (on) byId('askNote').innerHTML = JC_CHAT[1]; /* 굵은 글이 있어 다시 넣는다 */
   if (!await w || tk !== token) return;
   b.disabled = true;
@@ -6516,7 +6562,7 @@ function chatMerge(l) {
 function chatTime(at) { const d = new Date(at), h = d.getHours(); return (h < 12 ? '오전 ' : '오후 ') + (h % 12 || 12) + ':' + String(d.getMinutes()).padStart(2, '0'); }
 function chatRow(x) {
   const slot = Object.fromEntries(SLOTS)[x.slot];
-  const up = x.k === 'm' && x.body === MN_SAY, what = up ? `<b>${MN_SAY}</b>` : x.k === 'm' ? esc(x.body)
+  const up = x.k === 'm' && (!!x.tag || x.body === MN_SAY) /* 기록에서 저절로 올라온 글 */, what = up ? `<b>${esc(x.body)}</b>` : x.k === 'm' ? esc(x.body)
     : `<b>${x.kind === 'exercise' ? '🏃 운동했어요' : '🥗 ' + (slot ? slot + ' 식단' : '식단') + '을 올렸어요'}</b>${x.day && x.day !== new Date(new Date(x.at).getTime() + 5 * 3600000).toISOString().slice(0, 10) ? `<small> · ${+x.day.slice(5, 7)}/${+x.day.slice(8, 10)} 기록</small>` : ''}${x.note ? '<div>' + esc(x.note) + '</div>' : ''}${phHtml(x, x.kind === 'exercise' ? '운동 사진' : '식단 사진')}`;
   if (x.card) return `<div class="cmsg cd ${x.mine ? 'me' : ''}" data-rk="${chatKey(x)}">${x.mine ? '' : `<div class="who">${esc(x.nickname)}</div>`}<div class="ccard">${cnHtml({ ...x.card, b: x.card.b || '', d: x.card.d || '' })}</div><small>${chatTime(x.at)}</small>${x.mine ? ` <a href="#" class="cdelc" data-cdel="${x.id}">지우기</a>` : ''}${rxHtml(x)}</div>`;
   return `<div class="cmsg ${x.mine ? 'me' : ''}" data-rk="${chatKey(x)}">${x.mine ? '' : `<div class="who">${esc(x.nickname)}</div>`}<div class="ln"><div class="bb ${x.k === 'p' || up ? 'rec' : ''}"${x.mine && x.k === 'm' ? ` data-cdel="${x.id}" role="button" tabindex="0"` : ''}>${what}</div><small>${chatTime(x.at)}</small></div>${rxHtml(x)}</div>`;
@@ -6675,13 +6721,13 @@ function renderChat() {
   if (!c.agreed) { /* 처음 한 번: 무엇이 누구에게 보이는지 알리고 들어간다(법무 2026-12-28) */
     chatItems = [];
     $app.innerHTML = `${chatHead(c)}${chatBar(c)}<div class="card" style="margin-top:12px"><b>우리 조 채팅방에 들어갈까요?</b>
-      ${tmNote('서로 응원하도록, <b>들어간 뒤 올린 내 운동·식사(건강 정보)가 이름과 함께 우리 조에 보여요.</b> 알림을 켠 조원의 폰에 글과 사진이 알림으로도 떠요. 잠금화면에 보일 수 있어요.<br>잠든·일어난 시각은 안 보여요. 「일어났어요」는 따로 동의한 분 것만 올라가요. 몇 시에 일어났는지는 안 적지만 글이 올라온 시각은 보여요.<br><b>채팅 글은 90일 뒤, 탈퇴하면 바로 지워요.</b> 동의 안 해도 기록은 그대로 할 수 있어요.')}
+      ${tmNote('서로 응원하도록, <b>들어간 뒤 올린 내 운동·식사와 간식 「안 먹었어요」·운동 「쉬었어요」(모두 건강 정보)가 이름과 함께 우리 조에 보여요.</b> 알림을 켠 조원의 폰에 글과 사진이 알림으로도 떠요. 잠금화면에 보일 수 있어요.<br>잠든·일어난 시각은 안 보여요. 「일어났어요」·「기상을 적었어요」는 따로 동의한 분 것만 올라가요. 몇 시에 일어났는지는 안 적지만 글이 올라온 시각은 보여요.<br><b>채팅 글은 90일 뒤, 탈퇴하면 바로 지워요.</b> 동의 안 해도 기록은 그대로 할 수 있어요.')}
       ${tmLink('chat')}<div class="err" id="caErr"></div><button type="button" class="main" id="caGo">[선택] 동의하고 들어가기</button></div>
       ${chatInv()}`;
     bindChatFoot();
     byId('caGo').onclick = async () => {
       byId('caGo').disabled = true;
-      try { await rpc('life_chat_agree', { p_token: token, p_group: c.id, p_on: true, p_ver: TM_VER }); mnC = null; c.agreed = true; if (tab === 'chat') renderChat(); } catch (x) { const e = byId('caErr'); if (e) { e.textContent = x.message; byId('caGo').disabled = false; } }
+      try { await rpc('life_chat_agree', { p_token: token, p_group: c.id, p_on: true, p_ver: JC_VER }); mnC = null; c.agreed = true; if (tab === 'chat') renderChat(); } catch (x) { const e = byId('caErr'); if (e) { e.textContent = x.message; byId('caGo').disabled = false; } }
     };
     return;
   }
