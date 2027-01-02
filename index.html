@@ -503,6 +503,15 @@
   .rv-t { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .rv-t b { display: block; font-size: 20px; letter-spacing: -.03em; line-height: 1.35; white-space: nowrap; } .rv-b { position: relative; margin-top: 8px; } .rv-b > div { position: absolute; inset: 0; display: grid; gap: 3px; } .rv-b.m > div { left: 38px; gap: 2px; } .rv-b span { position: relative; min-width: 0; } .rv-b i { position: absolute; left: 0; right: 0; border-radius: 4px; background: var(--main); opacity: .5; } .rv-b.m i { border-radius: 2px; } .rv-b small { position: absolute; left: 50%; transform: translateX(-50%); font-size: 11.5px; line-height: 17px; letter-spacing: -.06em; white-space: nowrap; } .rv-b small.w { font-size: 9.5px; letter-spacing: -.07em; } .rv-b > small { left: 0; transform: none; } .rv-b > u { position: absolute; left: 38px; right: 0; border-top: 1.5px dashed var(--main); z-index: 1; } .rv-l { display: grid; gap: 3px; margin-top: 2px; text-align: center; } .rv-l.m { margin-left: 38px; } .rv-l span { font-size: 11.5px; line-height: 17px; color: var(--sub); }
   .rv-x { display: grid; grid-template-columns: 30px repeat(31, 1fr); gap: 2px; align-items: center; } .rv-x span { font-size: 11.5px; line-height: 1; color: var(--sub); letter-spacing: -.04em; white-space: nowrap; } .rv-x i { display: block; aspect-ratio: 1; border-radius: 2px; background: var(--main); } .rv-x .l0 { background: var(--line); } .rv-x .l1 { opacity: .28; } .rv-x .l2 { opacity: .5; } .rv-x .l3 { opacity: .74; } .rv-x .nx { background: var(--line); opacity: .4; } .rv-x .z { visibility: hidden; }
   @media (max-width: 350px) { .nu .rv-g button { font-size: 13.5px; letter-spacing: -.08em; } .rv-y small { font-size: 9.5px; letter-spacing: -.08em; } .nu .rv-k button { font-size: 14px; } }
+  /* 돌아보기 기간 → 분류, 보고 책(2027-01-02 룡 「기간 -> 분류로」) */
+  .rv-d { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 8px; } .nu .rv-d button { min-height: 62px; padding: 0; background: none; color: var(--sub); font-size: 13px; font-weight: 500; line-height: 20px; } .nu .rv-d button:disabled { opacity: 1; } .rv-d i { display: grid; place-items: center; width: 36px; max-width: 100%; height: 36px; margin: 0 auto; border-radius: 12px; background: var(--bg); font-style: normal; font-size: 20px; color: var(--sub); } .rv-d i.on { background: var(--main); color: var(--main-ink); } .rv-d .td { color: var(--main); font-weight: 800; }
+  .rv-y.n7 { grid-template-columns: repeat(7, 1fr); gap: 7px; } .rv-y.wk { grid-template-columns: repeat(var(--c), 1fr); gap: 10px; } .rv-y.n7 :is(small, span), .rv-y.wk :is(small, span) { font-size: 13px; letter-spacing: -.03em; } .rv-y > button { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-width: 0; } .nu .rv-y > button { min-height: 0; height: 100%; padding: 0; background: none; font-weight: 500; color: inherit; } .nu .rv-y > button:disabled { opacity: 1; } .rv-y.sh { height: 96px; }
+  .rv-m { display: grid; grid-template-columns: 30px repeat(7, 1fr); gap: 5px; align-items: center; text-align: center; font-size: 13px; color: var(--sub); } .rv-m i { display: block; height: 24px; border-radius: 7px; background: var(--main); } .rv-m .l0 { background: var(--line); } .rv-m .l1 { opacity: .28; } .rv-m .l2 { opacity: .5; } .rv-m .l3 { opacity: .74; } .rv-m .nx { background: var(--line); opacity: .4; }
+  .rv-v { display: block; font-size: 14px; color: var(--sub); font-weight: 500; } .rv-v.up { color: var(--main); font-weight: 700; } .rv-f { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; } .rv-f span { padding: 6px 11px; border-radius: 12px; background: var(--bg); font-size: 15px; font-weight: 600; } .rv-f small { font-size: 13px; color: var(--sub); font-weight: 500; }
+  .rv-hr { display: flex; align-items: center; gap: 10px; } .rv-hr .rv-h { flex: 1; min-width: 0; } .nu .rp-in { flex: none; display: flex; align-items: center; gap: 7px; min-height: 52px; margin: 0; padding: 6px 12px; border: 0; border-radius: 16px; background: var(--card); color: var(--ink); text-align: left; } .rp-in span { font-size: 20px; } .rp-in small { font-size: 14px; line-height: 1.35; font-weight: 700; }
+  .nu .fc-p { display: block; width: 100%; margin: 10px 0 0; padding: 10px 16px; border: 1.5px solid var(--main); border-radius: 16px; background: var(--main-soft); color: var(--ink); text-align: left; } .fc-p small { display: block; font-size: 14px; font-weight: 500; color: var(--sub); } .fc-p b { display: block; font-size: 18px; line-height: 1.4; overflow-wrap: anywhere; }
+  #night .fc { margin: 10px 0 4px; padding: 14px 16px; border-radius: 20px; background: var(--g-1f4a39); } #night .fc p { margin: 2px 0 10px; font-size: 14px; } #night .fc small { font-size: 13px; color: var(--mist); } #night .fc [role=group] { display: flex; flex-wrap: wrap; gap: 8px; } #night .fc button { min-height: 44px; padding: 8px 14px; border: 1.5px solid var(--g-5f8f7b); border-radius: 14px; background: none; color: var(--on); font-size: 16px; font-weight: 600; text-align: left; overflow-wrap: anywhere; max-width: 100%; } #night .fc button[aria-pressed=true], #night .fc #fcSave { background: var(--on); color: var(--g-143a2c); border-color: var(--on); } #night .fc-i { display: flex; gap: 8px; margin-top: 10px; } #night .fc-i input { flex: 1; min-width: 0; min-height: 44px; margin: 0; } #night .fc .fc-e { margin: 8px 0 0; } #night .fc .fc-e:empty { display: none; }
+  #night .bk { display: flex; align-items: center; gap: 8px; } #night .bk h2 { flex: none; } #night .bk .rv-g { flex: 1; max-width: 216px; margin-left: auto; } #night .bk .rv-g button { border: 0; } #night .bk .rv-g .pill { transition: none; } #night .nu-wk b { color: var(--mist); font-weight: 500; font-size: 15px; } #night .nu-wk button { background: none; } #night .bk-w { opacity: .45; pointer-events: none; } #night .card { color: var(--ink); margin: 10px 0 0; } #night #ntGo.q { background: var(--g-2b5f4a); color: var(--on); }
   .rv-g { position: relative; } .rv-g .pill { top: 3px; bottom: 3px; left: 3px; width: calc((100% - 6px) / var(--n)); border-radius: 10px; background: #fff; } .nu .rv-g button { position: relative; } .nu .rv-g .on { background: none; }
   .mo:has(#sheetBg:not([hidden])), .mo:has(#sheetBg:not([hidden])) body, .mo:has(#night), .mo:has(#night) body { overscroll-behavior-y: none; }
   @media (prefers-reduced-motion: no-preference) {
@@ -1433,7 +1442,7 @@ function dropKeys() {
   social = null; camp = null;
   try { if (phone && phone.setToken) phone.setToken(''); } catch (e) {}
 }
-function logout() { kgC = mnC = null; mnSeen = ''; ['life_mn_day', 'life_mn_s', 'life_mn_w', 'life_jc_n'].forEach(k => store.del(k)); jcUp = false; fdAt = 0; setFdN(0); byId('fdTxt').value = ''; fdSent = null; store.del('life_fd'); if (nightEnd) nightEnd(false); if (rpEnd) rpEnd('out'); rpSeen = ''; if (mtEnd) mtEnd('out'); mt = mealWant = null; mtKey = ''; mtBusy = nightBack = false; ['life_mt', 'life_mt_later', 'life_last', 'life_rx_seen', 'life_rp'].forEach(k => store.del(k)); if (stEnd) stEnd(true); if (byId('start')) byId('start').remove(); stD = null; stTk = ''; stBusy = false; if (askDone) askDone(false); document.documentElement.classList.remove('mo'); moSc = ''; chShot = {}; mlC = {}; mlSay = null; mlDirty = false; chEv = chJust = false; nuPrev = { day: '', set: null }; pastC = { key: '', m: {}, rest: null }; pastLate = pastTouched = false; rvC = {}; document.body.classList.remove('nu'); ['ios', 'inst', 'push', 'app'].forEach(k => store.del('life_su_' + k)); setupBusy = false; aiInfo = null; aiAsk = false; chRows = null; chKey = ''; store.del('life_ai_no'); chats = null; chatId = null; chatItems = []; chatDraft = ''; tabInfo = { boss: false, op: false, hero: false, all: [] }; store.del('life_chats'); store.del('life_tabs'); store.del('life_split'); setTimeout(paintSetup); pastDay = null; wakeForm = false; pushLogout(); store.del('life_token_op'); ctShareOn = ctSleepOn = null; store.del('life_ct_ok'); store.del('life_ct_off'); store.del('life_ct_later'); store.del('life_cs_ok'); store.del('life_cs_no'); dropKeys(); lcTok = null; token = null; store.del('life_token'); store.del('life_unlocked'); exDraft = { photo: null, thumb: null, note: '' }; exShareData = null; exPrepping = null; state = null; tab = 'today'; camp = null; campEdit = false; campDraft = null; groupsView = null; groupOpen = null; manageKey = null; social = null; heroInfo = null; nameKind = null; loginKind = null; screenSeq++; byId('menuBtn').hidden = true; byId('amBg').hidden = true; byId('invBg').hidden = true; invCount = 0; invLastCheck = 0; invLater.clear(); unforcePw(); renderAuth('login'); }
+function logout() { kgC = mnC = null; mnSeen = ''; ['life_mn_day', 'life_mn_s', 'life_mn_w', 'life_jc_n'].forEach(k => store.del(k)); jcUp = false; fdAt = 0; setFdN(0); byId('fdTxt').value = ''; fdSent = null; store.del('life_fd'); if (nightEnd) nightEnd(false); if (rpEnd) rpEnd('out'); rpSeen = rpDay = ''; rpYs = 0; if (mtEnd) mtEnd('out'); mt = mealWant = null; mtKey = ''; mtBusy = nightBack = false; ['life_mt', 'life_mt_later', 'life_last', 'life_rx_seen', 'life_rp', 'life_rp_y', 'life_rp_d'].forEach(k => store.del(k)); if (stEnd) stEnd(true); if (byId('start')) byId('start').remove(); stD = null; stTk = ''; stBusy = false; if (askDone) askDone(false); document.documentElement.classList.remove('mo'); moSc = ''; chShot = {}; mlC = {}; mlSay = null; mlDirty = false; chEv = chJust = false; nuPrev = { day: '', set: null }; pastC = { key: '', m: {}, rest: null }; pastLate = pastTouched = false; rvC = {}; document.body.classList.remove('nu'); ['ios', 'inst', 'push', 'app'].forEach(k => store.del('life_su_' + k)); setupBusy = false; aiInfo = null; aiAsk = false; chRows = null; chKey = ''; store.del('life_ai_no'); chats = null; chatId = null; chatItems = []; chatDraft = ''; tabInfo = { boss: false, op: false, hero: false, all: [] }; store.del('life_chats'); store.del('life_tabs'); store.del('life_split'); setTimeout(paintSetup); pastDay = null; wakeForm = false; pushLogout(); store.del('life_token_op'); ctShareOn = ctSleepOn = null; store.del('life_ct_ok'); store.del('life_ct_off'); store.del('life_ct_later'); store.del('life_cs_ok'); store.del('life_cs_no'); dropKeys(); lcTok = null; token = null; store.del('life_token'); store.del('life_unlocked'); exDraft = { photo: null, thumb: null, note: '' }; exShareData = null; exPrepping = null; state = null; tab = 'today'; camp = null; campEdit = false; campDraft = null; groupsView = null; groupOpen = null; manageKey = null; social = null; heroInfo = null; nameKind = null; loginKind = null; screenSeq++; byId('menuBtn').hidden = true; byId('amBg').hidden = true; byId('invBg').hidden = true; invCount = 0; invLastCheck = 0; invLater.clear(); unforcePw(); renderAuth('login'); }
 
 /* 시간 고르기: 30분 단위, 00:00부터 위에서 아래로(2026-11-24 룡) */
 function timeOptions(startHour, selected) {
@@ -2588,6 +2597,7 @@ function renderToday() {
   loadSocial();
   gotPaint(); gotPull();
   loadAi();
+  if (rpOn() && !CAMP_SITE) fcPaint();
   bindFix();
   /* 끼니를 누르면 「사진」 또는 「글로 적기」를 고른다(2026-11-20 룡: 사진을 못 찍었어도 뭐 먹었는지는 남기게) */
   $app.querySelectorAll('[data-slot]').forEach(b => b.onclick = () => {
@@ -3056,7 +3066,7 @@ function feedbackPin(list, title) {
   if (!list || !list.length) return '';
   const [last, ...old] = list;
   return `<div class="fb-pin"><div class="t">📌 ${title} · ${esc(last.at)}</div><p>${esc(last.note)}</p>
-    ${old.length ? `<details><summary>지난 적용점 ${old.length}개</summary>${old.map(f => `<div><span class="t">${esc(f.at)}</span> ${esc(f.note)}</div>`).join('')}</details>` : ''}</div>`;
+    ${old.length ? `<details><summary>${title.includes('적용점') ? '지난 적용점' : '지난 것'} ${old.length}개</summary>${old.map(f => `<div><span class="t">${esc(f.at)}</span> ${esc(f.note)}</div>`).join('')}</details>` : ''}</div>`;
 }
 /* 한 주 보고: 오늘 포함 최근 7일을 숫자로 요약한다(AI 없음) */
 function toMin(t) { if (!t) return null; const [h, m] = t.split(':').map(Number); return h * 60 + m; }
@@ -3159,7 +3169,7 @@ function paintIb(d) {
   top.innerHTML = low.innerHTML = '';
   if (!d.can && !d.rows.length) return;
   (up ? top : low).innerHTML = ibCard(d);
-  const go = byId('ibGo'), send = async (fn, args, msg) => { try { const tk = token, r = ibIn(await rpc(fn, { p_token: tk, ...args })); if (tk === token) kgPut(r); ibEdit = ibWk = false; paintIb(r); toast(msg); return true; } catch (x) { const e = byId('ibErr'); if (e) e.textContent = x.message; else toast(x.message); return false; } };
+  const go = byId('ibGo'), send = async (fn, args, msg) => { try { const tk = token, r = ibIn(await rpc(fn, { p_token: tk, ...args })); if (tk === token) kgPut(r); ibEdit = ibWk = false; paintIb(r); toast(msg); if (byId('rvY') && tab === 'mine') renderMine(); /* 위의 큰 글도 새 숫자로 */ return true; } catch (x) { const e = byId('ibErr'); if (e) e.textContent = x.message; else toast(x.message); return false; } };
   if (go) go.onclick = async () => {
     const e = byId('ib_weight'), v = ibRead(e), er = byId('ibErr');
     if (v === null) { er.textContent = IB_BAD; e.focus(); return; }
@@ -3669,7 +3679,7 @@ function memberCard(m, admin, c3, gname) {
     </div>
     <div class="mem-why" hidden></div>
     ${c3 ? coachScoreHtml(m, gname) : ''}
-    ${feedbackPin(m.feedback, '스스로 정한 적용점')}
+    ${feedbackPin(m.feedback, '집중하기로 한 것')}
     ${c3 || !newUI() ? '' : `<div class="st-lead" data-st="${esc(m.nickname)}" hidden></div>`}<details><summary>날짜별 표 보기 (2주)</summary><div class="scroll">${recordTable(all, null, c3)}</div></details></div>`;
 }
 /* 공유가 필요한 글은 늘 공유 창을 바로 띄운다(2026-11-25 룡 「저장하면 카톡방에 공유해 주세요 하고 공유하기가 바로 떠야지」). 공유 창이 없으면 복사 */
@@ -3996,7 +4006,7 @@ function goTab(k) {
   if (state && state.only3 && k === 'group' && !CAMP_SITE) k = state.camp3 || !state.lead3 ? 'today' : 'lead3';
   if (k === 'lead3') return goTab('lead3');
   if (k !== tab && tab !== 'leader') tabTrail.push(tab); /* 조 화면에서 나갈 때는 뒤로 가기 기록에 넣지 않는다(다시 들어가지 않게) */
-  tab = k; mineBack = rvM = rvBack = 0; rvC = {}; rvView = 'week'; window.scrollTo(0, 0);
+  tab = k; mineBack = rvM = rvBack = 0; rvC = {}; rvView = 'week'; rvK = 'sleep'; window.scrollTo(0, 0);
   const past = pastDay && newUI(); if (tab === 'today' || past) pastDay = null; if (past && (tab === 'today' || tab === 'group')) render(); /* 지난 날 화면을 남겨 두면 오늘인 줄 알고 누른다 */
   if (state && !state.wait && newUI() && $tabs.innerHTML) renderTabs(); /* 누르자마자 탭 표시부터 옮긴다 */
   if (tab === 'today' || tab === 'group') refresh().catch(x => toast(x.message)); else render();
@@ -4166,11 +4176,11 @@ function nuToday(s, d) {
   const say = q => !o[q] ? (q === 'bed' ? '잘게요' : '＋ 적기') : q === 'snack' && n > 1 ? n + '번' : ['금식', '쉬었어요'].includes(o[q]) ? o[q] : o[q] === '안 먹었어요' ? '안 먹음' : q === 'bed' || q === 'wake' ? o[q] : '';
   const at = q => q === 'wake' ? 'id="wakeFix"' : q === 'bed' ? 'id="bedBtn"' : q === 'ex' ? 'id="exBtn"' : `data-slot="${q}"${o[q] && q !== 'snack' ? ' data-done="1"' : ''}`;
   return nuRing(s.today, o, old, at, say, k === 7 ? '<b class="all">오늘 다<br>채웠어요</b>' : `<b>${k}<small><i>/</i>7</small></b><span>${k ? `${7 - k}칸 남았어요` : '오늘 채운 칸'}</span>`) + `
-    ${scOn() ? '<div id="scBox"></div>' : ''}<div class="nu-ch"><div class="chb" id="chBtn" aria-hidden="true">${chBird('go')}</div><div class="nu-say" id="chSay" aria-live="polite"></div></div>
+    ${scOn() ? '<div id="scBox"></div>' : ''}<div id="fcPin"></div><div class="nu-ch"><div class="chb" id="chBtn" aria-hidden="true">${chBird('go')}</div><div class="nu-say" id="chSay" aria-live="polite"></div></div>
     <div id="bedBox"></div><div id="mealBox"></div><div id="exBox"></div>${scOn() ? '<div id="kgBox"></div>' : ''}<div id="mnBox"></div>
     <div hidden>${d.bed ? '<button type="button" id="reSleep"></button>' : ''}${d.exercise ? '<button type="button" id="exShare"></button><a href="#" id="exOff"></a>' : ''}</div>
     ${s.in_group === false ? '<p style="margin:0 4px 12px"><a href="#" id="noGroupGo">조가 없어요. 조 탭에서 들어가기 ›</a></p>' : ''}
-    <div id="aiBox"></div><div id="heroNext"></div><div id="rxGot"></div>${feedbackPin(s.feedback, '이번 주 적용점 (내가 정함)')}${fixCard()}${pvNotes()}<div id="campBox"></div>`;
+    <div id="aiBox"></div><div id="heroNext"></div><div id="rxGot"></div>${fixCard()}${pvNotes()}<div id="campBox"></div>`;
 }
 /* 「안 먹었어요」 · 「쉬었어요」: 적은 것이 없을 때만. 다시 누르면 취소 */
 const nuMark = (box, what, on, t, day, done) => {
@@ -4430,10 +4440,8 @@ function dietSay(T, Y, D) {
   const fresh = cmp ? uniq(all(part ? Object.fromEntries(cm.map(k => [k, T[k]])) : T)).filter(x => !all(Y).includes(x)) : []; if (fresh.length) C.push(used ? `${jo(list(fresh), '을', '를')} 새로 드셨어요.` : `어제 없던 ${jo(list(fresh), '을', '를')} 드셨어요.`);
   const good = vt.length >= 2 && used !== 'veg' ? `${say(vt, 'veg')}. ${vt.length > 2 ? '세 끼 모두' : '두 끼나'} 채소를 드셨어요.` : pt.length >= 2 ? `${say(pt, 'pro')}. ${pt.length > 2 ? '끼니마다' : '두 끼나'} 단백질을 챙기셨어요.` : vt.length ? `${joRo(say(vt, 'veg'))} 채소를 챙기셨네요.` : pt.length ? `${joRo(say(pt, 'pro'))} 단백질을 챙기셨네요.` : fast ? '금식한 끼니까지 잘 적어 두셨어요.' : rec.length === 3 ? '아침, 점심, 저녁을 빠짐없이 적으셨어요.' : K.some(k => T[k]) ? `${jo(K.filter(k => T[k]).map(k => nm[k]).join(', '), '을', '를')} 잘 적으셨어요.` : '오늘은 끼니 기록이 없어요.';
   const diff = !K.some(k => T[k]) ? '내일 한 끼만 적어도 이야기해 드릴게요.' : fast ? '금식한 날은 비교를 쉬어 갈게요.' : blind && !known.length ? K.some(k => T[k] && T[k].photo && !T[k].note) ? '사진만 올리셔서 어제와 비교를 못 했어요. 드신 것도 글로 적어 주시면 비교해 드릴게요.' : '적어 주신 음식을 제가 아직 몰라서 오늘은 비교를 못 했어요.' : !Object.keys(Y).length ? '내일 밤부터 어제 드신 것과 비교해 드릴게요.' : main.some(k => Y[k] && Y[k].fast) ? '어제는 금식하셔서 비교를 쉬어 갈게요.' : C.length ? pre + C.join(' ') : both ? '어제와 비슷하게 드셨어요.' : part ? (cm.length > 2 ? '간식을 빼면' : jo(cn, '은', '는')) + ' 어제와 비슷하게 드셨어요.' : (blind ? '' : '어제 ') + '뭘 드셨는지 제가 모르는 끼니가 있어서 오늘은 비교를 못 했어요.';
-  const nv = main.filter(k => T[k] && T[k].f && !T[k].f.veg.length && !T[k].f.mix), np = main.filter(k => T[k] && T[k].f && !T[k].f.pro.length && !T[k].f.mix), v = nv[D % (nv.length || 1)], q = np[D % (np.length || 1)];
-  const next = fast ? '내일도 제가 응원할게요.' : nv.length ? `${nm[v]} 기록엔 채소가 안 보여요. 내일 ${nm[v]}엔 ${['나물 한 접시', '쌈 채소 몇 장', '오이나 토마토 하나'][D % 3]} 어때요?` : np.length ? `내일 ${nm[q]}엔 달걀이나 두부를 곁들이면 든든하겠어요.` : miss.length ? `내일은 ${miss.join(', ')}도 적어 볼까요?` : known.length ? '내일도 오늘처럼 골고루 드세요!' : '내일도 세 끼 모두 기록해 볼까요?';
   const pill = part ? [] /* 끼니 수는 하루를 통째로 견줄 때만 */ : [okv && ['🥬 채소', vy.length, vt.length], okp && ['🥚 단백질', py.length, pt.length]].filter(x => x && x[1] !== x[2]);
-  return { star, L: [['👍', '잘한 점', good], ['🔎', '어제와 달라진 점', diff, pill], ['🌱', '내일 하나', next]] };
+  return { star, L: [['👍', '잘한 점', good], ['🔎', '어제와 달라진 점', diff, pill]] };
 }
 /* 운동 글 하나에서 이름·시간·횟수를 뽑는다. 「걷기 30분」 → { t: '걷기 30분', w: '걷기', m: 30, c: 0 } */
 const EX_U = '시간\\s*반|시간|분|개|회|번|세트|걸음|보|km|키로|킬로|층|바퀴|kg';
@@ -4456,7 +4464,7 @@ function nightSay(R, d, today) {
   if (!R) return { ...base, L: [['🥗', '식단', R === undefined ? '오늘 기록을 살펴보는 중이에요…' : '지난 기록을 못 불러왔어요. 적으신 것은 그대로 있어요.']] };
   const C = [], add = (n, h, t) => C.push({ n, h, t }), wd = i => i === 1 ? '어제' : i < 7 ? `지난 ${'일월화수목금토'[dowOf(dayAdd(today, -i))]}요일` : i + '일 전';
   /* 식단 */
-  const Q = dietSay(dietOf(R[0].posts, today), dietOf((R[1] || {}).posts, dayAdd(today, -1)), D), [good, diff, next] = Q.L, dp = (diff[3] || []).map(v => [`${v[0]} ${v[1]} → ${v[2]}끼`, v[2] > v[1]]), ds = diff[2].match(/[^.!?]+[.!?]+/g) || [diff[2]];
+  const Q = dietSay(dietOf(R[0].posts, today), dietOf((R[1] || {}).posts, dayAdd(today, -1)), D), [good, diff] = Q.L, dp = (diff[3] || []).map(v => [`${v[0]} ${v[1]} → ${v[2]}끼`, v[2] > v[1]]), ds = diff[2].match(/[^.!?]+[.!?]+/g) || [diff[2]];
   if (ds.length > 1 && good[2].length + diff[2].length > 60) ds.pop(); /* 한 화면에 들어오게: 길면 「새로 드셨어요」는 뺀다 */
   if (Q.star) add(60, Q.star.h, Q.star.t);
   const vg = (diff[3] || []).find(v => /채소/.test(v[0])); if (vg && vg[2] > vg[1]) add(66, vg[1] ? '채소를 더 드셨네요!' : '채소를 다시 드셨네요!', vg[1] ? `어제는 ${['', '한 끼', '두 끼'][vg[1]]}, 오늘은 ${['', '한 끼', '두 끼', '세 끼'][vg[2]]}에 채소를 드셨어요.` : `어제는 채소가 없었는데 오늘은 ${['', '한 끼', '두 끼', '세 끼'][vg[2]]}에 드셨어요.`);
@@ -4495,10 +4503,8 @@ function nightSay(R, d, today) {
     if (zd >= 40 && z <= 600) add(70, '어젯밤엔 푹 주무셨네요!', `평소보다 ${chT(zd)} 더 주무셨어요.`);
   }
   const tired = dn0 >= 2 && Z[dn0] - z >= 40 && zd < 0; if (tired) add(78, `${dn0}일째 잠이 줄고 있어요`, '오늘도 애쓰셨어요. 오늘 밤은 푹 주무세요.');
-  /* 내일 하나: 가장 챙기면 좋을 것 하나만 */
-  const one = tired || zd <= -60 ? '오늘 밤은 평소보다 30분만 일찍 누워 보세요.' : !e.on && gap >= 3 ? '내일 점심 드시고 10분만 걸어 보세요. 그렇게 다시 시작하면 돼요.' : goal && w0 < 6 && wk === goal - 1 ? '내일 하루만 더 운동하시면 이번 주 목표를 채워요!' : D % 2 && stHint(today) || next[2];
   const top = C.sort((a, b) => b.n - a.n)[0] || base;
-  return { h: top.h, t: top.t, L: [['🥗', '식단', `${good[2]} ${ds.join('').trim()}`, dp], ['👟', '운동', et, ep.slice(0, 2)], ['😴', '잠', zt, zp], ['🌱', '내일 하나', one]] };
+  return { h: top.h, t: top.t, L: [['🥗', '식단', `${good[2]} ${ds.join('').trim()}`, dp], ['👟', '운동', et, ep.slice(0, 2)], ['😴', '잠', zt, zp]] };
 }
 /* 시작할 때 묻는 설문(2026-12-31 룡 「시작할 때 상태를 지금 진단하는 걸 조금 했으면」 「혼자라도 쓸 수 있고 같이 하면 더 좋고」 「풍성하게, 대신에 기록은 간단해야 된다」).
    처음 열 때 한 번(건너뛸 수 있음), 그 뒤 한 달마다 한 번 다시 물어 나란히 보여 준다. 매일 적는 화면은 그대로다.
@@ -4518,11 +4524,6 @@ const stMeal = r => {
   const v = !g ? n ? `하루 ${K[n]}쯤` : '거의 안 먹음' : n === 2 ? '하루 두세 끼' : n === 1 ? g === 1 ? '하루 한두 끼' : '하루 한 끼에서 세 끼' : '그날그날 다름';
   return { v, s: !g ? n ? `하루 ${K[n]}쯤 드시네요` : '세 끼 모두 거의 안 드시네요' : n ? v + ' 드시네요' : '끼니가 그날그날 다르네요', no: [3, 2].map(k => { const M = L.filter(x => x[1] === k).map(x => x[0]); return M.length === 3 ? '' : M.length ? jo(M.join('·'), '은', '는') + (k === 3 ? ' 거의 안 먹음' : ' 가끔') : ''; }).filter(Boolean).join(', ') };
 };
-/* 하루 보고의 「내일 하나」: 이틀에 한 번은 바꾸고 싶다고 한 것을 응원한다 */
-function stHint(today) {
-  const r = stLast(); if (!r || CAMP_SITE || dayAdd(r.day, 38) < today) return '';
-  return r.goal === 5 ? `「${r.goal_text}」 오늘은 어떠셨어요?` /* 직접 적은 것은 무엇인지 모르니 하라고 권하지 않는다 */ : `「${stGoal(r)}」 어때요? ` + ['내일은 오늘보다 10분만 일찍 누워 보세요.', '내일도 오늘과 같은 시간에 일어나 보세요.', '내일 아침엔 뭐라도 드셔 보세요.', '내일 저녁은 9시 전에 다 드셔 보세요.', '', '내일 점심엔 뭐라도 드셔 보세요.', '내일 저녁엔 뭐라도 드셔 보세요.'][r.goal - 1];
-}
 /* 앱을 열었을 때 한 번: 물을 때가 됐는지 서버에 묻는다. 다른 창이 떠 있으면 다음에 열 때로 미룬다 */
 async function stAsk() {
   if (CAMP_SITE || !newUI() || !token || !state || state.wait || stTk === token + state.today) return;
@@ -4541,7 +4542,7 @@ function stOpen() {
   const auto = stD.show, was = JSON.stringify(A), leave = async () => JSON.stringify(A) === was || await ask('지금까지 고른 답은 저장되지 않아요. 그만 적을까요?', '그만 적기', '계속 적기');
   let step = again ? 1 : 0 /* 0 = 처음 한 번 「몇 가지 인터뷰하고 갈게요」(2026-12-31 룡) */, ok = again, share = !!stD.share, ib = null, busy = false; const x = document.createElement('div');
   x.id = 'start'; x.setAttribute('role', 'dialog'); x.setAttribute('aria-modal', 'true'); x.setAttribute('aria-label', '요즘 생활 묻기');
-  const end = stEnd = now => { if (stEnd !== end) return; stEnd = stBack = null; document.removeEventListener('keydown', key); if (now === true) return x.remove(); const a = moGo(x, [{ opacity: 1 }, { opacity: 0 }], 280); x.inert = true; if (a) setTimeout(() => x.remove(), 270); else x.remove(); if (token === tk && state) { if (tab === 'mine') loadSt(); paintSetup(); checkInvites(true); } };
+  const end = stEnd = now => { if (stEnd !== end) return; stEnd = stBack = null; document.removeEventListener('keydown', key); if (now === true) return x.remove(); const a = moGo(x, [{ opacity: 1 }, { opacity: 0 }], 280); x.inert = true; if (a) setTimeout(() => x.remove(), 270); else x.remove(); if (token === tk && state) { if (byId('stCard')) loadSt(); paintSetup(); checkInvites(true); } };
   const key = e => { if (e.key === 'Escape' && !askDone) stBack(); };
   stBack = () => { if (busy) return; if (step === 5 || step === 7) { step = 6; paint(); } else if (step > 1 && step < 5) { step--; paint(); } else if (step === 1 && !again) { step = 0; paint(); } else if (step < 2) leave().then(y => { if (y) end(); }); else end(); }; /* 저장한 뒤(5)에는 앞 물음으로 돌아가지 않는다 */
   document.addEventListener('keydown', key);
@@ -4799,7 +4800,7 @@ function fdSum(by, from, to) {
 }
 const rpK = n => (['', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉', '열'][n] || '') + (n > 10 ? n + '번' : ' 번');
 /* 주간 보고의 글. 그 주와 그 전주만 견주고, 적은 끼니 수가 크게 다르면 채소는 견주지 않는다(덜 적은 것이 덜 먹은 것처럼 보이지 않게) */
-function rpWeekSay(by, ws, last) {
+function rpWeekSay(by, ws) {
   const we = dayAdd(ws, 6), pa = dayAdd(ws, -7), A = rvStat(by, ws, we), B = rvStat(by, pa, dayAdd(ws, -1)), F = fdSum(by, ws, we), G = fdSum(by, pa, dayAdd(ws, -1)), C = [], add = (n, m, h, t) => C.push({ n, m, h, t }), goal = (state.me && !state.me.off && state.me.goal) || 0;
   /* 식단 */
   const now2 = pa >= ML_ALL /* 그 전에는 사진에 없는 것만 글로 적게 해서 견줄 수 없다 */, near = now2 && F.known >= 6 && G.known >= 6 && Math.min(F.known, G.known) >= Math.max(F.known, G.known) * .7, fp = near && F.veg !== G.veg ? [[`채소 ${G.veg}끼 → ${F.veg}끼`, F.veg > G.veg]] : [], M = F.top.filter(x => x.c === (F.top[0] || {}).c), fresh = now2 && G.known >= 8 ? F.top.filter(x => !(x.c > 1 && M.slice(0, 3).includes(x)) && !G.top.some(y => y.n === x.n)).slice(0, 2).map(x => x.n) : [];
@@ -4814,29 +4815,52 @@ function rpWeekSay(by, ws, last) {
   if (s[1]) add(70, 'nap', '더 푹 주무셨네요!', `그 전주보다 하루 평균 ${chT(sd)} 더 주무셨어요.`);
   if (A.n === 7) add(60, 'best', '일주일 내내 기록하셨네요!', '하루도 안 빠뜨리셨어요.');
   const nv = F.no.sort((a, b) => b[1] - a[1])[0], nm = Object.fromEntries(SLOTS);
-  const one = sd <= -40 ? '평소보다 30분만 일찍 누워 보세요.' : !A.ex ? '점심 드시고 10분만 걸어 보세요. 처음엔 그 정도면 돼요.' : nv[1] >= 3 ? `${nm[nv[0]]} 기록엔 채소가 적어요. 나물 한 접시 어떠세요?` : goal > A.ex ? `운동을 ${rvN(A.ex + 1)} 해 볼까요?` : '지금처럼만 하시면 돼요!';
+  const pick = [A.nights > 1 && (sd <= -40 || A.sleep < 420) ? '30분 일찍 눕기' : '같은 시간에 일어나기', !A.ex ? '점심 먹고 10분 걷기' : `운동 ${Math.min(7, Math.max(A.ex + 1, goal))}일 하기`, nv && nv[1] >= 3 && nv[0] !== 'snack' ? `${nm[nv[0]]}에 채소 먹기` : '채소 한 접시 더 먹기'];
   const top = C.sort((a, b) => b.n - a.n)[0] || { m: 'best', h: '한 주 동안 수고하셨어요!', t: A.n ? `${rvN(A.n)} 기록하셨어요.` : '이번 주에 다시 만나요.' };
-  return { n: A.n, ...top, L: [['🥗', '식단', ft, fp], ['👟', '운동', et, ep], ['😴', '잠', zt, zp], ...(last ? [['🌱', '이번 주엔 이것 하나만', one]] : [])] };
+  return { n: A.n, pick, ...top, L: [['🥗', '식단', ft, fp], ['👟', '운동', et, ep], ['😴', '잠', zt, zp]] };
 }
 /* 보고 창 하나. o = { name, sub, say: { m, h, t, L }, mid: 가운데 그림, go: 단추 글, bind } */
-let rpEnd = null, rpBusy = false, rpT = 0, rpSeen = ''; /* rpSeen = 저장이 막힌 폰에서도 한 번만 뜨게 */
+let rpEnd = null, rpBusy = false, rpT = 0, rpSeen = '', rpYs = 0, rpDay = ''; /* rpSeen = 저장이 막힌 폰에서도 한 번만 뜨게 */
 function rpShow(o) {
-  if (rpEnd) rpEnd();
+  if (rpEnd && o.still) rpEnd('swap'); else if (rpEnd) rpEnd();
   const x = document.createElement('div'), back = document.activeElement; x.id = 'night'; x.className = 'rp'; x.setAttribute('role', 'dialog'); x.setAttribute('aria-modal', 'true'); x.setAttribute('aria-label', o.name);
-  const key = e => { if (e.key === 'Escape') end(); }, end = rpEnd = how => { if (rpEnd === end) rpEnd = null; if (x.inert) return; document.removeEventListener('keydown', key); const a = moGo(x, [{ transform: 'none' }, { transform: 'translateY(100%)' }], 360); x.inert = true; x.style.pointerEvents = 'none'; if (a) setTimeout(() => x.remove(), 350); else x.remove(); if (back && back.isConnected) back.focus({ preventScroll: true }); if (how !== 'out' && token && state) { paintSetup(); checkInvites(true); } }; /* 미뤄 둔 설치 물음·초대를 이어서 */
-  x.innerHTML = `<div class="nb"><div class="nt"><h2>${esc(o.name)}</h2><span>${esc(o.sub)}</span><button type="button" id="ntX" aria-label="닫기">✕</button></div><div class="nm"><div class="nu-ch"><button type="button" tabindex="-1" aria-hidden="true">${chBird(o.say.m)}</button><div class="nu-say"><b>${esc(o.say.h)}</b><p>${esc(o.say.t)}</p></div></div>${o.mid}
-    <div class="n3">${o.say.L.map(l => `<div><span aria-hidden="true">${l[0]}</span><div><b>${l[1]}${(l[3] || []).map(v => `<em class="${v[1] ? 'up' : ''}">${esc(v[0])}</em>`).join('')}</b><p>${esc(l[2])}</p></div></div>`).join('')}</div></div><div class="ng"><button type="button" id="ntGo">${o.go}</button></div></div>`;
-  x.querySelector('#ntX').onclick = x.querySelector('#ntGo').onclick = end; document.addEventListener('keydown', key); document.body.appendChild(x); moGo(x, [{ transform: 'translateY(100%)' }, { transform: 'none' }], 420); if (o.bind) o.bind(x); x.querySelector('#ntGo').focus({ preventScroll: true });
+  const key = e => { if (e.key === 'Escape') end(); }, end = rpEnd = how => { if (rpEnd === end) rpEnd = null; if (x.inert) return; document.removeEventListener('keydown', key); if (how === 'swap') return x.remove(); const a = moGo(x, [{ transform: 'none' }, { transform: 'translateY(100%)' }], 360); x.inert = true; x.style.pointerEvents = 'none'; if (a) setTimeout(() => x.remove(), 350); else x.remove(); if (back && back.isConnected) back.focus({ preventScroll: true }); if (how !== 'out' && token && state) { paintSetup(); checkInvites(true); } }; /* 미뤄 둔 설치 물음·초대를 이어서 */
+  x.innerHTML = `<div class="nb">${o.nav || `<div class="nt"><h2>${esc(o.name)}</h2><span>${esc(o.sub)}</span><button type="button" id="ntX" aria-label="닫기">✕</button></div>`}<div class="nm"><div class="nu-ch"><button type="button" tabindex="-1" aria-hidden="true">${chBird(o.say.m)}</button><div class="nu-say"><b>${esc(o.say.h)}</b><p>${esc(o.say.t)}</p></div></div>${o.mid}
+    <div class="n3">${o.say.L.map(l => `<div><span aria-hidden="true">${l[0]}</span><div><b>${l[1]}${(l[3] || []).map(v => `<em class="${v[1] ? 'up' : ''}">${esc(v[0])}</em>`).join('')}</b><p>${esc(l[2])}</p></div></div>`).join('')}</div>${o.low || ''}</div><div class="ng"><button type="button" id="ntGo"${o.nav ? ' class="q"' : ''}>${o.go}</button></div></div>`;
+  x.querySelector('#ntX').onclick = x.querySelector('#ntGo').onclick = end; document.addEventListener('keydown', key); if (o.still) x.style.animation = 'none'; document.body.appendChild(x); if (!o.still) moGo(x, [{ transform: 'translateY(100%)' }, { transform: 'none' }], 420); if (o.bind) o.bind(x); x.querySelector('#ntGo').focus({ preventScroll: true });
 }
-/* ws = 보고할 주의 일요일. auto = 앱이 스스로 띄움(사흘 이상 적은 주만). 못 불러오면 다음에 다시 */
-async function rpWeek(ws, auto) {
-  if (rpBusy) return; rpBusy = true; const tk = token, day = state.today, at = rvView + mineBack;
+/* 「이번 주 집중할 것」(2027-01-02 룡 「매일 다음날 할걸 결정하는게 참 피곤한일 … 못하면 속만상하게되고 … 주간보고 날아왔을때 그거보고 다음주 내가 집중해볼것을 하고 그게 기록화면에 떠있는걸로」).
+   일주일에 한 번, 하나만. 했는지 안 했는지 묻거나 세지 않고, 안 정해도 재촉하지 않는다. 일요일이 되면 기록 화면에서 저절로 내려간다. 서버는 옛 「적용점」 표를 그대로 쓴다 */
+const fcNow = () => { const f = (state && state.feedback || [])[0]; return f && f.at >= dayAdd(state.today, -dowOf(state.today)) ? f : null; };
+const fcPin = () => { const f = fcNow(); return f ? `<button type="button" class="fc-p" id="fcGo"><small>🎯 이번 주에 집중할 것</small><b>${esc(f.note)}</b></button>` : ''; };
+const fcPaint = () => { const p = byId('fcPin'); if (!p) return; p.innerHTML = fcPin(); if (byId('fcGo')) byId('fcGo').onclick = () => rpBook('week', 1, true); };
+const fcBox = '<div class="fc" id="fcBox"></div>';
+function fcBind(pick) {
+  const box = byId('fcBox'); if (!box) return; let own = false, busy = false, sent = null;
+  const last = (state.feedback || []).find(f => f !== fcNow()), L = [...new Set([...(last && last.note.length <= 20 && last.at >= dayAdd(state.today, -14) ? [last.note] : []), ...pick])];
+  const draw = () => {
+    const f = fcNow(), hit = f && L.includes(f.note);
+    box.innerHTML = `<b>🎯 이번 주에 집중할 것 하나</b><p>${f ? '토요일까지 기록 화면에 보여요.' : '하나를 고르면 토요일까지 기록 화면에 보여요.'}</p><div role="group" aria-label="이번 주 집중할 것">${L.map((t, i) => `<button type="button" data-fc="${i}" aria-pressed="${!!f && f.note === t}">${esc(t)}</button>`).join('')}<button type="button" data-fc="own" aria-pressed="${own || !!f && !hit}">${f && !hit ? esc(f.note) : '직접 적기'}</button></div>${own ? '<div class="fc-i"><input id="fcTxt" maxlength="60" autocomplete="off" aria-label="집중할 것 직접 적기" placeholder="예) 11시 전에 눕기"><button type="button" id="fcSave">정하기</button></div>' : ''}<p class="fc-e" role="status"></p><small>나와 조장, 조 관리자가 봐요.</small>`;
+    box.querySelectorAll('[data-fc]').forEach(b => b.onclick = () => { if (busy) return; if (b.dataset.fc !== 'own') { own = false; return save(L[+b.dataset.fc]); } own = !own; draw(); if (own) { const t = byId('fcTxt'), f = fcNow(); if (f && !L.includes(f.note)) t.value = f.note; t.focus(); } });
+    if (own) { byId('fcSave').onclick = () => save(byId('fcTxt').value.trim()); byId('fcTxt').onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); save(e.target.value.trim()); } }; }
+  };
+  const save = async v => {
+    const f = fcNow(), tk = token, er = box.querySelector('.fc-e'); if (busy) return; if (!v) { er.textContent = '한 줄 적어 주세요.'; return; } if (f && f.note === v) { own = false; return draw(); }
+    busy = true; er.textContent = ''; if (!sent || sent.v !== v) sent = { v, k: sentKey() };
+    try { const l = await rpc('life_feedback_save', { p_token: tk, p_note: v, p_id: f && L.includes(f.note) ? f.id : null /* 직접 쓴 글은 덮어쓰지 않고 새 줄로 */, p_key: sent.k }); if (tk !== token || !state) return; state.feedback = l; own = false; fcPaint(); if (box.isConnected) draw(); toast('정했어요. 기록 화면에 보여 드릴게요 🎯'); }
+    catch (x) { if (box.isConnected) box.querySelector('.fc-e').textContent = x.message; else toast(x.message); } finally { busy = false; }
+  };
+  draw();
+}
+/* 앱이 스스로 띄우는 주간 보고. ws = 보고할 주의 일요일(사흘 이상 적은 주만). 못 불러오면 다음에 다시 */
+async function rpWeek(ws) {
+  if (rpBusy) return; rpBusy = true; const tk = token, day = state.today;
   try {
-    const [by] = await Promise.all([rvRows(dayAdd(ws, -8), dayAdd(ws, 6)), mnLoad().catch(() => null)]); if (tk !== token || !state || state.today !== day || (auto ? !rpFree() : tab !== 'mine' || at !== rvView + mineBack || dlgOn() || sheetOpen())) return; /* 불러오는 사이 다른 화면으로 갔으면 그만둔다 */
-    if (!Object.values(by).some(x => x.foods)) throw new Error('지금은 불러올 수 없어요. 잠시 뒤에 다시 열어 주세요.');
-    const last = ws === dayAdd(day, -dowOf(day) - 7), S = rpWeekSay(by, ws, last); if (auto) store.set('life_rp', rpSeen = ws); if (auto && S.n < 3) return;
-    rpShow({ name: last ? '지난 한 주' : '한 주 정리', sub: `${rvMd(ws)}~${rvMd(dayAdd(ws, 6))}`, say: S, mid: `<div class="wf">${wfHtml(by, ws, '')}</div>`, go: last && dowOf(day) < 3 ? '☀️ 새로운 한 주 시작!' : '닫기', bind: x => wfBind(x.querySelector('.wf'), by) });
-  } catch (e) { if (!auto) toast(e.message); } finally { rpBusy = false; }
+    const [by] = await Promise.all([rvRows(dayAdd(ws, -8), dayAdd(ws, 6)), mnLoad().catch(() => null)]); if (tk !== token || !state || state.today !== day || !rpFree()) return; /* 불러오는 사이 다른 화면으로 갔으면 그만둔다 */
+    if (!Object.values(by).some(x => x.foods)) return;
+    const S = rpWeekSay(by, ws); store.set('life_rp', rpSeen = ws); store.set('life_rp_d', rpDay = day); if (S.n < 3) return;
+    rpShow({ name: '지난 한 주', sub: `${rvMd(ws)}~${rvMd(dayAdd(ws, 6))}`, say: S, mid: `<div class="wf">${wfHtml(by, ws, '')}</div>`, low: fcBox, go: '☀️ 새로운 한 주 시작!', bind: x => { wfBind(x.querySelector('.wf'), by); fcBind(S.pick); } });
+  } catch (e) { /* 다음에 다시 */ } finally { rpBusy = false; }
 }
 /* ---- 한 달 보고(2027-01-01 룡 「많이 먹은 거 … 상 받듯이 … 단상이 1등이 제일 높고 2등이 그 다음이고 3등」). 한 달 = 그 달 첫 일요일 ~ 다음 달 첫 일요일 앞 토요일.
    횟수가 같으면 같은 등수(같은 높이). 3등 → 2등 → 1등 차례로 올라온다 */
@@ -4844,7 +4868,23 @@ const pdHtml = L => `<div class="pd">${L.slice(0, 3).map((x, k) => { const r = 1
 const pdMove = x => x.querySelectorAll('.pd > div').forEach(e => { const r = +e.dataset.r, at = 350 + (3 - r) * 420; moGo(e.querySelector('u'), [{ clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], 420, at); ['i', 'b'].forEach(q => moGo(e.querySelector(q), [{ opacity: 0, transform: 'translateY(-46px)' }, { opacity: 1, transform: 'none' }], 460, at + 240)); moGo(e.querySelector('s'), [{ opacity: 0, transform: 'translateY(-30px) rotate(-25deg)' }, { opacity: 1, transform: 'none' }], 500, at + 640); });
 const miHtml = L => L.length ? `<div class="mi"><div><b>드신 음식 ${L.length}가지</b><span aria-live="polite">그림을 눌러 보세요</span></div><p>${L.map((x, k) => `<button type="button" data-mi="${k}" aria-pressed="false" aria-label="${esc(x.n)} ${x.c}번">${x.i}</button>`).join('')}</p></div>` : '';
 const miBind = (x, L) => { const B = x.querySelectorAll('[data-mi]'), o = x.querySelector('.mi span'); B.forEach(b => b.onclick = () => { const v = L[b.dataset.mi]; B.forEach(q => q.setAttribute('aria-pressed', q === b)); o.className = 'on'; o.textContent = `${v.i} ${v.n} ${v.c}번`; }); };
-function rpMonthSay(by, ms, me) {
+/* 이전 기록과 견주기(2027-01-02 룡 「이전 기록과비교해서 실제로 읽을수있도록」). 한 달끼리, 일 년 안의 묶음끼리 같이 쓴다.
+   날수가 다른 기간끼리도 견주게 「한 주에 며칠」로 센다. 안 적은 주는 나누지 않는다. 끼니는 먹은 수가 아니라 「세 끼를 다 적은 날」만 말한다(2026-11-22 룡) */
+function rpAgg(D) {
+  const z = D.filter(x => x.len), sd = x => dayAdd(x.day, -dowOf(x.day)), W = new Set(D.filter(x => x.on).map(sd)), w = D.filter(x => W.has(sd(x))).length / 7 || 1 /* 달 끝에 잘린 주는 든 날만큼만 센다 */, n = f => D.filter(f).length, r = f => Math.round(n(f) / w * 10) / 10;
+  return { n: n(x => x.on), nights: z.length, sleep: avg(z.map(x => x.len)), ex: r(x => x.ex), meal: r(x => rvMeal(x) === 3), cond: r(rvGood), cn: n(x => x.c) };
+}
+const rpPrev = (by, ps, ms, me) => { const A = rpAgg(rvStat(by, ms, me).D), B = rpAgg(rvStat(by, ps, dayAdd(ms, -1)).D); return A.n >= 7 && B.n >= 7 ? rpVs(A, B, +ps.slice(5, 7) + '월') : null; };
+/* A = 지금, B = 전, bn = 전의 이름. L = 줄 [그림, 이름, 글, [[알약, 늘었나]]], top = 나아진 것 */
+function rpVs(A, B, bn) {
+  const L = [], top = [], g = x => String(x), row = (i, n, a, b, up, same, down, u) => { const d = Math.round((a - b) * 10) / 10; if (d >= .3 && u) top.push({ m: u[0], h: u[1], t: `${bn}엔 한 주에 ${g(b)}일이었는데 ${g(a)}일로 늘었어요.` }); L.push([i, n, d >= .3 ? up : d <= -.3 ? down : same, [[`한 주에 ${g(b)}일 → ${g(a)}일`, d >= .3]]]); };
+  if (A.nights > 6 && B.nights > 6) { const d = A.sleep - B.sleep, c = rvCmp(A, B, 'sleep'), t = chT(Math.abs(d)); if (c[1]) top.push({ m: 'nap', h: '더 푹 주무셨네요!', t: `${bn}보다 하루에 ${t} 더 주무셨어요.` }); L.push(['😴', '잠', Math.abs(d) < 10 ? `${jo(bn, '과', '와')} 비슷하게 주무셨어요.` : `${bn}보다 하루에 ${t} ${d > 0 ? '더' : '덜'} 주무셨어요.`, [[`${chT(B.sleep)} → ${chT(A.sleep)}`, !!c[1]]]]); }
+  if (A.ex || B.ex) row('👟', '운동', A.ex, B.ex, `${bn}보다 자주 운동하셨어요.`, `${jo(bn, '과', '와')} 비슷하게 운동하셨어요.`, `운동한 날은 ${jo(bn, '이', '가')} 더 많았어요.`, ['run', '운동을 더 하셨네요!']);
+  if (A.meal || B.meal) row('🍚', '세 끼를 다 적은 날', A.meal, B.meal, `${bn}보다 세 끼를 다 적은 날이 늘었어요.`, `${jo(bn, '과', '와')} 비슷하게 적으셨어요.`, `세 끼를 다 적은 날은 ${jo(bn, '이', '가')} 더 많았어요.`);
+  if (A.cn > 6 && B.cn > 6 && (A.cond || B.cond)) row('🙂', '컨디션 좋은 날', A.cond, B.cond, `${bn}보다 좋은 날이 늘었어요.`, `${jo(bn, '과', '와')} 비슷했어요.`, `좋은 날은 ${jo(bn, '이', '가')} 더 많았어요.`, ['best', '컨디션이 좋아지셨네요!']);
+  return { L, top };
+}
+function rpMonthSay(by, ms, me, V) {
   const mon = +ms.slice(5, 7), W = []; for (let d = ms; d <= me; d = dayAdd(d, 7)) W.push({ d, e: dayAdd(d, 6), s: rvStat(by, d, dayAdd(d, 6)) });
   W.forEach((x, i) => x.n = i === W.length - 1 ? '마지막 주' : ['첫 주', '둘째 주', '셋째 주', '넷째 주'][i]);
   const A = rvStat(by, ms, me), F = fdSum(by, ms, me), ps = rvSun(ms.slice(0, 7), -1), G = ps >= ML_ALL ? fdSum(by, ps, dayAdd(ms, -1)) : null /* 그 전에는 사진에 없는 것만 글로 적게 해서 견줄 수 없다 */, P = W.filter(x => x.s.n >= 3), a = P[0], z = P[P.length - 1], two = !!a && z !== a, L = [];
@@ -4860,25 +4900,81 @@ function rpMonthSay(by, ms, me) {
   const c = two ? rvCmp(z.s, a.s, 'sleep') : [''], S = P.filter(x => x.s.nights > 1).sort((p, q) => q.s.sleep - p.s.sleep);
   L.push(['😴', '잠', (A.nights < 2 ? '「잘게요」와 「일어났어요」를 누르시면 얼마나 주무셨는지 알려 드릴게요.' : c[1] ? `${a.n}보다 ${z.n}에 ${chT(z.s.sleep - a.s.sleep)} 더 주무셨어요.` : S.length > 1 && S[0].s.sleep - S[S.length - 1].s.sleep < 10 ? '한 달 내내 비슷하게 주무셨어요.' : S.length > 1 && Math.round(S[0].s.sleep) > Math.round(S[1].s.sleep) ? `${S[0].n}에 가장 오래 주무셨어요.` : '한 달 동안 하루 평균 이만큼 주무셨어요.') + (A.nights > 1 && mnSum(ms, me) ? ` 평소와 다르게 주무신 이유는 ${mnSum(ms, me)}이에요.` : ''), A.nights < 2 ? [] : [[`하루 ${chT(A.sleep)}`, 1]]]);
   /* 가장 좋았던 주: 운동을 가장 많이 한 주(같으면 더 잔 주) */
+  if (V) { for (const q of ['운동', '잠']) if (V.L.some(x => x[1] === q)) { const i = L.findIndex(x => x[1] === q); if (i >= 0) L.splice(i, 1); } L.unshift(...V.L); if (mnSum(ms, me)) { const z = V.L.find(x => x[1] === '잠'); if (z) z[2] += ` 평소와 다르게 주무신 이유는 ${mnSum(ms, me)}이에요.`; } }
   const b = P.slice().sort((p, q) => q.s.ex - p.s.ex || (q.s.sleep || 0) - (p.s.sleep || 0))[0];
   if (two && b.s.ex) L.push(['🏅', '가장 좋았던 주', `${mw.length < 2 && mw[0] === b && S.length > 1 && S[0] === b && S[1].s.sleep < b.s.sleep ? '잠도 운동도 가장 잘 챙기셨어요.' : `${rvN(b.s.ex)} 운동하${b.s.sleep ? `고 하루 ${chT(b.s.sleep)}씩 주무` : ''}셨어요.`}`, [[`${b.n} ${rvMd(b.d)}~${rvMd(b.e)}`, 1]]]);
   return { n: A.n, F, pd, m: 'best', L, ...(!pd ? { h: `${mon}월 한 달 수고하셨어요!`, t: `${A.n > 2 ? '모두 ' : ''}${rvN(A.n)} 기록하셨어요.${F.known ? '' : ' 드신 걸 글로 적으시면 순위를 보여 드려요.'}` } : { h: one.length > 2 ? `${mon}월엔 공동 1등이 ${one.length}가지예요!` : `${mon}월엔 ${one.length > 1 ? jo(one[0].n, '과', '와') + ' ' : ''}${jo(one[one.length - 1].n, '이', '가')} 1등!`, t: ms < ML_ALL ? `글로 적으신 것만 세면 ${T[0].c}번${one.length > 1 ? '씩' : ''}이에요.` : `${one.length > 2 ? one.length + '가지 모두' : one.length > 1 ? '둘 다' : '한 달 동안'} ${T[0].c}번${one.length > 1 ? '씩' : ''} 드셨어요.${one.length > 3 ? ' 시상대엔 최근에 드신 셋이 올랐어요.' : ''}` }) };
 }
-const rpTap = (b, f, d) => { if (b) b.onclick = () => { const t = b.textContent; b.textContent = '불러오는 중…'; f(d).then(() => { b.textContent = t; }); }; };
-/* ms = 그 달 첫 일요일. auto = 앱이 스스로 띄울 때 그 달 마지막 주의 일요일(한 달 보고가 뜨면 그 주의 주간 보고는 따로 띄우지 않는다). 이레보다 적게 적은 달은 주간 보고로 */
+/* 앱이 스스로 띄우는 한 달 보고. ms = 그 달 첫 일요일, auto = 그 달 마지막 주의 일요일(한 달 보고가 뜨면 그 주의 주간 보고는 따로 띄우지 않는다). 이레보다 적게 적은 달은 주간 보고로 */
 async function rpMonth(ms, auto) {
-  if (rpBusy) return; rpBusy = true; const tk = token, day = state.today, at = rvView + rvM, ym = ms.slice(0, 7), nx = rvSun(ym, 1), me = dayAdd(nx, -1), ps = rvSun(ym, -1); let wk = false;
+  if (rpBusy) return; rpBusy = true; const tk = token, day = state.today, ym = ms.slice(0, 7), nx = rvSun(ym, 1), me = dayAdd(nx, -1), ps = rvSun(ym, -1); let wk = false;
   try {
-    const [by] = await Promise.all([rvRows(dayAdd(ps >= ML_ALL ? ps : ms, -1), me), mnLoad().catch(() => null)]); if (tk !== token || !state || state.today !== day || (auto ? !rpFree() : tab !== 'mine' || at !== rvView + rvM || dlgOn() || sheetOpen())) return;
-    if (!Object.values(by).some(x => x.foods)) throw new Error('지금은 불러올 수 없어요. 잠시 뒤에 다시 열어 주세요.');
-    const S = rpMonthSay(by, ms, me); if (auto && S.n < 7) { wk = true; return; }
-    if (auto) store.set('life_rp', rpSeen = auto);
-    rpShow({ name: `${+ym.slice(5)}월 한 달`, sub: `${rvMd(ms)}~${rvMd(me)}`, say: S, mid: (S.pd ? pdHtml(S.F.top) : '') + miHtml(S.F.kinds), go: rvDiff(nx, day) < 7 ? `🌱 ${+nx.slice(5, 7)}월에도 같이 해요` : '닫기', bind: x => { pdMove(x); miBind(x, S.F.kinds); } });
-  } catch (e) { if (!auto) toast(e.message); } finally { rpBusy = false; if (wk) rpWeek(auto, true); }
+    const [by] = await Promise.all([rvRows(dayAdd(ps, -1), me), mnLoad().catch(() => null)]); if (tk !== token || !state || state.today !== day || !rpFree()) return;
+    if (!Object.values(by).some(x => x.foods)) return;
+    const S = rpMonthSay(by, ms, me, rpPrev(by, ps, ms, me)); if (S.n < 7) { wk = true; return; }
+    store.set('life_rp', rpSeen = auto); store.set('life_rp_d', rpDay = day);
+    rpShow({ name: `${+ym.slice(5)}월 한 달`, sub: `${rvMd(ms)}~${rvMd(me)}`, say: S, mid: (S.pd ? pdHtml(S.F.top) : '') + miHtml(S.F.kinds), go: `🌱 ${+nx.slice(5, 7)}월에도 같이 해요`, low: fcBox, bind: x => { pdMove(x); miBind(x, S.F.kinds); fcBind(rpWeekSay(by, auto).pick); } });
+  } catch (e) { /* 다음에 다시 */ } finally { rpBusy = false; if (wk) rpWeek(auto); }
+}
+/* ---- 보고 책(2027-01-02 룡 「보고는 기록창에서 한주 한달 일년 확인 가능한거로 … 이전 기록과비교해서 실제로 읽을수있도록 날려주는 리포트」). 반년은 없다(일 년 첫해에 달끼리 견준다).
+   기간마다 다 지난 것만 본다. n = 몇 번 앞인가 */
+const rpWs = n => dayAdd(state.today, -dowOf(state.today) - 7 * n), rpMs = n => rvSun(rpWs(0).slice(0, 7), -n);
+function rpRow(k, from) {
+  if (!rpOn() || CAMP_SITE) return ''; let n = 0; const y0 = +state.today.slice(0, 4);
+  if (k === 'year') { n = Math.max(1, y0 - +from.slice(0, 4)); if (y0 - n < 2026) return ''; } else { const f = k === 'week' ? rpWs : rpMs; while (n < 60 && f(n) > from) n++; n = Math.max(1, n); }
+  const a = k === 'week' ? rpWs(n) : k === 'month' ? rpMs(n) : '', t = n === 1 ? { week: '지난주', month: '지난달', year: '지난해' }[k] : k === 'week' ? rvMd(a) + ' 주' : k === 'month' ? `${+a.slice(5, 7)}월` : `${y0 - n}년`;
+  return `<button type="button" class="rp-in" id="rpIn" data-k="${k}" data-n="${n}"><span aria-hidden="true">📖</span><small>${t}<br>보고 보기</small></button>`;
+}
+const rpKg = (K, a, e) => K.filter(r => r.day >= a && r.day <= e).pop();
+const rpKgRow = (q, p) => { if (!q || !p || q === p) return null; const d = Math.round((q.weight - p.weight) * 10) / 10; return ['📏', '체중', d ? `${Math.abs(d).toFixed(1)}kg ${d > 0 ? '늘었어요' : '줄었어요'}. 나만 봐요.` : '그대로예요. 나만 봐요.', [[`${(+p.weight).toFixed(1)}kg → ${(+q.weight).toFixed(1)}kg`, false]]]; };
+async function rpBook(k, n, fc) { /* fc = 「이번 주 집중할 것」을 눌러서 열었다 */
+  if (rpBusy || !state || !state.day) return; const first = !rpEnd, tk = token, day = state.today, y0 = +day.slice(0, 4), btn = byId('rpIn'), lb = first && btn && btn.querySelector('small'), old = first ? null : byId('night'), lt = lb ? lb.innerHTML : '', at = tab; if (first && (!['today', 'mine'].includes(at) || dlgOn() || sheetOpen())) return;
+  if (n == null) n = k === 'year' && y0 < 2027 ? 0 : 1; rpBusy = true; if (lb) lb.innerHTML = '불러오는<br>중…'; if (old) old.querySelector('.nm').classList.add('bk-w');
+  try {
+    const wk = k === 'week', yr = k === 'year', a = yr ? `${y0 - n}-01-01` : wk ? rpWs(n) : rpMs(n), e = yr ? `${y0 - n}-12-31` : wk ? dayAdd(a, 6) : dayAdd(rpMs(n - 1), -1), pa = yr ? `${y0 - n - 1}-01-01` : wk ? dayAdd(a, -7) : rpMs(n + 1), year = p => p < 2026 ? [] : rpc('life_mine_year', { p_token: tk, p_year: p });
+    const [by, ib] = await Promise.all([yr ? Promise.all([year(y0 - n - 1), year(y0 - n)]).then(L => Object.fromEntries(L.flatMap(v => v || []).map(x => [x.day, x]))) : rvRows(dayAdd(pa, -1), e), rpc('life_inbody_get', { p_token: tk }, true).then(ibIn).catch(() => null), mnLoad().catch(() => null)]);
+    if (tk !== token || !state || state.today !== day || (first ? tab !== at || (at === 'today' && pastDay) || rpEnd || dlgOn() || sheetOpen() : byId('night') !== old || old.inert)) return; /* 불러오는 사이 닫았거나 다른 화면으로 갔으면 그만둔다 */
+    const K = ib && !ib.ask && ib.rows || [], S = yr ? rpYearSay(by, y0 - n, K) : wk ? rpWeekSay(by, a) : rpMonthSay(by, a, e, rpPrev(by, pa, a, e)), none = !S.n, vi = RV_V.findIndex(x => x[0] === k);
+    if (wk && !none) { const A = rvStat(by, a, e), B = rvStat(by, pa, dayAdd(a, -1)), ga = A.D.filter(rvGood).length, gb = B.D.filter(rvGood).length, ca = A.D.filter(x => x.c).length, cb = B.D.filter(x => x.c).length; if (ca > 1) S.L.splice(3, 0, ['🙂', '컨디션', ga ? `좋은 날이 ${rvN(ga)} 있었어요.` : `${rvN(ca)} 적어 주셨어요.`, cb > 1 && ga !== gb ? [[`좋은 날 ${gb}일 → ${ga}일`, ga > gb]] : []]); }
+    if (!yr && !none) { const q = rpKgRow(rpKg(K, a, e), rpKg(K, pa, dayAdd(a, -1))); if (q) { const i = S.L.findIndex(x => x[0] === '🌱'); S.L.splice(i < 0 ? S.L.length : i, 0, q); } }
+    if (!yr && !wk && !none && !S.L.some(x => x[3] && x[3].some(v => v[0].includes('→')))) S.L.push(['📖', '지난달과 비교', '두 달 모두 7일 이상 적으면 비교해 드려요.']);
+    if (none) { S.m = 'hug'; S.h = '이때는 기록이 없어요'; S.t = '위 화살표를 누르면 다른 기간을 볼 수 있어요.'; S.L = []; }
+    const far = yr ? y0 - n <= 2026 : a <= '2026-11-01' || (wk ? n >= 50 : n >= 10), name = yr ? y0 - n + '년' + (n ? '' : ' 지금까지') : `${wk ? n === 1 ? '지난주' : '한 주' : +a.slice(5, 7) + '월 한 달'} · ${rvMd(a)}~${rvMd(e)}`, un = yr ? ['지난해', '다음 해'] : wk ? ['전주', '다음 주'] : ['전달', '다음 달'];
+    const nav = `<div class="bk"><h2>보고</h2><div class="rv-g"><i class="pill" style="--n:3;--i:${vi}"></i>${RV_V.map(([q, t]) => `<button type="button" data-bk="${q}" class="${q === k ? 'on' : ''}" aria-pressed="${q === k}">${t}</button>`).join('')}</div><button type="button" id="ntX" aria-label="닫기">✕</button></div><div class="nu-wk"><button type="button" id="bkP" aria-label="${un[0]}"${far ? ' disabled' : ''}>◀</button><b>${name}</b><button type="button" id="bkN" aria-label="${un[1]}"${n <= 1 ? ' disabled' : ''}>▶</button></div>`;
+    rpShow({ name: '보고', nav, still: !first, say: S, mid: none || yr ? '' : wk ? `<div class="wf">${wfHtml(by, a, '')}</div>` : (S.pd ? pdHtml(S.F.top) : '') + miHtml(S.F.kinds), low: wk && n === 1 ? fcBox : k === 'month' && n === 1 ? '<div id="stCard"></div>' : '', go: '닫기', bind: x => {
+      if (!x.querySelector('.n3').children.length) x.querySelector('.n3').remove();
+      if (wk && !none) wfBind(x.querySelector('.wf'), by); if (k === 'month' && !none) { if (first || !old) pdMove(x); miBind(x, S.F.kinds); }
+      if (byId('fcBox')) { fcBind(S.pick); if (fc) byId('fcBox').scrollIntoView({ block: 'center' }); } if (byId('stCard')) { byId('stCard').addEventListener('click', v => { if (v.target.id === 'stStart' && rpEnd) rpEnd(); }, true); loadSt(); } /* 「지금의 나」를 적으러 가면 보고는 닫는다 */
+      x.querySelectorAll('[data-bk]').forEach(b => b.onclick = () => { if (b.dataset.bk !== k) rpBook(b.dataset.bk); }); byId('bkP').onclick = () => rpBook(k, n + 1); byId('bkN').onclick = () => rpBook(k, n - 1);
+    } });
+  } catch (x) { toast(x.message); } finally { rpBusy = false; if (old && old.isConnected) old.querySelector('.nm').classList.remove('bk-w'); if (lb && lb.isConnected) lb.innerHTML = lt; }
+}
+/* 일 년 보고. 보름 넘게 적은 다 지난 달만 견준다: 지난해의 같은 달이 있으면 지난해와, 없으면 그해 앞쪽 달들과 뒤쪽 달들 */
+function rpYearSay(by, y, K) {
+  const t = state.today, mo = (y, m) => { const a = `${y}-${String(m).padStart(2, '0')}-01`, e = dayAdd(rvNext(a), -1); return { m, a, e, done: e < t, s: a > t ? null : rvStat(by, a, e < t ? e : t) }; }, M = Array.from({ length: 12 }, (_, i) => mo(y, i + 1)), P = M.filter(x => x.s && x.s.n), ok = x => x.done && x.s && x.s.n >= 15, F = M.filter(ok), n = P.reduce((a, x) => a + x.s.n, 0);
+  const O = F.map(x => mo(y - 1, x.m)).filter(ok), h = Math.floor(F.length / 2), old = O.length > 0, A = old ? F.filter(x => O.some(o => o.m === x.m)) : F.slice(F.length - h), B = old ? O : F.slice(0, h), D = L => L.flatMap(x => x.s.D), nm = L => L.length > 1 ? `${L[0].m}~${L[L.length - 1].m}월` : `${L[0].m}월`, L = [];
+  const V = A.length && B.length ? rpVs(rpAgg(D(A)), rpAgg(D(B)), old ? '지난해' : nm(B)) : null; if (V) L.push(...V.L);
+  if (V) { const q = rpKgRow(rpKg(K, A[0].a, A[A.length - 1].e), rpKg(K, B[0].a, B[B.length - 1].e)); if (q) L.push(q); } else if (n) L.push(['📖', '비교', '15일 이상 적은 달이 두 번 생기면 비교해 드려요.']);
+  const best = (f, w) => { const v = F.map(f), m = Math.max(...v), i = v.indexOf(m); return v.length > 1 && m > 0 && v.filter(x => x === m).length === 1 ? w(F[i].m, m) : null; }, bx = best(x => x.s.ex, (m, v) => `운동은 ${m}월에 가장 자주 하셨어요. 모두 ${v}일이에요.`), bs = best(x => x.s.nights > 9 ? Math.round(x.s.sleep / 5) * 5 : 0, (m, v) => `잠은 ${m}월에 가장 오래 주무셨어요. 하루 평균 ${chT(v)}이에요.`);
+  if (bx || bs) L.push(['🏅', '가장 좋았던 달', [bx, bs].filter(Boolean).join(' ')]);
+  const top = V && V.top[0], x = P.reduce((a, x) => a + x.s.ex, 0);
+  return { n, L, ...(top || { m: 'best', h: `${y}년에 ${rvN(n)} 기록하셨어요!`, t: x ? `그 가운데 ${rvN(x)}${x > 1 ? '은' : '는'} 운동도 하셨어요.` : '차곡차곡 모이고 있어요.' }), ...(V ? { L: [['🗓️', '어느 달과 비교했나요?', `${old ? `${y}년 ${nm(A)}을 지난해 같은 달과` : `${y}년 ${nm(B)}과 ${nm(A)}을`} 비교했어요.`, [[`모두 ${n}일 기록`, 1]]], ...L] } : {}) };
 }
 /* 일요일 기상을 적은 뒤 한 번. 일요일에 안 열었으면 화요일까지. 한 달이 끝난 주에는 한 달 보고(2027년 1월부터) */
 const rpFree = () => !!token && !!state && !state.wait && !!state.day && !!state.day.wake && tab === 'today' && !pastDay && !document.hidden && !sheetOpen() && !nightEnd && !rpEnd && !stBusy && !stEnd && !mtEnd && !askDone && !jcUp && !dlgOn() && !openSleep() && ['invBg', 'amBg', 'cnBg'].every(k => byId(k).hidden);
-function rpAsk() { if (!state || !state.day || !rpOn() || CAMP_SITE || dowOf(state.today) > 2) return; const ws = dayAdd(state.today, -dowOf(state.today) - 7); if (rpSeen !== ws && store.get('life_rp') !== ws && rpFree()) { const ms = rvSun(ws.slice(0, 7), 0); if (ms >= ML_ALL && rvSun(ws.slice(0, 7), 1) === dayAdd(ws, 7)) rpMonth(ms, ws); else rpWeek(ws, true); } }
+function rpAsk() {
+  if (!state || !state.day || !rpOn() || CAMP_SITE || !rpFree()) return; const t = state.today, ws = dayAdd(t, -dowOf(t) - 7), y = +t.slice(0, 4) - 1;
+  if (dowOf(t) < 3 && rpSeen !== ws && store.get('life_rp') !== ws) { const ms = rvSun(ws.slice(0, 7), 0); if (ms >= ML_ALL && rvSun(ws.slice(0, 7), 1) === dayAdd(ws, 7)) rpMonth(ms, ws); else rpWeek(ws); }
+  else if (y >= 2026 && t.slice(5) < '01-15' && rpYs !== y && store.get('life_rp_y') !== String(y) && rpDay !== t && store.get('life_rp_d') !== t) rpYear(y);
+}
+async function rpYear(y) {
+  if (rpBusy) return; rpBusy = true; const tk = token, day = state.today;
+  try {
+    const L = await Promise.all([y > 2026 ? rpc('life_mine_year', { p_token: tk, p_year: y - 1 }) : [], rpc('life_mine_year', { p_token: tk, p_year: y })]); if (tk !== token || !state || state.today !== day || !rpFree()) return;
+    const S = rpYearSay(Object.fromEntries(L.flatMap(v => v || []).map(x => [x.day, x])), y, []); store.set('life_rp_y', String(rpYs = y)); if (S.n < 15) return;
+    rpShow({ name: `${y}년`, sub: '일 년 보고', say: S, mid: '', go: '🌅 새해도 같이 해요', bind: () => {} });
+  } catch (e) { /* 다음에 다시 */ } finally { rpBusy = false; }
+}
 /* 돌아보기(2026-12-30 룡 「한 주는 매주 쌓이고 그 쌓인 게 한 달이 되고」, 12-31 「오케이」). 한 주 = 일~토. 일 년 = 1월 1일~12월 31일(2027-01-01 룡, 피드백 「일년탭하나 더 만들고 각 영역에 맞게」).
    한 달 = 그 달 첫 일요일부터 다음 달 첫 일요일 앞 토요일까지(운동방 기수와 같다). 셈은 이 폰에서 한다(AI 없음).
    끼니 수는 올린 것만 세서 안 먹은 것처럼 보이므로 말하지 않는다(2026-11-22 룡). 한 달·일 년은 「세 끼를 다 적은 날」만 센다(2027-01-01 룡) */
@@ -4910,128 +5006,128 @@ function rvCmp(A, B, k) {
   const d = A[k] - B[k], t = chT(Math.abs(d)); if (Math.abs(d) < 10) return ['비슷해요'];
   return k === 'sleep' ? [`${t} ${d > 0 ? '늘었어요' : '줄었어요'}`, d > 0 && A.sleep <= 600] : [`${t} ${d < 0 ? '빨라졌어요' : '늦어졌어요'}`, k === 'bed' && d < 0];
 }
-function rvWeekHead(A, B, now) {
-  const wk = now ? '이번 주' : '그 주', be = now ? '지난주보다' : '전주보다', s = rvCmp(A, B, 'sleep')[1] ? chT(A.sleep - B.sleep) : '', e = B.n ? A.ex - B.ex : 0, b = rvCmp(A, B, 'bed')[1] ? chT(B.bed - A.bed) : '';
-  if (!A.n) return now ? '이번 주 첫 기록을<br>기다리고 있어요' : '그 주에는<br>적은 기록이 없어요';
-  if (s && e > 0) return `${be} 하루 ${rvY(s + ' 더')} 자고<br>운동도 ${rvY(rvN(e) + ' 더')} 했어요`;
-  if (s) return `${be} 하루에<br>${rvY(s + ' 더')} 잤어요`;
-  if (e > 0) return `${be} 운동을<br>${rvY(rvN(e) + ' 더')} 했어요`;
-  if (b) return `${be} ${rvY(b + ' 일찍')}<br>잠자리에 들었어요`;
-  return A.ex ? `${wk}에 ${rvY(rvN(A.n))} 기록하고<br>${rvY(rvN(A.ex))} 운동했어요` : `${wk}에 ${rvY(rvN(A.n))}<br>기록했어요`;
-}
-function rvMonthHead(W, all, now, mon) {
-  /* 첫 주와 가장 최근의 다 지난 주를 견준다. 지나는 중인 주는 운동 날수가 덜 차서 견주지 않는다 */
-  const L = W.filter(x => x.done && x.s.n >= 3), a = L[0], z = L[L.length - 1], m = now ? '이번 달' : mon + '월';
-  if (!all.n) return now ? '이번 달 첫 기록을<br>기다리고 있어요' : m + '에는<br>적은 기록이 없어요';
-  if (a && z !== a) {
-    const s = rvCmp(z.s, a.s, 'sleep')[1] ? chT(z.s.sleep - a.s.sleep) : '', e = z.s.ex - a.s.ex, x = `${a.s.ex}일에서 ${z.s.ex}일로`;
-    if (s && e > 0) return `첫 주보다 ${rvY(s + ' 더')} 자고<br>운동은 ${rvY(x)} 늘었어요`;
-    if (s) return `첫 주보다 하루에<br>${rvY(s + ' 더')} 자고 있어요`;
-    if (e > 0) return `첫 주보다 운동이<br>${rvY(x)} 늘었어요`;
-  }
-  return all.ex ? `${m}에 ${rvY(rvN(all.n))} 기록하고<br>${rvY(rvN(all.ex))} 운동했어요` : `${m}에 ${rvY(rvN(all.n))}<br>기록했어요`;
-}
 const rvMeal = x => ['breakfast', 'lunch', 'dinner'].filter(k => (x.r.meals || []).includes(k)).length, rvGood = x => x.c >= 4;
-/* 일 년: 고른 영역 하나의 한마디·큰 숫자·달 막대 열둘·하루 한 칸. M = 달마다의 셈, K = 그해에 적은 체중 */
-function rvArea(k, M, all, K, now, y, kAsk) {
-  const Y = now ? '올해' : y + '년', D = all.D, P = M.filter(x => x.s), full = P.filter(x => x.done && x.s.n >= 15), a = full[0], z = full[full.length - 1], two = a && z !== a; /* 견주는 것은 보름 넘게 적은, 다 지난 달끼리 */
-  const day = (x, f) => x.s.D.filter(f).length, top = (v, t) => { const q = v.filter(x => x), m = Math.max(...q); return q.length > 1 && q.filter(x => x === m).length === 1 ? t(v.indexOf(m) + 1) : ''; }, none = now ? '첫 기록을<br>적어 보세요' : `${Y}에는<br>기록이 없어요`, grow = (f, t) => two && day(z, f) > day(a, f) ? `한 달에 ${t}이<br>${rvY(`${day(a, f)}일에서 ${day(z, f)}일로`)} 늘었어요` : '';
+/* 한 달·일 년: 고른 영역 하나의 한마디·큰 숫자·막대(주 또는 달)·하루 한 칸. M = 막대마다의 셈 { m, a 첫날, e 끝날, done, s }, K = 그 기간에 적은 체중, yr = 일 년인가 */
+const rvW = i => ['첫 주', '둘째 주', '셋째 주', '넷째 주', '다섯째 주'][i - 1];
+function rvArea(k, M, all, K, now, y, kAsk, yr = true, mon = 0) {
+  const Y = yr ? now ? '올해' : y + '년' : now ? '이번 달' : mon + '월', u = m => yr ? m + '월' : rvW(m), D = all.D, P = M.filter(x => x.s), full = P.filter(x => x.done && x.s.n >= (yr ? 15 : 3)), a = full[0], z = full[full.length - 1], two = a && z !== a; /* 견주는 것은 보름 넘게 적은 다 지난 달끼리, 사흘 넘게 적은 다 지난 주끼리 */
+  const day = (x, f) => x.s.D.filter(f).length, top = (v, t) => { const q = v.filter(x => x), m = Math.max(...q); return q.length > 1 && q.filter(x => x === m).length === 1 ? t(v.indexOf(m) + 1) : ''; }, none = now ? '첫 기록을<br>적어 보세요' : `${Y}에는<br>기록이 없어요`, grow = (f, t, e) => two && day(z, f) > day(a, f) ? `${t}${u(a.m)}엔 ${day(a, f)}일,<br>${u(z.m)}엔 ${rvY(day(z, f) + '일')}${e}` : '';
   if (k === 'sleep') {
-    const v = M.map(x => x.s && x.s.sleep || null), up = two && rvCmp(z.s, a.s, 'sleep')[1];
-    return { h: !all.sleep ? none : up ? `${a.m}월보다 하루에<br>${rvY(chT(z.s.sleep - a.s.sleep) + ' 더')} ${now ? '자고 있어요' : '잤어요'}` : `${now ? Y : Y + '에는'} 하루 평균<br>${rvY(chT(all.sleep))} 잤어요`, l: '하루 평균 잔 시간', b: all.sleep ? chT(all.sleep) : '-', v, f: x => { x = Math.round(x / 5) * 5; return `${Math.floor(x / 60)}:${String(x % 60).padStart(2, '0')}`; }, n: top(v, m => `가장 많이 잔 달은 ${m}월이에요.`), p: '한 칸이 하루예요. 진할수록 많이 잤어요.', c: x => !x.len ? 0 : x.len < 330 ? 1 : x.len < 390 ? 2 : x.len < 450 ? 3 : 4 };
+    const v = M.map(x => x.s && x.s.sleep ? Math.round(x.s.sleep / 5) * 5 : null), up = two && rvCmp(z.s, a.s, 'sleep')[1];
+    return { h: !all.sleep ? all.n ? '아직 잠 기록이<br>없어요' : none : up ? `${u(a.m)}보다 ${u(z.m)}에<br>하루 ${rvY(chT(z.s.sleep - a.s.sleep) + ' 더')} 잤어요` : `${now ? Y : Y + '에는'} 하루 평균<br>${rvY(chT(all.sleep))} 잤어요`, l: '하루 평균 잔 시간', b: all.sleep ? chT(all.sleep) : '-', v, f: x => { x = Math.round(x / 5) * 5; return `${Math.floor(x / 60)}:${String(x % 60).padStart(2, '0')}`; }, n: top(v, m => yr ? `가장 많이 잔 달은 ${m}월이에요.` : `${rvW(m)}에 가장 많이 잤어요.`), p: '한 칸이 하루예요. 진할수록 많이 잤어요.', c: x => !x.len ? 0 : x.len < 330 ? 1 : x.len < 390 ? 2 : x.len < 450 ? 3 : 4 };
   }
   if (k === 'kg') {
-    const v = M.map(x => { const q = K.filter(r => +r.day.slice(5, 7) === x.m).pop(); return q ? +q.weight : null; }), q = K.length ? K[K.length - 1] : null, d = K.length > 1 ? Math.round((q.weight - K[0].weight) * 10) / 10 : 0;
-    return { h: kAsk === 'err' ? '체중을<br>불러오지 못했어요' : kAsk ? '하루에 한 번 적기로 바꾸면<br>체중이 여기에 모여요' : !q ? (now ? '체중을 적으면<br>여기에 모여요' : none) : K.length < 2 ? `${rvMdK(q.day)}에는<br>${rvY((+q.weight).toFixed(1) + 'kg')}이었어요` : d ? `${rvMdK(K[0].day)}보다<br>${rvY(Math.abs(d).toFixed(1) + 'kg')} ${d > 0 ? '늘었어요' : '줄었어요'}` : `${rvMdK(K[0].day)}과<br>같아요`, l: now ? '가장 최근 체중' : '그해 마지막 체중', b: q ? (+q.weight).toFixed(1) + 'kg' : '-', v, f: x => x.toFixed(1), n: kAsk === 'err' ? '잠시 뒤에 다시 열어 주세요.' : kAsk ? '「한 주」의 체중 칸에서 새 동의에 체크하고 적으면 여기에 그래프가 나와요.' : '달마다 마지막으로 적은 체중이에요. 나만 볼 수 있어요.' };
+    const v = M.map(x => { const q = K.filter(r => r.day >= x.a && r.day <= x.e).pop(); return q ? +q.weight : null; }), q = K.length ? K[K.length - 1] : null, d = K.length > 1 ? Math.round((q.weight - K[0].weight) * 10) / 10 : 0;
+    return { h: kAsk === 'err' ? '체중을<br>불러오지 못했어요' : kAsk ? '하루에 한 번 적기로 바꾸면<br>체중이 여기에 모여요' : !q ? (now ? '체중을 적으면<br>여기에 모여요' : none) : K.length < 2 ? `${rvMdK(q.day)}에는<br>${rvY((+q.weight).toFixed(1) + 'kg')}이었어요` : d ? `${rvMdK(K[0].day)}보다<br>${rvY(Math.abs(d).toFixed(1) + 'kg')} ${d > 0 ? '늘었어요' : '줄었어요'}` : `${rvMdK(K[0].day)}과<br>같아요`, l: now ? '가장 최근 체중' : yr ? '그해 마지막 체중' : '그달 마지막 체중', b: q ? (+q.weight).toFixed(1) + 'kg' : '-', v, f: x => x.toFixed(1), n: kAsk === 'err' ? '잠시 뒤에 다시 열어 주세요.' : kAsk ? '「한 주」의 「체중」에서 새 동의에 체크하고 적으면 여기에 그래프가 나와요.' : `${yr ? '달' : '주'}마다 마지막으로 적은 체중이에요. 나만 볼 수 있어요.` };
   }
   const f = k === 'ex' ? x => x.ex : k === 'meal' ? x => rvMeal(x) === 3 : rvGood, v = P.map(x => x.s.n ? day(x, f) : null), N = D.filter(f).length, w = k === 'meal' ? D.filter(x => rvMeal(x)).length : N, r = { v, f: x => x + '일', b: N + '일' };
-  while (v.length < 12) v.push(null);
-  if (k === 'ex') return { ...r, h: !all.n ? none : grow(f, '운동한 날') || (N ? `${now ? Y : Y + '에'} ${rvY(rvN(N))}<br>운동했어요` : now ? '올해 첫 운동을<br>적어 보세요' : `${Y}에는<br>운동 기록이 없어요`), l: '운동한 날', n: top(v, m => `${m}월에 가장 자주 운동했어요.`), p: '한 칸이 하루예요. 칠한 칸은 운동한 날이에요.', c: x => x.ex ? 4 : 0 };
-  if (k === 'meal') return { ...r, h: !w ? none : `${Y} 식사를<br>${rvY(rvN(w))} 기록했어요`, l: '세 끼를 다 적은 날', n: '기록한 날만 셌어요.', p: '한 칸이 하루예요. 진할수록 여러 끼를 적었어요.', c: x => [0, 1, 2, 4][rvMeal(x)] };
+  while (v.length < M.length) v.push(null);
+  if (k === 'ex') return { ...r, h: !all.n ? none : grow(f, '', ' 운동했어요') || (N ? `${now ? Y : Y + '에'} 운동한 날이<br>${rvY(N + '일')} 있어요` : now ? `${Y} 첫 운동을<br>적어 보세요` : `${Y}에는<br>운동 기록이 없어요`), l: '운동한 날', n: top(v, m => `${u(m)}에 가장 자주 운동했어요.`), p: '한 칸이 하루예요. 칠한 칸은 운동한 날이에요.', c: x => x.ex ? 4 : 0 };
+  if (k === 'meal') return { ...r, h: !w ? none : `${now ? Y : Y + '에'} 식사를 적은 날이<br>${rvY(rvN(w))}이에요`.replace('하루</em>이에요', '하루</em>예요'), l: '세 끼를 다 적은 날', n: '기록한 날만 셌어요.', p: '한 칸이 하루예요. 진할수록 끼니를 많이 적은 날이에요.', c: x => [0, 1, 2, 4][rvMeal(x)] };
   const g = avg(D.filter(x => rvGood(x) && x.len).map(x => x.len)), gn = D.filter(x => rvGood(x) && x.len).length;
-  return { ...r, h: !all.cond ? none : grow(f, '컨디션 좋은 날') || (N ? `${Y} 컨디션 좋은 날이<br>${rvY(rvN(N))} 있었어요` : `${Y} 컨디션을<br>${rvY(rvN(D.filter(x => x.c).length))} 기록했어요`), l: '컨디션이 좋았던 날', n: gn >= 5 ? `컨디션이 좋았던 날은 평균 ${chT(g)} 잤어요.` : '', p: '한 칸이 하루예요. 진할수록 컨디션이 좋았어요.', c: x => x.c ? Math.max(1, Math.min(4, Math.round(x.c) - 1)) : 0 };
+  return { ...r, h: !all.cond ? none : grow(f, '좋은 날이 ', '이었어요') || (N ? `${Y} 컨디션 좋은 날이<br>${rvY(rvN(N))} 있었어요` : `${Y} 컨디션을<br>${rvY(rvN(D.filter(x => x.c).length))} 기록했어요`), l: '컨디션이 좋았던 날', n: gn >= 5 ? `컨디션이 좋았던 날은 평균 ${chT(g)} 잤어요.` : '', p: '한 칸이 하루예요. 진할수록 컨디션이 좋았어요.', c: x => x.c ? Math.max(1, Math.min(4, Math.round(x.c) - 1)) : 0 };
 }
 /* 보통 몇 시에 자고 일어나나(2027-01-01 룡 「퍼센트로 해버리면 어렵잖아 … 평균적으로 자는 시간, 일어나는 시간 … 그래프로」). 막대 위 = 잔 시각, 아래 = 일어난 시각 */
 const rvNights = D => D.filter(x => x.len).map(x => { const b = (x.w - x.len + 1440) % 1440, s = b < 720 ? b + 1440 : b; return { day: x.day, b: s, e: s + x.len }; });
 const rvHM = m => { m = Math.round(m / 5) * 5 % 1440; return `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')}`; };
-function rvBeds(D, C, n, now) { /* C = 막대 하나씩(없으면 null), n = 0이면 일 년(달마다 글자), 아니면 한 달의 주 수 */
+function rvBeds(D, C, n, now, lb, more) { /* C = 막대 하나씩(없으면 null), n = 0이면 일 년(달마다 글자), 아니면 한 달의 주 수. lb = 한 주의 요일 글자, more = 그래프 아래에 더할 글 */
   const N = rvNights(D), L = C.filter(Boolean); if (N.length < 3) return N.length && now ? '<div class="card rv-c"><p class="sub" style="margin:0">잠을 3일 적으면 보통 몇 시에 자고 일어나는지 여기에 나와요.</p></div>' : '';
   const b = avg(N.map(x => x.b)), e = avg(N.map(x => x.e)), lo = Math.min(...L.map(x => x.b)), hi = Math.max(...L.map(x => x.e)), H = n ? 128 : 104, pd = n ? 4 : 18, Y = m => (pd + (m - lo) / (hi - lo) * H).toFixed(1);
   const line = (m, t) => `<u style="top:${Y(m)}px"></u><small style="top:${Y(m) - 9}px">${t}</small>`;
   return `<div class="card rv-c"><div class="rv-t"><div><small class="sub">보통 자는 시각</small><b>${rvT(b)}</b></div><div><small class="sub">보통 일어나는 시각</small><b>${rvT(e)}</b></div></div>
-    <div class="rv-b${n ? ' m' : ''}" role="img" aria-label="${n ? '날' : '달'}마다 자고 일어난 시각. 보통 ${rvT(b)}에 자고 ${rvT(e)}에 일어남" style="height:${H + pd * 2}px">${n ? line(b, rvHM(b)) + line(e, rvHM(e)) : ''}<div style="grid-template-columns:repeat(${C.length},1fr)">${C.map(x => `<span>${x ? `<i style="top:${Y(x.b)}px;height:${(Y(x.e) - Y(x.b)).toFixed(1)}px"></i>${n ? '' : `<small${rvHM(x.b).length > 4 ? ' class="w"' : ''} style="top:${Y(x.b) - 17}px">${rvHM(x.b)}</small><small${rvHM(x.e).length > 4 ? ' class="w"' : ''} style="top:${+Y(x.e) + 1}px">${rvHM(x.e)}</small>`}` : ''}</span>`).join('')}</div></div>
-    <div class="rv-l${n ? ' m' : ''}" style="grid-template-columns:repeat(${n || 12},1fr)">${Array.from({ length: n || 12 }, (_, i) => `<span>${i + 1}${n ? '주' : ''}</span>`).join('')}</div>
-    <p class="sub">막대 위쪽이 잔 시각, 아래쪽이 일어난 시각이에요.${n ? ' 끝이 가지런할수록 규칙적으로 잔 거예요.' : ''}</p>${mnLine(D[0].day, D[D.length - 1].day)}</div>`;
+    <div class="rv-b${n ? ' m' : ''}" role="img" aria-label="${n || lb ? '날' : '달'}마다 자고 일어난 시각. 보통 ${rvT(b)}에 자고 ${rvT(e)}에 일어남" style="height:${H + pd * 2}px">${n ? line(b, rvHM(b)) + line(e, rvHM(e)) : ''}<div style="grid-template-columns:repeat(${C.length},1fr)">${C.map(x => `<span>${x ? `<i style="top:${Y(x.b)}px;height:${(Y(x.e) - Y(x.b)).toFixed(1)}px"></i>${n ? '' : `<small${rvHM(x.b).length > 4 ? ' class="w"' : ''} style="top:${Y(x.b) - 17}px">${rvHM(x.b)}</small><small${rvHM(x.e).length > 4 ? ' class="w"' : ''} style="top:${+Y(x.e) + 1}px">${rvHM(x.e)}</small>`}` : ''}</span>`).join('')}</div></div>
+    <div class="rv-l${n ? ' m' : ''}" style="grid-template-columns:repeat(${lb ? lb.length : n || 12},1fr)">${lb ? lb.map(x => `<span>${x}</span>`).join('') : Array.from({ length: n || 12 }, (_, i) => `<span>${i + 1}${n ? '주' : ''}</span>`).join('')}</div>
+    <p class="sub">막대 위쪽 끝이 잠든 시각, 아래쪽 끝이 일어난 시각이에요.${n ? ' 막대 끝이 나란하면 비슷한 때에 자고 일어난 거예요.' : ''}</p>${more || ''}${mnLine(D[0].day, D[D.length - 1].day)}</div>`;
 }
-/* 영역 단추와 그 아래 카드. 단추를 누르면 이 안만 다시 그린다 */
-function rvYear(M, all, K, now, y, kAsk) {
-  const A = rvArea(rvK, M, all, K, now, y, kAsk), V = A.v.filter(x => x != null), hi = Math.max(...V), lo = rvK === 'kg' ? Math.min(...V) - Math.max(1, (hi - Math.min(...V)) * .6) : rvK === 'sleep' ? Math.min(300, ...V) - 30 : 0, far = M.filter(x => x.s).length;
-  const nm = RV_A.find(x => x[0] === rvK)[1], by = Object.fromEntries(all.D.map(x => [x.day, x]));
-  return { h: A.h, c: `<div class="card rv-c"><small class="sub">${A.l}</small><b class="rv-big">${A.b}</b>
-    <div class="rv-y" role="img" aria-label="${nm} 달마다. ${A.v.map((x, i) => x == null ? '' : `${i + 1}월 ${A.f(x)}`).filter(Boolean).join(', ') || '기록 없음'}">${A.v.map((x, i) => `<div>${x == null ? '<i class="no"></i>' : `<small>${A.f(x)}</small><i${x === hi && V.length > 1 && rvK !== 'kg' ? ' class="on"' : ''} style="height:${hi > lo ? Math.max(4, (x - lo) / (hi - lo) * 84).toFixed(0) : 4}px"></i>`}<span${i >= far ? ' class="nx"' : ''}>${i + 1}</span></div>`).join('')}</div>${A.n ? `<p class="sub">${A.n}</p>` : ''}</div>`
-    + (rvK === 'sleep' ? rvBeds(all.D, M.map(x => { const q = x.s ? rvNights(x.s.D) : []; return q.length ? { b: avg(q.map(v => v.b)), e: avg(q.map(v => v.e)) } : null; }), 0, now) : '') + (A.p ? `<div class="card rv-c"><p class="sub" style="margin:0 0 8px">${A.p}</p><div class="rv-x" role="img" aria-label="${nm} 날마다 본 일 년">${M.map(x => `<span>${x.m}월</span>${Array.from({ length: 31 }, (_, i) => { const d = `${y}-${String(x.m).padStart(2, '0')}-${String(i + 1).padStart(2, '0')}`; return i >= x.len ? '<i class="z"></i>' : by[d] ? `<i class="l${A.c(by[d])}"></i>` : '<i class="nx"></i>'; }).join('')}`).join('')}</div></div>` : '') };
+/* 막대 그림. L = 막대 아래 글자, o = { cls, on(i) 진한 막대, tap(i) 누르면 붙일 속성 } */
+function rvBars(v, f, L, nm, o) {
+  const V = v.filter(x => x != null), hi = Math.max(...V), lo = o.kg ? Math.min(...V) - Math.max(1, (hi - Math.min(...V)) * .6) : o.sl ? Math.min(300, ...V) - 30 : 0;
+  return `<div class="rv-y ${o.cls || ''}" style="--c:${v.length}"${o.tap ? '' : ' role="img"'} aria-label="${nm}. ${v.map((x, i) => x == null ? '' : `${L[i]} ${f(x)}`).filter(Boolean).join(', ') || '기록 없음'}">${v.map((x, i) => { const q = `${x == null ? '<i class="no"></i>' : `<small>${f(x)}</small><i${x === hi && V.length > 1 && !o.kg ? ' class="on"' : ''} style="height:${hi > lo ? Math.max(4, (x - lo) / (hi - lo) * (o.h || 84)).toFixed(0) : 4}px"></i>`}<span${o.nx && o.nx(i) ? ' class="nx"' : ''}>${o.lb ? o.lb[i] : L[i]}</span>`, t = o.tap && o.tap(i); return o.tap ? `<button type="button"${t || ' disabled'} aria-label="${L[i]} ${x == null ? '기록 없음' : f(x)}">${q}</button>` : `<div>${q}</div>`; }).join('')}</div>`;
+}
+/* 영역 단추와 그 아래 카드(한 달 · 일 년). 단추를 누르면 이 안만 다시 그린다 */
+function rvYear(M, all, K, now, y, kAsk, yr = true, mon = 0, by0 = {}) {
+  const A = rvArea(rvK, M, all, K, now, y, kAsk, yr, mon), far = M.filter(x => x.s).length, nm = RV_A.find(x => x[0] === rvK)[1], by = Object.fromEntries(all.D.map(x => [x.day, x])), N = d => { const q = rvNights(d); return q.length ? { b: avg(q.map(v => v.b)), e: avg(q.map(v => v.e)) } : null; };
+  let c = `<div class="card rv-c"><small class="sub">${A.l}</small><b class="rv-big">${A.b}</b>${rvBars(A.v, A.f, M.map(x => x.m + (yr ? '월' : '주')), `${nm} ${yr ? '달' : '주'}마다`, { cls: yr ? '' : 'wk', kg: rvK === 'kg', sl: rvK === 'sleep', lb: yr ? M.map(x => x.m) : null, nx: i => i >= far, tap: yr ? null : i => M[i].s ? ` data-rw="${M[i].a}"` : '' })}${A.n ? `<p class="sub">${A.n}</p>` : ''}${yr ? '' : '<p class="sub">막대를 누르면 그 주 기록이 보여요.</p>'}</div>`;
+  if (rvK === 'sleep') { if (yr) c += rvBeds(all.D, M.map(x => x.s ? N(x.s.D) : null), 0, now); else { const q = Object.fromEntries(rvNights(all.D).map(x => [x.day, x])), k = M.length * 7; c += rvBeds(all.D, Array.from({ length: k }, (_, i) => q[dayAdd(M[0].a, i)] || null), M.length, now); } }
+  if (rvK === 'meal' && !yr) c += rvFoods(by0, M[0].a, all.D.length ? all.D[all.D.length - 1].day : M[0].a);
+  if (A.p) c += `<div class="card rv-c"><p class="sub" style="margin:0 0 8px">${A.p}</p>${yr ? `<div class="rv-x" role="img" aria-label="${nm} 날마다 본 일 년">${M.map(x => `<span>${x.m}월</span>${Array.from({ length: 31 }, (_, i) => { const d = dayAdd(x.a, i); return i >= x.len ? '<i class="z"></i>' : by[d] ? `<i class="l${A.c(by[d])}"></i>` : '<i class="nx"></i>'; }).join('')}`).join('')}</div>` : `<div class="rv-m" role="img" aria-label="${nm} 날마다 본 한 달"><span></span>${[...'일월화수목금토'].map(x => `<span>${x}</span>`).join('')}${M.map(x => `<span>${x.m}주</span>${[0, 1, 2, 3, 4, 5, 6].map(i => { const d = by[dayAdd(x.a, i)]; return `<i class="${d ? 'l' + A.c(d) : 'nx'}"></i>`; }).join('')}`).join('')}</div>`}</div>`;
+  return { h: A.h, c };
+}
+/* 많이 드신 음식(글로 적은 것만). 두 번 넘게 드신 것이 없으면 안 보인다 */
+function rvFoods(by, from, to) {
+  const T = rpOn() ? fdSum(by, from, to).top.filter(x => x.c > 1).slice(0, 6) : []; if (!T.length) return '';
+  return `<div class="card rv-c"><small class="sub">자주 먹은 음식</small><div class="rv-f">${T.map(x => `<span>${x.i} ${esc(x.n)} <small>${x.c}번</small></span>`).join('')}</div><p class="sub">글로 적은 것만 셌어요.</p></div>`;
+}
+/* 한 주: 고른 영역 하나. A = 이 주, B = 전주(지나는 중이면 같은 요일까지), can(d) = 고칠 수 있는 날 */
+function rvWeekPart(A, B, by, K, now, from, part, can, kAsk) {
+  const k = rvK, t = state.today, all = [0, 1, 2, 3, 4, 5, 6].map(i => dayAdd(from, i)), at = Object.fromEntries(A.D.map(x => [x.day, x])), W = '이번 주', wk = now ? W : '그 주', be = now ? '지난주보다' : '전주보다', tap = d => can(d) ? ` data-rd="${d}"` : '', none = now ? '이번 주 첫 기록을<br>적어 보세요' : '그 주에는<br>적은 기록이 없어요';
+  const vs = (c, pre = be) => c[0] ? `<small class="rv-v${c[1] ? ' up' : ''}">${c[0] === '같아요' || c[0] === '비슷해요' ? pre.replace('보다', '와') : pre} ${c[0]}</small>` : '', big = (l, b, v) => `<small class="sub">${l}</small><b class="rv-big">${b}</b>${v || ''}`, card = x => `<div class="card rv-c">${x}</div>`;
+  const dots = f => `<div class="rv-d">${all.map(d => { const x = at[d], [on, s, say] = x ? f(x) : [0, '', '아직']; return `<button type="button"${tap(d) || ' disabled'} aria-label="${WF_W(d)}요일 ${say}${can(d) ? '. 고치기' : ''}"><i class="${on ? 'on' : ''}">${s}</i><span class="${d === t ? 'td' : ''}">${WF_W(d)}</span></button>`; }).join('')}</div>`, edit = all.some(can) ? '<p class="sub">날짜를 누르면 고칠 수 있어요.</p>' : '', part2 = part && B.n ? '<p class="sub">지난주도 같은 요일까지만 세어 비교했어요.</p>' : '';
+  if (k === 'sleep') {
+    const s = rvCmp(A, B, 'sleep'), b = rvCmp(A, B, 'bed'), w = rvCmp(A, B, 'wake'), hm = x => { x = Math.round(x / 5) * 5; return `${Math.floor(x / 60)}:${String(x % 60).padStart(2, '0')}`; }, q = Object.fromEntries(rvNights(A.D).map(x => [x.day, x])), eq = c => c[0] === '비슷해요', sh = c => c[0].replace('빨라졌어요', '일찍').replace('늦어졌어요', '늦게'), say = eq(b) && eq(w) ? `${be.replace('보다', '와')} 비슷한 때에 자고 일어났어요.` : eq(w) ? `${be} ${sh(b)} 잤어요. 일어난 때는 비슷해요.` : eq(b) ? `${be} ${sh(w)} 일어났어요. 잠든 때는 비슷해요.` : `${be} ${sh(b)} 자고 ${sh(w)} 일어났어요.`;
+    return { h: !A.sleep ? A.n ? '아직 잠 기록이<br>없어요' : none : s[1] ? `${be} 하루에<br>${rvY(chT(A.sleep - B.sleep) + ' 더')} 잤어요` : b[1] ? `${be} ${rvY(chT(B.bed - A.bed) + ' 일찍')}<br>잠자리에 들었어요` : `${wk} 하루 평균<br>${rvY(chT(A.sleep))} 잤어요`,
+      c: card(big('하루 평균 잔 시간', A.sleep ? chT(A.sleep) : '-', vs(s)) + rvBars(all.map(d => at[d] && at[d].len || null), hm, all.map(d => WF_W(d) + '요일'), '날마다 잔 시간', { cls: 'n7', sl: 1, lb: all.map(WF_W), nx: i => all[i] > t, tap: i => tap(all[i]) }) + edit + part2)
+        + rvBeds(A.D, all.map(d => q[d] || null), 0, now, all.map(WF_W), b[0] && w[0] ? `<p class="sub">${say}</p>` : '') };
+  }
+  if (k === 'ex') {
+    const c = rvCmp(A, B, 'ex');
+    return { h: !A.n ? none : c[1] ? `${be} 운동을<br>${rvY(rvN(A.ex - B.ex) + ' 더')} 했어요` : A.ex ? `${wk}에 ${rvY(rvN(A.ex))}<br>운동했어요` : now ? '이번 주 첫 운동을<br>적어 보세요' : '그 주에는<br>운동 기록이 없어요',
+      c: card(big('운동한 날', A.ex + '일', A.ex ? vs(c) : '') + dots(x => [x.ex, x.ex ? '✓' : '', x.ex ? '운동함' : '운동 기록 없음']) + edit + part2 + (now ? `<div class="nu-sh rv-o"><span>이번 주 운동 <b id="nuGoal">${state.me.off ? '휴무' : `${state.week}/${state.me.goal}일`}</b></span><button type="button" id="goalBtn">목표 · 휴무 바꾸기</button></div><div id="goalBox"></div>` : '')) };
+  }
+  if (k === 'meal') {
+    const n = A.D.filter(x => rvMeal(x)).length, n3 = A.D.filter(x => rvMeal(x) === 3).length, wf = rpOn() && Object.values(by).some(x => x.foods), F = wf ? fdSum(by, from, all[6]) : null;
+    return { h: !n ? A.n ? '아직 식사 기록이<br>없어요' : none : `${wk}에 식사를<br>${rvY(rvN(n))} 기록했어요`,
+      c: (wf ? card(`<b class="wf-t">${wk}에 먹은 것</b><div id="wfBox">${wfHtml(by, from, t)}</div>`) : '') + card(`<div class="rv-t"><div><small class="sub">세 끼를 다 적은 날</small><b>${n3}일</b></div>${F ? `<div><small class="sub">채소를 먹은 끼니</small><b>${F.veg}끼</b></div>` : ''}</div>${dots(x => [rvMeal(x) === 3, rvMeal(x) === 3 ? '✓' : '', rvMeal(x) === 3 ? '세 끼 다 적음' : ''])}${edit}<p class="sub">기록한 것만 셌어요.</p>`) + rvFoods(by, from, all[6]) };
+  }
+  if (k === 'cond') {
+    const G = A.D.filter(rvGood), c = rvCmp(A, B, 'cond'), cn = A.D.filter(x => x.c).length, g = G.filter(x => x.len), o = A.D.filter(x => x.c && !rvGood(x) && x.len), gs = avg(g.map(x => x.len)), os = avg(o.map(x => x.len));
+    return { h: !cn ? A.n ? '아직 컨디션 기록이<br>없어요' : none : c[1] ? `${be} 컨디션이<br>${rvY('좋아졌어요')}` : G.length ? `컨디션 좋은 날이<br>${rvY(rvN(G.length))} 있었어요` : `${wk} 컨디션을<br>${rvY(rvN(cn))} 기록했어요`,
+      c: card(big('컨디션이 좋았던 날', cn ? G.length + '일' : '-', vs(c)) + dots(x => [0, x.c ? CF5[Math.round(x.c) - 1] : '', x.c ? CN5[Math.round(x.c) - 1] : '컨디션 기록 없음']) + edit + part2) + (g.length > 1 && o.length > 1 && gs - os >= 20 ? card(`<p style="margin:0">컨디션이 좋았던 날엔 다른 날보다 ${chT(gs - os)} 더 잤어요.</p>`) : '') };
+  }
+  const q = K[K.length - 1], dk = K.length > 1 ? Math.round((q.weight - K[0].weight) * 10) / 10 : 0;
+  return { h: kAsk === 'err' ? '체중을<br>불러오지 못했어요' : !q ? now ? '이번 주 체중은<br>아직이에요' : '그 주에는<br>적은 체중이 없어요' : dk ? `${rvMdK(K[0].day)}보다<br>${rvY(Math.abs(dk).toFixed(1) + 'kg')} ${dk > 0 ? '늘었어요' : '줄었어요'}` : `${rvMdK(q.day)}에는<br>${rvY((+q.weight).toFixed(1) + 'kg')}이었어요`,
+    c: now ? '<div id="ibTop"></div><div id="ibLow"></div>' : card(big('그 주 마지막 체중', q ? (+q.weight).toFixed(1) + 'kg' : '-') + (K.length > 1 ? K.map(r => `<div class="rv-r"><span>${rvMd(r.day)}</span><b>${(+r.weight).toFixed(1)}kg</b><em></em></div>`).join('') : '') + '<p class="sub">🔒 숫자는 나만 봐요.</p>') };
 }
 async function renderRv(openDay, stale) {
   const t = state.today, ws = dayAdd(t, -dowOf(t)); if (openDay) { rvView = 'week'; rvC = {}; }
   const wk = rvView === 'week', yr = rvView === 'year', vi = RV_V.findIndex(x => x[0] === rvView), y = +t.slice(0, 4) - rvBack, mo = ws.slice(0, 7), from = yr ? y + '-01-01' : wk ? dayAdd(ws, -7 * mineBack) : rvSun(mo, -rvM), end = yr ? y + '-12-31' : wk ? dayAdd(from, 6) : dayAdd(rvSun(mo, 1 - rvM), -1), to = end < t ? end : t, now = end >= t;
   const lab = d => { const f = rvSun(d.slice(0, 7), 0); return `${+d.slice(5, 7)}월 ${rvDiff(f, d) / 7 + 1}주`; };
   const head = h => `<div class="nu-head rv"><div class="nu-bar"><h1>돌아보기</h1><div class="rv-g"><i class="pill" style="--n:3;--i:${vi}"></i>${RV_V.map(([k, n]) => `<button type="button" data-rv="${k}" class="${rvView === k ? 'on' : ''}" aria-pressed="${rvView === k}">${n}</button>`).join('')}</div></div>
-    <div class="nu-wk"><button type="button" id="wkPrev" aria-label="${yr ? '지난해' : wk ? '지난주' : '지난달'}"${(yr ? y <= 2026 : wk ? mineBack >= 50 : rvM >= 10) ? ' disabled' : ''}>◀</button><b>${yr ? y + '년' : `${wk ? lab(from) : +from.slice(5, 7) + '월 한 달'} · ${rvMd(from)}~${rvMd(end)}`}</b><button type="button" id="wkNext" aria-label="${yr ? '다음 해' : wk ? '다음 주' : '다음 달'}"${now ? ' disabled' : ''}>▶</button></div><div class="rv-h">${h}</div></div>`;
+    <div class="nu-wk"><button type="button" id="wkPrev" aria-label="${yr ? '지난해' : wk ? '지난주' : '지난달'}"${(yr ? y <= 2026 : wk ? mineBack >= 50 : rvM >= 10) ? ' disabled' : ''}>◀</button><b>${yr ? y + '년' : `${wk ? lab(from) : +from.slice(5, 7) + '월 한 달'} · ${rvMd(from)}~${rvMd(end)}`}</b><button type="button" id="wkNext" aria-label="${yr ? '다음 해' : wk ? '다음 주' : '다음 달'}"${now ? ' disabled' : ''}>▶</button></div><div class="rv-hr"><div class="rv-h">${h}</div>${rpRow(wk ? 'week' : yr ? 'year' : 'month', from)}</div></div>`;
   const nav = () => {
     $app.querySelectorAll('[data-rv]').forEach(b => b.onclick = () => { if (rvView === b.dataset.rv) return; rvWas = vi; rvView = b.dataset.rv; rvAt = Date.now(); window.scrollTo(0, 0); renderMine(); });
     const p = $app.querySelector('.rv-g .pill'), ms = Date.now() - rvAt, a = ms < 450 && p && moGo(p, [{ transform: `translateX(${rvWas * 100}%)` }, { transform: `translateX(${vi * 100}%)` }], 450); if (a) a.currentTime = ms; /* 불러온 뒤 다시 그려도 이어서 움직인다 */
     const go = n => { if (yr) rvBack = Math.max(0, rvBack + n); else if (wk) mineBack = Math.max(0, mineBack + n); else rvM = Math.max(0, rvM + n); renderMine(); };
-    byId('wkPrev').onclick = () => go(1); byId('wkNext').onclick = () => go(-1);
+    byId('wkPrev').onclick = () => go(1); byId('wkNext').onclick = () => go(-1); const q = byId('rpIn'); if (q) q.onclick = () => rpBook(q.dataset.k, +q.dataset.n);
   };
-  let rvDraw = null;
   $app.innerHTML = head('&nbsp;<br>&nbsp;') + '<div class="loading">불러오는 중…</div>'; nav();
   try {
-    const [by, fb, ib] = await Promise.all([yr ? rpc('life_mine_year', { p_token: token, p_year: y }).then(v => Object.fromEntries((v || []).map(x => [x.day, x]))) : rvRows(dayAdd(from, wk ? -8 : -1), to), wk ? rpc('life_my_feedback', { p_token: token }) : null, wk ? null : rpc('life_inbody_get', { p_token: token }, true).then(ibIn).catch(() => null), CAMP_SITE || !newUI() ? null : mnLoad().catch(() => null)]);
+    const [by, ib] = await Promise.all([yr ? rpc('life_mine_year', { p_token: token, p_year: y }).then(v => Object.fromEntries((v || []).map(x => [x.day, x]))) : rvRows(dayAdd(from, wk ? -8 : -1), to), rpc('life_inbody_get', { p_token: token }, true).then(ibIn).catch(() => null), CAMP_SITE || !newUI() ? null : mnLoad().catch(() => null)]);
     if (stale()) return;
-    const kAsk = !yr ? '' : !ib ? 'err' : ib.ask ? 'ask' : '' /* 체중을 못 읽음 · 새 동의 전 */, K = (!kAsk && ib && ib.rows || []).filter(r => r.day >= from && r.day <= end);
-    const box = x => `<div class="card rv-c">${x}</div>`, L = [];
-    if (yr) {
-      const all = rvStat(by, from, to), M = Array.from({ length: 12 }, (_, i) => { const a = `${y}-${String(i + 1).padStart(2, '0')}-01`, e = dayAdd(rvNext(a), -1); return { m: i + 1, len: +e.slice(8), done: e < t, s: a > t ? null : rvStat(by, a, e < t ? e : t) }; }), A = rvYear(M, all, K, now, y, kAsk);
-      L.push(head(A.h), `<div class="rv-k" role="group" aria-label="볼 것">${RV_A.map(([k, n]) => `<button type="button" data-rk="${k}" aria-pressed="${rvK === k}">${n}</button>`).join('')}</div><div id="rvY">${A.c}</div>`);
-      rvDraw = () => { const A = rvYear(M, all, K, now, y, kAsk); $app.querySelector('.rv-h').innerHTML = A.h; byId('rvY').innerHTML = A.c; };
-    } else if (wk) {
-      /* 지나는 중인 주는 지난주의 같은 요일까지와 견준다 */
-      const A = rvStat(by, from, to), B = rvStat(by, dayAdd(from, -7), dayAdd(to, -7)), last = L => L.D[L.D.length - 1], row = (n, v, k) => { const c = rvCmp(A, B, k); return `<div class="rv-r"><span>${n}</span><b>${v}</b><em class="${c[1] ? 'up' : ''}">${c[0]}</em></div>`; }, cl = A.cond ? Math.round(A.cond) : 0;
-      if (to === t && !last(A).ex && last(B).ex) B.ex--; /* 오늘 운동을 아직 안 적었으면 운동은 어제까지로 견준다 */
-      const wf = rpOn() && Object.values(by).some(x => x.foods); /* 서버가 먹은 글을 줄 때만 */
-      L.push(head(rvWeekHead(A, B, now)), wf ? box(`<b class="wf-t">${now ? '이번 주에' : '그 주에'} 먹은 것</b><div id="wfBox">${wfHtml(by, from, t)}</div>`) + (!now && A.n ? '<button type="button" class="rp-go" id="rpGo">📖 한 주 정리 보기</button>' : '') : '', now ? '<div id="ibTop"></div>' : '');
-      L.push(box(row('잠', A.sleep ? chT(A.sleep) : '-', 'sleep') + row('취침', A.bed == null ? '-' : rvT(A.bed), 'bed') + row('기상', A.wake == null ? '-' : rvT(A.wake), 'wake') + row('운동', A.ex + '일', 'ex') + row('컨디션', cl ? `${CF5[cl - 1]} ${CN5[cl - 1]}` : '-', 'cond') + `<p class="sub">하루 평균이에요.${!B.n ? '' : now && to !== end ? ' 지난주 같은 요일까지와 비교했어요.' : ' 바로 전주와 비교했어요.'}</p>${mnLine(from, to)}`));
-      const all = [0, 1, 2, 3, 4, 5, 6].map(i => dayAdd(from, i)), can = d => d <= t && d >= dayAdd(t, -7);
-      L.push(box(`<div class="rv-b">${all.map(d => { const x = A.D.find(q => q.day === d), w = '일월화수목금토'[dowOf(d)], i = `<i class="${x && x.ex ? 'ex' : ''}${x && x.len ? '' : ' no'}" style="height:${x && x.len ? Math.max(14, Math.min(100, x.len / 6)).toFixed(0) : 8}%"></i>`; return `<button type="button"${can(d) ? ` data-rd="${d}"` : ' disabled'} aria-label="${w}요일 ${x && x.len ? chT(x.len) + ' 잠' : '잠 기록 없음'}${x && x.ex ? ', 운동함' : ''}${can(d) ? '. 고치기' : ''}"><span>${i}</span>${w}</button>`; }).join('')}</div>
-        <p class="rv-l"><i class="ex"></i>운동한 날<i></i>막대 높이 = 잔 시간</p>
-        ${now ? `<div class="nu-sh rv-o"><span>이번 주 운동 <b id="nuGoal">${state.me.off ? '휴무' : `${state.week}/${state.me.goal}일`}</b></span><button type="button" id="goalBtn">목표 · 휴무 바꾸기</button></div><div id="goalBox"></div>` : ''}`), '<div id="dayBox"></div>');
-      if (now) L.push(`<details class="card rv-c rv-n"><summary><span><small>다음 주에 해 볼 것</small><b id="rvNote"></b></span><em id="rvNoteGo"></em></summary>
-        <textarea class="fb" id="fbNote" maxlength="200" aria-label="다음 주에 해 볼 것" placeholder="예) 11시 전에 눕기"></textarea><div class="err" id="fbErr"></div><button class="main" id="fbGo" type="button">${FB_BTN}</button><p class="sub" style="margin:6px 0 0">나와 조장이 봐요.</p><div id="fbList" style="margin-top:12px"></div></details>`);
-      const un = A.D.reduce((a, x) => a + (x.r.unlocks || []).length, 0);
-      L.push(`<details class="card rv-c nu-more" id="recCard"><summary>날짜별로 보기 · 고치기</summary><p class="sub" style="margin:0 0 8px">날짜를 누르면 고칠 수 있어요(지난 7일). 잠든 시각·일어난 시각과 컨디션은 ${CAMP_SITE ? '조장과 나만' : '나와 조장, 조 관리자만'} 봐요.<br>에너지 ⚡${A.D.reduce((a, x) => a + energyDay(x.r), 0)}${un ? ` · 긴급 해제 ${un}회` : ''}</p><div style="overflow-x:auto">${recordTable(A.D.map(x => ({ unlocks: [], ...x.r })).reverse(), dayAdd(t, -7))}</div></details>`, now ? '<div id="ibLow"></div>' : '');
-    } else {
-      const W = []; for (let d = from; d <= end; d = dayAdd(d, 7)) { const e = dayAdd(d, 6); W.push({ d, e, i: W.length + 1, done: e < t, s: d > t ? null : rvStat(by, d, e < t ? e : t) }); }
-      const all = rvStat(by, from, to), P = W.filter(x => x.s), mx = Math.max(480, ...P.map(x => x.s.sleep || 0)); /* 막대는 3시간부터 그려 주마다 달라진 것이 보이게(시안대로). 숫자는 막대 안에 그대로 적는다 */
-      L.push(head(rvMonthHead(P, all, now, +from.slice(5, 7))), !now && all.n && rpOn() && Object.values(by).some(x => x.foods) ? '<button type="button" class="rp-go" id="rpGoM">🏆 한 달 정리 보기</button>' : '', now ? '<div id="ibTop"></div>' : '');
-      L.push(box(`<div class="rv-w h"><span></span><span>하루 평균 잠</span><span>운동</span></div>${W.map(x => { const s = x.s, c = s && s.cond ? Math.round(s.cond) : 0; return `<button type="button" class="rv-w"${s ? ` data-rw="${x.d}"` : ' disabled'}><span><b>${x.i}주</b><small>${rvMd(x.d)}~${rvMd(x.e)}</small></span><span>${!s ? '<small>아직이에요</small>' : s.sleep ? `<q><i style="width:${Math.max(0, (s.sleep - 180) / (mx - 180) * 100).toFixed(0)}%">${chT(s.sleep)}</i></q>` : `<small>${s.n ? '잠 기록 없음' : '기록 없음'}</small>`}${c ? `<u role="img" aria-label="컨디션 ${CN5[c - 1]}">${CF5[c - 1]}</u>` : ''}</span><b>${s ? s.ex + '일' : ''}</b></button>`; }).join('')}`));
-      const row = (n, v, e) => `<div class="rv-r"><span>${n}</span><b>${v}</b><em>${e}</em></div>`, q = K[K.length - 1], dk = K.length > 1 ? Math.round((q.weight - K[0].weight) * 10) / 10 : 0;
-      { const q = Object.fromEntries(rvNights(all.D).map(x => [x.day, x])), k = rvDiff(from, end) + 1; L.push(rvBeds(all.D, Array.from({ length: k }, (_, i) => q[dayAdd(from, i)] || null), k / 7, now)); }
-      L.push(box(`<small class="sub">한 달 모두</small>${row('잠', all.sleep ? chT(all.sleep) : '-', '하루 평균')}${row('운동', all.ex + '일', '운동한 날')}${row('식사', all.D.filter(x => rvMeal(x) === 3).length + '일', '세 끼를 다 적은 날')}${row('컨디션', all.cond ? all.D.filter(rvGood).length + '일' : '-', '좋았던 날')}${q ? row('체중', (+q.weight).toFixed(1) + 'kg', dk ? `${ib.ask ? +K[0].day.slice(5, 7) + '월' : rvMdK(K[0].day)}보다 ${dk > 0 ? '+' : ''}${dk.toFixed(1)}kg` : '🔒 나만 봐요') : ''}<p class="sub">주를 누르면 그 주가 열려요.</p>`), now ? '<div id="ibLow"></div>' : '');
-    }
-    if (now && !yr) L.push('<div id="stCard"></div>');
-    $app.innerHTML = L.join(''); nav(); $app.querySelectorAll('.rv-h, .rv-c').forEach((e, i) => moGo(e, [{ opacity: 0, translate: '0 10px' }, { opacity: 1, translate: '0 0' }], 420, i * 35));
-    rpTap(byId('rpGoM'), rpMonth, from);
+    const kAsk = !ib ? 'err' : ib.ask ? 'ask' : '' /* 체중을 못 읽음 · 새 동의 전 */, K = (!kAsk && ib && ib.rows || []).filter(r => r.day >= from && r.day <= end), all = rvStat(by, from, to);
+    let part, low = '';
     if (wk) {
-      if (byId('wfBox')) wfBind(byId('wfBox'), by); rpTap(byId('rpGo'), rpWeek, from);
-      if (now) bindFeedback(fb || []); if (byId('goalBtn')) byId('goalBtn').onclick = openGoal;
-      /* 오늘은 「기록」 화면에서 고친다 */
-      const open = d => { if (d === state.today) { tabTrail.push(tab); tab = 'today'; window.scrollTo(0, 0); refresh().catch(x => toast(x.message)); } else dayEditor(d); };
-      $app.querySelectorAll('[data-rd]').forEach(b => b.onclick = () => open(b.dataset.rd));
-      $app.querySelectorAll('tr[data-day]').forEach(tr => tr.onclick = e => { if (!e.target.closest('details:not(#recCard)')) open(tr.dataset.day); });
-      if (openDay) dayEditor(openDay);
-    } else $app.querySelectorAll('[data-rw]').forEach(b => b.onclick = () => { mineBack = rvDiff(b.dataset.rw, ws) / 7; rvView = 'week'; window.scrollTo(0, 0); renderMine(); });
-    if (yr) $app.querySelectorAll('[data-rk]').forEach(b => b.onclick = () => { rvK = b.dataset.rk; $app.querySelectorAll('[data-rk]').forEach(q => q.setAttribute('aria-pressed', q === b)); rvDraw(); });
-    if (now && !yr) { loadIb(); loadSt(); }
+      /* 지나는 중인 주는 지난주의 같은 요일까지와 견준다 */
+      const B = rvStat(by, dayAdd(from, -7), dayAdd(to, -7)), last = L => L.D[L.D.length - 1], can = d => d <= t && d >= dayAdd(t, -7);
+      if (to === t && !last(all).ex && last(B).ex) B.ex--; /* 오늘 운동을 아직 안 적었으면 운동은 어제까지로 견준다 */
+      part = () => rvWeekPart(all, B, by, K, now, from, now && to !== end, can, kAsk);
+      low = `<div id="dayBox"></div>`;
+    } else {
+      const M = []; if (yr) for (let i = 1; i < 13; i++) { const a = `${y}-${String(i).padStart(2, '0')}-01`, e = dayAdd(rvNext(a), -1); M.push({ m: i, a, e, len: +e.slice(8) }); } else for (let d = from; d <= end; d = dayAdd(d, 7)) M.push({ m: M.length + 1, a: d, e: dayAdd(d, 6) });
+      M.forEach(x => { x.done = x.e < t; x.s = x.a > t ? null : rvStat(by, x.a, x.e < t ? x.e : t); });
+      part = () => rvYear(M, all, K, now, y, kAsk, yr, +from.slice(5, 7), by);
+    }
+    /* 오늘은 「기록」 화면에서 고친다 */
+    const open = d => { if (d === state.today) { tabTrail.push(tab); tab = 'today'; window.scrollTo(0, 0); refresh().catch(x => toast(x.message)); } else dayEditor(d); };
+    const bind = () => {
+      const b = byId('rvY'); if (byId('wfBox')) wfBind(byId('wfBox'), by); if (byId('goalBtn')) byId('goalBtn').onclick = openGoal; if (byId('ibTop')) loadIb();
+      b.querySelectorAll('[data-rd]').forEach(q => q.onclick = () => open(q.dataset.rd));
+      b.querySelectorAll('[data-rw]').forEach(q => q.onclick = () => { rvWas = vi; rvAt = Date.now(); mineBack = rvDiff(q.dataset.rw, ws) / 7; rvView = 'week'; window.scrollTo(0, 0); renderMine(); });
+    };
+    const A = part(), move = L => L.forEach((e, i) => moGo(e, [{ opacity: 0, translate: '0 10px' }, { opacity: 1, translate: '0 0' }], 420, i * 35));
+    $app.innerHTML = `${head(A.h)}<div class="rv-k" role="group" aria-label="볼 것">${RV_A.map(([k, n]) => `<button type="button" data-rk="${k}" aria-pressed="${rvK === k}">${n}</button>`).join('')}</div><div id="rvY">${A.c}</div>${low}`; nav(); bind(); move($app.querySelectorAll('.rv-h, .rv-c'));
+    $app.querySelectorAll('[data-rk]').forEach(b => b.onclick = () => { if (rvK === b.dataset.rk) return; rvK = b.dataset.rk; $app.querySelectorAll('[data-rk]').forEach(q => q.setAttribute('aria-pressed', q === b)); const A = part(); $app.querySelector('.rv-h').innerHTML = A.h; byId('rvY').innerHTML = A.c; bind(); move(byId('rvY').querySelectorAll('.rv-c')); });
+    if (wk && openDay) dayEditor(openDay);
   } catch (x) { if (token && !stale()) { $app.innerHTML = head('&nbsp;') + `<p class="err">${esc(x.message)}</p>`; nav(); } }
 }
 /* 목표·휴무를 바꿔도 적던 적용점·체중이 지워지지 않게 그 줄만 고친다 */
