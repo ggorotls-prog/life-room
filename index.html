@@ -130,7 +130,7 @@
   .faces { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
   .faces button { background: var(--fill); font-size: 26px; padding: 0; min-height: 64px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
   .faces button small { font-size: 12px; font-weight: 700; }
-  .faces.five { grid-template-columns: repeat(5, 1fr); } .faces.five button { font-size: 30px; min-height: 76px; } .faces.five button small { font-size: 11.5px; white-space: nowrap; letter-spacing: -.03em; }
+  .faces.five { grid-template-columns: repeat(5, 1fr); } .faces.five button { font-size: 30px; min-height: 76px; } .faces.five button { min-height: 92px; justify-content: flex-start; padding-top: 8px; } .faces.five button small { display: grid; place-items: center; min-height: 32px; font-size: 13px; line-height: 16px; white-space: nowrap; letter-spacing: -.05em; } @media (max-width: 350px) { .faces.five { gap: 4px; } .faces.five button small { font-size: 11.5px; } }
   .faces button.on { background: var(--main-soft); outline: 2px solid var(--main); }
   .week { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
   .week b { font-size: 22px; font-weight: 900; white-space: nowrap; }
@@ -700,10 +700,12 @@ const FACES = ['😫','😐','😄'], FACE_NAMES = ['나쁨', '보통', '좋음'
 /* 컨디션 다섯 단계(2026-12-31 룡 「사유 적는 걸 빼고 5단계로」). 새 화면만. 서버는 전처럼 1~3과 한 줄을 받으므로 단계 이름을 그 한 줄에 넣는다.
    옛 기록(1~3 + 이유)은 양 끝과 가운데로 읽어 얼굴이 그대로다. 셀체인지 주소는 전과 같다 */
 const CF5 = ['😫','😕','😐','🙂','😄'], CN5 = ['많이 지침','지침','보통','좋음','아주 좋음'];
+/* 고를 때의 기준 = 자고 일어나서 몸이 얼마나 개운한가(2027-01-02 룡). 저장은 전처럼 CN5, 보이는 글만 CD5. CD_ON 앞 날은 그때 고른 글로 보인다 */
+const CD5 = ['일어나기 힘들어요','더 자고 싶어요','그럭저럭','개운해요','아주 가뿐해요'], CD_ON = '2027-01-03', cSay = (lv, day) => (day >= CD_ON ? CD5 : CN5)[lv - 1], cNote = r => newUI() && r.day >= CD_ON && CN5.includes(r.condition_note) ? CD5[CN5.indexOf(r.condition_note)] : r.condition_note || '';
 const cLv = x => { if (!x || !x.condition) return null; const i = CN5.indexOf(x.condition_note || ''); return i >= 0 && i !== 2 ? i + 1 : [1, 3, 5][x.condition - 1]; };
 const c5 = (lv, old) => old && cLv(old) === lv ? { c: old.condition, n: old.condition_note || '' } : { c: lv < 3 ? 1 : lv === 3 ? 2 : 3, n: lv === 3 ? '' : CN5[lv - 1] };
 const cFace = x => newUI() ? CF5[cLv(x) - 1] : FACES[x.condition - 1];
-const facesHtml = on => newUI() ? `<div class="faces five">${CF5.map((f, i) => `<button type="button" data-v="${i + 1}" class="${on === i + 1 ? 'on' : ''}" aria-label="컨디션 ${CN5[i]}">${f}<small>${CN5[i]}</small></button>`).join('')}</div><p class="sub" style="margin:6px 0 0;font-size:12px">컨디션은 조장·관리자와 나만 봐요</p>` : `<div class="faces">${FACES.map((f, i) => `<button type="button" data-v="${i + 1}" class="${on === i + 1 ? 'on' : ''}" aria-label="컨디션 ${FACE_NAMES[i]}">${f}<small>${FACE_NAMES[i]}</small></button>`).join('')}</div>`;
+const facesHtml = on => newUI() ? `<div class="faces five">${CF5.map((f, i) => `<button type="button" data-v="${i + 1}" class="${on === i + 1 ? 'on' : ''}" aria-label="컨디션 ${CD5[i]}">${f}<small>${CD5[i].replace(/^(일어나기|더 자고|아주) /, '$1<br>')}</small></button>`).join('')}</div><p class="sub" style="margin:8px 0 0;font-size:13px">기분 말고 몸만 보고 골라요. 헷갈리면 가운데를 눌러요.</p><p class="sub" style="margin:2px 0 0;font-size:12px">컨디션은 조장·관리자와 나만 봐요</p>` : `<div class="faces">${FACES.map((f, i) => `<button type="button" data-v="${i + 1}" class="${on === i + 1 ? 'on' : ''}" aria-label="컨디션 ${FACE_NAMES[i]}">${f}<small>${FACE_NAMES[i]}</small></button>`).join('')}</div>`;
 function whyBox(v, open) {
   if (newUI()) return '';
   return `<div class="whyBox"${open ? '' : ' hidden'} style="margin-top:8px">
@@ -2015,7 +2017,7 @@ function renderWake() {
     <div class="card">
       ${nw ? '<select id="t" aria-label="일어난 시각" style="margin:0 0 18px;min-height:64px;font-size:26px;font-weight:800"></select>' : `<div id="tBox"${must ? '' : ' hidden'}><label class="f" style="margin-top:0">몇 시에 일어나셨어요?</label>
       <select id="t" style="margin-top:6px">${must ? '<option value="">고르기</option>' + timeOptions(0, '') : timeOptions(0, nowRounded())}</select></div>`}
-      <label class="f" style="margin-top:0">${newUI() ? '오늘 몸은 어때요? <span class="sub" style="font-weight:400">누르면 바로 시작해요</span>' : '오늘 컨디션은요?'}</label>
+      <label class="f" style="margin-top:0">${newUI() ? '자고 일어나니 몸이 어때요? <span class="sub" style="font-weight:400">누르면 바로 시작해요</span>' : '오늘 컨디션은요?'}</label>
       ${facesHtml(null)}
       ${whyBox('', false)}
       <div class="err" id="err"></div>
@@ -2677,7 +2679,7 @@ function renderToday() {
     box.innerHTML = `<div class="card" style="margin-top:8px">
       <label class="f" style="margin-top:0">몇 시에 일어나셨어요?</label>
       <select id="t" style="margin-top:6px">${timeOptions(0, d.wake ? hm(d.wake) : nowRounded())}</select>
-      <label class="f">오늘 컨디션은요?</label>
+      <label class="f">${newUI() ? '자고 일어나니 몸이 어때요?' : '오늘 컨디션은요?'}</label>
       ${facesHtml(face)}
       ${whyBox(d.condition_note || '', face === 1 || face === 3)}
       <div class="err" id="err"></div><button class="main" id="go">고치기</button></div>`;
@@ -3124,7 +3126,7 @@ function weekReport(rows) {
   const cond = [0, 0, 0]; w.forEach(r => { if (r.condition) cond[r.condition - 1]++; });
   const unlocks = w.reduce((a, r) => a + (r.unlocks || []).length, 0);
   const energy = w.reduce((a, r) => a + energyDay(r), 0);
-  const why = w.filter(r => r.condition).map(r => `<li>${r.day.slice(5).replace('-', '/')} ${cFace(r)} ${esc(r.condition_note || '')}</li>`).join('');
+  const why = w.filter(r => r.condition).map(r => `<li>${r.day.slice(5).replace('-', '/')} ${cFace(r)} ${esc(cNote(r))}</li>`).join('');
   return `<div class="card" style="margin-bottom:12px"><h2 style="margin:0 0 10px">📊 이번 한 주 보고 <span class="sub" style="font-weight:400">최근 7일</span></h2>
     <div class="wk">
       <div><small>평균 기상</small><b>${wake.length ? fromMin(avg(wake)) : '-'}</b></div>
@@ -3234,7 +3236,7 @@ function recordTable(rows, mine, c3) {
   const ev = r => { const e = r.evening; return e ? `<b>${(+e.meal || 0) + (+e.move || 0) + (+e.supp || 0)}</b><br><small>식${+e.meal} 운${+e.move} 영${+e.supp}${e.thanks ? '<br>' + esc(e.thanks) : ''}</small>` : 'x'; };
   return `<table class="tbl"><tr><th>날짜</th><th>기상</th><th>취침</th><th>컨디션</th><th>운동</th><th>식단</th>${c3 ? '<th>셀프 체크</th>' : ''}${mine ? '<th>해제</th>' : ''}</tr>
     ${rows.map(r => `<tr${mine && r.day >= mine ? ` data-day="${r.day}"` : ''}><td>${r.day.slice(5).replace('-', '/')}</td><td>${hm(r.wake)}</td><td>${hm(r.bed)}</td>
-      <td>${r.condition ? cFace(r) : '-'}${r.condition_note ? `<br><small>${esc(r.condition_note)}</small>` : ''}</td><td>${r.exercise ? '✅' : '-'}</td><td>${mealCell(r)}</td>${c3 ? `<td>${ev(r)}</td>` : ''}
+      <td>${r.condition ? cFace(r) : '-'}${r.condition_note ? `<br><small>${esc(cNote(r))}</small>` : ''}</td><td>${r.exercise ? '✅' : '-'}</td><td>${mealCell(r)}</td>${c3 ? `<td>${ev(r)}</td>` : ''}
       ${mine ? `<td class="why-td">${unlockCell(r.unlocks)}</td>` : ''}</tr>`).join('')}</table>`;
 }
 /* 해제 칸: 횟수만 보이고, 누르면 사유가 펼쳐진다(2026-11-16 룡) */
@@ -3331,7 +3333,7 @@ async function dayEditor(day) {
     <b>${dayName(day)} 기록</b>
     <label class="f">기상</label><select id="dWake" style="margin-top:4px"><option value="">비워 두기</option>${timeOptions(0, d.wake ? hm(d.wake) : '')}</select>
     <label class="f">취침 (그날 밤)</label><select id="dBed" style="margin-top:4px"><option value="">비워 두기</option>${timeOptions(0, d.bed ? hm(d.bed) : '')}</select>
-    <label class="f">컨디션</label>
+    <label class="f">${newUI() ? '자고 일어나니 몸이 어땠어요?' : '컨디션'}</label>
     ${facesHtml(face)}
     ${whyBox(d.condition_note || '', face === 1 || face === 3)}
     <div class="err" id="dErr"></div>
@@ -3681,7 +3683,7 @@ function memberCard(m, admin, c3, gname) {
   const ex = w.filter(r => r.exercise).length;
   const condBtn = v => {
     const rows = w.filter(r => r.condition === v);
-    const list = rows.map(r => `<div>${r.day.slice(5).replace('-', '/')} ${cFace(r)} ${r.condition_note ? esc(r.condition_note) : '<span class="sub">이유 없음</span>'}</div>`).join('');
+    const list = rows.map(r => `<div>${r.day.slice(5).replace('-', '/')} ${cFace(r)} ${r.condition_note ? esc(cNote(r)) : '<span class="sub">이유 없음</span>'}</div>`).join('');
     return `<button type="button" class="cbtn" data-v="${v}" data-list="${encodeURIComponent(list)}">${FACES[v - 1]}${rows.length}</button>`;
   };
   const canKick = !m.me && (!m.leader || admin);
@@ -4259,7 +4261,7 @@ function pastSleep(x, wake, day, d) {
   const w = dayWord(day), had = wake ? d.wake : d.bed; let face = wake ? cLv(d) : null;
   x.innerHTML = `<div class="card" style="margin-top:8px"><label class="f" for="t" style="margin-top:0">${wake ? w + ' 몇 시에 일어나셨어요?' : (w === '어제' ? '어젯밤' : w + ' 밤') + ' 몇 시에 주무셨어요?'}</label>
     <select id="t" style="margin-top:6px"><option value="">${had ? '적은 시간 지우기' : '시간 고르기'}</option>${timeOptions(wake ? 4 : 18, had ? hm(had) : '')}</select>
-    ${wake ? `<label class="f">컨디션은 어떠셨어요?</label>${facesHtml(face)}` : ''}<div class="err" id="err"></div><button class="main" id="go" type="button">${had ? '고치기' : '저장'}</button></div>`;
+    ${wake ? `<label class="f">자고 일어나니 몸이 어땠어요?</label>${facesHtml(face)}` : ''}<div class="err" id="err"></div><button class="main" id="go" type="button">${had ? '고치기' : '저장'}</button></div>`;
   x.querySelectorAll('.faces button').forEach(b => b.onclick = () => { face = +b.dataset.v; x.querySelectorAll('.faces button').forEach(y => y.classList.toggle('on', y === b)); });
   const go = byId('go'), err = byId('err'); go.onclick = () => {
     const t = byId('t').value, lv = face, tk = token, out = () => token !== tk; err.textContent = '';
@@ -5150,10 +5152,10 @@ function rvAll(v, D, by, o) { return { week: rvAllW, month: rvAllM, quarter: rvA
 function rvAllW(L, { from, now, can }) {
   const t = state.today, all = [0, 1, 2, 3, 4, 5, 6].map(i => dayAdd(from, i)), at = Object.fromEntries(L.map(x => [x.day, x])), G = L.filter(rvGood), cn = L.filter(x => x.c).length, e = G.filter(x => x.pe).length, o = L.filter(x => x.c && !rvGood(x)), hm = m => { m = Math.round(m / 5) * 5; return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`; }, W = now ? '이번 주' : '그 주', veg = L.some(x => x.pv != null);
   const pick = (L.filter(x => x.c).pop() || L[L.length - 1] || {}).day, ck = v => v == null ? '<i></i>' : v ? '<i class="on">✓</i>' : '<i></i>';
-  rvL = Object.fromEntries(L.map(x => { const q = [x.pe ? '전날 운동했어요.' : x.pe === false ? '전날 운동 기록은 없어요.' : '', x.len ? `잠은 ${chT(x.len)} 잤어요.` : '잠은 안 적었어요.'].filter(Boolean).join(' '); return [x.day, `<b>${WF_W(x.day)}요일 ${x.c ? `${CF5[Math.round(x.c) - 1]} ${CN5[Math.round(x.c) - 1]}` : '컨디션은 아직이에요'}</b><p>${q}${x.pv ? ' 전날 채소도 먹었어요.' : ''}</p>${can(x.day) ? `<button type="button" class="rv-go" data-rd="${x.day}">이 날 고치기</button>` : ''}`]; }));
+  rvL = Object.fromEntries(L.map(x => { const q = [x.pe ? '전날 운동했어요.' : x.pe === false ? '전날 운동 기록은 없어요.' : '', x.len ? `잠은 ${chT(x.len)} 잤어요.` : '잠은 안 적었어요.'].filter(Boolean).join(' '); return [x.day, `<b>${WF_W(x.day)}요일 ${x.c ? `${CF5[Math.round(x.c) - 1]} ${cSay(Math.round(x.c), x.day)}` : '컨디션은 아직이에요'}</b><p>${q}${x.pv ? ' 전날 채소도 먹었어요.' : ''}</p>${can(x.day) ? `<button type="button" class="rv-go" data-rd="${x.day}">이 날 고치기</button>` : ''}`]; }));
   const rows = ['<span>전날 운동</span>', veg ? '<span>전날 채소</span>' : '', '<span>어젯밤 잠</span>', '<span class="a"></span>', '<span class="f">컨디션</span>'].join('');
   return { h: !L.some(x => x.on) ? (now ? '이번 주 첫 기록을<br>적어 보세요' : '그 주에는<br>적은 기록이 없어요') : !cn ? '아직 컨디션 기록이<br>없어요' : G.length > 1 && e * 2 > G.length && o.length && e / G.length > o.filter(x => x.pe).length / o.length ? `좋은 날 ${rvN(G.length)} 가운데<br>${rvY(rvN(e))}은 전날 운동했어요`.replace('하루</em>은', '하루</em>는') : G.length ? `${W} 좋은 날이<br>${rvY(rvN(G.length))} 있었어요` : `${W} 컨디션을<br>${rvY(rvN(cn))} 기록했어요`,
-    c: rvCard(`<b class="wf-t">어제가 오늘이 되기까지</b><div class="rv-wl"><div class="lb"><span class="d"></span>${rows}</div>${all.map(d => { const x = at[d]; return `<button type="button" data-rl="${d}"${x ? '' : ' disabled'} aria-pressed="${d === pick}" aria-label="${WF_W(d)}요일${x && x.c ? ' 컨디션 ' + CN5[Math.round(x.c) - 1] : ''}"><span class="d${d === t ? ' td' : ''}">${WF_W(d)}</span>${x ? ck(x.pe) + (veg ? ck(x.pv) : '') + `<i class="s${x.len >= 420 ? ' on' : ''}">${x.len ? hm(x.len) : ''}</i><span class="a">↓</span><i class="f">${x.c ? CF5[Math.round(x.c) - 1] : ''}</i>` : '<i></i>' + (veg ? '<i></i>' : '') + '<i></i><span class="a"></span><i class="f"></i>'}</button>`; }).join('')}</div><p class="sub">7시간 넘게 잔 날은 진해요. 요일을 눌러 보세요.</p>`) + (pick ? `<div class="card rv-c" id="rvSay">${rvBird(rvL[pick])}</div>` : '') };
+    c: rvCard(`<b class="wf-t">어제가 오늘이 되기까지</b><div class="rv-wl"><div class="lb"><span class="d"></span>${rows}</div>${all.map(d => { const x = at[d]; return `<button type="button" data-rl="${d}"${x ? '' : ' disabled'} aria-pressed="${d === pick}" aria-label="${WF_W(d)}요일${x && x.c ? ' 컨디션 ' + cSay(Math.round(x.c), d) : ''}"><span class="d${d === t ? ' td' : ''}">${WF_W(d)}</span>${x ? ck(x.pe) + (veg ? ck(x.pv) : '') + `<i class="s${x.len >= 420 ? ' on' : ''}">${x.len ? hm(x.len) : ''}</i><span class="a">↓</span><i class="f">${x.c ? CF5[Math.round(x.c) - 1] : ''}</i>` : '<i></i>' + (veg ? '<i></i>' : '') + '<i></i><span class="a"></span><i class="f"></i>'}</button>`; }).join('')}</div><p class="sub">7시간 넘게 잔 날은 진해요. 요일을 눌러 보세요.</p>`) + (pick ? `<div class="card rv-c" id="rvSay">${rvBird(rvL[pick])}</div>` : '') };
 }
 function rvAllM(L, { M, now, mon }) {
   const A = L.filter(rvGood), B = L.filter(x => x.c && !rvGood(x)), Y = now ? '이번 달' : mon + '월', hm = m => chT(m), at = Object.fromEntries(L.map(x => [x.day, x])), W = [];
